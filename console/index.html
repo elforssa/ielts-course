@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Teaching Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, exact teacher's tool; it should feel like a well-kept lesson planner, never a dashboard.
+   IDEA: a conductor's score for a 90-minute lesson: one stage at a time, the clock always visible.
+   PICTURE: the current stage card with its big countdown, beside the lesson's hanging-time schedule.
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18. Spectral headings, Inter text and tabular clock.
+   LAYOUT: top bar with session chips; home = next lesson + log; session = schedule left, stage card right, then notes, audio, answers, log. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#5b6070,#a6aabb);--line:light-dark(#e2e4ec,#272b40);--soft:light-dark(#f4f5fb,#151829);--acc:light-dark(#1d2bd8,#8f9bff);--on-acc:light-dark(#ffffff,#0d0e18);--ok:light-dark(#17703f,#62d39a);--warn:light-dark(#b42318,#ff8f85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.12;text-wrap:balance;margin:0}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.bar{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar .wrap{display:flex;gap:14px;align-items:center;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:Spectral,Georgia,serif;font-size:21px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px}
+.chip{flex:none;min-height:40px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.chip.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.dbnote{font-size:13px;color:var(--warn);width:100%}
+.dbnote:empty{display:none}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home">IELTS Console</a>
+  <nav class="chips" id="chips" aria-label="Sessions"></nav>
+  <p class="dbnote" id="dbnote" role="status"></p>
+</div></header>
+
+<style>
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:var(--on-acc);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.quiet{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sec{padding:28px 0}
+.sec>h2{font-size:28px;margin-bottom:14px}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sched li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 10px;border-radius:10px}
+.sched li:has(>button){display:block;padding:0}
+.sched button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 10px;border-radius:10px;min-height:44px}
+.sched button:hover{background:var(--soft)}
+.sched button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sched .t{font-variant-numeric:tabular-nums;font-weight:600;font-size:17px;color:var(--muted);white-space:nowrap}
+.sched .m{font-size:13px;color:var(--muted);white-space:nowrap}
+.sched li.cur{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.sched li.cur .t{color:var(--acc)}
+.sched li.past .n{color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.field{display:grid;gap:4px}
+.field label{font-size:14px;font-weight:600}
+.field input,.field textarea,.field select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.saved{font-size:14px;font-weight:600;color:var(--ok)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:32px 0 8px;align-items:start}
+.hero h1{font-size:clamp(34px,4.6vw,50px)}
+.hero .kick{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.hero .goal{font-size:18px;margin:12px 0 20px;max-width:60ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.plancard{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--soft)}
+.plancard h3{font-size:19px;margin:2px 10px 10px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.tips{margin:0;padding-left:1.2em;display:grid;gap:6px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<main id="main" class="wrap"><p class="muted" style="padding:40px 0">Loading&hellip;</p></main>
+
+<style>
+.shead{padding:28px 0 18px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.shead h1{font-size:clamp(30px,4vw,44px)}
+.shead .kick{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.shead p{margin:8px 0 0;max-width:68ch}
+.teach{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,3vw,36px);padding:24px 0}
+.stage{border:2px solid var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,28px);display:grid;gap:14px;align-content:start}
+.stage .sn{font-size:14px;font-weight:600;color:var(--muted)}
+.stage h2{font-size:clamp(26px,3vw,34px)}
+.clock{font:700 clamp(60px,9vw,104px)/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock.over{color:var(--warn)}
+.prog{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.prog i{display:block;height:100%;background:var(--acc)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px}
+.do{font-size:19px;line-height:1.5;margin:0}
+.show{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.show b{font-size:15px}
+.lclock{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:860px){.teach{grid-template-columns:1fr}.teach .stage{order:-1}}
+.box{border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
+.box>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;align-items:center;gap:10px;min-height:44px;font-family:Spectral,Georgia,serif;font-size:21px}
+.box>summary::-webkit-details-marker{display:none}
+.box>summary::after{content:"+";margin-left:auto;color:var(--acc);font-family:Inter,sans-serif}
+.box[open]>summary::after{content:"\2212"}
+.box .in{padding:0 18px 18px}
+.box .in p{margin:8px 0}
+.box ul,.box ol{padding-left:1.3em;margin:6px 0}
+.box li{margin:4px 0}
+.audio{border-top:1px solid var(--line);padding:14px 0}
+.audio:first-child{border-top:0;padding-top:0}
+.ahead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.ahead h4{font-size:19px;flex:1 1 220px}
+.script{margin:10px 0 0;padding:12px 16px;background:var(--soft);border-radius:12px;font-size:16px}
+.script p{margin:6px 0}
+.script b{color:var(--acc)}
+.items{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.items li{display:flex;gap:10px;align-items:center}
+.play,.ttsrate,.stopall{display:none}
+body.tts .play,body.tts .ttsrate{display:inline-flex}
+body.tts.speaking .stopall{display:inline-flex}
+.nottsnote{font-size:14px;color:var(--muted)}
+body.tts .nottsnote{display:none}
+.key p{margin:6px 0}
+.logform{display:grid;gap:12px}
+.askbox{border-left:3px solid var(--acc);padding:2px 0 2px 14px}
+.askbox b{font-size:14px;color:var(--muted);font-weight:600}
+.ask{margin:4px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:18px}
+.zline{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
+.zline::before{content:"Zoom  ";font-weight:700;color:var(--acc)}
+.errhint{margin:0}
+.linkbtn{all:unset;cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.linkbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.codes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.code{min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer;font-size:14px;color:var(--muted)}
+.code b{color:var(--ink);margin-right:2px}
+.rhythm li{grid-template-columns:4.2em minmax(0,1fr) minmax(0,1.1fr)}
+.rhythm .why{font-size:14px;color:var(--muted)}
+@media(max-width:700px){.rhythm li{grid-template-columns:4.2em minmax(0,1fr)}.rhythm .why{grid-column:2}}
+</style>
+
+<script>
+{
+const WB = 'https://ielts.english-hills.com/';
+const JOURNAL = 'https://docs.google.com/document/d/1YP24yEvf9g4r6FJ_tyWm9q-fn_j-3t1TNr4ZA6-2_-M/edit';
+const PLAN = 'https://claude.ai/artifact/4WnmJQ754Biwu11atwThfG';
+const HANDBOOK = 'https://claude.ai/artifact/Kja8pDgvnyDS278FCWoEXa';
+const DECK = 'https://claude.ai/artifact/83S1cAnFLLNEW9d2QoSTHU';
+
+const SCORING = `<p><b>Writing</b>: give a band for each criterion, then average.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Band 5 signs</th><th>Band 6 signs</th></tr></thead><tbody>
+<tr><td>Task Response</td><td>Position unclear; ideas listed, barely explained; under 250 words</td><td>Clear position; every part answered; ideas explained</td></tr>
+<tr><td>Coherence and Cohesion</td><td>Paragraphing missing; few or wrong linkers</td><td>One idea per paragraph; linkers used, sometimes mechanically</td></tr>
+<tr><td>Lexical Resource</td><td>Limited, repetitive; spelling sometimes blocks meaning</td><td>Enough words for the topic; some errors</td></tr>
+<tr><td>Grammar</td><td>Mostly simple sentences; errors block meaning</td><td>Simple + complex sentences; errors, meaning clear</td></tr>
+</tbody></table></div>
+<p><b>Speaking</b></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Band 5 signs</th><th>Band 6 signs</th></tr></thead><tbody>
+<tr><td>Fluency</td><td>Long pauses; Part 2 stops well before 2 min</td><td>Talks at length, some hesitation; uses linkers</td></tr>
+<tr><td>Vocabulary</td><td>Familiar topics only</td><td>Most topics; paraphrases when stuck</td></tr>
+<tr><td>Grammar</td><td>Short, simple sentences; frequent errors</td><td>Some complex sentences; basic tenses mostly right</td></tr>
+<tr><td>Pronunciation</td><td>Sometimes hard to understand</td><td>Generally easy to understand</td></tr>
+</tbody></table></div>`;
+
+const Z = {
+  start: 'Click the AI sparkle in the Zoom toolbar and start the meeting summary.',
+  rec: 'Click the AI sparkle and start the meeting summary. Then Record → Record to the cloud, only if her mother agreed.',
+  audio: 'To play the audio: Share Screen → Advanced → Computer audio. She hears it but doesn’t see your console. Keep your camera off while it plays.',
+  silent: 'Turn your camera and microphone off. She unmutes and says “done” when she finishes.',
+  brk: 'Both cameras off. Press Start again when you’re back.',
+  clinic: 'In Error notes below, press “Copy for Zoom chat”, then paste it in the Zoom chat.',
+  end: 'Before you end the meeting, copy anything you need from the Zoom chat. Afterwards, fill in “After the lesson” and tell Claude: “check today’s lesson”.'
+};
+const SPEAK = 'Ask, then stay quiet. Don’t correct while she’s talking. If she stops for 5 seconds, say “Tell me more” or point to the next bullet. Type her mistakes word for word in Error notes, plus one thing she did well.';
+const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drink some water.” Use the time to choose errors from her practice for the error clinic.', zoom:Z.brk };
+const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. She copies the corrected sentences into her error log.' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (top of the page)' });
+const CHECK = (n, hw) => ({ m:10, name:'Quick check and homework', do:`She does the Quick check at the end of Lesson ${n} and tells you her score. ${hw}`, zoom:Z.end, l:n, show:'Quick check' });
+const CODES = [['T','tense'],['Ag','agreement (he play)'],['WF','word form'],['WW','wrong word'],['A','a / an / the'],['^','missing word'],['WO','word order'],['Sp','spelling'],['P','punctuation'],['Pr','pronunciation'],['?','meaning unclear']];
+const RHYTHM = [
+  ['Goal', 'She says today’s goal in her own words.', 'Small, clear goals keep her motivated.'],
+  ['Language', 'The words or grammar she needs today. You ask, she works it out.', 'At Band 4, language comes before exam practice.'],
+  ['The task', 'What the question type tests, and one example you think aloud.', 'Knowing why a task exists makes practice useful.'],
+  ['Short practice', '10 minutes alone with your camera off, then she explains her answers.', 'Short sections in class; long timed tests go home.'],
+  ['Break', 'Both cameras off.', 'A reset before the speaking half.'],
+  ['Speaking', 'She talks; you listen and note her mistakes.', 'Feedback after speaking, not during, keeps her talking.'],
+  ['Error clinic', 'Her sentences with codes; she fixes them herself.', 'She learns to notice and fix her own mistakes.'],
+  ['Quick check and homework', '5 questions on today, then the week’s homework.', 'Regular quizzes on what you taught.']
+];
+
+const S = [
+{ n:0, week:0, slot:'', kick:'First call · 20 minutes on Zoom · Share the slides', title:'First call: speaking chat and a short reading', theme:'First call', deck:true,
+  goal:'Get to know her and her goals, hear her speak, and get a first reading score from a 10-minute, 8-question test.',
+  stages:[
+    {m:1, name:'Welcome', do:'Smile, say hello, check she can hear you. Share your screen with the slides. Say: “Today is a short call so I can get to know you. Nothing to prepare, no marks.”', slide:1, show:'Welcome'},
+    {m:1, name:'Today’s plan', do:'Three parts: a chat, a short reading, next steps. Tell her she can switch to French or Darija at any time.', slide:2, show:'Three short parts'},
+    {m:4, name:'Chat about her', do:'Ask the four questions one at a time; after each, “Why?” or “Tell me more.” Find out: which university or country, when she needs the result, and whether she is in her bac year.', slide:3, show:'About you'},
+    {m:2, name:'A place she loves', do:'One minute to think, then she talks. Don’t interrupt; if she stops, point to the next bullet. Note roughly how long she talks.', slide:4, show:'Tell me about a place you love'},
+    {m:1, name:'Set up the reading', do:'Show her the Zoom chat. Say: “Type your answers as a list, 1 to 8. It’s fine if you don’t know some.”', slide:5, show:'10 minutes, 8 questions'},
+    {m:10, name:'Reading test', do:'Move to the reading slide and start the timer. Stay quiet; keep your eyes off her. At 9 minutes say “one more minute.” Copy her answers from the chat.', slide:6, show:'Learning a language on your phone'},
+    {m:1, name:'Thanks and next steps', do:'Thank her and name one thing she did well. No score today. Confirm lesson days and times; you’ll send her workbook link on WhatsApp.', slide:7, show:'Thank you'}
+  ],
+  notes:['Keep it light: this is a first meeting with a 17-year-old. Praise effort; don’t correct her today.','Write your notes right after the call, not during it.','Copy her reading answers from the Zoom chat before you end the meeting: the chat disappears when the meeting ends unless you save it.','If she doesn’t finish in 10 minutes, stop anyway and mark what she did. How far she got is useful information too.','After the call, fill in “After the lesson” below. If her level looks well above or below 4.0, tell Claude so the plan can change before Session 1.'],
+  audio:[],
+  key:`<p><b>Reading:</b> 1 FALSE · 2 TRUE · 3 NOT GIVEN · 4 TRUE · 5 bus · 6 remember · 7 accents · 8 gym</p>
+<p class="muted">Accept small spelling slips in 5–8 today (in the real test, spelling counts). Q3 is NOT GIVEN: the text never compares teenagers and adults.</p>
+<p><b>Rough reading signal (8 questions):</b> 7–8 ≈ 5.5 or higher · 5–6 ≈ 5.0 · 3–4 ≈ 4.0–4.5 · 0–2 ≈ below 4.0. A short test only gives a signal; Session 1 confirms it.</p>
+<p><b>Speaking: what to listen for</b></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Likely level</th><th>What you notice</th></tr></thead><tbody>
+<tr><td>Below 4.0</td><td>Often needs French or Darija to understand or answer; one-word or very short answers</td></tr>
+<tr><td>4.0–4.5</td><td>Understands simple questions; short, simple sentences; her place story stops after a few sentences; struggles to explain why</td></tr>
+<tr><td>5.0</td><td>Answers fully with frequent errors; talks for about a minute; gives simple reasons</td></tr>
+<tr><td>5.5–6.0</td><td>Talks easily with some hesitation; keeps going for a couple of minutes; uses linking words and some complex sentences</td></tr>
+</tbody></table></div>`,
+  hw:'No homework yet. After the call, send her the workbook link on WhatsApp and confirm the lesson times.',
+  log:['Reading (out of 8)','Speaking (estimate)','Her goal: university, country, deadline'] },
+{ n:1, week:1, slot:'A', title:'Level check: Listening, and how IELTS works', theme:'Getting started',
+  goal:'She understands how IELTS works and how your lessons run, and you get a Listening score. The Reading test goes home, timed.',
+  stages:[
+    {m:5, name:'Goal', do:'Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
+    {m:15, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
+    {m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
+    {m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once (Audio below). She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, l:1, show:'Listening: Riverside Sports Centre'},
+    BREAK,
+    {m:20, name:'Speaking: about you', do:SPEAK + ' Ask the 8 questions in her workbook, one at a time.', errs:true, l:1, show:'Speaking: about you'},
+    CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'),
+    CHECK(1, 'Then open Week 1 homework with her. The Reading test (20 minutes, timed, it marks itself) is due before Session 2.')
+  ],
+  notes:['This is a level check: no band today, and no lecture. Every new idea starts with a question to her.','For a Band 4 student, expect about 3–5 out of 9 in this listening.','The Reading test is homework now: 20 minutes of silent reading in class is 20 minutes of you waiting. Her score arrives on WhatsApp.','Ask one question, then wait 5 seconds before you help. Silence while she thinks is fine.','If you recorded the lesson, check Meeting coach afterwards. In 1-to-1, you talking about half the time is normal. If it’s much more, cut explanations, not questions.'],
+  audio:[{id:'a1', title:'Riverside Sports Centre (form completion)', lines:[
+    ['Receptionist','Good morning, Riverside Sports Centre. How can I help you?'],
+    ['Caller','Hi, I’d like to join the adult swimming classes, please.'],
+    ['Receptionist','Of course. Can I take your name?'],
+    ['Caller','Yes, it’s Sarah Collins. That’s C, O, double L, I, N, S.'],
+    ['Receptionist','Thank you. And your date of birth?'],
+    ['Caller','The fourteenth of March, nineteen ninety-five.'],
+    ['Receptionist','And a phone number we can reach you on?'],
+    ['Caller','It’s oh seven six one, four four eight, nine two oh. Oh, sorry, the last part is nine oh two, not nine two oh.'],
+    ['Receptionist','No problem. Oh seven six one, four four eight, nine oh two. Now, we have three levels: beginners, improvers and advanced.'],
+    ['Caller','Well, I can swim a little, but not very well. I don’t think I’m a complete beginner, so improvers, I suppose.'],
+    ['Receptionist','Improvers classes run on Tuesday and Thursday evenings. Tuesday is full at the moment, I’m afraid, so it would be Thursday.'],
+    ['Caller','That’s fine. What time does it start?'],
+    ['Receptionist','At a quarter past seven, and it finishes at eight fifteen.'],
+    ['Caller','And how much does the course cost?'],
+    ['Receptionist','It’s ten weeks, normally ninety-five pounds, but there’s a discount this month, so you’d pay eighty-five.'],
+    ['Caller','Great. Do I need to bring anything?'],
+    ['Receptionist','We provide towels, but you must bring a swimming cap. Goggles are optional.'],
+    ['Caller','OK.'],
+    ['Receptionist','And just for our records, how did you hear about us?'],
+    ['Caller','A friend mentioned it, but actually I first saw your advert in the local newspaper.'],
+    ['Receptionist','Lovely. You’re all booked in, Sarah.']
+  ]}],
+  key:`<p><b>Listening:</b> 1 Collins · 2 14 March 1995 · 3 0761 448 902 · 4 improvers · 5 Thursday · 6 7.15 / quarter past seven · 7 85 · 8 swimming cap · 9 newspaper</p>
+<p class="muted">Traps: Q3 the number is corrected · Q5 Tuesday comes first · Q7 95 is said before 85 · Q9 “a friend” comes first.</p>
+<p class="muted">Rough signal: 6–9/9 ≈ 5.0 or higher · 4–5/9 ≈ 4.5 · 0–3/9 ≈ below 4.5.</p>
+<p><b>Reading test (homework, marks itself):</b> 1 FALSE · 2 TRUE · 3 NOT GIVEN · 4 FALSE · 5 NOT GIVEN · 6 rainwater · 7 wet soil · 8 hydroponics · 9 B · 10 C. Rough signal: 5–6/10 ≈ 4.5–5.0; 0–4/10 ≈ below 4.5.</p>
+<p><b>Quick check:</b> 1 four · 2 once · 3 6.0 · 4 the same idea in different words · 5 an essay of at least 250 words</p>`,
+  hw:'Workbook, Week 1: Reading test (20 minutes, timed, before Session 2); start her error log in the Writing journal; one English video and 5 new words; typing practice.',
+  log:['Listening (out of 9)','Quick check (out of 5)','Your talk time % (Meeting coach)'] },
+
+{ n:2, week:1, slot:'B', title:'Level check: Speaking, and Writing Task 2 explained', theme:'Getting started',
+  goal:'You hear her in a full Speaking test (Parts 1–3), and she knows how to plan a Task 2 essay. She writes the full essay at home, timed.',
+  stages:[
+    {m:5, name:'Goal', do:'Ask about the Reading test. Then say today’s goal; she says it back.', ask:['What did you get in the reading? Which question was the hardest?','In your own words: what are we doing today?'], zoom:Z.rec, l:2, show:'Today’s goal'},
+    {m:15, name:'Language: giving your opinion', do:'She reads the 6 sentences and says which are wrong, then fixes them herself. Then she answers the essay question aloud using two phrases from the box.', ask:['Which of these sentences sound wrong to you? Why?','Do you think teenagers should do unpaid work in their community? Why?'], l:2, show:'Language: giving your opinion'},
+    {m:10, name:'The task: Writing Task 2', do:'Show the question and ask what it wants before you say anything. Then plan it together, thinking aloud: underline the keywords, choose a position, find two reasons. Show her the 4-paragraph plan.', ask:['What does “To what extent do you agree” ask you to do?','How many words? How many minutes?','What’s your opinion, and what are your two reasons?'], l:2, show:'Writing Task 2: the question and the plan'},
+    {m:15, name:'Short practice', do:'10 minutes: she writes only the introduction (2–3 sentences) in her Writing journal: the question in her own words, then her opinion. Then she reads it aloud and you ask “Why?” once.', zoom:Z.silent, l:2, show:'Practice: write your introduction'},
+    BREAK,
+    {m:20, name:'Speaking: a full test', do:'Run it like the real test: Part 1 (4 minutes), Part 2 (1 minute of notes, then up to 2 minutes; time her), Part 3 (4–5 minutes). No help, no corrections. ' + SPEAK, errs:true, l:2, show:'Speaking, Parts 1–3'},
+    CLINIC(2),
+    CHECK(2, 'Homework: the full essay, 40 minutes with the timer, in her Writing journal, continuing from her introduction.')
+  ],
+  notes:['Speaking is the one skill you can only test live, so it gets the 20 minutes today. Writing 40 minutes in class would be 40 minutes of silence.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember.','When her essay is in the journal, paste it into a chat with Claude for a band estimate, then fill in her starting level on the Home page.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.'],
+  audio:[],
+  key:`<p><b>Giving your opinion:</b> 1 I agree that… · 2 In my opinion, … · 3 correct · 4 busy enough · 5 correct · 6 should help</p>
+<p><b>Model introduction:</b> “Some people think that teenagers should do unpaid work in their local area as part of school. I partly agree with this idea, because volunteering teaches useful skills, but it should not take time away from studying.”</p>
+<p><b>Quick check:</b> 1 I agree · 2 In my opinion, · 3 give your opinion clearly · 4 250 · 5 40</p>` + SCORING,
+  hw:'Workbook, Week 1: the full Task 2 essay (40 minutes, timed) in her Writing journal; typing practice; 5 new words.',
+  log:['Speaking band (estimate)','Part 2: talk length (seconds)','Quick check (out of 5)','Your talk time % (Meeting coach)'] },
+
+{ n:3, week:2, slot:'A', title:'Listening Part 1: forms, names and numbers', theme:'Education',
+  goal:'She predicts the kind of answer for each gap, catches names, numbers and dates, and keeps to the word limit.',
+  stages:[
+    {m:5, name:'Goal', do:'Ask about the essay and the Week 1 homework. Then say today’s goal; she says it back.', ask:['Did you finish the essay? How did the 40 minutes feel?','In your own words: what are we doing today?'], zoom:Z.rec, l:3, show:'Today’s goal'},
+    {m:15, name:'Language: Education words and spelling', do:'Words (8 minutes): she reads each example and guesses the meaning, then checks the French. She uses three words to talk about her school. Dictation (7 minutes): play Exercise 1; she writes on paper; check together.', ask:['Look at the example for “tuition fees”. What do you think it means?','Which of these words do you use at school?'], l:3, show:'Vocabulary: Education · Exercise 1: Dictation'},
+    {m:10, name:'The task: predict and count words', do:'Look at the Greenfield College form. Think aloud for gaps 1–3: “A surname: spelled. An address: a number and a street. A phone number: long.” She predicts 4–10. Then Exercise 3: is each answer within the word limit?', ask:['What kind of answer goes in gap 5? And gap 7?','Why is “on Wednesday evening” wrong here?'], l:3, show:'Exercise 2 (the form) · Exercise 3'},
+    {m:15, name:'Short practice', do:'Play “Greenfield College” once. She writes. Then she reads her answers and you mark them. Play it again; she says “stop” at each of the three traps.', zoom:Z.audio, l:3, show:'Exercise 2: Greenfield College'},
+    BREAK,
+    {m:20, name:'Speaking: Education', do:SPEAK + ' Part 1: the 5 Education questions. Part 2: “Describe a teacher who helped you” (1 minute of notes, up to 2 minutes). Then the two Part 3 questions.', errs:true, l:3, show:'Speaking: Education'},
+    CLINIC(3),
+    CHECK(3, 'Then show Week 2 homework in her workbook.')
+  ],
+  notes:['At this level, prediction is the skill: if she knows she needs a number, she hears the number.','Part 1 = a conversation about an everyday situation; she fills in a form. Answers are names, numbers, dates, addresses, prices.','Spelling counts; capital letters don’t. Played once only. Answers come in question order.','Traps: the speaker corrects himself, one of two options is rejected, or a price changes (full price vs discount).','“ONE WORD AND/OR A NUMBER”: “Wednesday”, not “on Wednesday”. Articles count as words.','Moroccan learners often mix up E / I, G / J and A / R when spelled, and 13 / 30, 14 / 40, 15 / 50.'],
+  audio:[
+    {id:'a3d', title:'Exercise 1: Dictation (each item plays twice)', items:[
+      ['My surname is Okafor: O-K-A-F-O-R.','My surname is Okafor. O, K, A, F, O, R.'],
+      ['The postcode is BH7 4QT.','The postcode is B, H, seven, four, Q, T.'],
+      ['My number is 07723 590 184.','My number is oh seven seven two three, five nine oh, one eight four.'],
+      ['The meeting is on the 23rd of September.','The meeting is on the twenty-third of September.'],
+      ['It costs £14.50.','It costs fourteen pounds fifty.'],
+      ['Go to room 315.','Go to room three one five.'],
+      ['There are thirty students in the class.','There are thirty students in the class.'],
+      ['I live at Flat 6, 19 Wellington Road.','I live at Flat six, nineteen Wellington Road.'],
+      ['Her name is Jessica Bennett: B-E-double N-E-double T.','Her name is Jessica Bennett. B, E, double N, E, double T.'],
+      ['The course starts in 2027 and lasts 13 weeks.','The course starts in twenty twenty-seven and lasts thirteen weeks.']
+    ]},
+    {id:'a3', title:'Exercise 2: Greenfield College (play once)', lines:[
+      ['Woman','Good afternoon, Greenfield College, student services. How can I help?'],
+      ['Man','Hi, I’m calling about the evening courses. I’d like to sign up for the photography course.'],
+      ['Woman','Certainly. Let me take some details. What’s your full name?'],
+      ['Man','Daniel Whitmore. Whitmore is W, H, I, T, M, O, R, E.'],
+      ['Woman','Thank you. And your address?'],
+      ['Man','It’s forty-two Station Road. No, sorry, twenty-four Station Road, Hillford.'],
+      ['Woman','Twenty-four Station Road. And a contact number?'],
+      ['Man','Oh seven nine four five, three three oh, two one six.'],
+      ['Woman','Lovely. The photography course runs on Monday or Wednesday evenings. Which would you prefer?'],
+      ['Man','Monday’s difficult for me because of work, so Wednesday, please.'],
+      ['Woman','Wednesday it is. Classes start on the fifteenth of January and run for twelve weeks.'],
+      ['Man','And how much is it?'],
+      ['Woman','The full price is a hundred and eighty pounds, but students and people over sixty pay a hundred and forty.'],
+      ['Man','I’m not a student, so the full price, then.'],
+      ['Woman','Fine. Do you have your own camera?'],
+      ['Man','Yes, I do.'],
+      ['Woman','Good. You’ll also need a memory card. We don’t provide those.'],
+      ['Man','OK. And where are the classes?'],
+      ['Woman','In the Arts Building, room nine.'],
+      ['Man','Great.'],
+      ['Woman','Finally, how did you find out about the course?'],
+      ['Man','From your website.']
+    ]}
+  ],
+  key:`<p><b>Exercise 2:</b> 1 Whitmore · 2 24 · 3 07945 330 216 · 4 Wednesday · 5 15 / 15th · 6 12 · 7 180 · 8 memory card · 9 9 · 10 website</p>
+<p class="muted">Traps: Q2 42 is corrected to 24 · Q4 Monday is rejected · Q7 140 is the student price.</p>
+<p><b>Exercise 3:</b> 1 yes · 2 no (four words) · 3 yes · 4 no (three words) · 5 yes (word + number) · 6 yes · 7 no (three words) · 8 yes</p>
+<p><b>Quick check:</b> 1 No · 2 LL · 3 Yes · 4 money you pay for lessons · 5 24</p>`,
+  hw:'Workbook, Week 2: Education vocabulary quiz; Cambridge Test 1 Listening Part 1; Education answers in her Writing journal.',
+  log:['Exercise 2 (out of 10)','Exercise 3 (out of 8)','Quick check (out of 5)','Your talk time % (Meeting coach)'] },
+
+{ n:4, week:2, slot:'B', title:'Speaking Part 1 and present tenses', theme:'Education',
+  goal:'She answers Part 1 questions in 2–3 sentences (Answer, Reason, Example) and uses the present simple and continuous correctly.',
+  stages:[
+    {m:5, name:'Goal', do:'Before the lesson, read her Education answers in her Writing journal and add 3 errors to Error notes. In class: ask about the homework, then say today’s goal; she says it back.', ask:['Which homework was the easiest? Which was the hardest?','In your own words: what are we doing today?'], zoom:Z.start, l:4, show:'Today’s goal'},
+    {m:15, name:'Language: present simple or continuous?', do:'Ask the first two questions and type her answers in the Zoom chat. Ask why the second uses -ing and let her find the rule. Then Exercises 1 and 2 aloud: she gives each answer and says why.', ask:['What do you do every Saturday?','What are you doing these days to prepare for your exams?','Why “I am preparing” and not “I prepare”?','Can we say “I am knowing”? Why not?'], l:4, show:'Exercises 1 and 2'},
+    {m:10, name:'The task: Part 1 with A-R-E', do:'She reads the model answer and finds the Answer, the Reason and the Example. Then answer one question yourself, aloud, with A-R-E; she names each part. Then Exercise 3 aloud.', ask:['Which sentence is the answer? The reason? The example?','Why is “Yes.” a weak answer?'], l:4, show:'How to answer Part 1 · Exercise 3'},
+    {m:15, name:'Short practice', do:'10 minutes: she writes A-R-E answers to the 4 Home questions in her Writing journal (keywords are fine). Then she answers them aloud without reading.', zoom:Z.silent, l:4, show:'Practice: Home'},
+    BREAK,
+    {m:20, name:'Speaking: Part 1', do:SPEAK + ' Free time, Food and Weekends (12 questions). After each topic, she can try one answer again, better.', errs:true, l:4, show:'Speaking practice'},
+    CLINIC(4, 'Include the 3 errors from her homework.'),
+    CHECK(4, 'Then show the rest of Week 2 homework: the voice notes and the grammar quiz.')
+  ],
+  notes:['Part 1 lasts 4–5 minutes: questions about her life on 2–3 topics. One-word answers lose marks; aim for 2–3 sentences.','Present simple = habits, facts. Present continuous = now, or a temporary situation (“I’m preparing for IELTS these days”).','know, like, want, agree, need, understand: no -ing. “I know”, not “I am knowing”.','Typical errors: “I am agree”, missing -s (“she don’t”, “my father work”), “since 3 years” instead of “for 3 years”.','Correct after she speaks, never during. A correction mid-sentence makes her stop talking.'],
+  audio:[],
+  key:`<p><b>Exercise 1:</b> 1 walk / am taking · 2 is studying · 3 boils · 4 doesn’t like · 5 is raining · 6 do / go · 7 am preparing · 8 live · 9 are learning · 10 wants</p>
+<p><b>Exercise 2:</b> 1 I agree with you. · 2 She doesn’t like coffee. · 3 I have studied English for three years. · 4 My father works in a bank. · 5 I know the answer. · 6 Does she play any sport?</p>
+<p><b>Exercise 3 (models):</b></p><ol>
+<li>“Yes, I really like it. It’s a busy city with lots to do, and my friends live there. For example, we often meet at a café near the beach on Saturdays.”</li>
+<li>“I usually relax at weekends because I’m tired after school. On Saturdays I often visit my grandparents, and on Sundays I watch series or go for a walk.”</li>
+<li>“Yes, probably too much. I use it for messages and social media, but also for studying. For example, I watch English videos on YouTube almost every evening.”</li></ol>
+<p><b>Quick check:</b> 1 am studying · 2 works · 3 I know · 4 doesn’t · 5 2–3 sentences</p>`,
+  hw:'Workbook, Week 2: record 6 answers and send them as voice notes; present tenses quiz.',
+  log:['Exercise 1 (out of 10)','Exercise 2 (out of 6)','Quick check (out of 5)'] },
+
+{ n:5, week:3, slot:'A', title:'Reading: skimming, scanning and sentence completion', theme:'Free time',
+  goal:'She skims for the main idea, scans for answers, and matches paraphrases instead of reading every word.',
+  stages:[
+    {m:5, name:'Goal', do:'Ask about the voice notes and quiz scores from Week 2. Then say today’s goal; she says it back.', ask:['Which mistake did you hear in your own voice notes?','In your own words: what are we doing today?'], zoom:Z.start, l:5, show:'Today’s goal'},
+    {m:15, name:'Language: Free time words and paraphrases', do:'Words: she guesses each meaning from the example, then checks the French. Then Exercise 1: she matches the question words to the text words, aloud.', ask:['In the example, what do you think “take up” means?','Why would IELTS write “stop doing” in the question but “give up” in the text?'], l:5, show:'Vocabulary: Free time · Exercise 1'},
+    {m:10, name:'The task: skim, then scan', do:'Think aloud: skim paragraph A (first sentence only), then find the answer to Question 1 by scanning for “customers”. Then she skims the whole text in 2 minutes and answers the 3 gist questions.', ask:['When you look for a phone number in a long message, do you read every word?','What is the text about, in one sentence?','Which paragraph is about the social side? Which one has doubts?'], l:5, show:'Text: The rise of slow hobbies'},
+    {m:15, name:'Short practice', do:'10 minutes: Questions 1–6. She underlines the words in the text that give each answer. Then, for each answer, she shows you the sentence and names the paraphrase.', zoom:Z.silent, l:5, show:'Exercise 2: Questions 1–6'},
+    BREAK,
+    {m:20, name:'Speaking: Free time', do:SPEAK + ' Part 1 (4 questions). Part 2: “Describe a hobby you would like to try” (1 minute of notes, up to 2 minutes). Then the two Part 3 questions.', errs:true, l:5, show:'Speaking: Free time'},
+    CLINIC(5),
+    CHECK(5, 'Homework includes Questions 7–10 on the same text: she has the method now, so practice at home costs no class time.')
+  ],
+  notes:['Today’s message: you don’t need to understand every word to answer the questions.','Skimming = fast, for the general idea. Scanning = searching for one name, number or keyword.','Questions use paraphrases: “stop doing” in the question, “give up” in the text.','Completion answers are copied exactly from the text, fit the sentence, and respect the word limit. They usually come in text order.'],
+  audio:[],
+  key:`<p><b>Exercise 1:</b> 1d · 2a · 3g · 4h · 5b · 6c · 7e · 8f</p>
+<p><b>Gist questions:</b> young people choosing traditional, hands-on hobbies · social side: D · doubts: E</p>
+<p><b>Questions 1–6:</b> 1 getting younger · 2 notifications · 3 stress · 4 achievement · 5 clubs · 6 give up</p>
+<p><b>Questions 7–10 (homework, marks itself):</b> 7 (their) grandparents · 8 (in) a café · 9 (in) photos · 10 (her) youngest customers</p>
+<p><b>Quick check:</b> 1 scan · 2 stop doing · 3 exactly from the text · 4 a feeling of success · 5 fast, for the main idea</p>`,
+  hw:'Workbook, Week 3: Free time vocabulary quiz; Questions 7–10; paraphrase quiz; Cambridge Test 1 Reading Passage 1 (20 minutes).',
+  log:['Exercise 1 (out of 8)','Questions 1–6 (out of 6)','Quick check (out of 5)'] },
+
+{ n:6, week:3, slot:'B', title:'Writing: from sentence to paragraph', theme:'Free time',
+  goal:'She writes one clear P-E-E-L paragraph: a point, an explanation, an example and a link.',
+  stages:[
+    {m:5, name:'Goal', do:'Ask her Reading Passage 1 score and which question type she got wrong most. Then say today’s goal; she says it back.', ask:['What was your score? Which questions did you get wrong?','In your own words: what are we doing today?'], zoom:Z.start, l:6, show:'Today’s goal'},
+    {m:15, name:'Language: linking words and full sentences', do:'Ask the first two questions. Then Exercise 1 aloud: she gives each linking word and says why. Then show “Is important to sleep.” and she finds what’s missing.', ask:['“I was tired, so I went to bed.” Which part is the reason? Which is the result?','What’s the difference between “because” and “so”?','What’s missing in “Is important to sleep”?'], l:6, show:'Exercise 1: Linking words'},
+    {m:10, name:'The task: P-E-E-L', do:'She reads the model paragraph and labels each sentence: point, explanation, example, link. Do Exercise 2A aloud yourself, then she does 2B, 2C and Exercise 3.', ask:['Which sentence gives the main idea?','Which sentence could you delete and still understand the idea? Why is it still useful?'], l:6, show:'A good paragraph: P-E-E-L · Exercises 2 and 3'},
+    {m:15, name:'Short practice', do:'10 minutes: Exercise 4, one paragraph (80–100 words) in her Writing journal. Then she checks it against the checklist herself and reads it aloud. Copy 2–3 of her sentences into Error notes.', zoom:Z.silent, l:6, show:'Exercise 4: Write a paragraph'},
+    BREAK,
+    {m:20, name:'Speaking: Part 3', do:SPEAK + ' The 5 Part 3 questions. Each answer should sound like a spoken P-E-E-L: opinion, reason, example.', errs:true, l:6, show:'Speaking: Part 3'},
+    CLINIC(6, 'Mix errors from her paragraph and from speaking.'),
+    CHECK(6, 'Homework: two paragraphs about studying online, 25 minutes with the timer.')
+  ],
+  notes:['Every Task 2 body paragraph follows this pattern. Master it now and essays come easily in weeks 5–6.','One paragraph = one idea. Band 4 writers often list three ideas without explaining any.','Typical errors: long sentences joined with commas; missing subjects (“Is important to…” → “It is important to…”); “In the other hand” → “On the other hand”.','Mark her homework paragraphs with codes before Session 7, not during the lesson.'],
+  audio:[],
+  key:`<p><b>Exercise 1:</b> 1 so · 2 because · 3 However · 4 also · 5 for example · 6 As a result · 7 However · 8 because</p>
+<p><b>Exercise 2:</b> A b · B a · C b</p>
+<p><b>Exercise 3:</b> B → D → A → E → C</p>
+<p><b>Exercise 4 (model):</b> “One serious problem is that phones reduce the time young people spend sleeping. Many teenagers check social media late at night, so they go to bed much later than they should. As a result, they feel tired at school the next day and find it hard to concentrate. For example, a student who watches videos until 1 a.m. will probably struggle in a morning maths class. Therefore, too much phone use can damage both health and school results.”</p>
+<p><b>Quick check:</b> 1 so · 2 because · 3 However · 4 “It is important to sleep.” · 5 Example</p>`,
+  hw:'Workbook, Week 3: two paragraphs (an advantage and a disadvantage of studying online, 25 minutes) in her Writing journal.',
+  log:['Exercise 1 (out of 8)','Paragraph: what to fix next','Quick check (out of 5)'] },
+
+{ n:7, week:4, slot:'A', title:'Listening Part 2: talks and multiple choice', theme:'Technology',
+  goal:'She underlines keywords before listening, follows a one-speaker talk and avoids distractors.',
+  stages:[
+    {m:5, name:'Goal', do:'Tell her you marked her two paragraphs with codes: she’ll fix them in the error clinic. Then say today’s goal; she says it back.', ask:['How long did the two paragraphs take you?','In your own words: what are we doing today?'], zoom:Z.start, l:7, show:'Today’s goal'},
+    {m:15, name:'Language: Technology words and change signals', do:'Words: she guesses each meaning from the example, then checks the French. Then the 4 change-signal sentences: for each one, ask what is true now.', ask:['“We used to open on Sundays, but now we’re closed.” Are they open on Sundays?','Which words tell you that something changed?'], l:7, show:'Vocabulary: Technology · Change signals'},
+    {m:10, name:'The task: keywords and distractors', do:'Think aloud on Exercise 2, Question 1: underline “before”, then read the three options. She underlines keywords in Questions 2–4. Then Exercise 1: play each mini-dialogue once; she chooses and says why the other two are wrong.', ask:['Which words did you underline? Why those?','Option A was mentioned too. Why is it wrong?'], l:7, show:'Exercise 1 · Exercise 2'},
+    {m:15, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, l:7, show:'Exercise 2: Riverside Digital Library'},
+    BREAK,
+    {m:20, name:'Speaking: Technology', do:SPEAK + ' Part 1: the 5 Technology questions. Part 3: the 4 questions in her workbook. Ask “Why?” only after she finishes.', errs:true, l:7, show:'Speaking: Technology'},
+    CLINIC(7, 'Include 2 sentences from her homework paragraphs.'),
+    CHECK(7, 'Then show Week 4 homework.')
+  ],
+  notes:['Part 2 = one speaker on an everyday topic (a tour, a radio talk). Multiple choice, note completion, sometimes a map.','Before listening, underline keywords in each question and option.','In multiple choice, all three options are often mentioned: the right one is confirmed, the others rejected or changed (“we used to… but now…”).','Answers come in order. If she misses one, move on immediately.','Soon, switch to the real Cambridge recordings so she hears British, Australian and American accents.'],
+  audio:[
+    {id:'a7d', title:'Exercise 1: Mini-dialogues (one at a time)', once:true, items:[
+      ['1. When will they meet?','We were going to meet at six, but the film starts at seven, so let’s say half past six.'],
+      ['2. What did the speaker buy?','I thought about buying a tablet, and my brother suggested a laptop, but in the end I chose a desktop computer.'],
+      ['3. Where is the meeting this week?','The meeting is usually in room twelve, but this week it’s in room twenty, because room twelve is being painted.'],
+      ['4. How do most students travel?','Most students come by bus. Some cycle. Only a few walk, although the school is very close.']
+    ]},
+    {id:'a7', title:'Exercise 2: Riverside Digital Library (play once)', solo:true, lines:[
+      ['Helen','Good morning, everyone, and welcome to the Riverside Digital Library. My name is Helen, and I’m going to tell you a bit about the library before you start using it.'],
+      ['Helen','The building opened just over two years ago. Many people think it was built as a library, but in fact it used to be a bus station. The city council bought it and spent three years changing it into what you see today.'],
+      ['Helen','The library is open from nine in the morning until eight in the evening, Monday to Saturday. We used to open on Sunday afternoons too, but it was very expensive, so now we’re closed on Sundays.'],
+      ['Helen','Let me tell you about the different floors. On the ground floor you’ll find the café and the information desk. The first floor is for quiet study, so no phones, please. The computer room is on the second floor, and that’s also where you can borrow laptops.'],
+      ['Helen','Borrowing a laptop is free for members, and you can keep it for up to four hours. A lot of people ask if they can take the laptops home. I’m afraid that isn’t possible; they must stay in the building.'],
+      ['Helen','We also run free classes. The most popular is our coding class for teenagers, which takes place on Thursday afternoons. We used to offer a photography class too, but the teacher left, so that has stopped for now. There’s also a class on staying safe online, which is aimed at older people and runs every Tuesday morning.'],
+      ['Helen','To become a member, you need to fill in a form at the information desk and show a document with your address on it, such as an electricity bill. Membership is free for people under eighteen. For adults, it’s ten pounds a year.'],
+      ['Helen','Right, if you’d like to follow me, we’ll start with the computer room.']
+    ]}
+  ],
+  key:`<p><b>Change signals:</b> 1 No · 2 a laptop · 3 Tuesday · 4 No, it’s 100 years old</p>
+<p><b>Exercise 1:</b> 1 B · 2 C · 3 B · 4 A</p>
+<p><b>Exercise 2:</b> 1 B · 2 A · 3 C · 4 B · 5 Thursday · 6 older · 7 address · 8 10</p>
+<p class="muted">Distractors: Q1 “many people think it was built as a library” · Q2 “used to open on Sunday afternoons” · Q4 taking laptops home is not possible · Q5 Tuesday is the online safety class.</p>
+<p><b>Quick check:</b> 1 No · 2 depend on · 3 mentioned, then rejected or changed · 4 a machine like a phone or tablet · 5 underline keywords in the questions</p>`,
+  hw:'Workbook, Week 4: Technology vocabulary quiz; Cambridge Test 1 Listening Part 2; irregular verbs quiz.',
+  log:['Exercise 1 (out of 4)','Exercise 2 (out of 8)','Quick check (out of 5)'] },
+
+{ n:8, week:4, slot:'B', title:'Speaking Part 2 and past tenses', theme:'Technology',
+  goal:'She makes notes in 1 minute and talks for 1.5–2 minutes about a past experience, using the past simple correctly.',
+  stages:[
+    {m:5, name:'Goal', do:'Ask about the week’s homework scores. Then say today’s goal; she says it back.', ask:['Which homework was the hardest this week?','In your own words: what are we doing today?'], zoom:Z.start, l:8, show:'Today’s goal'},
+    {m:15, name:'Language: past simple and past continuous', do:'Ask the first two questions and type her answers in the Zoom chat. Ask why one uses “was …ing”. Then Exercises 1 and 2 aloud.', ask:['What did you do last weekend?','What were you doing at 9 o’clock last night?','Why “I was watching” there, and not “I watched”?'], l:8, show:'Exercises 1 and 2'},
+    {m:10, name:'The task: Part 2', do:'Make notes for Card 1 yourself, thinking aloud, for 1 minute in her note grid. Then play the model answer (Audio below); she counts the past verbs and checks the order of the bullets.', ask:['How long do you prepare? How long do you talk?','Which bullet did the speaker answer first? Which one last?'], l:8, show:'Your note grid · Cue card 1'},
+    {m:15, name:'Short practice', do:'10 minutes: she makes notes for Cards 2 and 3 (2 minutes each) and writes 3 past-tense sentences she wants to use. Then she reads you the sentences; check the verbs only.', zoom:Z.silent, l:8, show:'Practice: notes for Cards 2 and 3'},
+    BREAK,
+    {m:20, name:'Speaking: Part 2', do:'Card 2: she talks from her notes; time her. Say one good thing, nothing else. Card 3: the same. Then 2–3 Part 3 questions. Type her mistakes word for word in Error notes.', errs:true, l:8, show:'Cue cards 2 and 3 · Part 3'},
+    CLINIC(8),
+    CHECK(8, 'Homework: Card 4 recording. Tell her Weeks 5–8 start next lesson.')
+  ],
+  notes:['Part 2: a card with a topic and bullet points, 1 minute of notes, then 1–2 minutes of talk, then one or two follow-up questions.','Notes = keywords, 2–3 per bullet. The bullets are her map; she follows them in order.','To talk longer: who, where, when, what she saw, how she felt.','Band 4 speakers stop after 30–40 seconds. If she stops, point to the next bullet; don’t ask a question.','Time each talk: the goal is a little longer each time.','Common errors: present instead of past (“Last year I go”), “buyed”. In the error clinic, focus on the most frequent one.'],
+  audio:[{id:'a8', title:'Model answer, Card 1 (technology you use every day)', solo:true, lines:[
+    ['Model','I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well.'],
+    ['Model','I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France.'],
+    ['Model','The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it.']
+  ]}],
+  key:`<p><b>Exercise 1:</b> 1 visited · 2 bought · 3 was doing / rang · 4 didn’t have · 5 learned (learnt) · 6 arrived / were waiting · 7 Did / watch · 8 took</p>
+<p><b>Exercise 2:</b> went · bought · took · made · thought · taught · found · felt · spent · wrote · chose · began</p>
+<p><b>Quick check:</b> brought · caught · forgot · felt · spent</p>`,
+  hw:'Workbook, Week 4: Card 4 recording on WhatsApp; 5 past-simple sentences in her journal; vocabulary review quiz.',
+  log:['Card 2: talk length (seconds)','Card 3: talk length (seconds)','Exercise 1 (out of 8)','Quick check (out of 5)'] }
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const fmt = sec => { const neg = sec < 0; const a = Math.abs(sec); return (neg ? '+' : '') + pad(Math.floor(a / 60)) + ':' + pad(a % 60); };
+const startTimes = s => { let t = 0; return s.stages.map(st => { const r = t; t += st.m; return r; }); };
+const hm = min => Math.floor(min / 60) + ':' + pad(min % 60);
+const total = s => s.stages.reduce((a, b) => a + b.m, 0);
+const wbLink = n => WB + '#lesson' + n;
+const lget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const lset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let LOGS = {};
+let db = null, tts = null, ttsReady = false, localMode = false;
+const LKEY = 'ielts-console-log';
+const canSave = () => !!db || localMode;
+const saveDoc = async (id, data) => {
+  if (db) return db.collection('log').doc(id).set(data);
+  if (!localMode) throw new Error('no store');
+  LOGS = Object.assign({}, LOGS, { [id]: data });
+  lset(LKEY, LOGS);
+  renderChips();
+};
+const goLocal = msg => {
+  localMode = true;
+  LOGS = lget(LKEY) || {};
+  note(msg);
+  renderChips();
+  if (cur) fillLog(); else fillHome();
+};
+let cur = null;
+let T = { i: 0, rem: 0, run: false, el: 0 };
+let tick = null;
+let RATE = lget('ielts-console-rate') || 0.9;
+let dirty = false;
+const main = $('#main');
+
+/* ---------- nav ---------- */
+const renderChips = () => {
+  $('#chips').innerHTML = `<a class="chip${cur ? '' : ' on'}" href="#home">Home</a>` + S.map(s => `<a class="chip${cur && cur.n === s.n ? ' on' : ''}" href="#s${s.n}" title="${esc(s.title)}">${LOGS['s' + s.n] ? '<span class="dot" aria-label="taught"></span>' : ''}${s.n ? 'S' + s.n : 'First call'}</a>`).join('');
+};
+
+/* ---------- home ---------- */
+const nextSession = () => S.find(s => !LOGS['s' + s.n]) || S[S.length - 1];
+
+const renderHome = () => {
+  const nx = nextSession();
+  const st = startTimes(nx);
+  main.innerHTML = `
+  <section class="hero">
+    <div>
+      <p class="kick">${nx.kick ? esc(nx.kick) : 'Next lesson · Week ' + nx.week + ' · Session ' + nx.slot + ' · ' + esc(nx.theme)}</p>
+      <h1>${nx.n ? 'Session ' + nx.n + ': ' : ''}${esc(nx.title)}</h1>
+      <p class="goal">${esc(nx.goal)}</p>
+      <div class="acts">
+        <a class="btn" href="#s${nx.n}">Start teaching: ${nx.n ? 'Session ' + nx.n : 'First call'}</a>
+        ${nx.deck ? `<a class="btn ghost" href="${DECK}">Open the slides</a>` : `<a class="btn ghost" href="${wbLink(nx.n)}">Open Lesson ${nx.n} in her workbook</a>`}
+      </div>
+      <div class="links small" style="margin-top:18px">
+        <a href="${DECK}">First-call slides</a><a href="${WB}">Her workbook</a><a href="${JOURNAL}">Her Writing journal</a><a href="${PLAN}">Study plan</a><a href="${HANDBOOK}">Teacher handbook</a>
+      </div>
+    </div>
+    <div class="plancard">
+      <h3>The ${total(nx)} minutes</h3>
+      <ol class="sched">${nx.stages.map((x, i) => `<li><span class="t">${hm(st[i])}</span><span class="n">${esc(x.name)}</span><span class="m">${x.m} min</span></li>`).join('')}</ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>How every lesson runs</h2>
+    <p class="muted small" style="margin-top:-6px">Sessions 1–8 all follow this rhythm. Your job is to ask, wait and listen; long silent work goes home as homework.</p>
+    <ol class="sched rhythm">${RHYTHM.map((r, i) => `<li><span class="t">${hm(startTimes(S[1])[i])}</span><span class="n"><b>${esc(r[0])}</b><br><span class="small">${esc(r[1])}</span></span><span class="why">${esc(r[2])}</span></li>`).join('')}</ol>
+  </section>
+
+  <section class="sec">
+    <h2>All sessions</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>Week</th><th>Lesson</th><th>Status</th><th></th></tr></thead><tbody id="allrows"></tbody></table></div>
+  </section>
+
+  <section class="sec">
+    <h2>Her starting level</h2>
+    <p class="muted small">Fill this in after Session 2, from the level check. The overall band is calculated like the real test.</p>
+    <form class="logform" id="diagform">
+      <div class="grid">
+        ${['Listening', 'Reading', 'Writing', 'Speaking'].map(k => `<div class="field"><label for="d-${k}">${k}</label><select id="d-${k}" data-d="${k}"><option value="">–</option>${[3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7].map(v => `<option value="${v}">${v.toFixed(1)}</option>`).join('')}</select></div>`).join('')}
+        <div class="field"><label>Overall</label><output id="d-overall" style="font:700 28px/44px Inter,sans-serif">–</output></div>
+      </div>
+      <div class="field"><label for="d-notes">Notes</label><textarea id="d-notes" placeholder="Weakest skill, typical mistakes, what she said about her goals"></textarea></div>
+      <div><button class="btn" type="submit" id="d-save">Save starting level</button> <span class="saved" id="d-msg" role="status"></span></div>
+    </form>
+  </section>
+
+  <section class="sec">
+    <h2>Lesson log</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>Date</th><th>Results</th><th>Notes</th></tr></thead><tbody id="logrows"></tbody></table></div>
+  </section>
+
+  <section class="sec">
+    <h2>Teaching on Zoom</h2>
+    <ul class="tips">
+      <li>Keep this console on your own screen. She opens her workbook on her side, or you share only the workbook tab: answers never appear there.</li>
+      <li>Start of every lesson: click the AI sparkle and start the meeting summary. Zoom shows her a notice, so tell her and her mother beforehand.</li>
+      <li>Sessions 1–3: if her mother agreed, also record to the cloud with Smart recording and Meeting coach turned on. Afterwards, note your talk-listen ratio in “After the lesson”.</li>
+      <li>Silent practice: turn your camera and microphone off. She unmutes and says “done”.</li>
+      <li>To play a recording: Share Screen → Advanced → Computer audio, so she hears it without seeing your screen. Choose the speed in the Audio section of each session.</li>
+      <li>Error clinic: type her mistakes in Error notes while she speaks, add a code, then copy them into the Zoom chat.</li>
+      <li>After each lesson, fill in “After the lesson”, then tell Claude “check today’s lesson”: Claude reads the Zoom summary and your log and adjusts the next session.</li>
+      <li>Her homework results arrive on WhatsApp from her workbook. Essays are in her Writing journal.</li>
+    </ul>
+  </section>`;
+  fillHome();
+  $('#diagform').addEventListener('input', () => { dirty = true; calcOverall(); });
+  $('#diagform').addEventListener('submit', e => { e.preventDefault(); saveDiag(); });
+};
+
+const calcOverall = () => {
+  const vals = ['Listening', 'Reading', 'Writing', 'Speaking'].map(k => parseFloat($('#d-' + k).value)).filter(v => !isNaN(v));
+  const o = $('#d-overall');
+  if (vals.length < 4) { o.textContent = '–'; return null; }
+  const avg = vals.reduce((a, b) => a + b, 0) / 4;
+  const band = Math.round(avg * 2) / 2;
+  o.textContent = band.toFixed(1);
+  return band;
+};
+
+const fillHome = () => {
+  const rows = $('#allrows');
+  if (rows) rows.innerHTML = S.map(s => { const lg = LOGS['s' + s.n]; return `<tr><td><b>${s.n ? 'S' + s.n : 'Call'}</b>${s.slot ? ' · ' + s.slot : ''}</td><td>${s.week || '–'}</td><td>${esc(s.title)}</td><td>${lg ? 'Taught ' + esc(lg.date || '') : '<span class="muted">Not yet</span>'}</td><td><a href="#s${s.n}">Open</a></td></tr>`; }).join('');
+  const lr = $('#logrows');
+  if (lr) {
+    const done = S.filter(s => LOGS['s' + s.n]);
+    lr.innerHTML = done.length ? done.map(s => { const lg = LOGS['s' + s.n]; const f = lg.fields && typeof lg.fields === 'object' ? Object.entries(lg.fields).filter(e => String(e[1]).trim()).map(e => esc(e[0]) + ': <b>' + esc(e[1]) + '</b>').join('<br>') : ''; const ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0; return `<tr><td>${s.n ? 'S' + s.n : 'Call'}</td><td>${esc(lg.date || '')}</td><td>${f || '<span class="muted">–</span>'}</td><td>${esc(lg.notes || '')}${lg.hw ? '<br><span class="muted">Homework: ' + esc(lg.hw) + '</span>' : ''}${ne ? '<br><span class="muted">Mistakes noted: ' + ne + '</span>' : ''}</td></tr>`; }).join('') : '<tr><td colspan="4" class="muted">Nothing logged yet. After each lesson, fill in “After the lesson” at the bottom of the session.</td></tr>';
+  }
+  const d = LOGS.diag;
+  if (d && !dirty && $('#diagform')) {
+    ['Listening', 'Reading', 'Writing', 'Speaking'].forEach(k => { const el = $('#d-' + k); if (el) el.value = d[k] !== undefined && d[k] !== null ? String(d[k]) : ''; });
+    $('#d-notes').value = d.notes || '';
+    calcOverall();
+  }
+  if ($('#d-save')) $('#d-save').disabled = !canSave();
+};
+
+const saveDiag = async () => {
+  if (!canSave()) return;
+  const data = { notes: $('#d-notes').value, saved: new Date().toISOString() };
+  ['Listening', 'Reading', 'Writing', 'Speaking'].forEach(k => { const v = parseFloat($('#d-' + k).value); data[k] = isNaN(v) ? null : v; });
+  data.overall = calcOverall();
+  const b = $('#d-save'), m = $('#d-msg');
+  b.disabled = true;
+  try { await saveDoc('diag', data); m.textContent = 'Saved'; dirty = false; }
+  catch (e) { m.textContent = e && e.code === 'quota_exceeded' ? 'Storage is full.' : 'Could not save. Try again.'; }
+  b.disabled = false;
+};
+
+/* ---------- session ---------- */
+const renderSession = () => {
+  const s = cur, st = startTimes(s);
+  main.innerHTML = `
+  <section class="shead">
+    <div>
+      <p class="kick">${s.kick ? esc(s.kick) : 'Session ' + s.n + ' · Week ' + s.week + ' · Session ' + s.slot + ' · Theme: ' + esc(s.theme)}</p>
+      <h1>${esc(s.title)}</h1>
+      <p>${esc(s.goal)}</p>
+    </div>
+    <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap">
+      ${s.deck ? `<a class="btn ghost" href="${DECK}">Open the slides</a>` : `<a class="btn ghost" href="${wbLink(s.n)}">Her workbook: Lesson ${s.n}</a><a class="btn quiet" href="${JOURNAL}">Writing journal</a>`}
+    </div>
+  </section>
+
+  <section class="teach">
+    <div>
+      <h2 style="font-size:22px;margin:0 0 10px">Lesson plan · ${total(s)} min</h2>
+      <ol class="sched" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="t">${hm(st[i])}</span><span class="n">${esc(x.name)}</span><span class="m">${x.m} min</span></button></li>`).join('')}</ol>
+      <p class="lclock" id="lclock" style="margin:12px 10px 0"></p>
+    </div>
+    <div class="stage" aria-live="polite">
+      <span class="sn" id="sn"></span>
+      <h2 id="sname"></h2>
+      <div class="clock" id="clock">00:00</div>
+      <div class="prog" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
+      <div class="ctrls">
+        <button type="button" class="btn" id="startbtn">Start</button>
+        <button type="button" class="btn quiet" id="prevbtn">&larr; Back</button>
+        <button type="button" class="btn quiet" id="nextbtn">Next stage &rarr;</button>
+        <button type="button" class="btn quiet" id="plusbtn">+1 min</button>
+        <button type="button" class="btn quiet" id="resetbtn">Restart lesson</button>
+      </div>
+      <p class="do" id="sdo"></p>
+      <div class="askbox" id="saskbox"><b>Ask her:</b><ul class="ask" id="sask"></ul></div>
+      <p class="zline" id="szoom"></p>
+      <p class="errhint" id="serr"><button type="button" class="linkbtn" id="errjump">Type her mistakes in Error notes &darr;</button></p>
+      <div class="show" id="sshow"></div>
+    </div>
+  </section>
+
+  <details class="box" open id="errbox"><summary>Error notes</summary><div class="in">
+    <p class="small muted">During speaking, type what she says wrong, one sentence per line, then add a code. In the error clinic, copy them into the Zoom chat. If you like, add the correct version after an arrow (-&gt;): it stays out of the Zoom chat and goes to “My mistakes” in her workbook.</p>
+    <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> ${esc(c[1])}</button>`).join('')}</div>
+    <div class="field"><label for="errs">Her mistakes</label><textarea id="errs" rows="6" placeholder="I am agree with you. Ag -> I agree with you.&#10;Last year I go to Agadir. T"></textarea></div>
+    <div class="ctrls" style="margin-top:10px;align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button><button type="button" class="btn ghost" id="copywb">Copy for her workbook</button><span class="saved" id="errmsg" role="status"></span></div>
+  </div></details>
+
+  <details class="box" open><summary>Teacher notes</summary><div class="in"><ul>${s.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
+
+  ${s.audio.length ? `<details class="box" open><summary>Audio and scripts</summary><div class="in">
+    <p class="nottsnote">Voice playback isn’t available here: read the scripts aloud yourself.</p>
+    <div class="ctrls" style="margin-bottom:10px"><label class="ttsrate small" style="align-items:center;gap:8px">Speed <select id="rate" style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px"><option value="0.85">Slower (practice)</option><option value="0.9">Slightly slower</option><option value="1">Test speed</option></select></label><button type="button" class="btn quiet stopall" id="stopall">Stop audio</button></div>
+    ${s.audio.map(audioHTML).join('')}
+  </div></details>` : ''}
+
+  <details class="box"><summary>Answer key</summary><div class="in key">${s.key}</div></details>
+
+  <details class="box"><summary>Homework she gets</summary><div class="in"><p>${esc(s.hw)}</p>${s.week ? `<p><a href="${WB}#week${s.week}">Open her workbook at Week ${s.week}</a></p>` : ''}</div></details>
+
+  <details class="box" open id="logbox"><summary>After the lesson</summary><div class="in">
+    <form class="logform" id="logform">
+      <div class="grid">
+        <div class="field"><label for="l-date">Date</label><input type="date" id="l-date"></div>
+        ${s.log.map((f, i) => `<div class="field"><label for="l-f${i}">${esc(f)}</label><input type="text" id="l-f${i}" data-f="${esc(f)}"></div>`).join('')}
+      </div>
+      <div class="field"><label for="l-hw">Last homework: what she did</label><input type="text" id="l-hw" placeholder="e.g. quiz 8/10, journal done, voice notes not sent"></div>
+      <div class="field"><label for="l-notes">Notes for next time</label><textarea id="l-notes" placeholder="What went well, what to repeat, mistakes to watch"></textarea></div>
+      <p class="small muted" style="margin:0">Your Error notes are saved with the lesson, so Claude can track her mistakes from week to week.</p>
+      <div><button class="btn" type="submit" id="l-save">Save lesson</button> <span class="saved" id="l-msg" role="status"></span></div>
+    </form>
+  </div></details>
+  <div style="height:40px"></div>`;
+
+  $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goStage(+b.dataset.go); });
+  $('#startbtn').addEventListener('click', startStop);
+  $('#nextbtn').addEventListener('click', () => goStage(T.i + 1));
+  $('#prevbtn').addEventListener('click', () => goStage(T.i - 1));
+  $('#plusbtn').addEventListener('click', () => { T.rem += 60; saveTimer(); paintTimer(); });
+  $('#resetbtn').addEventListener('click', resetLesson);
+  const rs = $('#rate'); if (rs) { rs.value = String(RATE); rs.addEventListener('change', () => { RATE = parseFloat(rs.value) || 0.9; lset('ielts-console-rate', RATE); }); }
+  const sa = $('#stopall'); if (sa) sa.addEventListener('click', () => { if (tts) { try { tts.stop(); } catch (e) {} } if (WS) { WS.cancel(); document.body.classList.remove('speaking'); } });
+  main.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => playAudio(b.dataset.play, b.dataset.item)));
+  $('#logform').addEventListener('input', () => { dirty = true; });
+  $('#logform').addEventListener('submit', e => { e.preventDefault(); saveLog(); });
+  const ta = $('#errs');
+  ta.value = lget(ekey()) || '';
+  ta.addEventListener('input', () => { lset(ekey(), ta.value); $('#errmsg').textContent = ''; });
+  $('#codes').addEventListener('click', e => {
+    const b = e.target.closest('[data-code]'); if (!b) return;
+    const v = ta.value, at = ta.selectionEnd ?? v.length;
+    let end = v.indexOf('\n', at); if (end < 0) end = v.length;
+    const ins = (v.slice(0, end).endsWith(' ') || end === 0 ? '' : ' ') + b.dataset.code;
+    ta.value = v.slice(0, end) + ins + v.slice(end);
+    ta.focus(); ta.selectionStart = ta.selectionEnd = end + ins.length;
+    lset(ekey(), ta.value);
+  });
+  $('#copyerr').addEventListener('click', copyErrors);
+  $('#copywb').addEventListener('click', copyForWorkbook);
+  $('#errjump').addEventListener('click', () => { $('#errbox').open = true; $('#errbox').scrollIntoView({ block: 'start', behavior: 'smooth' }); ta.focus({ preventScroll: true }); });
+  dirty = false;
+  fillLog();
+  renderStage();
+};
+
+const ekey = () => 'ielts-console-err-' + cur.n;
+const errLines = () => ($('#errs') ? $('#errs').value : '').split('\n').map(x => x.trim()).filter(Boolean);
+const CODESET = new Set(CODES.map(c => c[0]));
+const parseErr = line => {
+  const [left, right = ''] = line.split(/\s*(?:->|→)\s*/);
+  const parts = left.trim().split(/\s+/);
+  const last = parts[parts.length - 1];
+  const code = CODESET.has(last) ? last : '';
+  const wrong = code ? parts.slice(0, -1).join(' ') : left.trim();
+  return { wrong, code, right: right.trim() };
+};
+const shortDate = iso => { const d = new Date((iso || today()) + 'T12:00:00'); return isNaN(d) ? '' : d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'short' }); };
+const copyText = async text => {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok; } catch (e) { return false; }
+};
+const copyForWorkbook = async () => {
+  const lines = errLines(), m = $('#errmsg');
+  if (!lines.length) { m.textContent = 'Nothing to copy yet.'; return; }
+  const date = shortDate($('#l-date') ? $('#l-date').value : '');
+  const q = x => "'" + String(x).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+  const text = lines.map(parseErr).map(e => `  { lesson: ${cur.n}, date: ${q(date)}, wrong: ${q(e.wrong)}, code: ${q(e.code)}, right: ${q(e.right)} },`).join('\n');
+  const ok = await copyText(text);
+  m.textContent = ok ? 'Copied. In Claude Code, paste it and say “add these to her mistakes”.' : 'Copy didn’t work here: select the text and press Ctrl+C.';
+};
+const copyErrors = async () => {
+  const lines = errLines(), m = $('#errmsg');
+  if (!lines.length) { m.textContent = 'Nothing to copy yet.'; return; }
+  const text = 'Can you correct these? The code says what kind of mistake it is.\n' + lines.map((x, i) => (i + 1) + '. ' + x.split(/\s*(?:->|→)\s*/)[0]).join('\n');
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  if (!ok) {
+    try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (e) {}
+  }
+  m.textContent = ok ? 'Copied. Paste it in the Zoom chat.' : 'Copy didn’t work here: select the text and press Ctrl+C.';
+};
+
+const audioHTML = a => {
+  if (a.items) return `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4></div><ul class="items">${a.items.map((it, i) => `<li><button type="button" class="btn quiet play" data-play="${a.id}" data-item="${i}" aria-label="Play item ${i + 1}">Play</button><span>${esc(it[0])}</span>${it[0] !== it[1] && a.once ? `<span class="muted small">“${esc(it[1])}”</span>` : ''}</li>`).join('')}</ul></div>`;
+  return `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4><button type="button" class="btn play" data-play="${a.id}">Play recording</button></div>
+  <details><summary class="small" style="cursor:pointer;padding:8px 0;color:var(--acc)">Show script</summary><div class="script">${a.lines.map(l => `<p>${a.solo ? '' : '<b>' + esc(l[0]) + ':</b> '}${esc(l[1])}</p>`).join('')}</div></details></div>`;
+};
+
+const VOICES = ['airy', 'buttery', 'glassy'];
+const WS = 'speechSynthesis' in window ? window.speechSynthesis : null;
+const webVoices = () => {
+  const all = WS.getVoices();
+  const gb = all.filter(v => /^en[-_]GB/i.test(v.lang)), en = all.filter(v => /^en/i.test(v.lang));
+  return gb.length >= 2 ? gb : en.length ? en : all;
+};
+const webSpeak = lines => {
+  WS.cancel();
+  const vs = webVoices();
+  lines.forEach(l => {
+    const u = new SpeechSynthesisUtterance(l.text);
+    if (vs.length) { u.voice = vs[(l.vi || 0) % vs.length]; u.lang = u.voice.lang; } else u.lang = 'en-GB';
+    u.rate = l.rate;
+    u.onstart = () => document.body.classList.add('speaking');
+    u.onend = u.onerror = () => setTimeout(() => { if (!WS.speaking) document.body.classList.remove('speaking'); }, 50);
+    WS.speak(u);
+  });
+};
+const playAudio = async (id, item) => {
+  if (!tts && !WS) return;
+  const a = cur.audio.find(x => x.id === id); if (!a) return;
+  let lines;
+  if (a.items) {
+    const say = a.items[+item][1];
+    lines = a.once ? [{ text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }] : [{ text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }, { text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }];
+  } else {
+    const sp = [...new Set(a.lines.map(l => l[0]))];
+    lines = a.lines.map(l => ({ text: l[1], voice: a.solo ? 'rounded' : VOICES.at(sp.indexOf(l[0]) % VOICES.length), vi: a.solo ? 0 : sp.indexOf(l[0]), language: 'en', rate: RATE }));
+  }
+  if (!tts) { webSpeak(lines); return; }
+  try { await tts.speak(lines.map(({ vi, ...x }) => x)); } catch (e) { if (e && e.code === 'not_granted') { if (WS) webSpeak(lines); else document.body.classList.remove('tts'); } }
+};
+
+/* ---------- timer ---------- */
+const tkey = () => 'ielts-console-timer-' + cur.n;
+const loadTimer = () => {
+  const sv = lget(tkey());
+  T = sv && typeof sv.i === 'number' && sv.i < cur.stages.length ? { i: sv.i, rem: sv.rem, run: false, el: sv.el || 0 } : { i: 0, rem: cur.stages[0].m * 60, run: false, el: 0 };
+};
+const saveTimer = () => { if (cur) lset(tkey(), { i: T.i, rem: T.rem, el: T.el }); };
+const stopTimer = () => { if (tick) { clearInterval(tick); tick = null; } T.run = false; };
+const startStop = () => {
+  if (T.run) { stopTimer(); saveTimer(); }
+  else { T.run = true; tick = setInterval(() => { T.rem--; T.el++; paintTimer(); if (T.el % 5 === 0) saveTimer(); }, 1000); }
+  paintTimer();
+};
+const goStage = i => {
+  if (!cur) return;
+  const n = Math.max(0, Math.min(cur.stages.length - 1, i));
+  T.i = n; T.rem = cur.stages[n].m * 60; saveTimer(); renderStage();
+};
+const resetLesson = () => { stopTimer(); T = { i: 0, rem: cur.stages[0].m * 60, run: false, el: 0 }; saveTimer(); renderStage(); };
+const paintTimer = () => {
+  const c = $('#clock'); if (!c) return;
+  const full = cur.stages[T.i].m * 60;
+  c.textContent = fmt(T.rem);
+  c.classList.toggle('over', T.rem < 0);
+  $('#sprog').style.width = Math.min(100, Math.max(0, (full - T.rem) / full * 100)) + '%';
+  $('#startbtn').textContent = T.run ? 'Pause' : (T.el > 0 ? 'Resume' : 'Start');
+  $('#lclock').textContent = 'Lesson time: ' + fmt(T.el) + ' of ' + total(cur) + ':00' + (T.rem < 0 ? ' · this stage is over time' : '');
+};
+const renderStage = () => {
+  const x = cur.stages[T.i];
+  main.querySelectorAll('#sched li').forEach((li, i) => { li.classList.toggle('cur', i === T.i); li.classList.toggle('past', i < T.i); });
+  $('#sn').textContent = 'Stage ' + (T.i + 1) + ' of ' + cur.stages.length + ' · ' + x.m + ' minutes';
+  $('#sname').textContent = x.name;
+  $('#sdo').textContent = x.do;
+  $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
+  $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
+  $('#szoom').style.display = x.zoom ? '' : 'none';
+  $('#szoom').textContent = x.zoom || '';
+  $('#serr').style.display = x.errs ? '' : 'none';
+  const sh = $('#sshow');
+  if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}">Open slide ${x.slide}</a>`; }
+  else if (x.l) { sh.style.display = ''; sh.innerHTML = `<b>She looks at:</b><span>Lesson ${x.l} · ${esc(x.show || '')}</span><a class="btn ghost" href="${wbLink(x.l)}">Open in her workbook</a>`; }
+  else { sh.style.display = 'none'; sh.innerHTML = ''; }
+  $('#prevbtn').disabled = T.i === 0;
+  $('#nextbtn').disabled = T.i === cur.stages.length - 1;
+  paintTimer();
+};
+
+/* ---------- lesson log ---------- */
+const fillLog = () => {
+  if (!cur || dirty || !$('#logform')) return;
+  const lg = LOGS['s' + cur.n];
+  $('#l-date').value = (lg && lg.date) || today();
+  cur.log.forEach((f, i) => { $('#l-f' + i).value = lg && lg.fields && lg.fields[f] !== undefined ? String(lg.fields[f]) : ''; });
+  $('#l-hw').value = (lg && lg.hw) || '';
+  $('#l-notes').value = (lg && lg.notes) || '';
+  const ta = $('#errs');
+  if (ta && !ta.value.trim() && lg && lg.errors) ta.value = lg.errors;
+  $('#l-msg').textContent = lg ? 'Saved' : '';
+  $('#l-save').disabled = !canSave();
+};
+const saveLog = async () => {
+  if (!canSave() || !cur) return;
+  const fields = {};
+  cur.log.forEach((f, i) => { fields[f] = $('#l-f' + i).value; });
+  const data = { date: $('#l-date').value || today(), fields, hw: $('#l-hw').value, notes: $('#l-notes').value, errors: errLines().join('\n'), saved: new Date().toISOString() };
+  const b = $('#l-save'), m = $('#l-msg');
+  b.disabled = true; m.textContent = 'Saving…';
+  try { await saveDoc('s' + cur.n, data); m.textContent = 'Saved'; dirty = false; }
+  catch (e) { m.textContent = e && e.code === 'quota_exceeded' ? 'Storage is full.' : 'Could not save. Try again.'; }
+  b.disabled = false;
+};
+
+/* ---------- routing ---------- */
+const route = () => {
+  stopTimer();
+  const m = /^s([0-8])$/.exec(location.hash.slice(1));
+  dirty = false;
+  if (m) { cur = S.find(x => x.n === +m[1]); loadTimer(); renderSession(); }
+  else { cur = null; renderHome(); }
+  renderChips();
+  window.scrollTo(0, 0);
+};
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => {
+  if (!cur || e.target.closest('input,textarea,select')) return;
+  if (e.key === ' ' && !e.target.closest('button,a,summary')) { e.preventDefault(); startStop(); }
+  if (e.key === 'ArrowRight') goStage(T.i + 1);
+  if (e.key === 'ArrowLeft') goStage(T.i - 1);
+});
+route();
+
+/* ---------- capabilities ---------- */
+const note = t => { $('#dbnote').textContent = t; };
+if (WS) { document.body.classList.add('tts'); try { WS.getVoices(); WS.onvoiceschanged = () => WS.getVoices(); } catch (e) {} }
+const C = window.claude;
+if (C && typeof C.use === 'function') {
+  C.use('tts').then(t => {
+    if (!t) return;
+    tts = t; document.body.classList.add('tts');
+    try { t.onState(({ state }) => { document.body.classList.toggle('speaking', state === 'speaking' || state === 'paused'); }); } catch (e) {}
+  }).catch(() => {});
+  C.use('db').then(d => {
+    if (!d) { goLocal('Lessons are saved in this browser only.'); return; }
+    db = d;
+    let timer = setTimeout(() => note('Your saved lessons can’t be reached yet. Check your connection.'), 10000);
+    db.collection('log').onSnapshot(snap => {
+      clearTimeout(timer);
+      const next = {};
+      snap.docs.forEach(doc => { if (doc.exists) next[doc.id] = doc.data(); });
+      LOGS = next;
+      if (!snap.metadata.fromCache) note('');
+      renderChips();
+      if (cur) fillLog(); else fillHome();
+    }, () => { clearTimeout(timer); note('Saved lessons are unavailable right now.'); });
+    if (cur) fillLog(); else fillHome();
+  }).catch(() => goLocal('Lessons are saved in this browser only.'));
+} else {
+  goLocal('Lessons are saved in this browser only. Audio uses your computer’s voices.');
+}
+}
+</script>
+</body>
+</html>

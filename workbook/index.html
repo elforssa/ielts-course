@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My IELTS Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging study notebook for a 17-year-old; never a test paper.
+   IDEA: a school exercise book with week tabs: class sheets on the left page, homework on the right.
+   PICTURE: the open week itself: lesson sheets, the homework checklist and its progress bar.
+   COLOUR and TYPE: white paper, ink #14110f, ultramarine #1d2bd8 accent; night #0d0e18. Spectral titles, Inter text.
+   LAYOUT: one reading column (max 820px), week tabs on top, lessons then homework; large type for Zoom sharing. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#5b6070,#a6aabb);--line:light-dark(#e2e4ec,#272b40);--soft:light-dark(#f4f5fb,#151829);--acc:light-dark(#1d2bd8,#8f9bff);--on-acc:light-dark(#ffffff,#0d0e18);--ok:light-dark(#17703f,#62d39a);--bad:light-dark(#b42318,#ff8f85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.12;text-wrap:balance;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);padding:28px 0 0}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.top .sub{color:var(--muted);margin:6px 0 18px}
+.top .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.jbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px}
+.tab{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--soft);cursor:pointer;font-weight:500}
+.tab[aria-selected=true]{background:var(--bg);border-color:var(--acc);color:var(--acc);font-weight:600;box-shadow:inset 0 3px 0 var(--acc)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h1>My IELTS Workbook</h1>
+        <p class="sub">IELTS Academic &middot; Target: Band 6.0 &middot; Lessons on Zoom, twice a week</p>
+      </div>
+      <a class="jbtn" id="journal" href="https://docs.google.com/document/d/1YP24yEvf9g4r6FJ_tyWm9q-fn_j-3t1TNr4ZA6-2_-M/edit">Open my Writing journal &rarr;</a>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Workbook sections"></nav>
+  </div>
+</header>
+
+<style>
+.whead{padding:28px 0 8px;display:grid;gap:10px}
+.whead h2{font-size:clamp(30px,4.4vw,40px)}
+.whead p{margin:0;color:var(--muted)}
+.meter{height:10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.mlabel{font-size:14px;color:var(--muted)}
+.part{padding:18px 0 8px}
+.part>h3{font-size:26px;margin:8px 0 14px}
+.lesson{border:1px solid var(--line);border-radius:14px;margin:0 0 14px;background:var(--bg)}
+.lesson>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:baseline;min-height:44px}
+.lesson>summary::-webkit-details-marker{display:none}
+.lesson>summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--acc);line-height:1}
+.lesson[open]>summary::after{content:"\2212"}
+.lesson .ln{flex:none;font-size:14px;font-weight:600;color:var(--acc);white-space:nowrap}
+.lesson .lt{font-family:Spectral,Georgia,serif;font-size:21px}
+.ws{padding:0 18px 22px;font-size:18px}
+.ws h4{font-size:22px;margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.ws h4:first-child{border-top:0;padding-top:0;margin-top:4px}
+.ws p{margin:8px 0}
+.ws ol,.ws ul{padding-left:1.4em;margin:8px 0}
+.ws li{margin:5px 0}
+.ws .inst{font-size:15px;color:var(--muted);font-weight:500}
+.ws .card{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:10px 0;background:var(--soft)}
+.ws .card b{font-family:Spectral,Georgia,serif;font-size:20px;font-weight:600}
+.ws .para{margin:10px 0}
+.ws .para b{color:var(--acc)}
+.ws table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+.ws th,.ws td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+.ws th{font-size:14px;color:var(--muted);font-weight:600}
+.ws .opts-inline{color:var(--muted)}
+.ws .blank{display:inline-block;min-width:90px;border-bottom:1.5px solid var(--muted);height:1em;vertical-align:-2px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.ws{padding:0 14px 18px;font-size:17px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:13px}.stack td:empty{display:none}}
+</style>
+
+<style>
+.hw{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.item.done{border-color:var(--ok)}
+.ihead{display:flex;gap:12px;align-items:flex-start}
+.ihead input[type=checkbox]{width:24px;height:24px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.ihead label{flex:1;cursor:pointer}
+.ihelp{font-size:15px;color:var(--muted);margin:0}
+.badge{flex:none;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.item.done .badge{color:var(--ok)}
+.field{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.field input[type=number]{width:96px}
+.field input,.qinput{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.field input[type=text]{flex:1 1 260px}
+.quiz ol{padding-left:1.4em;margin:6px 0;display:grid;gap:10px}
+.qq{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;text-align:left}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft);color:var(--acc);font-weight:600}
+.mark{display:block;font-size:15px;font-weight:600;margin-top:4px}
+.mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}
+.qbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:var(--on-acc);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.qres{font-weight:600}
+.send{margin:22px 0 40px;padding:20px;border-radius:16px;background:var(--soft);border:1px solid var(--line);display:grid;gap:10px}
+.send h3{font-size:24px}
+.send p{margin:0;color:var(--muted);font-size:15px}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--acc);color:var(--on-acc);font-weight:600;text-decoration:none;justify-self:start}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:14px}
+.mlist{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.mk{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.mk .said,.mk .right{margin:0 0 8px;font-size:19px}
+.mk .lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.mk .right{margin:4px 0 4px;color:var(--ok)}
+.cbadge{display:inline-block;font-size:14px;padding:3px 10px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.cbadge b{color:var(--ink);margin-right:4px}
+.fix>summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:flex;align-items:center}
+.common{font-size:16px}
+.empty{color:var(--muted);font-size:18px;padding:18px;border:1px dashed var(--line);border-radius:12px}
+.ws .goal{font-size:20px;font-family:Spectral,Georgia,serif;margin:4px 0;padding:10px 14px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0}
+.ws .steps{display:grid;gap:4px}
+.reveal,.codesbox,.text{border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.reveal>summary,.codesbox>summary,.text>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:600;color:var(--acc)}
+.reveal>*:not(summary),.codesbox>*:not(summary){margin-inline:14px}
+.codesbox{margin-top:6px;background:var(--bg)}
+.codesbox table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+.codesbox th,.codesbox td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top}
+.codesbox th{font-size:13px;color:var(--muted)}
+.codesbox .ihelp{margin:6px 14px 12px}
+.fr>summary{cursor:pointer;color:var(--acc);font-size:15px;min-height:32px;display:inline-flex;align-items:center}
+.lquiz{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
+.quiz ol.nonum{list-style:none;padding-left:0}
+.timer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+.tleft{font-variant-numeric:tabular-nums;font-weight:600;font-size:18px}
+.tleft.up{color:var(--bad)}
+.text .ws{padding:0 14px 14px;font-size:17px}
+.ws h4.ttl{border-top:0;padding-top:0;margin-top:6px}
+</style>
+<main class="wrap" id="main" aria-live="polite">
+  <p style="padding:40px 0;color:var(--muted)">Loading your workbook&hellip;</p>
+</main>
+<footer><div class="wrap">Your ticks, scores and quiz results are saved on this device only. After your homework, press <b>Send to my teacher</b>.</div></footer>
+
+<script src="mistakes.js"></script>
+<script>
+{
+const JOURNAL = 'https://docs.google.com/document/d/1YP24yEvf9g4r6FJ_tyWm9q-fn_j-3t1TNr4ZA6-2_-M/edit';
+
+const VOCAB = {
+  edu: [
+    ['enrol', "s'inscrire", 'I enrolled in an evening photography course.'],
+    ['tuition fees', 'frais de scolarité', 'Tuition fees in the UK are very high.'],
+    ['scholarship', "bourse d'études", 'She won a scholarship to study in Canada.'],
+    ['assignment', 'devoir, travail à rendre', 'The assignment is due on Friday.'],
+    ['deadline', 'date limite', 'I always finish my work before the deadline.'],
+    ['attendance', 'présence, assiduité', 'Attendance at lectures is compulsory.'],
+    ['qualification', 'diplôme', 'You need a good qualification to find a job.'],
+    ['curriculum', 'programme scolaire', 'The curriculum includes two foreign languages.'],
+    ['lecture', 'cours magistral (not "lecture"!)', 'The biology lecture lasted two hours.'],
+    ['graduate', 'obtenir son diplôme', 'She graduated from university in 2025.']
+  ],
+  free: [
+    ['leisure time', 'temps libre, loisirs', 'Teenagers have less leisure time than before.'],
+    ['take up', 'commencer (une activité)', 'I took up swimming last year.'],
+    ['give up', 'abandonner, arrêter', 'She gave up the guitar after two months.'],
+    ['screen time', "temps d'écran", 'My parents limit my screen time.'],
+    ['socialise', 'voir du monde, sortir', 'I socialise with friends at weekends.'],
+    ['achievement', 'réussite, accomplissement', 'Finishing the marathon was a big achievement.'],
+    ['enthusiasm', 'enthousiasme', 'He started the course with great enthusiasm.'],
+    ['optimistic', 'optimiste', "I'm optimistic about my exam results."],
+    ['repair', 'réparer', 'My grandfather repairs old radios.'],
+    ['habit', 'habitude', 'Reading before bed is a good habit.']
+  ],
+  tech: [
+    ['device', 'appareil', 'Turn off all devices before the exam.'],
+    ['app', 'application', 'I use an app to learn new words.'],
+    ['download', 'télécharger', 'You can download the book for free.'],
+    ['update', 'mettre à jour, mise à jour', 'My phone needs an update.'],
+    ['digital', 'numérique', 'Many libraries now offer digital books.'],
+    ['data', 'données', 'Apps collect a lot of personal data.'],
+    ['artificial intelligence', 'intelligence artificielle', 'Artificial intelligence is changing many jobs.'],
+    ['innovation', 'innovation', 'Smartphones were a major innovation.'],
+    ['rely on', 'dépendre de', 'Young people rely on their phones for everything.'],
+    ['access', 'accéder, accès', 'Students can access the internet for free.']
+  ]
+};
+
+VOCAB.exam = [
+  ['band', 'niveau, note (de 0 à 9)', 'My target is Band 6.'],
+  ['paper', 'épreuve', 'The Listening paper takes 30 minutes.'],
+  ['keyword', 'mot-clé', 'Underline the keywords in each question.'],
+  ['paraphrase', 'reformulation', '"Expensive" in the text and "costly" in the question: that is a paraphrase.'],
+  ['word limit', 'nombre de mots maximum', 'NO MORE THAN TWO WORDS is the word limit.'],
+  ['distractor', 'piège, fausse réponse', 'A distractor is a wrong answer that sounds right.']
+];
+
+const vtable = k => `<div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Example</th><th>French</th></tr></thead><tbody>${VOCAB[k].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[2]}</td><td><details class="fr"><summary>Show</summary>${r[1]}</details></td></tr>`).join('')}</tbody></table></div>`;
+
+const CODES = [
+  ['T', 'wrong tense', 'Last year I go to Agadir.', 'Last year I went to Agadir.'],
+  ['Ag', 'the verb doesn’t agree with the subject', 'She don’t like maths.', 'She doesn’t like maths.'],
+  ['WF', 'wrong form of the word', 'It was a success day.', 'It was a successful day.'],
+  ['WW', 'wrong word', 'I did a mistake.', 'I made a mistake.'],
+  ['A', 'a / an / the', 'I want to be engineer.', 'I want to be an engineer.'],
+  ['^', 'a word is missing', 'Is important to sleep.', 'It is important to sleep.'],
+  ['WO', 'word order', 'I like very much football.', 'I like football very much.'],
+  ['Sp', 'spelling', 'becaus', 'because'],
+  ['P', 'punctuation, or the sentence is too long', 'I was tired, I went home.', 'I was tired, so I went home.'],
+  ['Pr', 'pronunciation', 'comfortable (3 syllables)', 'COMF-ta-ble'],
+  ['?', 'the meaning isn’t clear', '', 'Say it another way.']
+];
+const codesHTML = () => `<details class="codesbox"><summary>My correction codes</summary><div class="scroll"><table class="stack"><thead><tr><th>Code</th><th>Meaning</th><th>Wrong</th><th>Right</th></tr></thead><tbody>${CODES.map(c => `<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</tbody></table></div><p class="ihelp">In the error clinic, your teacher sends your sentence with a code. Find the mistake and fix it yourself.</p></details>`;
+
+const SLOW = `<p class="para"><b>A.</b> In recent years, many young people have started spending their free time on activities that their grandparents enjoyed, such as knitting, baking bread and growing vegetables. Shops that sell wool and gardening tools report that their customers are getting younger, and online videos teaching these skills are watched millions of times.</p>
+<p class="para"><b>B.</b> Psychologists say one reason is the need to escape from screens. Teenagers today spend several hours a day looking at phones and computers, and many say they feel tired of constant messages and notifications. Activities that use the hands give the mind a rest, because they require attention but not stress.</p>
+<p class="para"><b>C.</b> Another reason is the pleasure of making something real. When people finish a scarf or a loaf of bread, they can see and touch the result of their effort. In a world where much school and office work happens on a screen, this sense of achievement is harder to find.</p>
+<p class="para"><b>D.</b> These hobbies are also social. Many cities now have clubs where people meet once a week to knit or repair old clothes together. Members say that talking while working with their hands feels more relaxed than meeting in a café, because there is no pressure to keep the conversation going.</p>
+<p class="para"><b>E.</b> Not everyone is convinced that the trend will last. Some experts point out that many people start a new hobby with enthusiasm but give up after a few months. Others believe that slow hobbies are popular partly because they look good in photos on social media, which is, ironically, a screen activity.</p>
+<p class="para"><b>F.</b> Still, the shop owners are optimistic. The owner of one small wool shop explained that her youngest customers often come back for more materials, which suggests that, for at least some of them, the hobby has become a habit.</p>`;
+
+const ROOF = `<h4 class="ttl">Rooftop farming in growing cities</h4>
+<p class="para"><b>A.</b> For most of the twentieth century, the flat roofs of city buildings were treated as empty space, used for little more than water tanks and air-conditioning units. Over the past two decades, however, architects and city planners have begun to see these surfaces as a resource. In cities from Montreal to Singapore, roofs now support vegetable beds, beehives and even small fish farms.</p>
+<p class="para"><b>B.</b> Supporters point to several benefits. Plants on a roof absorb part of the sun's heat, which can lower the temperature of the floors below in summer and reduce the need for air conditioning. Planted roofs also hold rainwater for some hours after a storm, which reduces pressure on drainage systems during heavy rain.</p>
+<p class="para"><b>C.</b> Food production is a second motive. Vegetables grown on a roof can reach a shop or restaurant within hours of being picked, instead of travelling hundreds of kilometres by truck. Some rooftop farms sell directly to local residents through weekly boxes, and a few restaurants grow herbs on their own roofs. Nevertheless, the amount of food produced remains small compared with the needs of a city. Even enthusiastic supporters admit that rooftop farms are unlikely to replace traditional agriculture; they see them instead as a way to reconnect city dwellers with how food is grown.</p>
+<p class="para"><b>D.</b> The obstacles are considerable. Many older roofs were not designed to carry the weight of wet soil, and strengthening them can be expensive. Water must be pumped upwards, and strong winds at height can damage young plants. For these reasons, most new rooftop farms use lightweight growing materials rather than ordinary soil, and some grow plants in water alone, a method known as hydroponics.</p>
+<p class="para"><b>E.</b> City governments have started to encourage the trend. Some offer tax reductions to building owners who install planted roofs, while others require them on certain new buildings above a given size. Critics argue that such rules raise construction costs, which may then be passed on to tenants. Whether rooftop farming becomes a normal part of urban life may depend less on enthusiasm than on whether it can pay for itself.</p>`;
+
+const TFNG = ['TRUE', 'FALSE', 'NOT GIVEN'];
+const LQUIZ = {
+  'r-roof': { title: 'Questions 1–5: TRUE, FALSE or NOT GIVEN. Questions 6–8: NO MORE THAN TWO WORDS from the text. Questions 9–10: choose A, B, C or D.', items: [
+    { q: '1. In the past, flat roofs in cities were mainly used for growing food.', opts: TFNG, a: 1 },
+    { q: '2. Planted roofs can reduce the energy needed to cool a building.', opts: TFNG, a: 0 },
+    { q: '3. Rooftop farms in Singapore produce more food than those in Montreal.', opts: TFNG, a: 2 },
+    { q: '4. Supporters believe rooftop farms could one day replace traditional agriculture.', opts: TFNG, a: 1 },
+    { q: '5. Most of the rooftop farms described in the passage make a profit.', opts: TFNG, a: 2 },
+    { q: '6. Planted roofs hold ___ for some hours after a storm.', a: ['rainwater', 'rain water'] },
+    { q: '7. Many older roofs cannot support the weight of ___.', a: ['wet soil'] },
+    { q: '8. Growing plants in water without soil is called ___.', a: ['hydroponics'] },
+    { q: '9. According to paragraph C, the main value of rooftop farms is that they…', opts: ['A. feed a large part of a city’s population', 'B. help city people understand how food is produced', 'C. are cheaper to run than traditional farms', 'D. supply food only to restaurants'], a: 1 },
+    { q: '10. What do critics say about rules that require planted roofs?', opts: ['A. They damage older buildings.', 'B. They are often ignored by builders.', 'C. They may make renting more expensive.', 'D. They reduce the government’s tax income.'], a: 2 }
+  ]},
+  'r-slow': { title: 'Answer the questions. Use NO MORE THAN THREE WORDS from the text.', items: [
+    { q: '7. Which people used to enjoy these activities?', a: ['grandparents', 'their grandparents'] },
+    { q: '8. Where do club members feel less relaxed when they meet?', a: ['a café', 'in a café', 'café', 'cafés', 'in cafés'] },
+    { q: '9. Where do slow hobbies look good, according to some experts?', a: ['photos', 'in photos', 'photos on social media'] },
+    { q: '10. Which customers often come back to the wool shop?', a: ['youngest customers', 'her youngest customers', 'the youngest customers', 'the youngest'] }
+  ]},
+  'q-l1': { title: 'Quick check: Lesson 1', items: [
+    { q: 'How many papers are in IELTS?', opts: ['three', 'four', 'five'], a: 1 },
+    { q: 'How many times do you hear each Listening recording?', opts: ['once', 'twice'], a: 0 },
+    { q: 'Your target overall band is…', opts: ['5.0', '6.0', '7.0'], a: 1 },
+    { q: 'A paraphrase is…', opts: ['the same idea in different words', 'a very long text', 'a spelling mistake'], a: 0 },
+    { q: 'Writing Task 2 asks you to write…', opts: ['a letter', 'an essay of at least 250 words', 'a description of a graph'], a: 1 }
+  ]},
+  'q-l2': { title: 'Quick check: Lesson 2', items: [
+    { q: 'Which is correct?', opts: ['I am agree.', 'I agree.', 'I am agreeing.'], a: 1 },
+    { q: 'The best way to give your opinion in an essay:', opts: ['According to me,', 'In my opinion,', 'For me opinion,'], a: 1 },
+    { q: 'An essay introduction should…', opts: ['give your opinion clearly', 'tell a long story', 'list all your examples'], a: 0 },
+    { q: 'The minimum number of words in Task 2:', opts: ['150', '200', '250'], a: 2 },
+    { q: 'How many minutes should you spend on Task 2?', opts: ['20', '40', '60'], a: 1 }
+  ]},
+  'q-l3': { title: 'Quick check: Lesson 3', items: [
+    { q: 'NO MORE THAN TWO WORDS AND/OR A NUMBER. Is “on Wednesday evening” OK?', opts: ['Yes', 'No'], a: 1 },
+    { q: '“Double L” means…', opts: ['LL', 'L, L, L', 'W'], a: 0 },
+    { q: 'In IELTS Listening, does spelling count?', opts: ['Yes', 'No'], a: 0 },
+    { q: '“Tuition fees” means…', opts: ['money you pay for lessons', 'a school bus', 'a type of exam'], a: 0 },
+    { q: 'The speaker says “forty-two, no, sorry, twenty-four”. The answer is…', opts: ['42', '24', '42 or 24'], a: 1 }
+  ]},
+  'q-l4': { title: 'Quick check: Lesson 4', items: [
+    { q: 'I ___ English every day these days, for my exam.', opts: ['study', 'am studying'], a: 1 },
+    { q: 'My mother ___ in a hospital.', opts: ['works', 'is working'], a: 0 },
+    { q: 'Which is correct?', opts: ['I am knowing the answer.', 'I know the answer.'], a: 1 },
+    { q: 'She ___ like fish.', opts: ['don’t', 'doesn’t'], a: 1 },
+    { q: 'A good Part 1 answer is…', opts: ['one word', '2–3 sentences', '2 minutes long'], a: 1 }
+  ]},
+  'q-l5': { title: 'Quick check: Lesson 5', items: [
+    { q: 'To find a name or a number quickly, you…', opts: ['skim', 'scan'], a: 1 },
+    { q: '“give up” in the text = ___ in the question', opts: ['start', 'stop doing', 'repair'], a: 1 },
+    { q: 'Sentence-completion answers must be copied…', opts: ['in your own words', 'exactly from the text'], a: 1 },
+    { q: '“a sense of achievement” means…', opts: ['a feeling of success', 'a type of hobby', 'a problem'], a: 0 },
+    { q: 'Skimming means reading…', opts: ['every word, slowly', 'fast, for the main idea'], a: 1 }
+  ]},
+  'q-l6': { title: 'Quick check: Lesson 6', items: [
+    { q: 'I was hungry, ___ I made a sandwich.', opts: ['because', 'so'], a: 1 },
+    { q: 'She was late ___ the bus didn’t come.', opts: ['because', 'so'], a: 0 },
+    { q: 'Running is cheap. ___, swimming can be expensive.', opts: ['However', 'Because'], a: 0 },
+    { q: 'Which sentence is correct?', opts: ['Is important to sleep.', 'It is important to sleep.'], a: 1 },
+    { q: 'In P-E-E-L, the second E means…', opts: ['Explain', 'Example', 'End'], a: 1 }
+  ]},
+  'q-l7': { title: 'Quick check: Lesson 7', items: [
+    { q: '“We used to open on Sundays, but now we don’t.” Are they open on Sundays?', opts: ['Yes', 'No'], a: 1 },
+    { q: '“rely on” means…', opts: ['depend on', 'repair', 'download'], a: 0 },
+    { q: 'In Part 2 multiple choice, the wrong options are often…', opts: ['never mentioned', 'mentioned, then rejected or changed'], a: 1 },
+    { q: 'A “device” is…', opts: ['a machine like a phone or tablet', 'a type of app', 'a password'], a: 0 },
+    { q: 'Before you listen, you should…', opts: ['close your eyes', 'underline the keywords in the questions'], a: 1 }
+  ]},
+  'q-l8': { title: 'Quick check: Lesson 8. Type the past simple.', items: [
+    { q: 'bring', a: ['brought'] }, { q: 'catch', a: ['caught'] }, { q: 'forget', a: ['forgot'] }, { q: 'feel', a: ['felt'] }, { q: 'spend', a: ['spent'] }
+  ]}
+};
+
+const LESSONS = [
+{ n:1, week:1, title:'Level check: Listening, and how IELTS works', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I know how IELTS works and how our lessons run. I try my first Listening task.</p>
+<h4>How our lessons work</h4>
+<ol class="steps">
+<li><b>Goal:</b> you say what we’re doing today.</li>
+<li><b>Language:</b> new words or grammar. I ask questions; you work it out.</li>
+<li><b>The task:</b> what the IELTS question tests, with an example.</li>
+<li><b>Practice:</b> 10 minutes on your own. I turn my camera off so you can concentrate. Unmute and say “done” when you finish.</li>
+<li><b>Break:</b> 5 minutes.</li>
+<li><b>Speaking:</b> you talk, I listen and take notes. I won’t interrupt you.</li>
+<li><b>Error clinic:</b> I send some of your sentences in the Zoom chat with a code. You fix them.</li>
+<li><b>Quick check:</b> 5 questions at the end of the lesson, then your homework.</li>
+</ol>
+<h4>IELTS at a glance</h4>
+<p class="inst">First guess: how many parts? How long is each one? Then open the table and check.</p>
+<details class="reveal"><summary>Open the table</summary>
+<div class="scroll"><table class="stack"><thead><tr><th>Paper</th><th>Time</th><th>What you do</th></tr></thead><tbody>
+<tr><td><b>Listening</b></td><td>30 min</td><td>Listen to 4 recordings, answer 40 questions. You hear each recording once only.</td></tr>
+<tr><td><b>Reading</b></td><td>60 min</td><td>Read 3 long texts, answer 40 questions.</td></tr>
+<tr><td><b>Writing</b></td><td>60 min</td><td>Task 1: describe a graph or chart (150 words). Task 2: write an essay (250 words).</td></tr>
+<tr><td><b>Speaking</b></td><td>11&ndash;14 min</td><td>A conversation with an examiner, in 3 parts.</td></tr>
+</tbody></table></div>
+<p>Each paper gets a score from 0 to 9. Your final score is the average of the four. Your target: <b>6.0</b>.</p>
+</details>
+<h4>Exam words</h4>
+<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+${vtable('exam')}
+<h4>Listening: Riverside Sports Centre</h4>
+<p class="inst">New member form. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. You will hear the recording once.</p>
+<ol>
+<li>Surname: Sarah <span class="blank"></span></li>
+<li>Date of birth: <span class="blank"></span></li>
+<li>Phone number: <span class="blank"></span></li>
+<li>Level: <span class="blank"></span></li>
+<li>Class day: <span class="blank"></span></li>
+<li>Class time: <span class="blank"></span></li>
+<li>Course fee: &pound;<span class="blank"></span></li>
+<li>Must bring: a <span class="blank"></span></li>
+<li>Heard about the centre from: the local <span class="blank"></span></li>
+</ol>
+<h4>Speaking: about you</h4>
+<ol>
+<li>Can you tell me about the place where you live?</li>
+<li>What are you studying at the moment? Which subject do you like most?</li>
+<li>Why do you want to take IELTS?</li>
+<li>Which country or university are you thinking about?</li>
+<li>What do you usually do after school?</li>
+<li>What did you do last weekend?</li>
+<li>What kind of music or films do you like? Why?</li>
+<li>What do you find easy in English? What do you find difficult?</li>
+</ol>
+<h4>Your error log</h4>
+<p>Keep it at the top of your Writing journal, with four columns:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>My sentence</th><th>Code</th><th>Correct sentence</th></tr></thead><tbody>
+<tr><td>9 Dec</td><td>I am agree with you.</td><td>Ag</td><td>I agree with you.</td></tr>
+</tbody></table></div>
+<p><b>Vocabulary notebook:</b> one line per word: word &middot; meaning in French or Arabic &middot; your own example sentence.</p>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l1"></div>
+`},
+{ n:2, week:1, title:'Level check: Speaking, and Writing Task 2 explained', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I try a full Speaking test, and I learn how to plan a Task 2 essay.</p>
+<h4>Language: giving your opinion</h4>
+<div class="card"><p><b>Useful phrases</b></p><p>In my opinion, &hellip; &middot; I believe that &hellip; &middot; I (strongly) agree that &hellip; &middot; I partly agree that &hellip; &middot; I disagree that &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
+<p class="inst">Right or wrong? Fix the wrong sentences.</p>
+<ol>
+<li>I am agree that teenagers should help their community.</li>
+<li>According to me, it is a good idea.</li>
+<li>I believe that young people learn a lot from volunteering.</li>
+<li>In my opinion, school is enough busy.</li>
+<li>I partly agree with this idea.</li>
+<li>Teenagers should to help old people.</li>
+</ol>
+<h4>Writing Task 2: the question and the plan</h4>
+<div class="card"><p>Some people believe that teenagers should be required to do unpaid work in their local community as part of their education.</p><p><b>To what extent do you agree or disagree?</b></p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Paragraph</th><th>What goes in it</th></tr></thead><tbody>
+<tr><td><b>1. Introduction</b></td><td>The question in your own words, then your opinion (2&ndash;3 sentences).</td></tr>
+<tr><td><b>2. Body 1</b></td><td>Reason 1: explain it and give an example.</td></tr>
+<tr><td><b>3. Body 2</b></td><td>Reason 2: explain it and give an example.</td></tr>
+<tr><td><b>4. Conclusion</b></td><td>Your opinion again, in different words (1&ndash;2 sentences).</td></tr>
+</tbody></table></div>
+<p class="inst">Time: 5 minutes to plan, 30 to write, 5 to check. At least 250 words.</p>
+<h4>Practice: write your introduction</h4>
+<p class="inst">In your Writing journal, under the title “Week 1: First essay”. 10 minutes, 2&ndash;3 sentences: the question in your own words, then your opinion.</p>
+<h4>Speaking, Parts 1&ndash;3</h4>
+<p><b>Part 1</b></p>
+<ol>
+<li>Do you work or are you a student? What are you studying?</li>
+<li>What do you like most about the area where you live?</li>
+<li>How do you usually spend your weekends?</li>
+<li>How much time do you spend on your phone each day? Would you like to change that?</li>
+<li>Do you prefer reading books or watching films? Why?</li>
+<li>Did you enjoy learning English at school?</li>
+</ol>
+<p><b>Part 2</b> <span class="inst">1 minute to make notes, then talk for up to 2 minutes.</span></p>
+<div class="card"><b>Describe a place in your city where you like to spend time.</b>
+<p>You should say:</p><ul><li>where it is</li><li>when you usually go there</li><li>what you do there</li></ul><p>and explain why you like spending time there.</p></div>
+<p><b>Part 3</b></p>
+<ol>
+<li>Why do young people and older people often prefer different places in a city?</li>
+<li>Should cities spend more money on parks and public spaces? Why or why not?</li>
+<li>How have public places in Morocco changed in the last 20 years?</li>
+<li>Some people say technology makes people spend less time outdoors. Do you agree?</li>
+</ol>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l2"></div>
+`},
+{ n:3, week:2, title:'Listening Part 1: forms, names and numbers', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I predict the answers in Listening Part 1, and I write names, numbers and dates correctly.</p>
+<h4>Vocabulary: Education</h4>
+<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+${vtable('edu')}
+<h4>Exercise 1: Dictation</h4>
+<p class="inst">Your teacher plays 10 names, numbers and dates. Write exactly what you hear, on paper.</p>
+<h4>Exercise 2: Greenfield College</h4>
+<p class="inst">Evening course booking. Before you listen: what kind of answer goes in each gap? Write NO MORE THAN TWO WORDS AND/OR A NUMBER. You will hear the recording once.</p>
+<p>Course: <i>photography</i> (example)</p>
+<ol>
+<li>Surname: Daniel <span class="blank"></span></li>
+<li>Address: <span class="blank"></span> Station Road, Hillford</li>
+<li>Phone: <span class="blank"></span></li>
+<li>Day of class: <span class="blank"></span></li>
+<li>Start date: <span class="blank"></span> January</li>
+<li>Length of course: <span class="blank"></span> weeks</li>
+<li>Fee: &pound;<span class="blank"></span></li>
+<li>Student must bring: a <span class="blank"></span></li>
+<li>Room: Arts Building, room <span class="blank"></span></li>
+<li>Found the course through: the college <span class="blank"></span></li>
+</ol>
+<h4>Exercise 3: Word limits</h4>
+<p class="inst">The instruction says NO MORE THAN TWO WORDS AND/OR A NUMBER. Is each answer acceptable? Say yes or no, and why.</p>
+<ol>
+<li>memory card</li><li>a new memory card</li><li>24</li><li>the Arts Building</li><li>15 January</li><li>twelve weeks</li><li>on Wednesday evening</li><li>&pound;180</li>
+</ol>
+<h4>Speaking: Education</h4>
+<p><b>Part 1</b></p>
+<ol>
+<li>Do you work or are you a student?</li>
+<li>Which subject do you enjoy most at school? Why?</li>
+<li>Is there a subject you find difficult?</li>
+<li>What would you like to study in the future?</li>
+<li>Do you prefer studying alone or with friends?</li>
+</ol>
+<p><b>Part 2</b> <span class="inst">1 minute to make notes, then talk for up to 2 minutes.</span></p>
+<div class="card"><b>Describe a teacher who helped you.</b>
+<p>You should say:</p><ul><li>who this teacher was</li><li>what subject they taught</li><li>what they did to help you</li></ul><p>and explain why you remember them.</p></div>
+<p><b>Part 3</b></p>
+<ol>
+<li>What makes a good teacher?</li>
+<li>Is it better to study in a big class or a small class? Why?</li>
+</ol>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l3"></div>
+`},
+{ n:4, week:2, title:'Speaking Part 1 and present tenses', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I answer Part 1 questions in 2&ndash;3 sentences, with the right present tense.</p>
+<h4>Exercise 1: Present simple or present continuous?</h4>
+<ol>
+<li>I usually <span class="blank"></span> (walk) to school, but this week I <span class="blank"></span> (take) the bus because my bike is broken.</li>
+<li>My brother <span class="blank"></span> (study) medicine in Rabat at the moment.</li>
+<li>Water <span class="blank"></span> (boil) at 100 degrees.</li>
+<li>She <span class="blank"></span> (not / like) maths.</li>
+<li>Look! It <span class="blank"></span> (rain).</li>
+<li>How often <span class="blank"></span> you <span class="blank"></span> (go) to the cinema?</li>
+<li>I <span class="blank"></span> (prepare) for an important exam these days.</li>
+<li>My parents <span class="blank"></span> (live) in Casablanca.</li>
+<li>Right now we <span class="blank"></span> (learn) about Speaking Part 1.</li>
+<li>He <span class="blank"></span> (want) to study abroad next year.</li>
+</ol>
+<h4>Exercise 2: Correct the mistake</h4>
+<ol>
+<li>I am agree with you.</li><li>She don't like coffee.</li><li>I study English since three years.</li><li>My father work in a bank.</li><li>I am knowing the answer.</li><li>Do she play any sport?</li>
+</ol>
+<h4>How to answer Part 1: A-R-E</h4>
+<p><b>A</b>nswer, then a <b>R</b>eason, then an <b>E</b>xample. Two or three sentences.</p>
+<div class="card"><p><i>Do you like reading?</i></p><p>"Yes, I do, especially novels. I find it relaxing after a long day at school. For example, last month I read a detective story in just three days."</p></div>
+<h4>Exercise 3: Make these answers better (A-R-E)</h4>
+<ol>
+<li><i>Do you like your hometown?</i> "Yes."</li>
+<li><i>What do you do at weekends?</i> "Nothing special."</li>
+<li><i>Do you use your phone a lot?</i> "Yes, a lot."</li>
+</ol>
+<h4>Practice: Home</h4>
+<p class="inst">In your Writing journal, 10 minutes: an A-R-E answer to each question. Keywords are fine.</p>
+<ol>
+<li>Where do you live?</li>
+<li>Do you live in a house or a flat?</li>
+<li>What do you like about your home?</li>
+<li>Is there anything you would like to change about it?</li>
+</ol>
+<h4>Speaking practice</h4>
+<p><b>Free time:</b> What do you do in your free time? Do you prefer staying at home or going out? Did you have the same hobbies as a child? Is there a new hobby you'd like to try?</p>
+<p><b>Food:</b> What's your favourite food? Do you cook? Do you prefer eating at home or in restaurants? Was there any food you didn't like as a child?</p>
+<p><b>Weekends:</b> How do you usually spend your weekends? Do you prefer busy or quiet weekends? Who do you spend your weekends with? What would be your perfect weekend?</p>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l4"></div>
+`},
+{ n:5, week:3, title:'Reading: skimming, scanning and sentence completion', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I skim for the main idea and scan for answers, without reading every word.</p>
+<h4>Vocabulary: Free time</h4>
+<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+${vtable('free')}
+<h4>Exercise 1: Match the paraphrases</h4>
+<p class="inst">Match each word in the question (1&ndash;8) with the words in the text (a&ndash;h).</p>
+<div class="scroll"><table><thead><tr><th>Question words</th><th>Text words</th></tr></thead><tbody>
+<tr><td>1. stop doing</td><td>a. phones and computers</td></tr>
+<tr><td>2. screens</td><td>b. optimistic</td></tr>
+<tr><td>3. a feeling of success</td><td>c. repair</td></tr>
+<tr><td>4. keen</td><td>d. give up</td></tr>
+<tr><td>5. hopeful</td><td>e. not everyone is convinced</td></tr>
+<tr><td>6. mend</td><td>f. once a week</td></tr>
+<tr><td>7. not everyone agrees</td><td>g. sense of achievement</td></tr>
+<tr><td>8. weekly</td><td>h. with enthusiasm</td></tr>
+</tbody></table></div>
+<h4>Text: The rise of "slow" hobbies</h4>
+${SLOW}
+<h4>Exercise 2: Questions 1&ndash;6</h4>
+<p class="inst">Complete the sentences. Use NO MORE THAN TWO WORDS from the text. Underline the words in the text that give you each answer.</p>
+<ol>
+<li>Shops selling wool and gardening tools say their customers are <span class="blank"></span>.</li>
+<li>Many teenagers feel tired of messages and <span class="blank"></span>.</li>
+<li>Activities that use the hands need attention but not <span class="blank"></span>.</li>
+<li>Finishing a scarf gives people a sense of <span class="blank"></span>.</li>
+<li>In many cities, people meet in <span class="blank"></span> to knit together.</li>
+<li>Some experts say people often <span class="blank"></span> a new hobby after a few months.</li>
+</ol>
+<p class="inst">Questions 7&ndash;10 are in your Week 3 homework.</p>
+<h4>Speaking: Free time</h4>
+<p><b>Part 1</b></p>
+<ol>
+<li>What do you do in your free time?</li>
+<li>Did you have more free time as a child?</li>
+<li>Do you prefer spending free time alone or with friends?</li>
+<li>Is there a hobby you gave up? Why?</li>
+</ol>
+<p><b>Part 2</b> <span class="inst">1 minute to make notes, then talk for up to 2 minutes.</span></p>
+<div class="card"><b>Describe a hobby you would like to try.</b>
+<p>You should say:</p><ul><li>what it is</li><li>where you could do it</li><li>what you would need for it</li></ul><p>and explain why you would like to try it.</p></div>
+<p><b>Part 3</b></p>
+<ol>
+<li>Why do some people give up a new hobby quickly?</li>
+<li>Do young people today have less free time than their parents had?</li>
+</ol>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l5"></div>
+`},
+{ n:6, week:3, title:'Writing: from sentence to paragraph', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I write one clear paragraph: a point, an explanation, an example and a link.</p>
+<h4>Exercise 1: Linking words</h4>
+<p class="inst">Use: because &middot; so &middot; for example &middot; also &middot; however &middot; as a result</p>
+<ol>
+<li>I was tired, <span class="blank"></span> I went to bed early.</li>
+<li>She stayed at home <span class="blank"></span> she was ill.</li>
+<li>Many sports are expensive. <span class="blank"></span>, running is free.</li>
+<li>Exercise improves health. It <span class="blank"></span> helps people sleep better.</li>
+<li>Some school subjects are difficult, <span class="blank"></span> physics and chemistry.</li>
+<li>He didn't study. <span class="blank"></span>, he failed the exam.</li>
+<li>Cities are crowded and noisy. <span class="blank"></span>, many people enjoy living there.</li>
+<li>Reading improves your vocabulary <span class="blank"></span> you see new words in context.</li>
+</ol>
+<h4>A good paragraph: P-E-E-L</h4>
+<p><b>P</b>oint (the main idea) &rarr; <b>E</b>xplain (why or how) &rarr; <b>E</b>xample (a specific case) &rarr; <b>L</b>ink (back to the question). One paragraph = one idea.</p>
+<div class="card"><p><i>Question: Is it important for teenagers to have a hobby?</i></p>
+<p><b>(P)</b> Having a hobby is important for teenagers because it reduces stress. <b>(E)</b> School can be very demanding, and students often spend their evenings doing homework or worrying about exams. A hobby gives them time to relax and think about something different. <b>(E)</b> For instance, a student who plays football twice a week can forget about school problems for a few hours and return to studying with more energy. <b>(L)</b> Therefore, hobbies help young people stay balanced.</p></div>
+<h4>Exercise 2: Choose the best topic sentence</h4>
+<p><b>A.</b> "<span class="blank"></span>. Many people in big cities spend more than an hour every day in traffic. This time could be used for work, family or rest. In addition, cars produce pollution that makes the air unhealthy."<br><span class="opts-inline">a) Cities are big. &nbsp; b) Traffic in big cities causes serious problems. &nbsp; c) I don't like cars.</span></p>
+<p><b>B.</b> "<span class="blank"></span>. Online courses are often cheaper than traditional classes, and students can study at any time of day. They can also repeat lessons as many times as they need."<br><span class="opts-inline">a) Online learning has several advantages. &nbsp; b) The internet was invented a long time ago. &nbsp; c) Some teachers are very strict.</span></p>
+<p><b>C.</b> "<span class="blank"></span>. When families eat together, parents and children have time to talk about their day. This helps parents notice when their children have problems. It also teaches children good manners."<br><span class="opts-inline">a) Food is expensive nowadays. &nbsp; b) Eating together is good for family relationships. &nbsp; c) Many families eat dinner late.</span></p>
+<h4>Exercise 3: Put the sentences in order</h4>
+<ul>
+<li>A. For example, a nurse who speaks English can apply for jobs in the UK or Canada.</li>
+<li>B. Learning a foreign language opens many doors.</li>
+<li>C. As a result, language learners often have better career opportunities.</li>
+<li>D. First, it allows people to work in other countries.</li>
+<li>E. In addition, many international companies prefer to hire people who speak more than one language.</li>
+</ul>
+<h4>Exercise 4: Write a paragraph</h4>
+<div class="card"><p><i>Many young people spend several hours a day on their phones.</i></p><p>Write one paragraph (80&ndash;100 words) in your Writing journal explaining <b>one</b> problem this causes. Use P-E-E-L. You have 10 minutes.</p></div>
+<p><b>Checklist</b></p>
+<ul>
+<li>My first sentence answers the question (one clear idea).</li>
+<li>I explain why or how.</li>
+<li>I give a specific example.</li>
+<li>I use at least two linking words.</li>
+<li>Every sentence has a subject and a verb, and ends with a full stop.</li>
+<li>Verbs agree (he plays, not he play).</li>
+</ul>
+<h4>Speaking: Part 3</h4>
+<p class="inst">Answer like a spoken paragraph: your opinion, a reason, an example.</p>
+<ol>
+<li>Do young people spend too much time on their phones? Why?</li>
+<li>Should parents limit their children’s screen time?</li>
+<li>Is it better to have one hobby or many?</li>
+<li>Should schools teach hobbies like cooking or music?</li>
+<li>How will free time change in the future?</li>
+</ol>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l6"></div>
+`},
+{ n:7, week:4, title:'Listening Part 2: talks and multiple choice', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I underline keywords before I listen, and I don’t fall for distractors.</p>
+<h4>Vocabulary: Technology</h4>
+<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+${vtable('tech')}
+<h4>Change signals</h4>
+<p class="inst">These words often mean the first idea is wrong: used to &hellip; but now &middot; actually &middot; in the end &middot; instead &middot; no, sorry &middot; however. What is true now?</p>
+<ol>
+<li>"We used to open on Sundays, but now we’re closed." <span class="opts-inline">Are they open on Sundays?</span></li>
+<li>"I wanted a tablet, but in the end I bought a laptop." <span class="opts-inline">What did she buy?</span></li>
+<li>"The class is on Monday. No, sorry, it’s on Tuesday." <span class="opts-inline">Which day is the class?</span></li>
+<li>"Most people think it’s new. Actually, it’s 100 years old." <span class="opts-inline">Is it new?</span></li>
+</ol>
+<h4>Exercise 1: Spot the distractor</h4>
+<p class="inst">Listen and choose A, B or C. Then say why the other two are wrong.</p>
+<ol>
+<li>When will they meet? <span class="opts-inline">A 6:00 &nbsp; B 6:30 &nbsp; C 7:00</span></li>
+<li>What did the speaker buy? <span class="opts-inline">A a tablet &nbsp; B a laptop &nbsp; C a desktop computer</span></li>
+<li>Where is the meeting this week? <span class="opts-inline">A room 12 &nbsp; B room 20 &nbsp; C room 2</span></li>
+<li>How do most students travel to school? <span class="opts-inline">A by bus &nbsp; B by bicycle &nbsp; C on foot</span></li>
+</ol>
+<h4>Exercise 2: Riverside Digital Library</h4>
+<p class="inst">Before you listen, underline the keywords in each question.</p>
+<p><b>Questions 1&ndash;4.</b> <span class="inst">Choose A, B or C.</span></p>
+<ol>
+<li>What was the building before it became a library?<br>A. a school<br>B. a bus station<br>C. a council office</li>
+<li>Why is the library closed on Sundays?<br>A. It costs too much to open.<br>B. Very few people came.<br>C. The staff wanted a day off.</li>
+<li>Where can visitors borrow laptops?<br>A. on the ground floor<br>B. on the first floor<br>C. on the second floor</li>
+<li>Laptops can be<br>A. taken home overnight.<br>B. used for up to four hours.<br>C. borrowed by non-members.</li>
+</ol>
+<p><b>Questions 5&ndash;8.</b> <span class="inst">Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.</span></p>
+<ol start="5">
+<li>Coding class for teenagers: <span class="blank"></span> afternoons</li>
+<li>Online safety class: for <span class="blank"></span> people</li>
+<li>To join, bring a document showing your <span class="blank"></span></li>
+<li>Membership for adults: &pound;<span class="blank"></span> a year</li>
+</ol>
+<h4>Speaking: Technology</h4>
+<p><b>Part 1</b></p>
+<ol>
+<li>How often do you use a computer?</li>
+<li>Which apps do you use most? Why?</li>
+<li>Do you think you spend too much time on your phone?</li>
+<li>Did you have a phone when you were a child?</li>
+<li>Which technology would you like to learn more about?</li>
+</ol>
+<p><b>Part 3</b></p>
+<ol>
+<li>Would you use a library like the Riverside Digital Library? Why?</li>
+<li>Is technology making libraries less important?</li>
+<li>Should children under 12 have a smartphone?</li>
+<li>What are the dangers of relying on technology?</li>
+</ol>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l7"></div>
+`},
+{ n:8, week:4, title:'Speaking Part 2 and past tenses', html:`
+<h4>Today’s goal</h4>
+<p class="goal">I make notes in 1 minute and talk for 1.5&ndash;2 minutes about something that happened, in the past simple.</p>
+<h4>Exercise 1: Past simple or past continuous?</h4>
+<ol>
+<li>Last summer I <span class="blank"></span> (visit) my cousins in Agadir.</li>
+<li>I <span class="blank"></span> (buy) my first phone when I was 14.</li>
+<li>While I <span class="blank"></span> (do) my homework, my phone <span class="blank"></span> (ring).</li>
+<li>We <span class="blank"></span> (not / have) internet at home until 2015.</li>
+<li>She <span class="blank"></span> (learn) to code from online videos.</li>
+<li>When I <span class="blank"></span> (arrive), my friends <span class="blank"></span> (wait) for me.</li>
+<li><span class="blank"></span> you <span class="blank"></span> (watch) the match yesterday?</li>
+<li>It <span class="blank"></span> (take) me two hours to fix my laptop.</li>
+</ol>
+<h4>Exercise 2: Irregular verbs</h4>
+<p>Write the past simple: go &middot; buy &middot; take &middot; make &middot; think &middot; teach &middot; find &middot; feel &middot; spend &middot; write &middot; choose &middot; begin</p>
+<h4>Your note grid (1 minute)</h4>
+<div class="scroll"><table><thead><tr><th>Bullet</th><th>My keywords</th></tr></thead><tbody>
+<tr><td>What it was</td><td></td></tr><tr><td>When / where</td><td></td></tr><tr><td>What happened / what I did</td><td></td></tr><tr><td>Why / how I felt</td><td></td></tr>
+</tbody></table></div>
+<p class="inst">Keywords only, 2&ndash;3 words per bullet. Follow the bullets in order.</p>
+<h4>Cue card 1</h4>
+<div class="card"><b>Describe a piece of technology you use every day.</b><p>You should say: what it is &middot; when you got it &middot; how you use it<br>and explain why it is important to you.</p></div>
+<h4>Practice: notes for Cards 2 and 3</h4>
+<p class="inst">10 minutes. On paper, make a note grid for Card 2 and one for Card 3 (2 minutes each). Then write 3 sentences in the past simple that you want to use.</p>
+<h4>Cue cards 2 and 3</h4>
+<div class="card"><b>Card 2.</b> Describe a time when a piece of technology helped you.<p>You should say: what it was &middot; when it happened &middot; what you used it for<br>and explain how you felt about it.</p></div>
+<div class="card"><b>Card 3.</b> Describe a time when you learned something new online.<p>You should say: what you learned &middot; where you found it &middot; how long it took<br>and explain why you wanted to learn it.</p></div>
+<p><b>Part 3</b></p>
+<ol>
+<li>Has technology made people’s lives better? How?</li>
+<li>Do older people find new technology difficult? Why?</li>
+<li>What technology do you think we will use in 20 years?</li>
+</ol>
+<h4>Card 4 (homework)</h4>
+<div class="card"><b>Card 4.</b> Describe a day when you didn't use your phone for many hours.<p>You should say: when it was &middot; why you didn't use your phone &middot; what you did instead<br>and explain how you felt.</p></div>
+<h4>Quick check</h4>
+<div class="lquiz" data-lquiz="q-l8"></div>
+`}
+];
+
+const WEEKS = {
+  1: { theme: 'Getting started: a first look at IELTS' },
+  2: { theme: 'Theme: Education' },
+  3: { theme: 'Theme: Free time' },
+  4: { theme: 'Theme: Technology' }
+};
+
+/* seeded shuffle so options stay in the same order every visit */
+const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const hash = str => { let h = 7; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 2654435761); return h; };
+const shuffle = (arr, seed) => { const r = rng(hash(seed)); const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+
+const vocabQuiz = k => VOCAB[k].map((row, i) => {
+  const others = shuffle(VOCAB[k].filter((_, j) => j !== i).map(r => r[1]), k + i).slice(0, 2);
+  const opts = shuffle([row[1], ...others], k + 'o' + i);
+  return { q: row[0], opts, a: opts.indexOf(row[1]) };
+});
+
+const REVIEW = [['date limite','deadline'],["bourse d'études",'scholarship'],['abandonner, arrêter','give up'],['habitude','habit'],['réparer','repair'],['télécharger','download'],['données','data'],['dépendre de','rely on'],['cours magistral','lecture'],["temps d'écran",'screen time']];
+const POOL = ['deadline','scholarship','give up','habit','repair','download','data','rely on','lecture','screen time','enrol','achievement','device','update','attendance','take up'];
+
+const QUIZ = {
+  'v-edu': { title: 'Education vocabulary: choose the French meaning', kind: 'choice', items: vocabQuiz('edu') },
+  'v-free': { title: 'Free time vocabulary: choose the French meaning', kind: 'choice', items: vocabQuiz('free') },
+  'v-tech': { title: 'Technology vocabulary: choose the French meaning', kind: 'choice', items: vocabQuiz('tech') },
+  'g-present': { title: 'Present simple or present continuous?', kind: 'choice', items: [
+    { q: 'My sister ___ in a bank.', opts: ['works', 'is working'], a: 0 },
+    { q: 'Be quiet! The baby ___.', opts: ['sleeps', 'is sleeping'], a: 1 },
+    { q: 'I ___ to music every evening.', opts: ['listen', 'am listening'], a: 0 },
+    { q: 'This month I ___ for my exams, so I stay at home a lot.', opts: ['study', 'am studying'], a: 1 },
+    { q: '___ your father speak French?', opts: ['Does', 'Is'], a: 0 },
+    { q: 'I ___ what you mean.', opts: ['understand', 'am understanding'], a: 0 },
+    { q: 'Look! They ___ football in the street.', opts: ['play', 'are playing'], a: 1 },
+    { q: 'The sun ___ in the east.', opts: ['rises', 'is rising'], a: 0 }
+  ]},
+  'r-para': { title: 'Paraphrases: which word or phrase means the same?', kind: 'choice', items: [
+    { q: 'a lot of people', opts: ['many people', 'few people', 'some people'], a: 0 },
+    { q: 'costly', opts: ['cheap', 'expensive', 'free'], a: 1 },
+    { q: 'nearly', opts: ['never', 'always', 'almost'], a: 2 },
+    { q: 'improve', opts: ['get better', 'get worse', 'stay the same'], a: 0 },
+    { q: 'at the moment', opts: ['previously', 'currently', 'later'], a: 1 },
+    { q: 'help', opts: ['avoid', 'allow', 'assist'], a: 2 },
+    { q: 'rise', opts: ['increase', 'decrease', 'remain'], a: 0 },
+    { q: 'every day', opts: ['weekly', 'daily', 'yearly'], a: 1 }
+  ]},
+  'g-irregular': { title: 'Irregular verbs: type the past simple', kind: 'typed', items: [
+    { q: 'see', a: ['saw'] }, { q: 'come', a: ['came'] }, { q: 'give', a: ['gave'] }, { q: 'get', a: ['got'] },
+    { q: 'leave', a: ['left'] }, { q: 'meet', a: ['met'] }, { q: 'pay', a: ['paid'] }, { q: 'say', a: ['said'] },
+    { q: 'tell', a: ['told'] }, { q: 'understand', a: ['understood'] }, { q: 'win', a: ['won'] }, { q: 'lose', a: ['lost'] }
+  ]},
+  'v-review': { title: 'Review, weeks 2 to 4: choose the English word', kind: 'choice', items: REVIEW.map((r, i) => {
+    const opts = shuffle([r[1], ...shuffle(POOL.filter(p => p !== r[1]), 'rv' + i).slice(0, 2)], 'ro' + i);
+    return { q: r[0], opts, a: opts.indexOf(r[1]) };
+  })}
+};
+Object.assign(QUIZ, LQUIZ);
+
+const HW = {
+  1: [
+    { id: 'w1-read', type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading test: “Rooftop farming” (20 minutes, before Lesson 2)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
+    { id: 'w1-log', type: 'tick', link: true, label: 'Start your error log at the top of your Writing journal', help: 'Four columns: Date · My sentence · Code · Correct sentence. Add the sentences from the Lesson 1 error clinic.' },
+    { id: 'w1-essay', type: 'tick', link: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Turn spell-check off and stop when the timer ends.' },
+    { id: 'w1-video', type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
+    { id: 'w1-typing', type: 'tick', label: 'Typing practice: 10 minutes a day on a free typing website', help: 'The real test is on a computer, so fast typing matters.' }
+  ],
+  2: [
+    { id: 'w2-vedu', type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
+    { id: 'w2-cam-l1', type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 1', help: 'Listen once only. Check your answers and write each mistake in your error log.' },
+    { id: 'w2-journal', type: 'tick', link: true, label: 'Writing journal: answer the 5 Education questions from Lesson 3 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
+    { id: 'w2-record', type: 'tick', label: 'Record your answers to 6 questions from Lesson 4 and send them as WhatsApp voice notes', help: 'Listen back first and write 2 mistakes in your error log.' },
+    { id: 'w2-present', type: 'quiz', quiz: 'g-present', label: 'Grammar quiz: present simple or continuous' }
+  ],
+  3: [
+    { id: 'w3-vfree', type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
+    { id: 'w3-slow', type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
+    { id: 'w3-para', type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
+    { id: 'w3-cam-r1', type: 'score', max: 13, mins: 20, label: 'Cambridge IELTS book, Test 1, Reading Passage 1 (20 minutes)', help: 'Use the timer. Write each mistake in your error log, with the question type.' },
+    { id: 'w3-journal', type: 'tick', link: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' }
+  ],
+  4: [
+    { id: 'w4-vtech', type: 'quiz', quiz: 'v-tech', label: 'Learn the Technology words, then do the quiz' },
+    { id: 'w4-cam-l2', type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 2', help: 'Underline keywords first. Listen once only. Write each mistake in your error log.' },
+    { id: 'w4-irreg', type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
+    { id: 'w4-card4', type: 'tick', label: 'Cue card 4: 1 minute of notes, then record yourself (aim for 1.5 minutes). Send it on WhatsApp.', help: 'Card 4 is at the end of Lesson 8.' },
+    { id: 'w4-journal', type: 'tick', link: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
+    { id: 'w4-review', type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' }
+  ]
+};
+
+/* ---------- state ---------- */
+const MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).filter(m => m && m.wrong && m.right && Number.isInteger(m.lesson));
+const CODEMEAN = Object.fromEntries(CODES.map(c => [c[0], c[1]]));
+
+const KEY = 'ielts-workbook-v1';
+let S = { ticks: {}, scores: {}, quiz: {}, words: {} };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const PICK = {};
+let week = 1;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isDone = it => it.type === 'tick' ? !!S.ticks[it.id] : it.type === 'score' ? S.scores[it.id] !== undefined && S.scores[it.id] !== '' : it.type === 'quiz' ? !!S.quiz[it.quiz] : !!(S.words[it.id] || '').trim();
+const status = it => {
+  if (it.type === 'quiz') { const r = S.quiz[it.quiz]; return r ? r.s + '/' + r.t : 'Not done'; }
+  if (it.type === 'score') { const v = S.scores[it.id]; return v !== undefined && v !== '' ? v + '/' + it.max : 'Not done'; }
+  return isDone(it) ? 'Done' : 'Not done';
+};
+
+const quizHTML = id => {
+  const z = QUIZ[id]; const r = S.quiz[id];
+  const items = z.items.map((it, i) => Array.isArray(it.opts)
+    ? `<li><span class="qq">${esc(it.q)}</span><div class="opts">${it.opts.map((o, j) => `<button type="button" class="opt" aria-pressed="false" data-quiz="${id}" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><span class="mark" id="m-${id}-${i}"></span></li>`
+    : `<li><label><span class="qq">${esc(it.q)}</span> &rarr; <input class="qinput" type="text" data-quiz="${id}" data-q="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></label><span class="mark" id="m-${id}-${i}"></span></li>`).join('');
+  return `<div class="quiz"><p class="ihelp">${esc(z.title)}</p><ol class="${/^\d+\./.test(z.items[0].q) ? 'nonum' : ''}">${items}</ol><div class="qbar"><button type="button" class="btn" data-check="${id}">Check my answers</button><button type="button" class="btn ghost" data-reset="${id}">Start again</button><span class="qres" id="r-${id}">${r ? 'Last score: ' + r.s + '/' + r.t : ''}</span></div></div>`;
+};
+
+const itemHTML = it => {
+  const head = it.type === 'tick'
+    ? `<div class="ihead"><input type="checkbox" id="${it.id}" data-tick="${it.id}"><label for="${it.id}">${esc(it.label)}</label><span class="badge" data-badge="${it.id}"></span></div>`
+    : `<div class="ihead"><label>${esc(it.label)}</label><span class="badge" data-badge="${it.id}"></span></div>`;
+  let body = '';
+  if (it.help) body += `<p class="ihelp">${esc(it.help)}</p>`;
+  if (it.link) body += `<p class="ihelp"><a href="${JOURNAL}">Open my Writing journal</a></p>`;
+  if (it.mins) body += `<div class="timer"><button type="button" class="btn ghost" data-timer="${it.id}" data-mins="${it.mins}">Start ${it.mins}-minute timer</button><span class="tleft" id="t-${it.id}" role="timer" aria-live="off"></span></div>`;
+  if (it.text) body += `<details class="text" open><summary>The text</summary><div class="ws">${it.text}</div></details>`;
+  if (it.type === 'score') body += `<div class="field"><label for="sc-${it.id}">My score</label><input type="number" inputmode="numeric" min="0" max="${it.max}" id="sc-${it.id}" data-score="${it.id}"> <span>/ ${it.max}</span></div>`;
+  if (it.type === 'words') body += `<div class="field"><input type="text" data-words="${it.id}" aria-label="My 5 new words" placeholder="word, word, word, word, word"></div>`;
+  if (it.type === 'quiz') body += quizHTML(it.quiz);
+  return `<li class="item" data-item="${it.id}">${head}${body}</li>`;
+};
+
+const main = document.getElementById('main');
+const tabs = document.getElementById('tabs');
+
+const renderTabs = () => {
+  tabs.innerHTML = [1, 2, 3, 4].map(w => `<button type="button" class="tab" role="tab" aria-selected="${w === week}" data-week="${w}">Week ${w}</button>`).join('')
+    + `<button type="button" class="tab" role="tab" aria-selected="${week === 'm'}" data-week="m">My mistakes${MISTAKES.length ? ' (' + MISTAKES.length + ')' : ''}</button>`;
+  const sel = tabs.querySelector('[aria-selected="true"]');
+  if (sel && (sel.offsetLeft + sel.offsetWidth > tabs.scrollLeft + tabs.clientWidth || sel.offsetLeft < tabs.scrollLeft)) tabs.scrollLeft = Math.max(0, sel.offsetLeft - 16);
+};
+
+const TIMERS = {};
+const stopTimers = () => { Object.keys(TIMERS).forEach(k => { clearInterval(TIMERS[k]); delete TIMERS[k]; }); };
+const two = n => String(n).padStart(2, '0');
+const toggleTimer = b => {
+  const id = b.dataset.timer, out = document.getElementById('t-' + id);
+  if (TIMERS[id]) { clearInterval(TIMERS[id]); delete TIMERS[id]; b.textContent = `Start ${b.dataset.mins}-minute timer`; if (out) out.textContent = ''; return; }
+  const end = Date.now() + (+b.dataset.mins) * 60000;
+  b.textContent = 'Stop timer';
+  const tickT = () => {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    if (out) out.textContent = left ? `${two(Math.floor(left / 60))}:${two(left % 60)} left` : 'Time’s up. Stop here.';
+    if (!left) { clearInterval(TIMERS[id]); delete TIMERS[id]; b.textContent = `Start ${b.dataset.mins}-minute timer`; if (out) out.classList.add('up'); }
+  };
+  if (out) out.classList.remove('up');
+  tickT(); TIMERS[id] = setInterval(tickT, 1000);
+};
+
+const renderMistakes = () => {
+  const tally = {};
+  MISTAKES.forEach(m => { tally[m.code] = (tally[m.code] || 0) + 1; });
+  const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const lessons = [...new Set(MISTAKES.map(m => m.lesson))].sort((a, b) => b - a);
+  const card = m => `<li class="mk"><p class="said"><span class="lbl">You said</span>${esc(m.wrong)}</p><span class="cbadge"><b>${esc(m.code)}</b> ${esc(CODEMEAN[m.code] || '')}</span><details class="fix"><summary>Say it correctly, then tap to check</summary><p class="right"><span class="lbl">Correct</span>${esc(m.right)}</p></details></li>`;
+  main.innerHTML = `
+  <section class="whead">
+    <h2>My mistakes</h2>
+    <p>The sentences you fixed in the error clinic, newest first. Before each lesson, read them and say the correct version out loud.</p>
+    ${top.length && MISTAKES.length >= 3 ? `<p class="common">Your most common: ${top.map(([c, n]) => `<b>${esc(c)}</b> ${esc(CODEMEAN[c] || '')} (${n})`).join(' &middot; ')}</p>` : ''}
+    ${codesHTML()}
+  </section>
+  <section class="part">
+    ${MISTAKES.length ? lessons.map(n => { const ms = MISTAKES.filter(m => m.lesson === n); const d = ms[0].date; return `<h3>Lesson ${n}${d ? ' &middot; ' + esc(d) : ''}</h3><ul class="mlist">${ms.map(card).join('')}</ul>`; }).join('') : '<p class="empty">Nothing here yet. After each lesson, your teacher adds the sentences you fixed in the error clinic.</p>'}
+  </section>`;
+};
+
+const render = openLesson => {
+  stopTimers();
+  renderTabs();
+  if (week === 'm') { renderMistakes(); return; }
+  const ls = LESSONS.filter(l => l.week === week);
+  main.innerHTML = `
+  <section class="whead">
+    <h2>Week ${week}</h2>
+    <p>${esc(WEEKS[week].theme)}</p>
+    <div class="meter" aria-hidden="true"><i id="meterbar" style="width:0"></i></div>
+    <span class="mlabel" id="meterlabel"></span>
+    ${codesHTML()}
+  </section>
+  <section class="part">
+    <h3>In class</h3>
+    ${ls.map(l => `<details class="lesson" id="lesson${l.n}"${openLesson === l.n ? ' open' : ''}><summary><span class="ln">Lesson ${l.n}</span><span class="lt">${esc(l.title)}</span></summary><div class="ws">${l.html}</div></details>`).join('')}
+  </section>
+  <section class="part">
+    <h3>Homework</h3>
+    <ul class="hw">${HW[week].map(itemHTML).join('')}</ul>
+    <div class="send">
+      <h3>Send to my teacher</h3>
+      <p>Opens WhatsApp with a summary of your homework. Choose your teacher and press send.</p>
+      <a class="wa" id="wa" href="#">Send Week ${week} on WhatsApp</a>
+    </div>
+  </section>`;
+  HW[week].forEach(it => {
+    if (it.type === 'tick') { const c = main.querySelector(`[data-tick="${it.id}"]`); if (c) c.checked = !!S.ticks[it.id]; }
+    if (it.type === 'score') { const c = main.querySelector(`[data-score="${it.id}"]`); if (c && S.scores[it.id] !== undefined) c.value = S.scores[it.id]; }
+    if (it.type === 'words') { const c = main.querySelector(`[data-words="${it.id}"]`); if (c) c.value = S.words[it.id] || ''; }
+  });
+  main.querySelectorAll('[data-lquiz]').forEach(el => { if (QUIZ[el.dataset.lquiz]) el.innerHTML = quizHTML(el.dataset.lquiz); });
+  refresh();
+  if (openLesson) { const el = document.getElementById('lesson' + openLesson); if (el) el.scrollIntoView({ block: 'start' }); }
+};
+
+const refresh = () => {
+  const items = HW[week];
+  let done = 0;
+  items.forEach(it => {
+    const d = isDone(it); if (d) done++;
+    const li = main.querySelector(`[data-item="${it.id}"]`); if (li) li.classList.toggle('done', d);
+    const b = main.querySelector(`[data-badge="${it.id}"]`); if (b) b.textContent = status(it);
+  });
+  const bar = document.getElementById('meterbar'); if (bar) bar.style.width = Math.round(done / items.length * 100) + '%';
+  const lab = document.getElementById('meterlabel'); if (lab) lab.textContent = `Homework: ${done} of ${items.length} done`;
+  const lines = [`IELTS homework, Week ${week}`, ''];
+  items.forEach(it => {
+    let line = (isDone(it) ? '[done] ' : '[not yet] ') + it.label;
+    if (it.type === 'quiz' || it.type === 'score') line += ': ' + status(it);
+    if (it.type === 'words' && (S.words[it.id] || '').trim()) line += ': ' + S.words[it.id].trim();
+    lines.push(line);
+  });
+  const qc = LESSONS.filter(l => l.week === week && S.quiz['q-l' + l.n]).map(l => { const r = S.quiz['q-l' + l.n]; return `Quick check, Lesson ${l.n}: ${r.s}/${r.t}`; });
+  if (qc.length) lines.push('', ...qc);
+  lines.push('', `${done} of ${items.length} done.`);
+  const wa = document.getElementById('wa'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+};
+
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/[.!,;:"“”]+$/g, '').trim().replace(/\s+/g, ' ');
+
+const check = id => {
+  const z = QUIZ[id]; let s = 0;
+  z.items.forEach((it, i) => {
+    const m = document.getElementById(`m-${id}-${i}`);
+    const choice = Array.isArray(it.opts);
+    let ok = false;
+    if (choice) ok = (PICK[id] || {})[i] === it.a;
+    else { const inp = main.querySelector(`input[data-quiz="${id}"][data-q="${i}"]`); ok = !!inp && it.a.map(norm).includes(norm(inp.value)); }
+    if (ok) s++;
+    if (m) { m.className = 'mark ' + (ok ? 'ok' : 'no'); m.textContent = ok ? 'Correct' : 'Answer: ' + (choice ? it.opts[it.a] : it.a[0]); }
+  });
+  S.quiz[id] = { s, t: z.items.length }; save();
+  const r = document.getElementById('r-' + id); if (r) r.textContent = `Your score: ${s}/${z.items.length}`;
+  refresh();
+};
+
+const resetQuiz = id => {
+  PICK[id] = {};
+  main.querySelectorAll(`[data-quiz="${id}"]`).forEach(el => { if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', 'false'); else el.value = ''; });
+  QUIZ[id].items.forEach((_, i) => { const m = document.getElementById(`m-${id}-${i}`); if (m) { m.textContent = ''; m.className = 'mark'; } });
+};
+
+const TABORDER = [1, 2, 3, 4, 'm'];
+const hashFor = w => w === 'm' ? 'mistakes' : 'week' + w;
+tabs.addEventListener('click', e => { const b = e.target.closest('[data-week]'); if (b) location.hash = hashFor(b.dataset.week === 'm' ? 'm' : +b.dataset.week); });
+tabs.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = Math.min(TABORDER.length - 1, Math.max(0, TABORDER.indexOf(week) + (e.key === 'ArrowRight' ? 1 : -1)));
+  location.hash = hashFor(TABORDER[i]);
+});
+
+main.addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if (o) {
+    const id = o.dataset.quiz, q = +o.dataset.q;
+    PICK[id] = PICK[id] || {}; PICK[id][q] = +o.dataset.o;
+    o.parentElement.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === o ? 'true' : 'false'));
+    return;
+  }
+  const tb = e.target.closest('[data-timer]'); if (tb) { toggleTimer(tb); return; }
+  const c = e.target.closest('[data-check]'); if (c) { check(c.dataset.check); return; }
+  const r = e.target.closest('[data-reset]'); if (r) { resetQuiz(r.dataset.reset); }
+});
+
+main.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.tick) { S.ticks[t.dataset.tick] = t.checked; save(); refresh(); }
+  if (t.dataset.score) { const v = t.value === '' ? undefined : Math.max(0, Math.min(+t.max, Math.round(+t.value))); if (v === undefined) delete S.scores[t.dataset.score]; else { S.scores[t.dataset.score] = v; t.value = v; } save(); refresh(); }
+});
+main.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.words) { S.words[t.dataset.words] = t.value; save(); refresh(); }
+});
+
+const route = () => {
+  const h = location.hash.slice(1);
+  let open = null;
+  const mw = /^week([1-4])$/.exec(h), ml = /^lesson([1-8])$/.exec(h);
+  if (mw) week = +mw[1];
+  else if (h === 'mistakes') week = 'm';
+  else if (ml) { open = +ml[1]; week = LESSONS[open - 1].week; }
+  else week = 1;
+  render(open);
+};
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
