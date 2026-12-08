@@ -622,9 +622,51 @@ const asofHTML = nx => {
 let LOGS = {};
 let db = null, tts = null, localMode = false;
 const LKEY = 'ielts-console-log';
-const canSave = () => !!db || localMode;
+
+/* English Hills database (Supabase, private "ielts" area). Used when the console is not the claude.ai copy.
+   Only Maroine's account can read or write it (checked in the database). The key below is the public one. */
+const SB_URL = 'https://qfdektgfjivrqsouteuh.supabase.co';
+const SB_KEY = 'sb_publishable_Fq_Afj5XqTFqC9z1HbLrDA_DXoHF-jm';
+const SBKEY = 'ielts-console-sb';
+let sb = null; // { access_token, refresh_token, expires_at, email }
+const sbCall = async (path, body, token) => {
+  const r = await fetch(SB_URL + path, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || SB_KEY) }, body: JSON.stringify(body || {}) });
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) { const e = new Error((j && (j.msg || j.message || j.error_description || j.error)) || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+  return j;
+};
+const sbKeep = j => { sb = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: (j.user && j.user.email) || (sb && sb.email) || '' }; lset(SBKEY, sb); };
+const sbToken = async () => {
+  if (!sb) throw new Error('signed out');
+  if (sb.expires_at - 60 < Date.now() / 1000) sbKeep(await sbCall('/auth/v1/token?grant_type=refresh_token', { refresh_token: sb.refresh_token }));
+  return sb.access_token;
+};
+const sbRpc = async (fn, args) => sbCall('/rest/v1/rpc/' + fn, args, await sbToken());
+const sbLoad = async () => { LOGS = (await sbRpc('ielts_list', { p_coll: 'log' })) || {}; renderChips(); refreshPage(); };
+const sbStart = async (fresh) => {
+  if (!(await sbRpc('ielts_whoami', {}))) { sbOut(); note('This account can’t open the lesson log. Sign in with your teacher account.'); return; }
+  localMode = false;
+  await sbLoad();
+  /* lessons saved in this browser before signing in move to the database (newer copy wins) */
+  const loc = lget(LKEY) || {}; let n = 0;
+  for (const [k, v] of Object.entries(loc)) { const o = LOGS[k]; if (!o || String(v.saved || '') > String(o.saved || '')) { await saveDoc(k, v); n++; } }
+  note(fresh && n ? `Signed in. ${n} lesson${n === 1 ? '' : 's'} saved in this browser moved to the database.` : '');
+  refreshPage();
+};
+const sbOut = () => { sb = null; try { localStorage.removeItem(SBKEY); } catch (e) {} goLocal('Signed out. Lessons now save in this browser only.'); };
+const sbSignIn = async form => {
+  const msg = form.querySelector('[data-sbmsg]'); msg.textContent = 'Signing in…';
+  try {
+    sbKeep(await sbCall('/auth/v1/token?grant_type=password', { email: form.querySelector('[name=email]').value.trim(), password: form.querySelector('[name=password]').value }));
+    msg.textContent = '';
+    await sbStart(true);
+  } catch (e) { msg.textContent = e.status === 400 ? 'Wrong email or password.' : 'Could not sign in. Check your connection.'; }
+};
+
+const canSave = () => !!db || !!sb || localMode;
 const saveDoc = async (id, data) => {
   if (db) return db.collection('log').doc(id).set(data);
+  if (sb) { await sbRpc('ielts_put', { p_coll: 'log', p_id: id, p_data: data }); LOGS = Object.assign({}, LOGS, { [id]: data }); renderChips(); return; }
   if (!localMode) throw new Error('no store');
   LOGS = Object.assign({}, LOGS, { [id]: data });
   lset(LKEY, LOGS);
@@ -664,9 +706,17 @@ const prevHTML = s => {
   return `<div class="prevbox"><b>From ${p.n ? 'Lesson ' + p.n : 'the first call'}${lg.date ? ', ' + esc(shortDate(lg.date)) : ''}</b>
     ${lg.notes ? `<p>${esc(lg.notes)}</p>` : ''}${lg.hw ? `<p>Homework: ${esc(lg.hw)}</p>` : ''}${f ? `<p class="muted">${f}</p>` : ''}${ne ? `<p class="muted">Mistakes noted: ${ne}</p>` : ''}</div>`;
 };
-const whereText = () => db ? 'You teach from this copy. It saves your lessons to claude.ai, so they are there on any computer.' : 'This copy saves lessons in this browser only. You teach from the claude.ai copy: use Export and Import to move lessons between them.';
-const whereHTML = () => `<p class="small muted" style="margin:18px 0 0"><span data-where>${whereText()}</span>
-  <button type="button" class="linkbtn" data-export>Export log</button> · <label class="linkbtn" style="display:inline-flex">Import log<input type="file" accept="application/json,.json" data-import hidden></label> <span class="saved" data-iomsg role="status"></span></p>`;
+const whereText = () => db ? 'This is the claude.ai copy. It saves your lessons to claude.ai.'
+  : sb ? `Signed in as ${sb.email}. Lessons save to the English Hills database, so they are there on any computer.`
+  : 'Lessons save in this browser only. Sign in to save them to the English Hills database.';
+const signinHTML = () => db || sb ? '' : `<form class="sbform" data-sbform style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0">
+  <input name="email" type="email" autocomplete="username" placeholder="Email" aria-label="Email" required style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px">
+  <input name="password" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px">
+  <button class="btn" type="submit">Sign in</button> <span class="small" data-sbmsg role="status"></span></form>`;
+const whereHTML = () => `<div data-wherebox style="margin:18px 0 0"><p class="small muted" style="margin:0"><span data-where>${whereText()}</span>
+  ${sb ? '<button type="button" class="linkbtn" data-sbout>Sign out</button> · ' : ''}<button type="button" class="linkbtn" data-export>Export log</button> · <label class="linkbtn" style="display:inline-flex">Import log<input type="file" accept="application/json,.json" data-import hidden></label> · <button type="button" class="linkbtn" data-pastebtn>Paste log</button> <span class="saved" data-iomsg role="status"></span></p>
+  <div data-pastebox hidden style="margin-top:6px"><textarea data-pastetext rows="4" placeholder="Paste the log copied by Export log in the other copy" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px"></textarea><button type="button" class="btn ghost" data-pastego>Import pasted log</button></div>
+  ${signinHTML()}</div>`;
 
 const renderHome = () => {
   const nx = nextSession(), st = startTimes(nx);
@@ -807,7 +857,7 @@ const renderWeek = () => {
 
 const label = s => s.n ? 'Lesson ' + s.n : 'First call';
 const fillHome = () => {
-  document.querySelectorAll('[data-where]').forEach(x => { x.textContent = whereText(); });
+  document.querySelectorAll('[data-wherebox]').forEach(x => { const d = document.createElement('div'); d.innerHTML = whereHTML(); x.replaceWith(d.firstElementChild); });
   const hp = $('#homeprev'); if (hp) { const nx = nextSession(); hp.innerHTML = prevHTML(nx); }
   const rows = $('#allrows');
   if (rows) rows.innerHTML = S.map(s => { const lg = LOGS['s' + s.n]; return `<tr><td><b>${label(s)}</b></td><td>${shortOf(s) || '–'}</td><td>${s.week || '–'}</td><td>${esc(s.title)}</td><td>${lg ? 'Taught ' + esc(lg.date || '') : '<span class="muted">Not yet</span>'}</td><td><a href="#s${s.n}">Open</a></td></tr>`; }).join('');
@@ -850,11 +900,11 @@ const exportLog = async btn => {
   } catch (e) { if (msg) msg.textContent = ''; }
   await copyText(text);
 };
-const importLog = async input => {
-  const msg = input.closest('p').querySelector('[data-iomsg]');
-  const f = input.files && input.files[0]; if (!f) return;
+const importLog = async (input, pasted) => {
+  const msg = input.closest('[data-wherebox]').querySelector('[data-iomsg]');
+  const f = !pasted && input.files && input.files[0]; if (!pasted && !f) return;
   try {
-    const data = JSON.parse(await f.text());
+    const data = JSON.parse(pasted || await f.text());
     const logs = data && data.logs && typeof data.logs === 'object' ? data.logs : null;
     if (!logs) throw new Error('bad file');
     let n = 0;
@@ -863,11 +913,18 @@ const importLog = async input => {
       if (!old || String(v.saved || '') > String(old.saved || '')) { await saveDoc(k, v); n++; }
     }
     if (msg) msg.textContent = n ? `Imported ${n} saved ${n === 1 ? 'item' : 'items'}.` : 'Nothing new to import.';
-    if (localMode) refreshPage();
-  } catch (e) { if (msg) msg.textContent = 'That file could not be read.'; }
-  input.value = '';
+    refreshPage();
+  } catch (e) { if (msg) msg.textContent = pasted ? 'That text could not be read. Copy the whole log again.' : 'That file could not be read.'; }
+  if (!pasted) input.value = '';
 };
-main.addEventListener('click', e => { const b = e.target.closest('[data-export]'); if (b) exportLog(b); });
+main.addEventListener('click', e => {
+  const b = e.target.closest('[data-export]'); if (b) exportLog(b);
+  if (e.target.closest('[data-sbout]')) sbOut();
+  if (e.target.closest('[data-pastebtn]')) { const x = e.target.closest('[data-wherebox]').querySelector('[data-pastebox]'); x.hidden = !x.hidden; }
+  const g = e.target.closest('[data-pastego]'); if (g) { const t = g.parentElement.querySelector('[data-pastetext]'); if (t.value.trim()) importLog(g, t.value.trim()).then(() => { t.value = ''; }); }
+});
+main.addEventListener('submit', e => { const f = e.target.closest('[data-sbform]'); if (f) { e.preventDefault(); sbSignIn(f); } });
+document.addEventListener('visibilitychange', () => { if (sb && !document.hidden) sbLoad().catch(() => {}); });
 main.addEventListener('change', e => { if (e.target.matches('[data-import]')) importLog(e.target); });
 
 /* ---------- lesson screen ---------- */
@@ -1302,7 +1359,11 @@ if (C && typeof C.use === 'function') {
     refreshPage();
   }).catch(() => goLocal('Lessons are saved in this browser only.'));
 } else {
-  goLocal('This copy saves lessons in this browser only, and audio uses your computer’s voices. You teach from the claude.ai copy.');
+  sb = lget(SBKEY);
+  if (sb && sb.refresh_token) {
+    LOGS = lget(LKEY) || {}; localMode = true;
+    sbStart(false).catch(e => { if (e.status === 400 || e.status === 401) sbOut(); else { note('The database can’t be reached right now. Lessons save in this browser until it can.'); sb = null; refreshPage(); } });
+  } else { sb = null; goLocal('Sign in on Home to save lessons to the English Hills database. Until then they save in this browser only.'); }
 }
 }
 </script>

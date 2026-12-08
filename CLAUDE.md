@@ -11,10 +11,12 @@ Maroine teaches one student (17, IELTS Academic, starting around Band 4–4.5, t
 | `workbook/index.html` | Her workbook: today's lesson and homework, earlier lessons, My mistakes | Public at https://ielts.english-hills.com (`?preview` shows every lesson) |
 | `workbook/mistakes.js` | Her corrected mistakes (the My mistakes tab) | Public |
 | `workbook/vercel.json` | Tells search engines not to index the site | |
-| `console/index.html` | Teacher console: lesson plans, timers, answer keys, audio, lesson log | Maroine only. **Never deploy or link it publicly.** |
+| `console/index.html` | Teacher console: lesson plans, timers, answer keys, audio, lesson log | Maroine only, at https://teach.english-hills.com behind Vercel login. **Never serve or link it from the workbook site.** |
 | `tests/check_pages.py` | Browser checks for both pages | |
 
-Deploys: Vercel project `ielts-course` (team `english-hills-projects`), root directory `workbook`, deploys every push to `main`. Only `workbook/` is served. No build step.
+Deploys (team `english-hills-projects`, every push to `main`, no build step):
+- `ielts-course`: root directory `workbook`, public at ielts.english-hills.com. Only `workbook/` is served.
+- `ielts-console`: root directory `console`, at teach.english-hills.com, with Vercel Authentication on every URL (only team members get in).
 
 ## Rules
 
@@ -43,7 +45,7 @@ Entries without a `right` sentence are hidden in the workbook.
 
 ## Workbook structure (`workbook/index.html`)
 
-- `LESSON_AT`: the date and time of each lesson, Morocco time (`'2026-12-16 13:00'`). A lesson appears from the start of its lesson day; a lesson with no date stays hidden. **The console has the same `LESSON_AT`: when a lesson moves, change both.** `?preview` in the address shows every lesson (for Maroine only; the console's "Open in her workbook" buttons use it).
+- `LESSON_AT`: the date and time of each lesson, Morocco time (`'2026-12-16 13:00'`). A lesson appears from the start of its lesson day; a lesson with no date stays hidden. **The console has the same `LESSON_AT`: when a lesson moves, change both.** `?preview` in the address shows every lesson (for Maroine only; the console's "Open in her workbook" buttons use it). `?date=2026-12-16` (or `?date=2026-12-16T13:00`) shows exactly what she sees on that date; the console's "Her view on" picker on Home uses it.
 - Views: **Today** (the latest open lesson, then this week's homework), **Earlier lessons** (past lessons and past weeks' homework, newest first), **My mistakes** (with the correction codes). Future lessons and weeks never appear; a link to one goes back to Today.
 - Routes: `#today`, `#earlier`, `#mistakes`, `#codes`, `#homework`, `#weekN`, `#lessonN`, `#lessonN/section-slug` (jumps to the `<h4>` whose slug matches best).
 - `VOCAB.{edu, free, tech, exam}`: `[word, French, example]`, shown as tap-to-reveal cards.
@@ -67,7 +69,7 @@ Entries without a `right` sentence are hidden in the workbook.
 - Error notes: one row per mistake (sentence, code, optional correction), saved under `ielts-console-errs-N`. Copying warns once about rows without a code.
 - `WB` is the workbook address. Teacher links add `?preview`; "Copy link for her" does not.
 - `SLOTS` is Maroine's teaching week, shown on the Calendar page (Morocco time; China is +8 h). `kind`: `core` (works from China too), `extra` (Morocco only, short courses), `catchup` (only for moved lessons). To book a student, add `who: 'Name · course'` to the slot; to free it, remove `who`. Keep the rules shown under the calendar in mind: twice-weekly students take Wednesday + Saturday or Wednesday + Sunday, never Saturday + Sunday.
-- Saving and voices: opened as the claude.ai page, it uses the claude.ai database and voices. Opened anywhere else (for example the file on his computer), lessons save in that browser (`ielts-console-log`) and audio uses the computer's voices. Export log / Import log (Home and Student) move lessons between copies.
+- Saving and voices: opened as the claude.ai page, it uses the claude.ai database and voices. Anywhere else (teach.english-hills.com, or the file), he signs in on Home and lessons save to the English Hills website Supabase project (`qfdektgfjivrqsouteuh`), schema `ielts` (table `ielts.docs`), through the RPCs `ielts_list`, `ielts_put`, `ielts_whoami`. Only the user id in `ielts.settings` key `teacher_id` may use them. Signed out, lessons save in that browser (`ielts-console-log`) and move to the database at the next sign-in. Export log / Import log / Paste log move lessons between copies. Never use the admin-platform Supabase project for this.
 - **Maroine teaches from the claude.ai copy** at https://claude.ai/artifact/Df7rv7b4Bb2Dz18EN1D43S. It does not update from git. After a console change is merged to `main`, republish that artifact from `console/index.html` (from a Claude chat with the artifact tools).
 
 ## How the lessons are designed (keep this when adding sessions)
