@@ -8,7 +8,7 @@ Maroine teaches one student (17, IELTS Academic, starting around Band 4–4.5, t
 
 | Path | What it is | Who sees it |
 |---|---|---|
-| `workbook/index.html` | Her workbook: lessons, homework, quick checks, My mistakes | Public at https://ielts.english-hills.com |
+| `workbook/index.html` | Her workbook: today's lesson and homework, earlier lessons, My mistakes | Public at https://ielts.english-hills.com (`?preview` shows every lesson) |
 | `workbook/mistakes.js` | Her corrected mistakes (the My mistakes tab) | Public |
 | `workbook/vercel.json` | Tells search engines not to index the site | |
 | `console/index.html` | Teacher console: lesson plans, timers, answer keys, audio, lesson log | Maroine only. **Never deploy or link it publicly.** |
@@ -28,7 +28,7 @@ Deploys: Vercel project `ielts-course` (team `english-hills-projects`), root dir
 
 ## The usual request: after a lesson
 
-Maroine pastes lines copied with the console's **Copy for her workbook** button, like:
+Maroine pastes lines copied with the console's **Save and copy for her workbook** button (in Finish lesson) or **Copy for her workbook** (in Error notes), like:
 
 ```
   { lesson: 3, date: '9 Dec', wrong: 'I am agree with you.', code: 'Ag', right: '' },
@@ -43,24 +43,32 @@ Entries without a `right` sentence are hidden in the workbook.
 
 ## Workbook structure (`workbook/index.html`)
 
-- `VOCAB.{edu, free, tech, exam}`: `[word, French, example]`.
-- `LESSONS`: `{ n, week, title, html }`. Sections are `<h4>` headings. Each lesson ends with `<div class="lquiz" data-lquiz="q-lN"></div>` (its Quick check).
-- `QUIZ` and `LQUIZ`: an item with `opts` and `a` (index) is multiple choice; an item with `a` as an array of accepted answers is typed (matching ignores case, accents and final punctuation).
-- `HW[week]`: items of type `tick`, `score` (`max`), `quiz` (`quiz` id) or `words`; optional `help`, `link` (Writing journal), `mins` (timer), `text` (HTML shown with the item).
-- `WEEKS[n].theme`. Tabs are Weeks 1–4 plus My mistakes. To add Week 5: add `WEEKS[5]`, lessons with `week: 5`, `HW[5]`, then update `renderTabs`, `TABORDER` and the `week([1-4])` / `lesson([1-8])` regexes in `route`.
+- `LESSON_AT`: the date and time of each lesson, Morocco time (`'2026-12-16 13:00'`). A lesson appears from the start of its lesson day; a lesson with no date stays hidden. **The console has the same `LESSON_AT`: when a lesson moves, change both.** `?preview` in the address shows every lesson (for Maroine only; the console's "Open in her workbook" buttons use it).
+- Views: **Today** (the latest open lesson, then this week's homework), **Earlier lessons** (past lessons and past weeks' homework, newest first), **My mistakes** (with the correction codes). Future lessons and weeks never appear; a link to one goes back to Today.
+- Routes: `#today`, `#earlier`, `#mistakes`, `#codes`, `#homework`, `#weekN`, `#lessonN`, `#lessonN/section-slug` (jumps to the `<h4>` whose slug matches best).
+- `VOCAB.{edu, free, tech, exam}`: `[word, French, example]`, shown as tap-to-reveal cards.
+- `LESSONS`: `{ n, week, title, html }`. Sections are `<h4>` headings (each gets a section link at the top of the lesson). Put a label after the heading text: `<span class="where">On paper</span>`, `In your journal`, `Out loud`, or `<span class="where here">Type here</span>`. `<span class="blank"></span>` becomes a box she can type in (saved). Each lesson ends with `<div class="lquiz" data-lquiz="q-lN"></div>` (its Quick check).
+- `QUIZ` and `LQUIZ`: an item with `opts` and `a` (index) is multiple choice; an item with `a` as an array of accepted answers is typed (matching ignores case, accents and final punctuation). A quiz is not marked until she has answered something; the best score is kept; answers are saved as she goes.
+- `HW[week]`: items with `after` (the lesson it follows; it appears when that lesson opens and is grouped under "After Lesson N") and type `tick`, `score` (`max`), `quiz` (`quiz` id) or `words`; optional `help`, `link` (Writing journal, opens in a new tab), `mins` (timer), `text` (HTML shown with the item; with a quiz it sits beside the questions on a computer).
+- Timers keep running across tabs and reloads (`ielts-workbook-timers`), show in a bar at the top, and chime and vibrate at zero.
+- `WEEKS[n].theme`. To add Week 5: add `WEEKS[5]`, lessons with `week: 5`, `HW[5]` with `after`, and their dates in `LESSON_AT` (both files). Nothing else to change.
 - `CODES`: the correction codes (the same list is in the console).
-- Her progress is saved in her browser under `ielts-workbook-v1`. Don't rename existing homework or quiz ids, or her ticks and scores are lost.
+- Her progress is saved in her browser under `ielts-workbook-v1` (`ticks`, `scores`, `quiz`, `words`, `ans`, `gaps`). Don't rename existing homework or quiz ids, or her ticks and scores are lost.
 
 ## Console structure (`console/index.html`)
 
-- `S`: sessions `{ n, week, slot, title, theme, goal, stages, notes, audio, key, hw, log }`. Session 0 is the first call (20 min). Sessions 1–8 follow the 90-minute template in `RHYTHM`: Goal 5 · Language 15 · The task 10 · Short practice 15 · Break 5 · Speaking 20 · Error clinic 10 · Quick check and homework 10.
-- Stage: `{ m, name, do, ask?, zoom?, errs?, l?, show? }`. `l` is the workbook lesson; `show` lists workbook section names separated by ` · ` and should match `<h4>` headings in that lesson.
+- Pages: Home (`#home`: next lesson by date, last lesson's notes), lessons `#s1`–`#s8` (chips "L1 9 Dec"), Calendar (`#week`), Student (`#student`: all lessons including the first call `#s0`, starting level, lesson log, export/import), Guide (`#guide`).
+- `LESSON_AT`: the same dates as the workbook (plus `0` for the first call). Home's next lesson is the first lesson that hasn't ended yet.
+- `S`: sessions `{ n, week, title, theme, goal, stages, notes, audio, key, log }`. Session 0 is the first call (20 min). Lessons 1–8 follow the 90-minute template in `RHYTHM`: Goal 5 · Language 15 · The task 10 · Short practice 15 · Break 5 · Speaking 20 · Error clinic 10 · Quick check and homework 10. Use "Lesson" in all text, not "Session".
+- Stage: `{ m, name, do, ask?, zoom?, errs?, l?, show?, play? }`. `do` is shown as 2–4 numbered steps (split at sentences). `l` is the workbook lesson; `show` lists workbook section names separated by ` · ` and should match `<h4>` headings in that lesson (the first one becomes the section link). `play` lists audio ids whose Play buttons appear on that stage. Zoom reminders show for Lessons 1–3, then only audio, clinic and end.
 - Helpers: `Z` (Zoom reminders), `SPEAK`, `BREAK`, `CLINIC(n, extra)`, `CHECK(n, homework)`.
-- `audio`: `{ id, title, lines: [[speaker, text]] }` or `{ id, title, items: [[shown, spoken]] }`, with `solo` / `once` flags.
-- `WB` is the workbook address used for "Open in her workbook" links.
-- `SLOTS` is Maroine's teaching week, shown in "My teaching week" on the console home (Morocco time; China is +8 h). `kind`: `core` (works from China too), `extra` (Morocco only, short courses), `catchup` (only for moved lessons). To book a student, add `who: 'Name · course'` to the slot; to free it, remove `who`. `ielts: true` marks this student's lessons and drives the "Next lesson" date on the home page. Keep the rules shown under the calendar in mind: twice-weekly students take Wednesday + Saturday or Wednesday + Sunday, never Saturday + Sunday.
-- Saving and voices: opened as the claude.ai page, it uses the claude.ai database and voices. Opened anywhere else (for example the file on his computer), lessons save in that browser (`ielts-console-log`) and audio uses the computer's voices.
-- There is a claude.ai copy of the console at https://claude.ai/artifact/Df7rv7b4Bb2Dz18EN1D43S. It does not update from git. After changing the console, remind Maroine that the claude.ai copy needs republishing from a Claude chat if he teaches from it.
+- `audio`: `{ id, title, lines: [[speaker, text]] }` or `{ id, title, items: [[shown, spoken]] }`, with `solo` / `once` flags. Pause/Resume, and click a script line to play from there.
+- Timer: counts from the real clock and survives a reload (`ielts-console-timer-N`). No arrow-key shortcut; Space starts or pauses. Restart lesson is under More and asks first. Chime at zero; the browser tab title shows the countdown.
+- Error notes: one row per mistake (sentence, code, optional correction), saved under `ielts-console-errs-N`. Copying warns once about rows without a code.
+- `WB` is the workbook address. Teacher links add `?preview`; "Copy link for her" does not.
+- `SLOTS` is Maroine's teaching week, shown on the Calendar page (Morocco time; China is +8 h). `kind`: `core` (works from China too), `extra` (Morocco only, short courses), `catchup` (only for moved lessons). To book a student, add `who: 'Name · course'` to the slot; to free it, remove `who`. Keep the rules shown under the calendar in mind: twice-weekly students take Wednesday + Saturday or Wednesday + Sunday, never Saturday + Sunday.
+- Saving and voices: opened as the claude.ai page, it uses the claude.ai database and voices. Opened anywhere else (for example the file on his computer), lessons save in that browser (`ielts-console-log`) and audio uses the computer's voices. Export log / Import log (Home and Student) move lessons between copies.
+- **Maroine teaches from the claude.ai copy** at https://claude.ai/artifact/Df7rv7b4Bb2Dz18EN1D43S. It does not update from git. After a console change is merged to `main`, republish that artifact from `console/index.html` (from a Claude chat with the artifact tools).
 
 ## How the lessons are designed (keep this when adding sessions)
 

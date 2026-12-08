@@ -12,7 +12,7 @@
    IDEA: a conductor's score for a 90-minute lesson: one stage at a time, the clock always visible.
    PICTURE: the current stage card with its big countdown, beside the lesson's hanging-time schedule.
    COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18. Spectral headings, Inter text and tabular clock.
-   LAYOUT: top bar with session chips; home = next lesson + log; session = schedule left, stage card right, then notes, audio, answers, log. */
+   LAYOUT: top bar with lesson chips and a slim live timer; home = next lesson + last lesson; lesson = plan | stage card | error notes, then Finish lesson, notes, audio, key. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#5b6070,#a6aabb);--line:light-dark(#e2e4ec,#272b40);--soft:light-dark(#f4f5fb,#151829);--acc:light-dark(#1d2bd8,#8f9bff);--on-acc:light-dark(#ffffff,#0d0e18);--ok:light-dark(#17703f,#62d39a);--warn:light-dark(#b42318,#ff8f85)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,20 +30,35 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <style>
 .bar{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-.bar .wrap{display:flex;gap:14px;align-items:center;min-height:60px;flex-wrap:wrap;padding-block:8px}
-.brand{font-family:Spectral,Georgia,serif;font-size:21px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
-.chips{display:flex;gap:6px;overflow-x:auto;flex:1;padding:2px}
-.chip{flex:none;min-height:40px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.bar .wrap{display:flex;gap:10px;align-items:center;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:Spectral,Georgia,serif;font-size:19px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.chips{display:flex;gap:4px;overflow-x:auto;flex:1;padding:2px}
+.chip{flex:none;min-height:38px;min-width:44px;padding:0 9px;border:1px solid var(--line);border-radius:99px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;white-space:nowrap}
 .chip.on{border-color:var(--acc);color:var(--acc);font-weight:700}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.dbnote{font-size:13px;color:var(--warn);width:100%}
+.dbnote{font-size:13px;color:var(--muted);width:100%;margin:0;display:flex;gap:10px;align-items:center}
+.dbnote button{all:unset;cursor:pointer;color:var(--acc);font-weight:600}
+.chip.view{border-style:dashed}
+.chip.sep{margin-left:6px}
+.chip .muted{font-weight:400}
+.tbar{border-top:1px solid var(--line);background:var(--soft)}
+.tbar .wrap{display:flex;gap:12px;align-items:center;min-height:48px;padding-block:4px}
+.tbar .tstage{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar .tel{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbar .tclock{font:700 24px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.tbar .tclock.over{color:var(--warn)}
+.tbar .btn{min-height:38px;padding:0 14px}
 .dbnote:empty{display:none}
 </style>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="#home">IELTS Console</a>
-  <nav class="chips" id="chips" aria-label="Sessions"></nav>
+  <a class="brand" href="#home" title="Home">IELTS Console</a>
+  <nav class="chips" id="chips" aria-label="Lessons and pages"></nav>
   <p class="dbnote" id="dbnote" role="status"></p>
-</div></header>
+</div>
+<div class="tbar" id="tbar" hidden><div class="wrap">
+  <span class="tstage" id="tstage"></span><span class="tel" id="tel"></span><span class="tclock" id="tclock"></span>
+  <button type="button" class="btn" id="tstart">Start</button><button type="button" class="btn quiet" id="tnext">Next stage &rarr;</button>
+</div></div></header>
 
 <style>
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:var(--on-acc);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
@@ -97,11 +112,43 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .shead h1{font-size:clamp(30px,4vw,44px)}
 .shead .kick{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:6px}
 .shead p{margin:8px 0 0;max-width:68ch}
-.teach{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(16px,3vw,36px);padding:24px 0}
+.teach{display:grid;grid-template-columns:220px minmax(0,1fr) 360px;grid-template-areas:'plan stage err';gap:20px;padding:18px 0;align-items:start}
+.teach .planc{grid-area:plan}.teach .stage{grid-area:stage}.teach .errcol{grid-area:err}
+.planc .sched button,.planc .sched li{grid-template-columns:3.2em minmax(0,1fr)}
+.planc .sched .m{display:none}
+.errcol{border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:120px;max-height:calc(100vh - 130px);overflow:auto;display:grid;gap:8px}
+.errcol h2{font-size:21px}
+@media(max-width:1180px){.teach{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:'stage err' 'plan plan'}.planc .sched .m{display:inline}}
+@media(max-width:860px){.teach{grid-template-columns:1fr;grid-template-areas:'stage' 'err' 'plan'}.errcol{position:static;max-height:none}}
+.shead.compact{padding:10px 0}
+.shead.compact .kick,.shead.compact p{display:none}
+.shead.compact h1{font-size:22px}
+.steps{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:18px;line-height:1.45}
+.prevbox{border-left:3px solid var(--ok);padding:4px 0 4px 14px;font-size:15px}
+.prevbox b{font-size:14px;color:var(--muted)}
+.prevbox p{margin:2px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools .ttl{font-size:14px;color:var(--muted);width:100%}
+.skey{border-top:1px solid var(--line);padding-top:10px}
+.skey p{margin:6px 0}
+.erow{border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:6px}
+.erow.nocode{border-color:var(--warn)}
+.erow input,.erow select{min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;width:100%}
+.erow2{display:grid;grid-template-columns:92px minmax(0,1fr) 40px;gap:6px}
+.erm{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer}
+.menu{position:relative;margin:10px}
+.menu>summary{cursor:pointer;color:var(--muted);font-size:14px;list-style:none;min-height:40px;display:inline-flex;align-items:center}
+.menu>summary::-webkit-details-marker{display:none}
+.sline{all:unset;cursor:pointer;display:block;border-radius:6px;padding:2px 4px}
+.sline:hover{background:var(--bg)}
+.sline:focus-visible{outline:3px solid var(--acc)}
+.pausebtn{display:none}
+body.tts.speaking .pausebtn.can{display:inline-flex}
+.views{display:flex;gap:8px;flex-wrap:wrap}
 .stage{border:2px solid var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,28px);display:grid;gap:14px;align-content:start}
 .stage .sn{font-size:14px;font-weight:600;color:var(--muted)}
 .stage h2{font-size:clamp(26px,3vw,34px)}
-.clock{font:700 clamp(60px,9vw,104px)/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock{font:700 clamp(48px,6vw,80px)/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .clock.over{color:var(--warn)}
 .prog{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
 .prog i{display:block;height:100%;background:var(--acc)}
@@ -110,7 +157,6 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .show{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--soft)}
 .show b{font-size:15px}
 .lclock{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-@media(max-width:860px){.teach{grid-template-columns:1fr}.teach .stage{order:-1}}
 .box{border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
 .box>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;align-items:center;gap:10px;min-height:44px;font-family:Spectral,Georgia,serif;font-size:21px}
 .box>summary::-webkit-details-marker{display:none}
@@ -170,6 +216,8 @@ body.tts .nottsnote{display:none}
 .linkbtn{all:unset;cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .linkbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .codes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.errcol .codes{gap:4px;margin:2px 0}
+.errcol .code{min-height:34px;padding:2px 8px;font-size:13px}
 .code{min-height:40px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);cursor:pointer;font-size:14px;color:var(--muted)}
 .code b{color:var(--ink);margin-right:2px}
 .rhythm li{grid-template-columns:4.2em minmax(0,1fr) minmax(0,1.1fr)}
@@ -206,12 +254,12 @@ const Z = {
   audio: 'To play the audio: Share Screen → Advanced → Computer audio. She hears it but doesn’t see your console. Keep your camera off while it plays.',
   silent: 'Turn your camera and microphone off. She unmutes and says “done” when she finishes.',
   brk: 'Both cameras off. Press Start again when you’re back.',
-  clinic: 'In Error notes below, press “Copy for Zoom chat”, then paste it in the Zoom chat.',
-  end: 'Before you end the meeting, copy anything you need from the Zoom chat. Afterwards, fill in “After the lesson” and tell Claude: “check today’s lesson”.'
+  clinic: 'In Error notes (right), press “Copy for Zoom chat”, then paste it in the Zoom chat.',
+  end: 'Before you end the meeting, copy anything you need from the Zoom chat. Afterwards, open Finish lesson below and press “Save and copy for her workbook”.'
 };
 const SPEAK = 'Ask, then stay quiet. Don’t correct while she’s talking. If she stops for 5 seconds, say “Tell me more” or point to the next bullet. Type her mistakes word for word in Error notes, plus one thing she did well.';
 const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drink some water.” Use the time to choose errors from her practice for the error clinic.', zoom:Z.brk };
-const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. She copies the corrected sentences into her error log.' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (top of the page)' });
+const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. She copies the corrected sentences into her error log.' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (in My mistakes)' });
 const CHECK = (n, hw) => ({ m:10, name:'Quick check and homework', do:`She does the Quick check at the end of Lesson ${n} and tells you her score. ${hw}`, zoom:Z.end, l:n, show:'Quick check' });
 const CODES = [['T','tense'],['Ag','agreement (he play)'],['WF','word form'],['WW','wrong word'],['A','a / an / the'],['^','missing word'],['WO','word order'],['Sp','spelling'],['P','punctuation'],['Pr','pronunciation'],['?','meaning unclear']];
 const RHYTHM = [
@@ -247,22 +295,17 @@ const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const fmtMin = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
 const slotLabel = (x, tz) => { const o = tz === 'cn' ? CHINA * 60 : 0; return fmtMin(toMin(x.start) + o) + '–' + fmtMin(toMin(x.end) + o); };
-const nextIelts = () => {
-  const now = new Date(), nowMin = now.getUTCDay() * 1440 + now.getUTCHours() * 60 + now.getUTCMinutes();
-  let best = null;
-  SLOTS.filter(x => x.ielts).forEach(x => {
-    const startW = x.day * 1440 + toMin(x.start), endW = x.day * 1440 + toMin(x.end);
-    let diff = startW - nowMin;
-    if (endW - nowMin > 0 && diff <= 0) diff = 0; else if (diff < 0) diff += 7 * 1440;
-    if (!best || diff < best.diff) best = { x, diff };
-  });
-  if (!best) return null;
-  const d = new Date(now.getTime() + best.diff * 60000);
-  return { x: best.x, now: best.diff === 0, date: d.getUTCDate() + ' ' + d.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' }) };
+/* ---------- lesson dates ----------
+   Morocco time. Her workbook unlocks each lesson on its lesson day from the same dates.
+   If a lesson moves, change its date here AND in workbook/index.html (LESSON_AT there too). */
+const LESSON_AT = {
+  0: '2026-12-06',
+  1: '2026-12-09 13:00', 2: '2026-12-13 09:00', 3: '2026-12-16 13:00', 4: '2026-12-20 09:00',
+  5: '2026-12-23 13:00', 6: '2026-12-27 09:00', 7: '2026-12-30 13:00', 8: '2027-01-03 09:00'
 };
 
 const S = [
-{ n:0, week:0, slot:'', kick:'First call · 20 minutes on Zoom · Share the slides', title:'First call: speaking chat and a short reading', theme:'First call', deck:true,
+{ n:0, week:0, kick:'First call · 20 minutes on Zoom · Share the slides', title:'First call: speaking chat and a short reading', theme:'First call', deck:true,
   goal:'Get to know her and her goals, hear her speak, and get a first reading score from a 10-minute, 8-question test.',
   stages:[
     {m:1, name:'Welcome', do:'Smile, say hello, check she can hear you. Share your screen with the slides. Say: “Today is a short call so I can get to know you. Nothing to prepare, no marks.”', slide:1, show:'Welcome'},
@@ -273,11 +316,11 @@ const S = [
     {m:10, name:'Reading test', do:'Move to the reading slide and start the timer. Stay quiet; keep your eyes off her. At 9 minutes say “one more minute.” Copy her answers from the chat.', slide:6, show:'Learning a language on your phone'},
     {m:1, name:'Thanks and next steps', do:'Thank her and name one thing she did well. No score today. Confirm lesson days and times; you’ll send her workbook link on WhatsApp.', slide:7, show:'Thank you'}
   ],
-  notes:['Keep it light: this is a first meeting with a 17-year-old. Praise effort; don’t correct her today.','Write your notes right after the call, not during it.','Copy her reading answers from the Zoom chat before you end the meeting: the chat disappears when the meeting ends unless you save it.','If she doesn’t finish in 10 minutes, stop anyway and mark what she did. How far she got is useful information too.','After the call, fill in “After the lesson” below. If her level looks well above or below 4.0, tell Claude so the plan can change before Session 1.'],
+  notes:['Keep it light: this is a first meeting with a 17-year-old. Praise effort; don’t correct her today.','Write your notes right after the call, not during it.','Copy her reading answers from the Zoom chat before you end the meeting: the chat disappears when the meeting ends unless you save it.','If she doesn’t finish in 10 minutes, stop anyway and mark what she did. How far she got is useful information too.','After the call, fill in Finish lesson below. If her level looks well above or below 4.0, tell Claude so the plan can change before Lesson 1.'],
   audio:[],
   key:`<p><b>Reading:</b> 1 FALSE · 2 TRUE · 3 NOT GIVEN · 4 TRUE · 5 bus · 6 remember · 7 accents · 8 gym</p>
 <p class="muted">Accept small spelling slips in 5–8 today (in the real test, spelling counts). Q3 is NOT GIVEN: the text never compares teenagers and adults.</p>
-<p><b>Rough reading signal (8 questions):</b> 7–8 ≈ 5.5 or higher · 5–6 ≈ 5.0 · 3–4 ≈ 4.0–4.5 · 0–2 ≈ below 4.0. A short test only gives a signal; Session 1 confirms it.</p>
+<p><b>Rough reading signal (8 questions):</b> 7–8 ≈ 5.5 or higher · 5–6 ≈ 5.0 · 3–4 ≈ 4.0–4.5 · 0–2 ≈ below 4.0. A short test only gives a signal; Lesson 1 confirms it.</p>
 <p><b>Speaking: what to listen for</b></p>
 <div class="scroll"><table class="stack"><thead><tr><th>Likely level</th><th>What you notice</th></tr></thead><tbody>
 <tr><td>Below 4.0</td><td>Often needs French or Darija to understand or answer; one-word or very short answers</td></tr>
@@ -285,19 +328,18 @@ const S = [
 <tr><td>5.0</td><td>Answers fully with frequent errors; talks for about a minute; gives simple reasons</td></tr>
 <tr><td>5.5–6.0</td><td>Talks easily with some hesitation; keeps going for a couple of minutes; uses linking words and some complex sentences</td></tr>
 </tbody></table></div>`,
-  hw:'No homework yet. After the call, send her the workbook link on WhatsApp and confirm the lesson times.',
   log:['Reading (out of 8)','Speaking (estimate)','Her goal: university, country, deadline'] },
-{ n:1, week:1, slot:'A', title:'Level check: Listening, and how IELTS works', theme:'Getting started',
+{ n:1, week:1, title:'Level check: Listening, and how IELTS works', theme:'Getting started',
   goal:'She understands how IELTS works and how your lessons run, and you get a Listening score. The Reading test goes home, timed.',
   stages:[
     {m:5, name:'Goal', do:'Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
     {m:15, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
     {m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
-    {m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once (Audio below). She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, l:1, show:'Listening: Riverside Sports Centre'},
+    {m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
     BREAK,
     {m:20, name:'Speaking: about you', do:SPEAK + ' Ask the 8 questions in her workbook, one at a time.', errs:true, l:1, show:'Speaking: about you'},
     CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'),
-    CHECK(1, 'Then open Week 1 homework with her. The Reading test (20 minutes, timed, it marks itself) is due before Session 2.')
+    CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.')
   ],
   notes:['This is a level check: no band today, and no lecture. Every new idea starts with a question to her.','For a Band 4 student, expect about 3–5 out of 9 in this listening.','The Reading test is homework now: 20 minutes of silent reading in class is 20 minutes of you waiting. Her score arrives on WhatsApp.','Ask one question, then wait 5 seconds before you help. Silence while she thinks is fine.','If you recorded the lesson, check Meeting coach afterwards. In 1-to-1, you talking about half the time is normal. If it’s much more, cut explanations, not questions.'],
   audio:[{id:'a1', title:'Riverside Sports Centre (form completion)', lines:[
@@ -326,12 +368,11 @@ const S = [
   key:`<p><b>Listening:</b> 1 Collins · 2 14 March 1995 · 3 0761 448 902 · 4 improvers · 5 Thursday · 6 7.15 / quarter past seven · 7 85 · 8 swimming cap · 9 newspaper</p>
 <p class="muted">Traps: Q3 the number is corrected · Q5 Tuesday comes first · Q7 95 is said before 85 · Q9 “a friend” comes first.</p>
 <p class="muted">Rough signal: 6–9/9 ≈ 5.0 or higher · 4–5/9 ≈ 4.5 · 0–3/9 ≈ below 4.5.</p>
-<p><b>Reading test (homework, marks itself):</b> 1 FALSE · 2 TRUE · 3 NOT GIVEN · 4 FALSE · 5 NOT GIVEN · 6 rainwater · 7 wet soil · 8 hydroponics · 9 B · 10 C. Rough signal: 5–6/10 ≈ 4.5–5.0; 0–4/10 ≈ below 4.5.</p>
+<p><b>Reading practice (homework, marks itself):</b> 1 FALSE · 2 TRUE · 3 NOT GIVEN · 4 FALSE · 5 NOT GIVEN · 6 rainwater · 7 wet soil · 8 hydroponics · 9 B · 10 C. Rough signal: 5–6/10 ≈ 4.5–5.0; 0–4/10 ≈ below 4.5.</p>
 <p><b>Quick check:</b> 1 four · 2 once · 3 6.0 · 4 the same idea in different words · 5 an essay of at least 250 words</p>`,
-  hw:'Workbook, Week 1: Reading test (20 minutes, timed, before Session 2); start her error log in the Writing journal; one English video and 5 new words; typing practice.',
   log:['Listening (out of 9)','Quick check (out of 5)','Your talk time % (Meeting coach)'] },
 
-{ n:2, week:1, slot:'B', title:'Level check: Speaking, and Writing Task 2 explained', theme:'Getting started',
+{ n:2, week:1, title:'Level check: Speaking, and Writing Task 2 explained', theme:'Getting started',
   goal:'You hear her in a full Speaking test (Parts 1–3), and she knows how to plan a Task 2 essay. She writes the full essay at home, timed.',
   stages:[
     {m:5, name:'Goal', do:'Ask about the Reading test. Then say today’s goal; she says it back.', ask:['What did you get in the reading? Which question was the hardest?','In your own words: what are we doing today?'], zoom:Z.rec, l:2, show:'Today’s goal'},
@@ -343,25 +384,24 @@ const S = [
     CLINIC(2),
     CHECK(2, 'Homework: the full essay, 40 minutes with the timer, in her Writing journal, continuing from her introduction.')
   ],
-  notes:['Speaking is the one skill you can only test live, so it gets the 20 minutes today. Writing 40 minutes in class would be 40 minutes of silence.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember.','When her essay is in the journal, paste it into a chat with Claude for a band estimate, then fill in her starting level on the Home page.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.'],
+  notes:['Speaking is the one skill you can only test live, so it gets the 20 minutes today. Writing 40 minutes in class would be 40 minutes of silence.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember.','When her essay is in the journal, paste it into a chat with Claude for a band estimate, then fill in her starting level on the Student page.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.'],
   audio:[],
   key:`<p><b>Giving your opinion:</b> 1 I agree that… · 2 In my opinion, … · 3 correct · 4 busy enough · 5 correct · 6 should help</p>
 <p><b>Model introduction:</b> “Some people think that teenagers should do unpaid work in their local area as part of school. I partly agree with this idea, because volunteering teaches useful skills, but it should not take time away from studying.”</p>
 <p><b>Quick check:</b> 1 I agree · 2 In my opinion, · 3 give your opinion clearly · 4 250 · 5 40</p>` + SCORING,
-  hw:'Workbook, Week 1: the full Task 2 essay (40 minutes, timed) in her Writing journal; typing practice; 5 new words.',
   log:['Speaking band (estimate)','Part 2: talk length (seconds)','Quick check (out of 5)','Your talk time % (Meeting coach)'] },
 
-{ n:3, week:2, slot:'A', title:'Listening Part 1: forms, names and numbers', theme:'Education',
+{ n:3, week:2, title:'Listening Part 1: forms, names and numbers', theme:'Education',
   goal:'She predicts the kind of answer for each gap, catches names, numbers and dates, and keeps to the word limit.',
   stages:[
     {m:5, name:'Goal', do:'Ask about the essay and the Week 1 homework. Then say today’s goal; she says it back.', ask:['Did you finish the essay? How did the 40 minutes feel?','In your own words: what are we doing today?'], zoom:Z.rec, l:3, show:'Today’s goal'},
-    {m:15, name:'Language: Education words and spelling', do:'Words (8 minutes): she reads each example and guesses the meaning, then checks the French. She uses three words to talk about her school. Dictation (7 minutes): play Exercise 1; she writes on paper; check together.', ask:['Look at the example for “tuition fees”. What do you think it means?','Which of these words do you use at school?'], l:3, show:'Vocabulary: Education · Exercise 1: Dictation'},
+    {m:15, name:'Language: Education words and spelling', do:'Words (8 minutes): she reads each example and guesses the meaning, then checks the French. She uses three words to talk about her school. Dictation (7 minutes): play Exercise 1; she writes on paper; check together.', play:['a3d'], ask:['Look at the example for “tuition fees”. What do you think it means?','Which of these words do you use at school?'], l:3, show:'Vocabulary: Education · Exercise 1: Dictation'},
     {m:10, name:'The task: predict and count words', do:'Look at the Greenfield College form. Think aloud for gaps 1–3: “A surname: spelled. An address: a number and a street. A phone number: long.” She predicts 4–10. Then Exercise 3: is each answer within the word limit?', ask:['What kind of answer goes in gap 5? And gap 7?','Why is “on Wednesday evening” wrong here?'], l:3, show:'Exercise 2 (the form) · Exercise 3'},
-    {m:15, name:'Short practice', do:'Play “Greenfield College” once. She writes. Then she reads her answers and you mark them. Play it again; she says “stop” at each of the three traps.', zoom:Z.audio, l:3, show:'Exercise 2: Greenfield College'},
+    {m:15, name:'Short practice', do:'Play “Greenfield College” once. She writes. Then she reads her answers and you mark them. Play it again; she says “stop” at each of the three traps.', zoom:Z.audio, play:['a3'], l:3, show:'Exercise 2: Greenfield College'},
     BREAK,
     {m:20, name:'Speaking: Education', do:SPEAK + ' Part 1: the 5 Education questions. Part 2: “Describe a teacher who helped you” (1 minute of notes, up to 2 minutes). Then the two Part 3 questions.', errs:true, l:3, show:'Speaking: Education'},
     CLINIC(3),
-    CHECK(3, 'Then show Week 2 homework in her workbook.')
+    CHECK(3, 'Then show her homework, under today’s lesson in her workbook.')
   ],
   notes:['At this level, prediction is the skill: if she knows she needs a number, she hears the number.','Part 1 = a conversation about an everyday situation; she fills in a form. Answers are names, numbers, dates, addresses, prices.','Spelling counts; capital letters don’t. Played once only. Answers come in question order.','Traps: the speaker corrects himself, one of two options is rejected, or a price changes (full price vs discount).','“ONE WORD AND/OR A NUMBER”: “Wednesday”, not “on Wednesday”. Articles count as words.','Moroccan learners often mix up E / I, G / J and A / R when spelled, and 13 / 30, 14 / 40, 15 / 50.'],
   audio:[
@@ -406,10 +446,9 @@ const S = [
 <p class="muted">Traps: Q2 42 is corrected to 24 · Q4 Monday is rejected · Q7 140 is the student price.</p>
 <p><b>Exercise 3:</b> 1 yes · 2 no (four words) · 3 yes · 4 no (three words) · 5 yes (word + number) · 6 yes · 7 no (three words) · 8 yes</p>
 <p><b>Quick check:</b> 1 No · 2 LL · 3 Yes · 4 money you pay for lessons · 5 24</p>`,
-  hw:'Workbook, Week 2: Education vocabulary quiz; Cambridge Test 1 Listening Part 1; Education answers in her Writing journal.',
   log:['Exercise 2 (out of 10)','Exercise 3 (out of 8)','Quick check (out of 5)','Your talk time % (Meeting coach)'] },
 
-{ n:4, week:2, slot:'B', title:'Speaking Part 1 and present tenses', theme:'Education',
+{ n:4, week:2, title:'Speaking Part 1 and present tenses', theme:'Education',
   goal:'She answers Part 1 questions in 2–3 sentences (Answer, Reason, Example) and uses the present simple and continuous correctly.',
   stages:[
     {m:5, name:'Goal', do:'Before the lesson, read her Education answers in her Writing journal and add 3 errors to Error notes. In class: ask about the homework, then say today’s goal; she says it back.', ask:['Which homework was the easiest? Which was the hardest?','In your own words: what are we doing today?'], zoom:Z.start, l:4, show:'Today’s goal'},
@@ -430,10 +469,9 @@ const S = [
 <li>“I usually relax at weekends because I’m tired after school. On Saturdays I often visit my grandparents, and on Sundays I watch series or go for a walk.”</li>
 <li>“Yes, probably too much. I use it for messages and social media, but also for studying. For example, I watch English videos on YouTube almost every evening.”</li></ol>
 <p><b>Quick check:</b> 1 am studying · 2 works · 3 I know · 4 doesn’t · 5 2–3 sentences</p>`,
-  hw:'Workbook, Week 2: record 6 answers and send them as voice notes; present tenses quiz.',
   log:['Exercise 1 (out of 10)','Exercise 2 (out of 6)','Quick check (out of 5)'] },
 
-{ n:5, week:3, slot:'A', title:'Reading: skimming, scanning and sentence completion', theme:'Free time',
+{ n:5, week:3, title:'Reading: skimming, scanning and sentence completion', theme:'Free time',
   goal:'She skims for the main idea, scans for answers, and matches paraphrases instead of reading every word.',
   stages:[
     {m:5, name:'Goal', do:'Ask about the voice notes and quiz scores from Week 2. Then say today’s goal; she says it back.', ask:['Which mistake did you hear in your own voice notes?','In your own words: what are we doing today?'], zoom:Z.start, l:5, show:'Today’s goal'},
@@ -452,10 +490,9 @@ const S = [
 <p><b>Questions 1–6:</b> 1 getting younger · 2 notifications · 3 stress · 4 achievement · 5 clubs · 6 give up</p>
 <p><b>Questions 7–10 (homework, marks itself):</b> 7 (their) grandparents · 8 (in) a café · 9 (in) photos · 10 (her) youngest customers</p>
 <p><b>Quick check:</b> 1 scan · 2 stop doing · 3 exactly from the text · 4 a feeling of success · 5 fast, for the main idea</p>`,
-  hw:'Workbook, Week 3: Free time vocabulary quiz; Questions 7–10; paraphrase quiz; Cambridge Test 1 Reading Passage 1 (20 minutes).',
   log:['Exercise 1 (out of 8)','Questions 1–6 (out of 6)','Quick check (out of 5)'] },
 
-{ n:6, week:3, slot:'B', title:'Writing: from sentence to paragraph', theme:'Free time',
+{ n:6, week:3, title:'Writing: from sentence to paragraph', theme:'Free time',
   goal:'She writes one clear P-E-E-L paragraph: a point, an explanation, an example and a link.',
   stages:[
     {m:5, name:'Goal', do:'Ask her Reading Passage 1 score and which question type she got wrong most. Then say today’s goal; she says it back.', ask:['What was your score? Which questions did you get wrong?','In your own words: what are we doing today?'], zoom:Z.start, l:6, show:'Today’s goal'},
@@ -467,27 +504,26 @@ const S = [
     CLINIC(6, 'Mix errors from her paragraph and from speaking.'),
     CHECK(6, 'Homework: two paragraphs about studying online, 25 minutes with the timer.')
   ],
-  notes:['Every Task 2 body paragraph follows this pattern. Master it now and essays come easily in weeks 5–6.','One paragraph = one idea. Band 4 writers often list three ideas without explaining any.','Typical errors: long sentences joined with commas; missing subjects (“Is important to…” → “It is important to…”); “In the other hand” → “On the other hand”.','Mark her homework paragraphs with codes before Session 7, not during the lesson.'],
+  notes:['Every Task 2 body paragraph follows this pattern. Master it now and essays come easily in weeks 5–6.','One paragraph = one idea. Band 4 writers often list three ideas without explaining any.','Typical errors: long sentences joined with commas; missing subjects (“Is important to…” → “It is important to…”); “In the other hand” → “On the other hand”.','Mark her homework paragraphs with codes before Lesson 7, not during the lesson.'],
   audio:[],
   key:`<p><b>Exercise 1:</b> 1 so · 2 because · 3 However · 4 also · 5 for example · 6 As a result · 7 However · 8 because</p>
 <p><b>Exercise 2:</b> A b · B a · C b</p>
 <p><b>Exercise 3:</b> B → D → A → E → C</p>
 <p><b>Exercise 4 (model):</b> “One serious problem is that phones reduce the time young people spend sleeping. Many teenagers check social media late at night, so they go to bed much later than they should. As a result, they feel tired at school the next day and find it hard to concentrate. For example, a student who watches videos until 1 a.m. will probably struggle in a morning maths class. Therefore, too much phone use can damage both health and school results.”</p>
 <p><b>Quick check:</b> 1 so · 2 because · 3 However · 4 “It is important to sleep.” · 5 Example</p>`,
-  hw:'Workbook, Week 3: two paragraphs (an advantage and a disadvantage of studying online, 25 minutes) in her Writing journal.',
   log:['Exercise 1 (out of 8)','Paragraph: what to fix next','Quick check (out of 5)'] },
 
-{ n:7, week:4, slot:'A', title:'Listening Part 2: talks and multiple choice', theme:'Technology',
+{ n:7, week:4, title:'Listening Part 2: talks and multiple choice', theme:'Technology',
   goal:'She underlines keywords before listening, follows a one-speaker talk and avoids distractors.',
   stages:[
     {m:5, name:'Goal', do:'Tell her you marked her two paragraphs with codes: she’ll fix them in the error clinic. Then say today’s goal; she says it back.', ask:['How long did the two paragraphs take you?','In your own words: what are we doing today?'], zoom:Z.start, l:7, show:'Today’s goal'},
     {m:15, name:'Language: Technology words and change signals', do:'Words: she guesses each meaning from the example, then checks the French. Then the 4 change-signal sentences: for each one, ask what is true now.', ask:['“We used to open on Sundays, but now we’re closed.” Are they open on Sundays?','Which words tell you that something changed?'], l:7, show:'Vocabulary: Technology · Change signals'},
-    {m:10, name:'The task: keywords and distractors', do:'Think aloud on Exercise 2, Question 1: underline “before”, then read the three options. She underlines keywords in Questions 2–4. Then Exercise 1: play each mini-dialogue once; she chooses and says why the other two are wrong.', ask:['Which words did you underline? Why those?','Option A was mentioned too. Why is it wrong?'], l:7, show:'Exercise 1 · Exercise 2'},
-    {m:15, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, l:7, show:'Exercise 2: Riverside Digital Library'},
+    {m:10, name:'The task: keywords and distractors', do:'Think aloud on Exercise 2, Question 1: underline “before”, then read the three options. She underlines keywords in Questions 2–4. Then Exercise 1: play each mini-dialogue once; she chooses and says why the other two are wrong.', play:['a7d'], ask:['Which words did you underline? Why those?','Option A was mentioned too. Why is it wrong?'], l:7, show:'Exercise 1 · Exercise 2'},
+    {m:15, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, play:['a7'], l:7, show:'Exercise 2: Riverside Digital Library'},
     BREAK,
     {m:20, name:'Speaking: Technology', do:SPEAK + ' Part 1: the 5 Technology questions. Part 3: the 4 questions in her workbook. Ask “Why?” only after she finishes.', errs:true, l:7, show:'Speaking: Technology'},
     CLINIC(7, 'Include 2 sentences from her homework paragraphs.'),
-    CHECK(7, 'Then show Week 4 homework.')
+    CHECK(7, 'Then show her homework, under today’s lesson.')
   ],
   notes:['Part 2 = one speaker on an everyday topic (a tour, a radio talk). Multiple choice, note completion, sometimes a map.','Before listening, underline keywords in each question and option.','In multiple choice, all three options are often mentioned: the right one is confirmed, the others rejected or changed (“we used to… but now…”).','Answers come in order. If she misses one, move on immediately.','Soon, switch to the real Cambridge recordings so she hears British, Australian and American accents.'],
   audio:[
@@ -513,20 +549,19 @@ const S = [
 <p><b>Exercise 2:</b> 1 B · 2 A · 3 C · 4 B · 5 Thursday · 6 older · 7 address · 8 10</p>
 <p class="muted">Distractors: Q1 “many people think it was built as a library” · Q2 “used to open on Sunday afternoons” · Q4 taking laptops home is not possible · Q5 Tuesday is the online safety class.</p>
 <p><b>Quick check:</b> 1 No · 2 depend on · 3 mentioned, then rejected or changed · 4 a machine like a phone or tablet · 5 underline keywords in the questions</p>`,
-  hw:'Workbook, Week 4: Technology vocabulary quiz; Cambridge Test 1 Listening Part 2; irregular verbs quiz.',
   log:['Exercise 1 (out of 4)','Exercise 2 (out of 8)','Quick check (out of 5)'] },
 
-{ n:8, week:4, slot:'B', title:'Speaking Part 2 and past tenses', theme:'Technology',
+{ n:8, week:4, title:'Speaking Part 2 and past tenses', theme:'Technology',
   goal:'She makes notes in 1 minute and talks for 1.5–2 minutes about a past experience, using the past simple correctly.',
   stages:[
     {m:5, name:'Goal', do:'Ask about the week’s homework scores. Then say today’s goal; she says it back.', ask:['Which homework was the hardest this week?','In your own words: what are we doing today?'], zoom:Z.start, l:8, show:'Today’s goal'},
     {m:15, name:'Language: past simple and past continuous', do:'Ask the first two questions and type her answers in the Zoom chat. Ask why one uses “was …ing”. Then Exercises 1 and 2 aloud.', ask:['What did you do last weekend?','What were you doing at 9 o’clock last night?','Why “I was watching” there, and not “I watched”?'], l:8, show:'Exercises 1 and 2'},
-    {m:10, name:'The task: Part 2', do:'Make notes for Card 1 yourself, thinking aloud, for 1 minute in her note grid. Then play the model answer (Audio below); she counts the past verbs and checks the order of the bullets.', ask:['How long do you prepare? How long do you talk?','Which bullet did the speaker answer first? Which one last?'], l:8, show:'Your note grid · Cue card 1'},
+    {m:10, name:'The task: Part 2', do:'Make notes for Card 1 yourself, thinking aloud, for 1 minute in her note grid. Then play the model answer; she counts the past verbs and checks the order of the bullets.', play:['a8'], ask:['How long do you prepare? How long do you talk?','Which bullet did the speaker answer first? Which one last?'], l:8, show:'Your note grid · Cue card 1'},
     {m:15, name:'Short practice', do:'10 minutes: she makes notes for Cards 2 and 3 (2 minutes each) and writes 3 past-tense sentences she wants to use. Then she reads you the sentences; check the verbs only.', zoom:Z.silent, l:8, show:'Practice: notes for Cards 2 and 3'},
     BREAK,
     {m:20, name:'Speaking: Part 2', do:'Card 2: she talks from her notes; time her. Say one good thing, nothing else. Card 3: the same. Then 2–3 Part 3 questions. Type her mistakes word for word in Error notes.', errs:true, l:8, show:'Cue cards 2 and 3 · Part 3'},
     CLINIC(8),
-    CHECK(8, 'Homework: Card 4 recording. Tell her Weeks 5–8 start next lesson.')
+    CHECK(8, 'Homework: Card 4 recording. Tell her Week 5 starts next lesson.')
   ],
   notes:['Part 2: a card with a topic and bullet points, 1 minute of notes, then 1–2 minutes of talk, then one or two follow-up questions.','Notes = keywords, 2–3 per bullet. The bullets are her map; she follows them in order.','To talk longer: who, where, when, what she saw, how she felt.','Band 4 speakers stop after 30–40 seconds. If she stops, point to the next bullet; don’t ask a question.','Time each talk: the goal is a little longer each time.','Common errors: present instead of past (“Last year I go”), “buyed”. In the error clinic, focus on the most frequent one.'],
   audio:[{id:'a8', title:'Model answer, Card 1 (technology you use every day)', solo:true, lines:[
@@ -537,7 +572,6 @@ const S = [
   key:`<p><b>Exercise 1:</b> 1 visited · 2 bought · 3 was doing / rang · 4 didn’t have · 5 learned (learnt) · 6 arrived / were waiting · 7 Did / watch · 8 took</p>
 <p><b>Exercise 2:</b> went · bought · took · made · thought · taught · found · felt · spent · wrote · chose · began</p>
 <p><b>Quick check:</b> brought · caught · forgot · felt · spent</p>`,
-  hw:'Workbook, Week 4: Card 4 recording on WhatsApp; 5 past-simple sentences in her journal; vocabulary review quiz.',
   log:['Card 2: talk length (seconds)','Card 3: talk length (seconds)','Exercise 1 (out of 8)','Quick check (out of 5)'] }
 ];
 
@@ -550,12 +584,34 @@ const fmt = sec => { const neg = sec < 0; const a = Math.abs(sec); return (neg ?
 const startTimes = s => { let t = 0; return s.stages.map(st => { const r = t; t += st.m; return r; }); };
 const hm = min => Math.floor(min / 60) + ':' + pad(min % 60);
 const total = s => s.stages.reduce((a, b) => a + b.m, 0);
-const wbLink = n => WB + '#lesson' + n;
 const lget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const EXT = 'target="_blank" rel="noopener"';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/* dates (Morocco time = UTC) */
+const atUTC = str => { const [d, t = '00:00'] = String(str).split(' '); const [y, mo, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number); return Date.UTC(y, mo - 1, dd, h, mi); };
+const lessonStart = s => LESSON_AT[s.n] ? atUTC(LESSON_AT[s.n]) : null;
+const lessonEnd = s => lessonStart(s) === null ? null : lessonStart(s) + total(s) * 60000;
+const isoDate = s => LESSON_AT[s.n] ? LESSON_AT[s.n].slice(0, 10) : '';
+const shortOf = s => { if (!LESSON_AT[s.n]) return ''; const d = new Date(atUTC(LESSON_AT[s.n])); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3); };
+const clockOf = (ms, off = 0) => { const d = new Date(ms + off * 3600000); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); };
+const longOf = s => { const d = new Date(lessonStart(s)); return DAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; };
+const spanOf = (s, off = 0) => clockOf(lessonStart(s), off) + '–' + clockOf(lessonEnd(s), off);
+const isTimed = s => LESSON_AT[s.n] && LESSON_AT[s.n].includes(' ');
+
+/* workbook links: the teacher opens the preview (every lesson visible); the link to send her has no preview */
+const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const wbHref = (l, show, preview) => {
+  const base = WB + (preview ? '?preview' : '');
+  if (/^My correction codes/.test(show || '')) return base + '#codes';
+  const first = (show || '').split(' · ')[0];
+  return base + '#lesson' + l + (first ? '/' + slug(first) : '');
+};
+const wbLink = n => wbHref(n, '', true);
 
 let LOGS = {};
-let db = null, tts = null, ttsReady = false, localMode = false;
+let db = null, tts = null, localMode = false;
 const LKEY = 'ielts-console-log';
 const canSave = () => !!db || localMode;
 const saveDoc = async (id, data) => {
@@ -565,52 +621,74 @@ const saveDoc = async (id, data) => {
   lset(LKEY, LOGS);
   renderChips();
 };
+const NOTEKEY = 'ielts-console-note-seen';
 const goLocal = msg => {
   localMode = true;
   LOGS = lget(LKEY) || {};
-  note(msg);
+  if (!lget(NOTEKEY)) note(msg, true);
   renderChips();
-  if (cur) fillLog(); else fillHome();
+  refreshPage();
 };
-let cur = null;
-let T = { i: 0, rem: 0, run: false, el: 0 };
-let tick = null;
+let cur = null, page = 'home';
+let T = { i: 0, rem: 0, el: 0, run: false, t0: 0, rem0: 0, el0: 0, ch: -1 };
 let RATE = lget('ielts-console-rate') || 0.9;
 let dirty = false;
 const main = $('#main');
+const refreshPage = () => { if (cur) { fillLog(); renderPrev(); } else fillHome(); };
 
 /* ---------- nav ---------- */
+const LESSONS = S.filter(s => s.n > 0);
 const renderChips = () => {
-  $('#chips').innerHTML = `<a class="chip${cur ? '' : ' on'}" href="#home">Home</a>` + S.map(s => `<a class="chip${cur && cur.n === s.n ? ' on' : ''}" href="#s${s.n}" title="${esc(s.title)}">${LOGS['s' + s.n] ? '<span class="dot" aria-label="taught"></span>' : ''}${s.n ? 'S' + s.n : 'First call'}</a>`).join('');
+  const on = k => (page === k ? ' on' : '');
+  $('#chips').innerHTML = LESSONS.map(s => `<a class="chip${cur && cur.n === s.n ? ' on' : ''}" href="#s${s.n}" title="${esc(s.title)}">${LOGS['s' + s.n] ? '<span class="dot" aria-label="taught"></span>' : ''}L${s.n}${shortOf(s) ? ' <span class="muted">' + shortOf(s) + '</span>' : ''}</a>`).join('')
+    + `<a class="chip view sep${on('week')}" href="#week">Calendar</a><a class="chip view${on('student')}" href="#student">Student</a><a class="chip view${on('guide')}" href="#guide">Guide</a>`;
 };
 
 /* ---------- home ---------- */
-const nextSession = () => S.find(s => !LOGS['s' + s.n]) || S[S.length - 1];
+/* The next lesson is the first one that has not ended yet, by date. */
+const nextSession = () => LESSONS.find(s => lessonEnd(s) !== null && Date.now() < lessonEnd(s)) || LESSONS.find(s => !LOGS['s' + s.n]) || LESSONS[LESSONS.length - 1];
+const prevOf = s => S.filter(x => x.n < s.n && LOGS['s' + x.n]).pop();
+const prevHTML = s => {
+  const p = prevOf(s); if (!p) return '';
+  const lg = LOGS['s' + p.n], ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0;
+  const f = lg.fields && typeof lg.fields === 'object' ? Object.entries(lg.fields).filter(e => String(e[1]).trim()).map(e => esc(e[0]) + ': <b>' + esc(e[1]) + '</b>').join(' · ') : '';
+  return `<div class="prevbox"><b>From ${p.n ? 'Lesson ' + p.n : 'the first call'}${lg.date ? ', ' + esc(shortDate(lg.date)) : ''}</b>
+    ${lg.notes ? `<p>${esc(lg.notes)}</p>` : ''}${lg.hw ? `<p>Homework: ${esc(lg.hw)}</p>` : ''}${f ? `<p class="muted">${f}</p>` : ''}${ne ? `<p class="muted">Mistakes noted: ${ne}</p>` : ''}</div>`;
+};
+const whereText = () => db ? 'You teach from this copy. It saves your lessons to claude.ai, so they are there on any computer.' : 'This copy saves lessons in this browser only. You teach from the claude.ai copy: use Export and Import to move lessons between them.';
+const whereHTML = () => `<p class="small muted" style="margin:18px 0 0"><span data-where>${whereText()}</span>
+  <button type="button" class="linkbtn" data-export>Export log</button> · <label class="linkbtn" style="display:inline-flex">Import log<input type="file" accept="application/json,.json" data-import hidden></label> <span class="saved" data-iomsg role="status"></span></p>`;
 
 const renderHome = () => {
-  const nx = nextSession();
-  const st = startTimes(nx);
+  const nx = nextSession(), st = startTimes(nx);
+  const now = Date.now(), live = lessonStart(nx) !== null && now >= lessonStart(nx) && now < lessonEnd(nx);
   main.innerHTML = `
   <section class="hero">
     <div>
-      <p class="kick">${nx.kick ? esc(nx.kick) : 'Next lesson · Week ' + nx.week + ' · Session ' + nx.slot + ' · ' + esc(nx.theme)}</p>
-      <h1>${nx.n ? 'Session ' + nx.n + ': ' : ''}${esc(nx.title)}</h1>
+      <p class="kick">Week ${nx.week} · ${esc(nx.theme)}</p>
+      <h1>Lesson ${nx.n}: ${esc(nx.title)}</h1>
       <p class="goal">${esc(nx.goal)}</p>
-      ${(() => { const w = nextIelts(); return w ? `<p class="when">${w.now ? 'Happening now' : 'Next lesson: ' + DAYS[w.x.day] + ' ' + w.date}, ${slotLabel(w.x, 'ma')} <span class="muted">· China ${slotLabel(w.x, 'cn')}</span></p>` : ''; })()}
+      <p class="when">${lessonStart(nx) === null ? 'Next lesson: no date yet' : `${live ? 'Happening now' : 'Next lesson: ' + longOf(nx)}, ${spanOf(nx)} <span class="muted">· China ${spanOf(nx, CHINA)}</span>`}</p>
       <div class="acts">
-        <a class="btn" href="#s${nx.n}">Start teaching: ${nx.n ? 'Session ' + nx.n : 'First call'}</a>
-        ${nx.deck ? `<a class="btn ghost" href="${DECK}">Open the slides</a>` : `<a class="btn ghost" href="${wbLink(nx.n)}">Open Lesson ${nx.n} in her workbook</a>`}
+        <a class="btn" href="#s${nx.n}">Start teaching: Lesson ${nx.n}</a>
+        <a class="btn ghost" href="${wbLink(nx.n)}" ${EXT}>Open Lesson ${nx.n} in her workbook</a>
       </div>
+      <div id="homeprev" style="margin-top:18px"></div>
       <div class="links small" style="margin-top:18px">
-        <a href="${DECK}">First-call slides</a><a href="${WB}">Her workbook</a><a href="${JOURNAL}">Her Writing journal</a><a href="${PLAN}">Study plan</a><a href="${HANDBOOK}">Teacher handbook</a>
+        <a href="${WB}" ${EXT}>Her workbook (what she sees)</a><a href="${WB}?preview" ${EXT}>Her workbook (all lessons)</a><a href="${JOURNAL}" ${EXT}>Her Writing journal</a><a href="${PLAN}" ${EXT}>Study plan</a>
       </div>
+      ${whereHTML()}
     </div>
     <div class="plancard">
       <h3>The ${total(nx)} minutes</h3>
       <ol class="sched">${nx.stages.map((x, i) => `<li><span class="t">${hm(st[i])}</span><span class="n">${esc(x.name)}</span><span class="m">${x.m} min</span></li>`).join('')}</ol>
     </div>
-  </section>
+  </section>`;
+  fillHome();
+};
 
+const renderWeekPage = () => {
+  main.innerHTML = `
   <section class="sec" id="myweek">
     <div class="weekhead"><h2>My teaching week</h2>
       <div class="tz" role="group" aria-label="Time zone"><button type="button" class="btn ghost" data-tz="ma">Morocco time</button><button type="button" class="btn ghost" data-tz="cn">China time</button></div>
@@ -622,24 +700,21 @@ const renderHome = () => {
       <li><b>Twice-a-week students:</b> Wednesday + Saturday or Wednesday + Sunday. Never Saturday + Sunday: she needs days between lessons for homework.</li>
       <li><b>Blue slots</b> are Morocco only: give them to short courses that can stop when you travel. During Ramadan (about 8 February to 9 March) 18:00 is close to iftar: move or pause them.</li>
       <li><b>China weeks:</b> Wednesday 14:45 ends at 00:15 China time. Move that lesson to the Sunday catch-up slot.</li>
-      <li><b>Catch-up</b> is only for lessons that had to move. If nothing moved, it’s free time.</li>
+      <li><b>Catch-up</b> is only for lessons that had to move. If nothing moved, it’s free time. If one of her lessons moves, tell Claude: her workbook opens each lesson on its date.</li>
     </ul>
-  </section>
+  </section>`;
+  renderWeek();
+};
 
+const renderStudent = () => {
+  main.innerHTML = `
   <section class="sec">
-    <h2>How every lesson runs</h2>
-    <p class="muted small" style="margin-top:-6px">Sessions 1–8 all follow this rhythm. Your job is to ask, wait and listen; long silent work goes home as homework.</p>
-    <ol class="sched rhythm">${RHYTHM.map((r, i) => `<li><span class="t">${hm(startTimes(S[1])[i])}</span><span class="n"><b>${esc(r[0])}</b><br><span class="small">${esc(r[1])}</span></span><span class="why">${esc(r[2])}</span></li>`).join('')}</ol>
+    <h2>All lessons</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Lesson</th><th>Date</th><th>Week</th><th>Title</th><th>Status</th><th></th></tr></thead><tbody id="allrows"></tbody></table></div>
   </section>
-
-  <section class="sec">
-    <h2>All sessions</h2>
-    <div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>Week</th><th>Lesson</th><th>Status</th><th></th></tr></thead><tbody id="allrows"></tbody></table></div>
-  </section>
-
   <section class="sec">
     <h2>Her starting level</h2>
-    <p class="muted small">Fill this in after Session 2, from the level check. The overall band is calculated like the real test.</p>
+    <p class="muted small">Fill this in after Lesson 2, from the level check. The overall band is calculated like the real test.</p>
     <form class="logform" id="diagform">
       <div class="grid">
         ${['Listening', 'Reading', 'Writing', 'Speaking'].map(k => `<div class="field"><label for="d-${k}">${k}</label><select id="d-${k}" data-d="${k}"><option value="">–</option>${[3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7].map(v => `<option value="${v}">${v.toFixed(1)}</option>`).join('')}</select></div>`).join('')}
@@ -649,28 +724,37 @@ const renderHome = () => {
       <div><button class="btn" type="submit" id="d-save">Save starting level</button> <span class="saved" id="d-msg" role="status"></span></div>
     </form>
   </section>
-
   <section class="sec">
     <h2>Lesson log</h2>
-    <div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>Date</th><th>Results</th><th>Notes</th></tr></thead><tbody id="logrows"></tbody></table></div>
-  </section>
-
-  <section class="sec">
-    <h2>Teaching on Zoom</h2>
-    <ul class="tips">
-      <li>Keep this console on your own screen. She opens her workbook on her side, or you share only the workbook tab: answers never appear there.</li>
-      <li>Start of every lesson: click the AI sparkle and start the meeting summary. Zoom shows her a notice, so tell her and her mother beforehand.</li>
-      <li>Sessions 1–3: if her mother agreed, also record to the cloud with Smart recording and Meeting coach turned on. Afterwards, note your talk-listen ratio in “After the lesson”.</li>
-      <li>Silent practice: turn your camera and microphone off. She unmutes and says “done”.</li>
-      <li>To play a recording: Share Screen → Advanced → Computer audio, so she hears it without seeing your screen. Choose the speed in the Audio section of each session.</li>
-      <li>Error clinic: type her mistakes in Error notes while she speaks, add a code, then copy them into the Zoom chat.</li>
-      <li>After each lesson, fill in “After the lesson”, then tell Claude “check today’s lesson”: Claude reads the Zoom summary and your log and adjusts the next session.</li>
-      <li>Her homework results arrive on WhatsApp from her workbook. Essays are in her Writing journal.</li>
-    </ul>
+    <div class="scroll"><table class="stack"><thead><tr><th>Lesson</th><th>Date</th><th>Results</th><th>Notes</th></tr></thead><tbody id="logrows"></tbody></table></div>
+    ${whereHTML()}
   </section>`;
   fillHome();
   $('#diagform').addEventListener('input', () => { dirty = true; calcOverall(); });
   $('#diagform').addEventListener('submit', e => { e.preventDefault(); saveDiag(); });
+};
+
+const renderGuide = () => {
+  main.innerHTML = `
+  <section class="sec">
+    <h2>How every lesson runs</h2>
+    <p class="muted small" style="margin-top:-6px">Lessons 1–8 all follow this rhythm. Your job is to ask, wait and listen; long silent work goes home as homework.</p>
+    <ol class="sched rhythm">${RHYTHM.map((r, i) => `<li><span class="t">${hm(startTimes(S[1])[i])}</span><span class="n"><b>${esc(r[0])}</b><br><span class="small">${esc(r[1])}</span></span><span class="why">${esc(r[2])}</span></li>`).join('')}</ol>
+  </section>
+  <section class="sec">
+    <h2>Teaching on Zoom</h2>
+    <ul class="tips">
+      <li>Keep this console on your own screen. She opens her workbook on her side, or you share only the workbook tab: answers never appear there.</li>
+      <li>Her workbook shows only the lessons up to today. To see every lesson, open it with <b>?preview</b> (the “Open in her workbook” buttons do this). To send her a section, use “Copy link for her”: that link has no preview.</li>
+      <li>Start of every lesson: click the AI sparkle and start the meeting summary. Zoom shows her a notice, so tell her and her mother beforehand.</li>
+      <li>Lessons 1–3: if her mother agreed, also record to the cloud with Smart recording and Meeting coach turned on. Afterwards, note your talk-listen ratio in Finish lesson.</li>
+      <li>Silent practice: turn your camera and microphone off. She unmutes and says “done”.</li>
+      <li>To play a recording: Share Screen → Advanced → Computer audio, so she hears it without seeing your screen. The Play buttons are on the stage that needs them.</li>
+      <li>Error clinic: add her mistakes in Error notes while she speaks, pick a code, then copy them into the Zoom chat.</li>
+      <li>After each lesson, open Finish lesson and press “Save and copy for her workbook”, then paste into Claude Code.</li>
+      <li>Her homework results arrive on WhatsApp from her workbook. Essays are in her Writing journal.</li>
+    </ul>
+  </section>`;
 };
 
 const calcOverall = () => {
@@ -709,13 +793,16 @@ const renderWeek = () => {
     <div class="wlegend small"><span><i class="booked"></i>Booked</span><span><i class="core"></i>Free, works from China</span><span><i class="extra"></i>Free, Morocco only</span><span><i class="catchup"></i>Catch-up</span></div>`;
 };
 
+const label = s => s.n ? 'Lesson ' + s.n : 'First call';
 const fillHome = () => {
+  document.querySelectorAll('[data-where]').forEach(x => { x.textContent = whereText(); });
+  const hp = $('#homeprev'); if (hp) { const nx = nextSession(); hp.innerHTML = prevHTML(nx); }
   const rows = $('#allrows');
-  if (rows) rows.innerHTML = S.map(s => { const lg = LOGS['s' + s.n]; return `<tr><td><b>${s.n ? 'S' + s.n : 'Call'}</b>${s.slot ? ' · ' + s.slot : ''}</td><td>${s.week || '–'}</td><td>${esc(s.title)}</td><td>${lg ? 'Taught ' + esc(lg.date || '') : '<span class="muted">Not yet</span>'}</td><td><a href="#s${s.n}">Open</a></td></tr>`; }).join('');
+  if (rows) rows.innerHTML = S.map(s => { const lg = LOGS['s' + s.n]; return `<tr><td><b>${label(s)}</b></td><td>${shortOf(s) || '–'}</td><td>${s.week || '–'}</td><td>${esc(s.title)}</td><td>${lg ? 'Taught ' + esc(lg.date || '') : '<span class="muted">Not yet</span>'}</td><td><a href="#s${s.n}">Open</a></td></tr>`; }).join('');
   const lr = $('#logrows');
   if (lr) {
     const done = S.filter(s => LOGS['s' + s.n]);
-    lr.innerHTML = done.length ? done.map(s => { const lg = LOGS['s' + s.n]; const f = lg.fields && typeof lg.fields === 'object' ? Object.entries(lg.fields).filter(e => String(e[1]).trim()).map(e => esc(e[0]) + ': <b>' + esc(e[1]) + '</b>').join('<br>') : ''; const ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0; return `<tr><td>${s.n ? 'S' + s.n : 'Call'}</td><td>${esc(lg.date || '')}</td><td>${f || '<span class="muted">–</span>'}</td><td>${esc(lg.notes || '')}${lg.hw ? '<br><span class="muted">Homework: ' + esc(lg.hw) + '</span>' : ''}${ne ? '<br><span class="muted">Mistakes noted: ' + ne + '</span>' : ''}</td></tr>`; }).join('') : '<tr><td colspan="4" class="muted">Nothing logged yet. After each lesson, fill in “After the lesson” at the bottom of the session.</td></tr>';
+    lr.innerHTML = done.length ? done.map(s => { const lg = LOGS['s' + s.n]; const f = lg.fields && typeof lg.fields === 'object' ? Object.entries(lg.fields).filter(e => String(e[1]).trim()).map(e => esc(e[0]) + ': <b>' + esc(e[1]) + '</b>').join('<br>') : ''; const ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0; return `<tr><td>${label(s)}</td><td>${esc(lg.date || '')}</td><td>${f || '<span class="muted">–</span>'}</td><td>${esc(lg.notes || '')}${lg.hw ? '<br><span class="muted">Homework: ' + esc(lg.hw) + '</span>' : ''}${ne ? '<br><span class="muted">Mistakes noted: ' + ne + '</span>' : ''}</td></tr>`; }).join('') : '<tr><td colspan="4" class="muted">Nothing logged yet. After each lesson, open Finish lesson and save it.</td></tr>';
   }
   const d = LOGS.diag;
   if (d && !dirty && $('#diagform')) {
@@ -738,26 +825,82 @@ const saveDiag = async () => {
   b.disabled = false;
 };
 
-/* ---------- session ---------- */
+/* export and import, so lessons never get stuck in one copy of the console */
+const exportLog = async btn => {
+  const msg = btn.parentElement.querySelector('[data-iomsg]');
+  const text = JSON.stringify({ kind: 'ielts-console-log', exported: new Date().toISOString(), logs: LOGS }, null, 2);
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.download = 'ielts-lesson-log-' + today() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    if (msg) msg.textContent = 'Downloaded. If nothing downloaded, it is also copied: paste it into a file.';
+  } catch (e) { if (msg) msg.textContent = ''; }
+  await copyText(text);
+};
+const importLog = async input => {
+  const msg = input.closest('p').querySelector('[data-iomsg]');
+  const f = input.files && input.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    const logs = data && data.logs && typeof data.logs === 'object' ? data.logs : null;
+    if (!logs) throw new Error('bad file');
+    let n = 0;
+    for (const [k, v] of Object.entries(logs)) {
+      const old = LOGS[k];
+      if (!old || String(v.saved || '') > String(old.saved || '')) { await saveDoc(k, v); n++; }
+    }
+    if (msg) msg.textContent = n ? `Imported ${n} saved ${n === 1 ? 'item' : 'items'}.` : 'Nothing new to import.';
+    if (localMode) refreshPage();
+  } catch (e) { if (msg) msg.textContent = 'That file could not be read.'; }
+  input.value = '';
+};
+main.addEventListener('click', e => { const b = e.target.closest('[data-export]'); if (b) exportLog(b); });
+main.addEventListener('change', e => { if (e.target.matches('[data-import]')) importLog(e.target); });
+
+/* ---------- lesson screen ---------- */
+/* Split an instruction into 2–4 short steps (never inside a quotation). */
+const steps = text => {
+  const out = []; let buf = '', depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]; buf += c;
+    if (c === '“') depth++; if (c === '”') depth = Math.max(0, depth - 1);
+    if ((c === '.' || c === '?' || c === '!' || (c === '”' && /[.?!]/.test(text[i - 1]))) && depth === 0 && text[i + 1] === ' ' && /[A-Z“0-9]/.test(text[i + 2] || '')) { out.push(buf.trim()); buf = ''; }
+  }
+  if (buf.trim()) out.push(buf.trim());
+  while (out.length > 4) { let k = 0, best = Infinity; for (let j = 0; j < out.length - 1; j++) { const l = out[j].length + out[j + 1].length; if (l < best) { best = l; k = j; } } out.splice(k, 2, out[k] + ' ' + out[k + 1]); }
+  return out;
+};
+const ZKEEP = [Z.audio, Z.clinic, Z.end];
+const showZoom = x => x.zoom && (cur.n <= 3 || ZKEEP.includes(x.zoom));
+const canPause = () => (tts ? typeof tts.pause === 'function' : !!WS);
+
+const audioCtrls = a => {
+  const pause = `<button type="button" class="btn quiet pausebtn${canPause() ? ' can' : ''}" data-apause>Pause</button>`;
+  if (a.items) return `<div class="tools"><span class="ttl">${esc(a.title)}</span>${a.items.map((it, i) => `<button type="button" class="btn quiet play" data-play="${a.id}" data-item="${i}" title="${esc(it[0])}">Play ${i + 1}</button>`).join('')}${pause}<button type="button" class="btn quiet stopall" data-astop>Stop</button></div>`;
+  return `<div class="tools"><span class="ttl">${esc(a.title)}</span><button type="button" class="btn play" data-play="${a.id}">Play recording</button>${pause}<button type="button" class="btn quiet stopall" data-astop>Stop</button></div>`;
+};
+
 const renderSession = () => {
   const s = cur, st = startTimes(s);
   main.innerHTML = `
-  <section class="shead">
+  <section class="shead" id="shead">
     <div>
-      <p class="kick">${s.kick ? esc(s.kick) : 'Session ' + s.n + ' · Week ' + s.week + ' · Session ' + s.slot + ' · Theme: ' + esc(s.theme)}</p>
-      <h1>${esc(s.title)}</h1>
+      <p class="kick">${s.kick ? esc(s.kick) : 'Lesson ' + s.n + ' · Week ' + s.week + ' · ' + esc(s.theme)}${isTimed(s) ? ' · ' + longOf(s) + ', ' + spanOf(s) : ''}</p>
+      <h1>${s.n ? 'Lesson ' + s.n + ': ' : ''}${esc(s.title)}</h1>
       <p>${esc(s.goal)}</p>
     </div>
     <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap">
-      ${s.deck ? `<a class="btn ghost" href="${DECK}">Open the slides</a>` : `<a class="btn ghost" href="${wbLink(s.n)}">Her workbook: Lesson ${s.n}</a><a class="btn quiet" href="${JOURNAL}">Writing journal</a>`}
+      ${s.deck ? `<a class="btn ghost" href="${DECK}" ${EXT}>Open the slides</a>` : `<a class="btn ghost" href="${wbLink(s.n)}" ${EXT}>Her workbook: Lesson ${s.n}</a><a class="btn quiet" href="${JOURNAL}" ${EXT}>Writing journal</a>`}
     </div>
   </section>
 
   <section class="teach">
-    <div>
-      <h2 style="font-size:22px;margin:0 0 10px">Lesson plan · ${total(s)} min</h2>
+    <div class="planc">
+      <h2 style="font-size:20px;margin:0 0 8px">Plan · ${total(s)} min</h2>
       <ol class="sched" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="t">${hm(st[i])}</span><span class="n">${esc(x.name)}</span><span class="m">${x.m} min</span></button></li>`).join('')}</ol>
       <p class="lclock" id="lclock" style="margin:12px 10px 0"></p>
+      <details class="menu"><summary>More &#9662;</summary><button type="button" class="btn quiet" id="resetbtn">Restart lesson…</button><p class="small" id="resetask" hidden>Restart the lesson? The lesson clock goes back to 0:00 and you return to stage 1.<br><button type="button" class="btn quiet" id="resetyes">Yes, restart</button> <button type="button" class="btn quiet" id="resetno">Cancel</button></p></details>
     </div>
     <div class="stage" aria-live="polite">
       <span class="sn" id="sn"></span>
@@ -769,36 +912,28 @@ const renderSession = () => {
         <button type="button" class="btn quiet" id="prevbtn">&larr; Back</button>
         <button type="button" class="btn quiet" id="nextbtn">Next stage &rarr;</button>
         <button type="button" class="btn quiet" id="plusbtn">+1 min</button>
-        <button type="button" class="btn quiet" id="resetbtn">Restart lesson</button>
       </div>
-      <p class="do" id="sdo"></p>
+      <div id="sprev"></div>
       <div class="askbox" id="saskbox"><b>Ask her:</b><ul class="ask" id="sask"></ul></div>
+      <ol class="steps" id="sdo"></ol>
+      <div id="stools"></div>
       <p class="zline" id="szoom"></p>
-      <p class="errhint" id="serr"><button type="button" class="linkbtn" id="errjump">Type her mistakes in Error notes &darr;</button></p>
       <div class="show" id="sshow"></div>
+      <div><button type="button" class="linkbtn" id="keybtn" aria-expanded="false">Show answer key</button><div class="skey key" id="skey" hidden>${s.key}</div></div>
+      <div id="sfinish"></div>
     </div>
+    <aside class="errcol" id="errbox" aria-label="Error notes">
+      <h2>Error notes</h2>
+      <p class="small muted" style="margin:0">One row per mistake: her sentence word for word, a code, and the correct version if you like (it never goes in the Zoom chat). Enter adds a row.</p>
+      <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> ${esc(c[1])}</button>`).join('')}</div>
+      <div id="erows"></div>
+      <div><button type="button" class="linkbtn" id="addrow">+ Add a mistake</button></div>
+      <div class="ctrls" style="align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button><button type="button" class="btn ghost" id="copywb">Copy for her workbook</button></div>
+      <span class="saved" id="errmsg" role="status"></span>
+    </aside>
   </section>
 
-  <details class="box" open id="errbox"><summary>Error notes</summary><div class="in">
-    <p class="small muted">During speaking, type what she says wrong, one sentence per line, then add a code. In the error clinic, copy them into the Zoom chat. If you like, add the correct version after an arrow (-&gt;): it stays out of the Zoom chat and goes to “My mistakes” in her workbook.</p>
-    <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> ${esc(c[1])}</button>`).join('')}</div>
-    <div class="field"><label for="errs">Her mistakes</label><textarea id="errs" rows="6" placeholder="I am agree with you. Ag -> I agree with you.&#10;Last year I go to Agadir. T"></textarea></div>
-    <div class="ctrls" style="margin-top:10px;align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button><button type="button" class="btn ghost" id="copywb">Copy for her workbook</button><span class="saved" id="errmsg" role="status"></span></div>
-  </div></details>
-
-  <details class="box" open><summary>Teacher notes</summary><div class="in"><ul>${s.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
-
-  ${s.audio.length ? `<details class="box" open><summary>Audio and scripts</summary><div class="in">
-    <p class="nottsnote">Voice playback isn’t available here: read the scripts aloud yourself.</p>
-    <div class="ctrls" style="margin-bottom:10px"><label class="ttsrate small" style="align-items:center;gap:8px">Speed <select id="rate" style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px"><option value="0.85">Slower (practice)</option><option value="0.9">Slightly slower</option><option value="1">Test speed</option></select></label><button type="button" class="btn quiet stopall" id="stopall">Stop audio</button></div>
-    ${s.audio.map(audioHTML).join('')}
-  </div></details>` : ''}
-
-  <details class="box"><summary>Answer key</summary><div class="in key">${s.key}</div></details>
-
-  <details class="box"><summary>Homework she gets</summary><div class="in"><p>${esc(s.hw)}</p>${s.week ? `<p><a href="${WB}#week${s.week}">Open her workbook at Week ${s.week}</a></p>` : ''}</div></details>
-
-  <details class="box" open id="logbox"><summary>After the lesson</summary><div class="in">
+  <details class="box" id="logbox"><summary>Finish lesson</summary><div class="in">
     <form class="logform" id="logform">
       <div class="grid">
         <div class="field"><label for="l-date">Date</label><input type="date" id="l-date"></div>
@@ -806,45 +941,46 @@ const renderSession = () => {
       </div>
       <div class="field"><label for="l-hw">Last homework: what she did</label><input type="text" id="l-hw" placeholder="e.g. quiz 8/10, journal done, voice notes not sent"></div>
       <div class="field"><label for="l-notes">Notes for next time</label><textarea id="l-notes" placeholder="What went well, what to repeat, mistakes to watch"></textarea></div>
-      <p class="small muted" style="margin:0">Your Error notes are saved with the lesson, so Claude can track her mistakes from week to week.</p>
-      <div><button class="btn" type="submit" id="l-save">Save lesson</button> <span class="saved" id="l-msg" role="status"></span></div>
+      <p class="small muted" style="margin:0">Your Error notes are saved with the lesson. “Save and copy” also copies her mistakes for her workbook: paste them into Claude Code.</p>
+      <div class="ctrls" style="align-items:center"><button class="btn" type="button" id="l-savecopy">Save and copy for her workbook</button><button class="btn quiet" type="submit" id="l-save">Save only</button> <span class="saved" id="l-msg" role="status"></span></div>
     </form>
   </div></details>
+
+  <details class="box"><summary>Teacher notes</summary><div class="in"><ul>${s.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
+
+  ${s.audio.length ? `<details class="box"><summary>Audio and scripts</summary><div class="in">
+    <p class="nottsnote">Voice playback isn’t available here: read the scripts aloud yourself.</p>
+    <div class="ctrls" style="margin-bottom:10px"><label class="ttsrate small" style="align-items:center;gap:8px">Speed <select id="rate" style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px"><option value="0.85">Slower (practice)</option><option value="0.9">Slightly slower</option><option value="1">Test speed</option></select></label></div>
+    ${s.audio.map(audioHTML).join('')}
+  </div></details>` : ''}
+
+  <details class="box"><summary>Answer key</summary><div class="in key">${s.key}</div></details>
+
+  ${s.n ? `<details class="box"><summary>Her homework</summary><div class="in"><p>Her homework is listed under each lesson in her workbook, grouped by the lesson it follows. <a href="${wbHref(s.n, '', true).replace(/#.*/, '')}#lesson${s.n}" ${EXT}>Open her workbook at Lesson ${s.n}</a>, then scroll to “Homework this week”.</p></div></details>` : ''}
   <div style="height:40px"></div>`;
 
   $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goStage(+b.dataset.go); });
   $('#startbtn').addEventListener('click', startStop);
   $('#nextbtn').addEventListener('click', () => goStage(T.i + 1));
   $('#prevbtn').addEventListener('click', () => goStage(T.i - 1));
-  $('#plusbtn').addEventListener('click', () => { T.rem += 60; saveTimer(); paintTimer(); });
-  $('#resetbtn').addEventListener('click', resetLesson);
+  $('#plusbtn').addEventListener('click', () => { sync(); T.rem += 60; if (T.run) rebase(); saveTimer(); paintTimer(); });
+  $('#resetbtn').addEventListener('click', () => { $('#resetask').hidden = false; $('#resetbtn').hidden = true; });
+  $('#resetno').addEventListener('click', () => { $('#resetask').hidden = true; $('#resetbtn').hidden = false; $('.menu').open = false; });
+  $('#resetyes').addEventListener('click', resetLesson);
+  $('#keybtn').addEventListener('click', () => { const k = $('#skey'), b = $('#keybtn'); k.hidden = !k.hidden; b.setAttribute('aria-expanded', String(!k.hidden)); b.textContent = k.hidden ? 'Show answer key' : 'Hide answer key'; });
   const rs = $('#rate'); if (rs) { rs.value = String(RATE); rs.addEventListener('change', () => { RATE = parseFloat(rs.value) || 0.9; lset('ielts-console-rate', RATE); }); }
-  const sa = $('#stopall'); if (sa) sa.addEventListener('click', () => { if (tts) { try { tts.stop(); } catch (e) {} } if (WS) { WS.cancel(); document.body.classList.remove('speaking'); } });
-  main.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => playAudio(b.dataset.play, b.dataset.item)));
   $('#logform').addEventListener('input', () => { dirty = true; });
-  $('#logform').addEventListener('submit', e => { e.preventDefault(); saveLog(); });
-  const ta = $('#errs');
-  ta.value = lget(ekey()) || '';
-  ta.addEventListener('input', () => { lset(ekey(), ta.value); $('#errmsg').textContent = ''; });
-  $('#codes').addEventListener('click', e => {
-    const b = e.target.closest('[data-code]'); if (!b) return;
-    const v = ta.value, at = ta.selectionEnd ?? v.length;
-    let end = v.indexOf('\n', at); if (end < 0) end = v.length;
-    const ins = (v.slice(0, end).endsWith(' ') || end === 0 ? '' : ' ') + b.dataset.code;
-    ta.value = v.slice(0, end) + ins + v.slice(end);
-    ta.focus(); ta.selectionStart = ta.selectionEnd = end + ins.length;
-    lset(ekey(), ta.value);
-  });
-  $('#copyerr').addEventListener('click', copyErrors);
-  $('#copywb').addEventListener('click', copyForWorkbook);
-  $('#errjump').addEventListener('click', () => { $('#errbox').open = true; $('#errbox').scrollIntoView({ block: 'start', behavior: 'smooth' }); ta.focus({ preventScroll: true }); });
+  $('#logform').addEventListener('submit', e => { e.preventDefault(); saveLog(false); });
+  $('#l-savecopy').addEventListener('click', () => saveLog(true));
+  initErrors();
   dirty = false;
   fillLog();
   renderStage();
 };
 
-const ekey = () => 'ielts-console-err-' + cur.n;
-const errLines = () => ($('#errs') ? $('#errs').value : '').split('\n').map(x => x.trim()).filter(Boolean);
+/* ---------- error notes: one row per mistake ---------- */
+const ekey = () => 'ielts-console-errs-' + cur.n;
+const oldkey = () => 'ielts-console-err-' + cur.n;
 const CODESET = new Set(CODES.map(c => c[0]));
 const parseErr = line => {
   const [left, right = ''] = line.split(/\s*(?:->|→)\s*/);
@@ -854,36 +990,81 @@ const parseErr = line => {
   const wrong = code ? parts.slice(0, -1).join(' ') : left.trim();
   return { wrong, code, right: right.trim() };
 };
+let ERR = [], lastRow = 0, warned = '';
+const errItems = () => ERR.filter(e => e.wrong.trim()).map(e => ({ wrong: e.wrong.trim(), code: e.code, right: e.right.trim() }));
+const errText = () => errItems().map(e => e.wrong + (e.code ? ' ' + e.code : '') + (e.right ? ' -> ' + e.right : '')).join('\n');
+const saveErr = () => { lset(ekey(), ERR); warned = ''; const m = $('#errmsg'); if (m) m.textContent = ''; };
+const rowHTML = (e, i) => `<div class="erow${e.wrong.trim() && !e.code ? ' nocode' : ''}" data-r="${i}">
+  <input class="ew" data-k="wrong" value="${esc(e.wrong)}" placeholder="Her sentence, word for word" aria-label="Mistake ${i + 1}: her sentence">
+  <div class="erow2"><select class="ec" data-k="code" aria-label="Mistake ${i + 1}: code"><option value="">Code</option>${CODES.map(c => `<option value="${esc(c[0])}"${e.code === c[0] ? ' selected' : ''}>${esc(c[0])} · ${esc(c[1])}</option>`).join('')}</select>
+  <input class="er" data-k="right" value="${esc(e.right)}" placeholder="Correct version (optional)" aria-label="Mistake ${i + 1}: correct version"><button type="button" class="erm" data-rm="${i}" aria-label="Remove mistake ${i + 1}">&times;</button></div></div>`;
+const paintRows = focus => {
+  const box = $('#erows'); if (!box) return;
+  if (!ERR.length) ERR.push({ wrong: '', code: '', right: '' });
+  box.innerHTML = ERR.map(rowHTML).join('');
+  if (focus !== undefined) { const el = box.querySelector(`[data-r="${focus}"] .ew`); if (el) el.focus(); }
+};
+const addRow = after => { const i = after === undefined ? ERR.length : after + 1; ERR.splice(i, 0, { wrong: '', code: '', right: '' }); saveErr(); paintRows(i); };
+const initErrors = () => {
+  const saved = lget(ekey()), old = lget(oldkey()), lg = LOGS['s' + cur.n];
+  ERR = Array.isArray(saved) ? saved : typeof old === 'string' && old.trim() ? old.split('\n').map(x => x.trim()).filter(Boolean).map(parseErr) : lg && lg.errors ? String(lg.errors).split('\n').map(x => x.trim()).filter(Boolean).map(parseErr) : [];
+  paintRows();
+  const box = $('#erows');
+  box.addEventListener('input', e => { const r = e.target.closest('[data-r]'); if (!r) return; const i = +r.dataset.r; ERR[i][e.target.dataset.k] = e.target.value; lastRow = i; r.classList.toggle('nocode', !!ERR[i].wrong.trim() && !ERR[i].code); saveErr(); });
+  box.addEventListener('change', e => { if (e.target.matches('.ec')) { const r = e.target.closest('[data-r]'); r.classList.toggle('nocode', !!ERR[+r.dataset.r].wrong.trim() && !ERR[+r.dataset.r].code); } });
+  box.addEventListener('focusin', e => { const r = e.target.closest('[data-r]'); if (r) lastRow = +r.dataset.r; });
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.ew,.er')) { e.preventDefault(); addRow(+e.target.closest('[data-r]').dataset.r); } });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { ERR.splice(+b.dataset.rm, 1); saveErr(); paintRows(); } });
+  $('#addrow').addEventListener('click', () => addRow());
+  $('#codes').addEventListener('click', e => {
+    const b = e.target.closest('[data-code]'); if (!b) return;
+    let i = Math.min(lastRow, ERR.length - 1);
+    if (!ERR[i] || !ERR[i].wrong.trim()) { const j = ERR.map(x => !!x.wrong.trim()).lastIndexOf(true); if (j >= 0) i = j; }
+    ERR[i].code = b.dataset.code; saveErr(); paintRows(); lastRow = i;
+  });
+  $('#copyerr').addEventListener('click', copyErrors);
+  $('#copywb').addEventListener('click', () => copyForWorkbook());
+};
+/* Rows without a code: warn once, copy on the second press. */
+const codeCheck = kind => {
+  const miss = ERR.map((e, i) => e.wrong.trim() && !e.code ? i + 1 : 0).filter(Boolean);
+  if (!miss.length || warned === kind) return true;
+  warned = kind;
+  $('#errmsg').textContent = `${miss.length === 1 ? 'Mistake ' + miss[0] + ' has' : 'Mistakes ' + miss.join(', ') + ' have'} no code yet. Add one, or press again to copy anyway.`;
+  return false;
+};
 const shortDate = iso => { const d = new Date((iso || today()) + 'T12:00:00'); return isNaN(d) ? '' : d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'short' }); };
 const copyText = async text => {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
   try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok; } catch (e) { return false; }
 };
-const copyForWorkbook = async () => {
-  const lines = errLines(), m = $('#errmsg');
-  if (!lines.length) { m.textContent = 'Nothing to copy yet.'; return; }
-  const date = shortDate($('#l-date') ? $('#l-date').value : '');
+const workbookLines = () => {
+  const date = shortDate($('#l-date') ? $('#l-date').value : isoDate(cur));
   const q = x => "'" + String(x).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
-  const text = lines.map(parseErr).map(e => `  { lesson: ${cur.n}, date: ${q(date)}, wrong: ${q(e.wrong)}, code: ${q(e.code)}, right: ${q(e.right)} },`).join('\n');
-  const ok = await copyText(text);
+  return errItems().map(e => `  { lesson: ${cur.n}, date: ${q(date)}, wrong: ${q(e.wrong)}, code: ${q(e.code)}, right: ${q(e.right)} },`).join('\n');
+};
+const copyForWorkbook = async (force) => {
+  const m = $('#errmsg');
+  if (!errItems().length) { m.textContent = 'Nothing to copy yet.'; return false; }
+  if (!force && !codeCheck('wb')) return false;
+  const ok = await copyText(workbookLines());
   m.textContent = ok ? 'Copied. In Claude Code, paste it and say “add these to her mistakes”.' : 'Copy didn’t work here: select the text and press Ctrl+C.';
+  return ok;
 };
 const copyErrors = async () => {
-  const lines = errLines(), m = $('#errmsg');
-  if (!lines.length) { m.textContent = 'Nothing to copy yet.'; return; }
-  const text = 'Can you correct these? The code says what kind of mistake it is.\n' + lines.map((x, i) => (i + 1) + '. ' + x.split(/\s*(?:->|→)\s*/)[0]).join('\n');
-  let ok = false;
-  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
-  if (!ok) {
-    try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); ok = document.execCommand('copy'); t.remove(); } catch (e) {}
-  }
+  const m = $('#errmsg'), items = errItems();
+  if (!items.length) { m.textContent = 'Nothing to copy yet.'; return; }
+  if (!codeCheck('zoom')) return;
+  const text = 'Can you correct these? The code says what kind of mistake it is.\n' + items.map((e, i) => (i + 1) + '. ' + e.wrong + (e.code ? ' ' + e.code : '')).join('\n');
+  const ok = await copyText(text);
   m.textContent = ok ? 'Copied. Paste it in the Zoom chat.' : 'Copy didn’t work here: select the text and press Ctrl+C.';
 };
 
+/* ---------- audio ---------- */
 const audioHTML = a => {
   if (a.items) return `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4></div><ul class="items">${a.items.map((it, i) => `<li><button type="button" class="btn quiet play" data-play="${a.id}" data-item="${i}" aria-label="Play item ${i + 1}">Play</button><span>${esc(it[0])}</span>${it[0] !== it[1] && a.once ? `<span class="muted small">“${esc(it[1])}”</span>` : ''}</li>`).join('')}</ul></div>`;
-  return `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4><button type="button" class="btn play" data-play="${a.id}">Play recording</button></div>
-  <details><summary class="small" style="cursor:pointer;padding:8px 0;color:var(--acc)">Show script</summary><div class="script">${a.lines.map(l => `<p>${a.solo ? '' : '<b>' + esc(l[0]) + ':</b> '}${esc(l[1])}</p>`).join('')}</div></details></div>`;
+  return `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4><button type="button" class="btn play" data-play="${a.id}">Play recording</button><button type="button" class="btn quiet pausebtn${canPause() ? ' can' : ''}" data-apause>Pause</button><button type="button" class="btn quiet stopall" data-astop>Stop</button></div>
+  <details><summary class="small" style="cursor:pointer;padding:8px 0;color:var(--acc)">Show script (click a line to play from there)</summary><div class="script">${a.lines.map((l, k) => `<p><button type="button" class="sline" data-play="${a.id}" data-from="${k}">${a.solo ? '' : '<b>' + esc(l[0]) + ':</b> '}${esc(l[1])}</button></p>`).join('')}</div></details></div>`;
 };
 
 const VOICES = ['airy', 'buttery', 'glassy'];
@@ -894,18 +1075,18 @@ const webVoices = () => {
   return gb.length >= 2 ? gb : en.length ? en : all;
 };
 const webSpeak = lines => {
-  WS.cancel();
+  WS.cancel(); document.body.classList.remove('paused');
   const vs = webVoices();
   lines.forEach(l => {
     const u = new SpeechSynthesisUtterance(l.text);
     if (vs.length) { u.voice = vs[(l.vi || 0) % vs.length]; u.lang = u.voice.lang; } else u.lang = 'en-GB';
     u.rate = l.rate;
     u.onstart = () => document.body.classList.add('speaking');
-    u.onend = u.onerror = () => setTimeout(() => { if (!WS.speaking) document.body.classList.remove('speaking'); }, 50);
+    u.onend = u.onerror = () => setTimeout(() => { if (!WS.speaking) document.body.classList.remove('speaking', 'paused'); paintPause(); }, 50);
     WS.speak(u);
   });
 };
-const playAudio = async (id, item) => {
+const playAudio = async (id, item, from) => {
   if (!tts && !WS) return;
   const a = cur.audio.find(x => x.id === id); if (!a) return;
   let lines;
@@ -914,113 +1095,184 @@ const playAudio = async (id, item) => {
     lines = a.once ? [{ text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }] : [{ text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }, { text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }];
   } else {
     const sp = [...new Set(a.lines.map(l => l[0]))];
-    lines = a.lines.map(l => ({ text: l[1], voice: a.solo ? 'rounded' : VOICES.at(sp.indexOf(l[0]) % VOICES.length), vi: a.solo ? 0 : sp.indexOf(l[0]), language: 'en', rate: RATE }));
+    lines = a.lines.slice(+from || 0).map(l => ({ text: l[1], voice: a.solo ? 'rounded' : VOICES.at(sp.indexOf(l[0]) % VOICES.length), vi: a.solo ? 0 : sp.indexOf(l[0]), language: 'en', rate: RATE }));
   }
+  document.body.classList.remove('paused'); paintPause();
   if (!tts) { webSpeak(lines); return; }
   try { await tts.speak(lines.map(({ vi, ...x }) => x)); } catch (e) { if (e && e.code === 'not_granted') { if (WS) webSpeak(lines); else document.body.classList.remove('tts'); } }
 };
+const paintPause = () => { const p = document.body.classList.contains('paused'); document.querySelectorAll('[data-apause]').forEach(b => { b.textContent = p ? 'Resume' : 'Pause'; }); };
+const pauseAudio = () => {
+  const p = document.body.classList.contains('paused');
+  try {
+    if (tts && typeof tts.pause === 'function') { if (p) tts.resume(); else tts.pause(); }
+    else if (WS) { if (p) WS.resume(); else WS.pause(); }
+  } catch (e) {}
+  document.body.classList.toggle('paused', !p); paintPause();
+};
+const stopAudio = () => { if (tts) { try { tts.stop(); } catch (e) {} } if (WS) WS.cancel(); document.body.classList.remove('speaking', 'paused'); paintPause(); };
+main.addEventListener('click', e => {
+  const p = e.target.closest('[data-play]'); if (p && cur) { playAudio(p.dataset.play, p.dataset.item, p.dataset.from); return; }
+  if (e.target.closest('[data-apause]')) { pauseAudio(); return; }
+  if (e.target.closest('[data-astop]')) stopAudio();
+});
 
-/* ---------- timer ---------- */
+/* ---------- timer: counts from the real clock, so it stays right behind Zoom ---------- */
 const tkey = () => 'ielts-console-timer-' + cur.n;
+const sync = () => { if (T.run) { const d = (Date.now() - T.t0) / 1000; T.rem = T.rem0 - d; T.el = T.el0 + d; } };
+const rebase = () => { T.t0 = Date.now(); T.rem0 = T.rem; T.el0 = T.el; };
 const loadTimer = () => {
   const sv = lget(tkey());
-  T = sv && typeof sv.i === 'number' && sv.i < cur.stages.length ? { i: sv.i, rem: sv.rem, run: false, el: sv.el || 0 } : { i: 0, rem: cur.stages[0].m * 60, run: false, el: 0 };
+  T = sv && typeof sv.i === 'number' && sv.i < cur.stages.length ? Object.assign({ ch: -1 }, sv) : { i: 0, rem: cur.stages[0].m * 60, el: 0, run: false, ch: -1 };
+  if (T.run && !(T.t0 > 0)) T.run = false;
+  sync();
 };
-const saveTimer = () => { if (cur) lset(tkey(), { i: T.i, rem: T.rem, el: T.el }); };
-const stopTimer = () => { if (tick) { clearInterval(tick); tick = null; } T.run = false; };
+const saveTimer = () => { if (cur) lset(tkey(), { i: T.i, rem: T.rem, el: T.el, run: T.run, t0: T.t0, rem0: T.rem0, el0: T.el0, ch: T.ch }); };
 const startStop = () => {
-  if (T.run) { stopTimer(); saveTimer(); }
-  else { T.run = true; tick = setInterval(() => { T.rem--; T.el++; paintTimer(); if (T.el % 5 === 0) saveTimer(); }, 1000); }
-  paintTimer();
+  if (T.run) { sync(); T.run = false; }
+  else { T.run = true; rebase(); }
+  saveTimer(); paintTimer();
 };
 const goStage = i => {
   if (!cur) return;
+  sync();
   const n = Math.max(0, Math.min(cur.stages.length - 1, i));
-  T.i = n; T.rem = cur.stages[n].m * 60; saveTimer(); renderStage();
+  T.i = n; T.rem = cur.stages[n].m * 60; T.ch = -1;
+  if (T.run) rebase();
+  saveTimer(); renderStage();
 };
-const resetLesson = () => { stopTimer(); T = { i: 0, rem: cur.stages[0].m * 60, run: false, el: 0 }; saveTimer(); renderStage(); };
+const resetLesson = () => {
+  T = { i: 0, rem: cur.stages[0].m * 60, el: 0, run: false, ch: -1 }; saveTimer(); renderStage();
+  $('#resetask').hidden = true; $('#resetbtn').hidden = false; $('.menu').open = false;
+};
+let AC = null;
+const chime = () => {
+  try {
+    if (!AC) { const A = window.AudioContext || window.webkitAudioContext; if (A) AC = new A(); }
+    if (!AC) return; if (AC.state === 'suspended') AC.resume();
+    [0, 0.3].forEach((t, i) => { const o = AC.createOscillator(), g = AC.createGain(), at = AC.currentTime + t; o.frequency.value = i ? 784 : 659; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.15, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.6); o.connect(g); g.connect(AC.destination); o.start(at); o.stop(at + 0.65); });
+  } catch (e) {}
+};
+const TITLE = document.title;
 const paintTimer = () => {
-  const c = $('#clock'); if (!c) return;
-  const full = cur.stages[T.i].m * 60;
-  c.textContent = fmt(T.rem);
-  c.classList.toggle('over', T.rem < 0);
-  $('#sprog').style.width = Math.min(100, Math.max(0, (full - T.rem) / full * 100)) + '%';
-  $('#startbtn').textContent = T.run ? 'Pause' : (T.el > 0 ? 'Resume' : 'Start');
-  $('#lclock').textContent = 'Lesson time: ' + fmt(T.el) + ' of ' + total(cur) + ':00' + (T.rem < 0 ? ' · this stage is over time' : '');
+  if (!cur) return;
+  const x = cur.stages[T.i], full = x.m * 60, rem = Math.ceil(T.rem), el = Math.floor(T.el);
+  if (T.run && rem <= 0 && T.ch !== T.i) { T.ch = T.i; saveTimer(); chime(); }
+  const c = $('#clock');
+  if (c) {
+    c.textContent = fmt(rem);
+    c.classList.toggle('over', rem < 0);
+    $('#sprog').style.width = Math.min(100, Math.max(0, (full - T.rem) / full * 100)) + '%';
+    $('#startbtn').textContent = T.run ? 'Pause' : (T.el > 0 ? 'Resume' : 'Start');
+    $('#lclock').textContent = 'Lesson time: ' + fmt(el) + ' of ' + total(cur) + ':00' + (rem < 0 ? ' · this stage is over time' : '');
+    $('#shead').classList.toggle('compact', T.run || T.el > 0);
+  }
+  $('#tstage').textContent = (T.i + 1) + '/' + cur.stages.length + ' · ' + x.name;
+  $('#tclock').textContent = fmt(rem);
+  $('#tel').textContent = 'Lesson ' + fmt(el) + ' / ' + total(cur) + ':00';
+  $('#tclock').classList.toggle('over', rem < 0);
+  $('#tstart').textContent = T.run ? 'Pause' : (T.el > 0 ? 'Resume' : 'Start');
+  $('#tnext').disabled = T.i === cur.stages.length - 1;
+  document.title = T.run ? fmt(rem) + ' · ' + x.name : TITLE;
 };
+setInterval(() => { if (cur && T.run) { sync(); paintTimer(); } }, 250);
+let saveTick = 0;
+setInterval(() => { if (cur && T.run && ++saveTick % 5 === 0) { sync(); saveTimer(); } }, 1000);
+$('#tstart').addEventListener('click', startStop);
+$('#tnext').addEventListener('click', () => goStage(T.i + 1));
+
+const renderPrev = () => { const b = $('#sprev'); if (b) b.innerHTML = T.i === 0 ? prevHTML(cur) : ''; };
 const renderStage = () => {
   const x = cur.stages[T.i];
   main.querySelectorAll('#sched li').forEach((li, i) => { li.classList.toggle('cur', i === T.i); li.classList.toggle('past', i < T.i); });
   $('#sn').textContent = 'Stage ' + (T.i + 1) + ' of ' + cur.stages.length + ' · ' + x.m + ' minutes';
   $('#sname').textContent = x.name;
-  $('#sdo').textContent = x.do;
+  $('#sdo').innerHTML = steps(x.do).map(t => `<li>${esc(t)}</li>`).join('');
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
   $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
-  $('#szoom').style.display = x.zoom ? '' : 'none';
-  $('#szoom').textContent = x.zoom || '';
-  $('#serr').style.display = x.errs ? '' : 'none';
+  $('#szoom').style.display = showZoom(x) ? '' : 'none';
+  $('#szoom').textContent = showZoom(x) ? x.zoom : '';
+  renderPrev();
   const sh = $('#sshow');
-  if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}">Open slide ${x.slide}</a>`; }
-  else if (x.l) { sh.style.display = ''; sh.innerHTML = `<b>She looks at:</b><span>Lesson ${x.l} · ${esc(x.show || '')}</span><a class="btn ghost" href="${wbLink(x.l)}">Open in her workbook</a>`; }
+  if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}" ${EXT}>Open slide ${x.slide}</a>`; }
+  else if (x.l) {
+    sh.style.display = '';
+    sh.innerHTML = `<b>She looks at:</b><span>Lesson ${x.l} · ${esc(x.show || '')}</span><a class="btn ghost" href="${wbHref(x.l, x.show, true)}" ${EXT}>Open in her workbook</a><button type="button" class="linkbtn" id="copylink">Copy link for her</button>`;
+    $('#copylink').addEventListener('click', async () => { const ok = await copyText(wbHref(x.l, x.show, false)); $('#copylink').textContent = ok ? 'Copied: paste it in the Zoom chat' : 'Copy didn’t work'; });
+  }
   else { sh.style.display = 'none'; sh.innerHTML = ''; }
+  $('#stools').innerHTML = (x.play || []).map(id => cur.audio.find(a => a.id === id)).filter(Boolean).map(audioCtrls).join('');
+  const last = T.i === cur.stages.length - 1;
+  $('#sfinish').innerHTML = last ? '<button type="button" class="btn ghost" id="gofinish">Finish lesson &darr;</button>' : '';
+  if (last) $('#gofinish').addEventListener('click', () => { const b = $('#logbox'); b.open = true; b.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
   $('#prevbtn').disabled = T.i === 0;
-  $('#nextbtn').disabled = T.i === cur.stages.length - 1;
+  $('#nextbtn').disabled = last;
   paintTimer();
 };
 
-/* ---------- lesson log ---------- */
+/* ---------- finish lesson ---------- */
 const fillLog = () => {
   if (!cur || dirty || !$('#logform')) return;
   const lg = LOGS['s' + cur.n];
-  $('#l-date').value = (lg && lg.date) || today();
+  $('#l-date').value = (lg && lg.date) || isoDate(cur) || today();
   cur.log.forEach((f, i) => { $('#l-f' + i).value = lg && lg.fields && lg.fields[f] !== undefined ? String(lg.fields[f]) : ''; });
   $('#l-hw').value = (lg && lg.hw) || '';
   $('#l-notes').value = (lg && lg.notes) || '';
-  const ta = $('#errs');
-  if (ta && !ta.value.trim() && lg && lg.errors) ta.value = lg.errors;
   $('#l-msg').textContent = lg ? 'Saved' : '';
-  $('#l-save').disabled = !canSave();
+  $('#l-save').disabled = $('#l-savecopy').disabled = !canSave();
 };
-const saveLog = async () => {
+const saveLog = async copy => {
   if (!canSave() || !cur) return;
   const fields = {};
   cur.log.forEach((f, i) => { fields[f] = $('#l-f' + i).value; });
-  const data = { date: $('#l-date').value || today(), fields, hw: $('#l-hw').value, notes: $('#l-notes').value, errors: errLines().join('\n'), saved: new Date().toISOString() };
+  const data = { date: $('#l-date').value || today(), fields, hw: $('#l-hw').value, notes: $('#l-notes').value, errors: errText(), saved: new Date().toISOString() };
   const b = $('#l-save'), m = $('#l-msg');
   b.disabled = true; m.textContent = 'Saving…';
-  try { await saveDoc('s' + cur.n, data); m.textContent = 'Saved'; dirty = false; }
+  try {
+    await saveDoc('s' + cur.n, data); dirty = false;
+    if (copy && errItems().length) { const ok = await copyForWorkbook(true); m.textContent = ok ? 'Saved and copied. Paste it into Claude Code and say “add these to her mistakes”.' : 'Saved. The copy didn’t work: use “Copy for her workbook” in Error notes.'; }
+    else m.textContent = copy ? 'Saved. No mistakes to copy.' : 'Saved';
+  }
   catch (e) { m.textContent = e && e.code === 'quota_exceeded' ? 'Storage is full.' : 'Could not save. Try again.'; }
   b.disabled = false;
 };
 
 /* ---------- routing ---------- */
 const route = () => {
-  stopTimer();
-  const m = /^s([0-8])$/.exec(location.hash.slice(1));
+  if (cur && T.run) { sync(); saveTimer(); }
+  const h = location.hash.slice(1), m = /^s([0-8])$/.exec(h);
   dirty = false;
-  if (m) { cur = S.find(x => x.n === +m[1]); loadTimer(); renderSession(); }
-  else { cur = null; renderHome(); renderWeek(); }
+  if (m) { cur = S.find(x => x.n === +m[1]); page = 'lesson'; loadTimer(); renderSession(); $('#tbar').hidden = false; }
+  else {
+    cur = null; $('#tbar').hidden = true; document.title = TITLE;
+    page = ['week', 'student', 'guide'].includes(h) ? h : 'home';
+    if (page === 'week') renderWeekPage(); else if (page === 'student') renderStudent(); else if (page === 'guide') renderGuide(); else renderHome();
+  }
   renderChips();
   window.scrollTo(0, 0);
 };
 window.addEventListener('hashchange', route);
+/* Space starts or pauses the clock. There is no keyboard shortcut to change stage, so a stray key never resets the clock. */
 document.addEventListener('keydown', e => {
   if (!cur || e.target.closest('input,textarea,select')) return;
   if (e.key === ' ' && !e.target.closest('button,a,summary')) { e.preventDefault(); startStop(); }
-  if (e.key === 'ArrowRight') goStage(T.i + 1);
-  if (e.key === 'ArrowLeft') goStage(T.i - 1);
 });
-route();
 
 /* ---------- capabilities ---------- */
-const note = t => { $('#dbnote').textContent = t; };
+const note = (t, once) => {
+  const n = $('#dbnote');
+  n.innerHTML = t ? esc(t) + (once ? ' <button type="button" id="notedone">OK</button>' : '') : '';
+  if (once && t) $('#notedone').addEventListener('click', () => { lset(NOTEKEY, true); note(''); });
+};
+route();
 if (WS) { document.body.classList.add('tts'); try { WS.getVoices(); WS.onvoiceschanged = () => WS.getVoices(); } catch (e) {} }
 const C = window.claude;
 if (C && typeof C.use === 'function') {
   C.use('tts').then(t => {
     if (!t) return;
     tts = t; document.body.classList.add('tts');
-    try { t.onState(({ state }) => { document.body.classList.toggle('speaking', state === 'speaking' || state === 'paused'); }); } catch (e) {}
+    document.querySelectorAll('.pausebtn').forEach(b => b.classList.toggle('can', canPause()));
+    try { t.onState(({ state }) => { document.body.classList.toggle('speaking', state === 'speaking' || state === 'paused'); document.body.classList.toggle('paused', state === 'paused'); paintPause(); }); } catch (e) {}
   }).catch(() => {});
   C.use('db').then(d => {
     if (!d) { goLocal('Lessons are saved in this browser only.'); return; }
@@ -1033,12 +1285,12 @@ if (C && typeof C.use === 'function') {
       LOGS = next;
       if (!snap.metadata.fromCache) note('');
       renderChips();
-      if (cur) fillLog(); else fillHome();
+      refreshPage();
     }, () => { clearTimeout(timer); note('Saved lessons are unavailable right now.'); });
-    if (cur) fillLog(); else fillHome();
+    refreshPage();
   }).catch(() => goLocal('Lessons are saved in this browser only.'));
 } else {
-  goLocal('Lessons are saved in this browser only. Audio uses your computer’s voices.');
+  goLocal('This copy saves lessons in this browser only, and audio uses your computer’s voices. You teach from the claude.ai copy.');
 }
 }
 </script>
