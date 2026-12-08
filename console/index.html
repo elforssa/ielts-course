@@ -728,12 +728,14 @@ const signinHTML = () => db || sb ? '' : `<form class="sbform" data-sbform style
 const whereHTML = () => `<div data-wherebox style="margin:18px 0 0"><p class="small muted" style="margin:0"><span data-where>${whereText()}</span>
   ${sb ? '<button type="button" class="linkbtn" data-sbout>Sign out</button> · ' : ''}<button type="button" class="linkbtn" data-export>Export log</button> · <label class="linkbtn" style="display:inline-flex">Import log<input type="file" accept="application/json,.json" data-import hidden></label> · <button type="button" class="linkbtn" data-pastebtn>Paste log</button> <span class="saved" data-iomsg role="status"></span></p>
   <div data-pastebox hidden style="margin-top:6px"><textarea data-pastetext rows="4" placeholder="Paste the log copied by Export log in the other copy" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px"></textarea><button type="button" class="btn ghost" data-pastego>Import pasted log</button></div>
-  ${signinHTML()}</div>`;
+</div>`;
+const signboxHTML = () => db || sb ? '<div data-signbox hidden></div>' : `<div data-signbox class="prevbox" style="margin:0 0 18px"><b>Sign in to save your lessons to the English Hills database</b><span class="small muted" style="display:block">First time? Type your email and a new password, then press Create my login.</span>${signinHTML()}</div>`;
 
 const renderHome = () => {
   const nx = nextSession(), st = startTimes(nx);
   const now = Date.now(), live = lessonStart(nx) !== null && now >= lessonStart(nx) && now < lessonEnd(nx);
   main.innerHTML = `
+  ${signboxHTML()}
   <section class="hero">
     <div>
       <p class="kick">Week ${nx.week} · ${esc(nx.theme)}</p>
@@ -869,6 +871,7 @@ const renderWeek = () => {
 
 const label = s => s.n ? 'Lesson ' + s.n : 'First call';
 const fillHome = () => {
+  document.querySelectorAll('[data-signbox]').forEach(x => { const d = document.createElement('div'); d.innerHTML = signboxHTML(); x.replaceWith(d.firstElementChild); });
   document.querySelectorAll('[data-wherebox]').forEach(x => { const d = document.createElement('div'); d.innerHTML = whereHTML(); x.replaceWith(d.firstElementChild); });
   const hp = $('#homeprev'); if (hp) { const nx = nextSession(); hp.innerHTML = prevHTML(nx); }
   const rows = $('#allrows');
