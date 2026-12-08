@@ -660,7 +660,19 @@ const sbSignIn = async form => {
     sbKeep(await sbCall('/auth/v1/token?grant_type=password', { email: form.querySelector('[name=email]').value.trim(), password: form.querySelector('[name=password]').value }));
     msg.textContent = '';
     await sbStart(true);
-  } catch (e) { msg.textContent = e.status === 400 ? 'Wrong email or password.' : 'Could not sign in. Check your connection.'; }
+  } catch (e) { msg.textContent = e.status === 400 ? 'Wrong email or password. First time here? Press Create my login.' : 'Could not sign in. Check your connection.'; }
+};
+/* First time only: creates the teacher login. It can't open the lessons until Claude links it (ielts.settings teacher_id). */
+const sbSignUp = async form => {
+  const msg = form.querySelector('[data-sbmsg]');
+  const email = form.querySelector('[name=email]').value.trim(), password = form.querySelector('[name=password]').value;
+  if (!email || password.length < 8) { msg.textContent = 'Type your email and a password of at least 8 characters.'; return; }
+  msg.textContent = 'Creating your login…';
+  try {
+    const j = await sbCall('/auth/v1/signup', { email, password });
+    if (j && j.access_token) { sbKeep(j); await sbStart(true); msg.textContent = ''; if (!sb) note('Login created. Tell Claude so it can link it to the lesson log, then sign in.'); }
+    else msg.textContent = 'Login created. If an email arrives, press its link. Then tell Claude so it can link it, and sign in.';
+  } catch (e) { msg.textContent = /registered|exists/i.test(e.message) ? 'This email already has a login: just sign in.' : 'Could not create the login (' + e.message + ').'; }
 };
 
 const canSave = () => !!db || !!sb || localMode;
@@ -712,7 +724,7 @@ const whereText = () => db ? 'This is the claude.ai copy. It saves your lessons 
 const signinHTML = () => db || sb ? '' : `<form class="sbform" data-sbform style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0">
   <input name="email" type="email" autocomplete="username" placeholder="Email" aria-label="Email" required style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px">
   <input name="password" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px">
-  <button class="btn" type="submit">Sign in</button> <span class="small" data-sbmsg role="status"></span></form>`;
+  <button class="btn" type="submit">Sign in</button> <button class="btn ghost" type="button" data-sbup>Create my login</button> <span class="small" data-sbmsg role="status"></span></form>`;
 const whereHTML = () => `<div data-wherebox style="margin:18px 0 0"><p class="small muted" style="margin:0"><span data-where>${whereText()}</span>
   ${sb ? '<button type="button" class="linkbtn" data-sbout>Sign out</button> · ' : ''}<button type="button" class="linkbtn" data-export>Export log</button> · <label class="linkbtn" style="display:inline-flex">Import log<input type="file" accept="application/json,.json" data-import hidden></label> · <button type="button" class="linkbtn" data-pastebtn>Paste log</button> <span class="saved" data-iomsg role="status"></span></p>
   <div data-pastebox hidden style="margin-top:6px"><textarea data-pastetext rows="4" placeholder="Paste the log copied by Export log in the other copy" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px"></textarea><button type="button" class="btn ghost" data-pastego>Import pasted log</button></div>
@@ -920,6 +932,7 @@ const importLog = async (input, pasted) => {
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-export]'); if (b) exportLog(b);
   if (e.target.closest('[data-sbout]')) sbOut();
+  if (e.target.closest('[data-sbup]')) sbSignUp(e.target.closest('[data-sbform]'));
   if (e.target.closest('[data-pastebtn]')) { const x = e.target.closest('[data-wherebox]').querySelector('[data-pastebox]'); x.hidden = !x.hidden; }
   const g = e.target.closest('[data-pastego]'); if (g) { const t = g.parentElement.querySelector('[data-pastetext]'); if (t.value.trim()) importLog(g, t.value.trim()).then(() => { t.value = ''; }); }
 });
