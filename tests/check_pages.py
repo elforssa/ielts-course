@@ -62,6 +62,20 @@ with sync_playwright() as p:
         problems.append('workbook: #lesson3 link did not open the lesson')
     pg.close()
 
+    # Her view on a date (?date=): today is really 8 Dec, the link shows 17 Dec
+    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    js_errors(pg, errs, 'workbook date view')
+    at(pg, '2026-12-08T12:00')
+    pg.goto(WB + '?date=2026-12-17'); pg.wait_for_timeout(300)
+    if 'Lesson 3' not in pg.text_content('.whead h2') or pg.locator('#lesson4').count():
+        problems.append('workbook ?date=2026-12-17: Today is not Lesson 3, or a later lesson shows')
+    if 'Thursday 17 December 2026' not in (pg.text_content('.preview') or ''):
+        problems.append('workbook ?date: the teacher note does not name the date')
+    pg.goto(WB + '?date=2026-12-09T08:00'); pg.wait_for_timeout(300)
+    if 'Lesson 1' not in pg.text_content('.whead h2'):
+        problems.append('workbook ?date=2026-12-09: Today is not Lesson 1')
+    pg.close()
+
     # Teacher preview: every lesson and its quick check
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
     js_errors(pg, errs, 'workbook preview')
@@ -153,6 +167,11 @@ with sync_playwright() as p:
     when = c.text_content('.when') or ''
     if not when.startswith('Next lesson: Wednesday 9 December') or 'Lesson 1:' not in c.text_content('h1'):
         problems.append(f'console: home should show Lesson 1 on 9 December ({when})')
+    if c.get_attribute('#asof-go', 'href') != 'https://ielts.english-hills.com/?date=2026-12-09T15:00':
+        problems.append(f"console: 'Her view on' link is {c.get_attribute('#asof-go', 'href')}")
+    c.fill('#asof-d', '2026-12-20')
+    if not (c.get_attribute('#asof-go', 'href') or '').endswith('?date=2026-12-20T15:00'):
+        problems.append('console: changing the date does not update the Her view link')
     c.evaluate("location.hash='week'"); c.wait_for_timeout(150)
     if c.locator('#weekgrid .wev').count() == 0:
         problems.append('console: teaching week calendar is empty')
@@ -223,6 +242,64 @@ with sync_playwright() as p:
     c.evaluate("localStorage.clear()")
     c.evaluate("location.hash='home'"); c.wait_for_timeout(150)
     c.screenshot(path=str(SHOTS / 'console_home.png'), full_page=False)
+    c.close()
+
+    # ---------- console with the database (Supabase faked in the browser) ----------
+    import json as _json
+    DBS = {'s1': {'date': '2026-12-09', 'notes': 'from the database', 'saved': '2026-12-09T15:00'}}
+    calls = []
+    def fake(route):
+        u = route.request.url
+        body = route.request.post_data or '{}'
+        calls.append(u.split('.co', 1)[-1])
+        if 'grant_type=password' in u:
+            ok = _json.loads(body).get('password') == 'right'
+            return route.fulfill(status=200 if ok else 400, content_type='application/json',
+                                 body=_json.dumps({'access_token': 'A', 'refresh_token': 'R', 'expires_in': 3600, 'user': {'email': 'teacher@example.com'}} if ok else {'error': 'invalid_grant'}))
+        if 'grant_type=refresh_token' in u:
+            return route.fulfill(status=200, content_type='application/json', body=_json.dumps({'access_token': 'A2', 'refresh_token': 'R2', 'expires_in': 3600}))
+        if u.endswith('/rpc/ielts_whoami'):
+            return route.fulfill(status=200, content_type='application/json', body='true')
+        if u.endswith('/rpc/ielts_list'):
+            return route.fulfill(status=200, content_type='application/json', body=_json.dumps(DBS))
+        if u.endswith('/rpc/ielts_put'):
+            a = _json.loads(body); DBS[a['p_id']] = a['p_data']
+            return route.fulfill(status=204, body='')
+        return route.fulfill(status=404, body='')
+    c = b.new_page(viewport={'width': 1366, 'height': 768})
+    js_errors(c, errs, 'console db')
+    c.route('https://qfdektgfjivrqsouteuh.supabase.co/**', fake)
+    c.clock.install(time=datetime.datetime.fromisoformat('2026-12-10T11:00+00:00'))
+    c.goto(CON); c.wait_for_timeout(300)
+    c.evaluate("localStorage.setItem('ielts-console-log', JSON.stringify({s0: {date: '2026-12-06', notes: 'local first call', saved: '2026-12-06T10:00'}}))")
+    c.fill('[data-sbform] [name=email]', 'teacher@example.com'); c.fill('[data-sbform] [name=password]', 'wrong')
+    c.click('[data-sbform] button'); c.wait_for_timeout(300)
+    if 'Wrong email or password' not in (c.text_content('[data-sbmsg]') or ''):
+        problems.append('console db: a wrong password does not say so')
+    c.fill('[data-sbform] [name=password]', 'right'); c.click('[data-sbform] button'); c.wait_for_timeout(500)
+    if 'Signed in as teacher@example.com' not in (c.text_content('[data-where]') or ''):
+        problems.append('console db: not signed in after the right password')
+    if 's0' not in DBS:
+        problems.append('console db: lessons saved in the browser did not move to the database')
+    if 'from the database' not in (c.text_content('#homeprev') or ''):
+        problems.append('console db: Home does not show notes loaded from the database')
+    c.evaluate("location.hash='s2'"); c.wait_for_timeout(150)
+    c.click('#logbox summary'); c.fill('#l-notes', 'db note'); c.click('#l-save'); c.wait_for_timeout(300)
+    if DBS.get('s2', {}).get('notes') != 'db note':
+        problems.append('console db: saving a lesson did not reach the database')
+    c.evaluate("location.hash='home'"); c.reload(); c.wait_for_timeout(500)
+    if 'Signed in as' not in (c.text_content('[data-where]') or ''):
+        problems.append('console db: sign-in did not survive a reload')
+    c.evaluate("location.hash='home'"); c.wait_for_timeout(150)
+    c.click('[data-pastebtn]')
+    c.fill('[data-pastetext]', _json.dumps({'kind': 'ielts-console-log', 'logs': {'s3': {'date': '2026-12-16', 'notes': 'pasted', 'saved': '2026-12-16T15:00'}}}))
+    c.click('[data-pastego]'); c.wait_for_timeout(300)
+    if DBS.get('s3', {}).get('notes') != 'pasted':
+        problems.append('console db: pasting a log from the claude.ai copy did not import it')
+    c.click('[data-sbout]'); c.wait_for_timeout(200)
+    if c.locator('[data-sbform]').count() != 1:
+        problems.append('console db: no sign-in form after signing out')
+    c.close()
     b.close()
 
 problems += errs
