@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, encouraging study notebook for a 17-year-old; never a test paper.
-   IDEA: a school exercise book with week tabs: class sheets on the left page, homework on the right.
-   PICTURE: the open week itself: lesson sheets, the homework checklist and its progress bar.
+   IDEA: a school exercise book opened at today's page: today's lesson, then the homework that follows it.
+   PICTURE: today's lesson card and the homework checklist under it.
    COLOUR and TYPE: white paper, ink #14110f, ultramarine #1d2bd8 accent; night #0d0e18. Spectral titles, Inter text.
-   LAYOUT: one reading column (max 820px), week tabs on top, lessons then homework; large type for Zoom sharing. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#5b6070,#a6aabb);--line:light-dark(#e2e4ec,#272b40);--soft:light-dark(#f4f5fb,#151829);--acc:light-dark(#1d2bd8,#8f9bff);--on-acc:light-dark(#ffffff,#0d0e18);--ok:light-dark(#17703f,#62d39a);--bad:light-dark(#b42318,#ff8f85)}
+   LAYOUT: one reading column (max 820px), three tabs (Today, Earlier lessons, My mistakes); lessons unlock on their lesson day. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--muted:light-dark(#5b6070,#a6aabb);--line:light-dark(#e2e4ec,#272b40);--soft:light-dark(#f4f5fb,#151829);--acc:light-dark(#1d2bd8,#8f9bff);--on-acc:light-dark(#ffffff,#0d0e18);--ok:light-dark(#17703f,#62d39a);--bad:light-dark(#b42318,#ff8f85);--try:light-dark(#8a5300,#f1c26b);--trybg:light-dark(#fdf4e2,#2a2210);--okbg:light-dark(#e9f6ee,#12271c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -30,27 +30,30 @@ button,input{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{border-bottom:1px solid var(--line);padding:28px 0 0}
-.top h1{font-size:clamp(32px,5vw,46px)}
-.top .sub{color:var(--muted);margin:6px 0 18px}
-.top .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.jbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
-.tabs{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px}
-.tab{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--soft);cursor:pointer;font-weight:500}
+.top{border-bottom:1px solid var(--line);padding:14px 0 0}
+.top .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.top h1{font-size:clamp(24px,4vw,30px)}
+.jlink{font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+.tab{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--soft);cursor:pointer;font-weight:500;font-size:16px}
 .tab[aria-selected=true]{background:var(--bg);border-color:var(--acc);color:var(--acc);font-weight:600;box-shadow:inset 0 3px 0 var(--acc)}
+.tbar{position:sticky;top:0;z-index:5;background:var(--acc);color:var(--on-acc)}
+.tbar .wrap{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
+.tbar .tl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.tbar .tv{font-variant-numeric:tabular-nums;font-size:18px}
+.tbar button{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--on-acc);background:transparent;color:var(--on-acc);font-weight:600;cursor:pointer}
+.preview{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);padding:6px 0}
 </style>
 <header class="top">
   <div class="wrap">
     <div class="row">
-      <div>
-        <h1>My IELTS Workbook</h1>
-        <p class="sub">IELTS Academic &middot; Target: Band 6.0 &middot; Lessons on Zoom, twice a week</p>
-      </div>
-      <a class="jbtn" id="journal" href="https://docs.google.com/document/d/1YP24yEvf9g4r6FJ_tyWm9q-fn_j-3t1TNr4ZA6-2_-M/edit">Open my Writing journal &rarr;</a>
+      <h1>My IELTS Workbook</h1>
+      <a class="jlink" id="journal" href="https://docs.google.com/document/d/1YP24yEvf9g4r6FJ_tyWm9q-fn_j-3t1TNr4ZA6-2_-M/edit" target="_blank" rel="noopener">My Writing journal &#8599;</a>
     </div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Workbook sections"></nav>
   </div>
 </header>
+<div class="tbar" id="tbar" hidden></div>
 
 <style>
 .whead{padding:28px 0 8px;display:grid;gap:10px}
@@ -141,16 +144,47 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .fr>summary{cursor:pointer;color:var(--acc);font-size:15px;min-height:32px;display:inline-flex;align-items:center}
 .lquiz{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
 .quiz ol.nonum{list-style:none;padding-left:0}
-.timer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+.timer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:6px 0}
 .tleft{font-variant-numeric:tabular-nums;font-weight:600;font-size:18px}
 .tleft.up{color:var(--bad)}
 .text .ws{padding:0 14px 14px;font-size:17px}
 .ws h4.ttl{border-top:0;padding-top:0;margin-top:6px}
+.ws .secnav+h4{border-top:0;padding-top:0;margin-top:8px}
+.ws h4,.lesson,.part,#codes{scroll-margin-top:60px}
+.badge:empty{display:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.try{border-color:var(--try);background:var(--trybg);color:var(--try)}
+.qinput.ok{border-color:var(--ok)}.qinput.try{border-color:var(--try)}
+.mark.right{color:var(--muted);font-weight:500}
+.qmsg{display:block;width:100%;color:var(--muted);font-size:15px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:10px 0}
+.vcard{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.vcard>summary{list-style:none;cursor:pointer;padding:10px 14px;min-height:44px;display:grid;gap:2px}
+.vcard>summary::-webkit-details-marker{display:none}
+.vcard>summary b{font-size:18px}
+.vcard>summary span{font-size:15px;color:var(--muted);line-height:1.4}
+.vcard>summary i{font-style:normal;font-size:13px;color:var(--acc);font-weight:600}
+.vcard[open]>summary i{display:none}
+.vcard .vfr{margin:0;padding:0 14px 10px;font-weight:600;color:var(--acc)}
+.where{display:inline-block;vertical-align:middle;margin-left:8px;font:600 13px/1.2 Inter,system-ui,sans-serif;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.where.here{color:var(--acc);border-color:var(--acc)}
+.secnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.secnav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px;font-weight:500}
+.ws input.gap{width:8em;max-width:100%;min-height:36px;padding:2px 8px;border:0;border-bottom:1.5px solid var(--muted);border-radius:6px 6px 0 0;background:var(--soft);font-size:16px}
+.grp{font-size:20px;margin:18px 0 10px}
+.kick{font-size:15px;font-weight:600;color:var(--acc);margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.jump .btn{display:inline-flex;align-items:center;text-decoration:none}
+.nextl{font-size:15px;color:var(--muted)}
+.future>summary .ln{color:var(--muted)}
+.phonenote{display:none;font-size:15px;color:var(--muted);margin:0}
+@media(max-width:700px){.phonenote{display:block}}
+@media(min-width:1000px){.item.split{width:min(1240px,94vw);margin-left:calc(50% - min(620px,47vw))}.item.split .splitbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.item.split .splitbody>*{max-height:78vh;overflow:auto;margin:0}}
 </style>
 <main class="wrap" id="main" aria-live="polite">
   <p style="padding:40px 0;color:var(--muted)">Loading your workbook&hellip;</p>
 </main>
-<footer><div class="wrap">Your ticks, scores and quiz results are saved on this device only. After your homework, press <b>Send to my teacher</b>.</div></footer>
+<footer><div class="wrap">Your ticks, scores and answers are saved on this phone or computer only, so please use the same one for your workbook every time. After your homework, press <b>Send to my teacher</b>.</div></footer>
 
 <script src="mistakes.js"></script>
 <script>
@@ -205,7 +239,7 @@ VOCAB.exam = [
   ['distractor', 'piège, fausse réponse', 'A distractor is a wrong answer that sounds right.']
 ];
 
-const vtable = k => `<div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>Example</th><th>French</th></tr></thead><tbody>${VOCAB[k].map(r => `<tr><td><b>${r[0]}</b></td><td>${r[2]}</td><td><details class="fr"><summary>Show</summary>${r[1]}</details></td></tr>`).join('')}</tbody></table></div>`;
+const vtable = k => `<div class="vgrid">${VOCAB[k].map(r => `<details class="vcard"><summary><b>${r[0]}</b><span>${r[2]}</span><i>Tap for French</i></summary><p class="vfr">${r[1]}</p></details>`).join('')}</div>`;
 
 const CODES = [
   ['T', 'wrong tense', 'Last year I go to Agadir.', 'Last year I went to Agadir.'],
@@ -220,7 +254,7 @@ const CODES = [
   ['Pr', 'pronunciation', 'comfortable (3 syllables)', 'COMF-ta-ble'],
   ['?', 'the meaning isn’t clear', '', 'Say it another way.']
 ];
-const codesHTML = () => `<details class="codesbox"><summary>My correction codes</summary><div class="scroll"><table class="stack"><thead><tr><th>Code</th><th>Meaning</th><th>Wrong</th><th>Right</th></tr></thead><tbody>${CODES.map(c => `<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</tbody></table></div><p class="ihelp">In the error clinic, your teacher sends your sentence with a code. Find the mistake and fix it yourself.</p></details>`;
+const codesHTML = () => `<details class="codesbox" id="codes"><summary>My correction codes</summary><div class="scroll"><table class="stack"><thead><tr><th>Code</th><th>Meaning</th><th>Wrong</th><th>Right</th></tr></thead><tbody>${CODES.map(c => `<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('')}</tbody></table></div><p class="ihelp">In the error clinic, your teacher sends your sentence with a code. Find the mistake and fix it yourself.</p></details>`;
 
 const SLOW = `<p class="para"><b>A.</b> In recent years, many young people have started spending their free time on activities that their grandparents enjoyed, such as knitting, baking bread and growing vegetables. Shops that sell wool and gardening tools report that their customers are getting younger, and online videos teaching these skills are watched millions of times.</p>
 <p class="para"><b>B.</b> Psychologists say one reason is the need to escape from screens. Teenagers today spend several hours a day looking at phones and computers, and many say they feel tired of constant messages and notifications. Activities that use the hands give the mind a rest, because they require attention but not stress.</p>
@@ -311,7 +345,7 @@ const LQUIZ = {
 };
 
 const LESSONS = [
-{ n:1, week:1, title:'Level check: Listening, and how IELTS works', html:`
+{ n:1, week:1, title:'First try: Listening, and how IELTS works', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I know how IELTS works and how our lessons run. I try my first Listening task.</p>
 <h4>How our lessons work</h4>
@@ -337,9 +371,9 @@ const LESSONS = [
 <p>Each paper gets a score from 0 to 9. Your final score is the average of the four. Your target: <b>6.0</b>.</p>
 </details>
 <h4>Exam words</h4>
-<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+<p class="inst">Read each example and guess the meaning. Then tap the card to check the French.</p>
 ${vtable('exam')}
-<h4>Listening: Riverside Sports Centre</h4>
+<h4>Listening: Riverside Sports Centre <span class="where here">Type here</span></h4>
 <p class="inst">New member form. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. You will hear the recording once.</p>
 <ol>
 <li>Surname: Sarah <span class="blank"></span></li>
@@ -352,7 +386,7 @@ ${vtable('exam')}
 <li>Must bring: a <span class="blank"></span></li>
 <li>Heard about the centre from: the local <span class="blank"></span></li>
 </ol>
-<h4>Speaking: about you</h4>
+<h4>Speaking: about you <span class="where">Out loud</span></h4>
 <ol>
 <li>Can you tell me about the place where you live?</li>
 <li>What are you studying at the moment? Which subject do you like most?</li>
@@ -363,7 +397,7 @@ ${vtable('exam')}
 <li>What kind of music or films do you like? Why?</li>
 <li>What do you find easy in English? What do you find difficult?</li>
 </ol>
-<h4>Your error log</h4>
+<h4>Your error log <span class="where">In your journal</span></h4>
 <p>Keep it at the top of your Writing journal, with four columns:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>My sentence</th><th>Code</th><th>Correct sentence</th></tr></thead><tbody>
 <tr><td>9 Dec</td><td>I am agree with you.</td><td>Ag</td><td>I agree with you.</td></tr>
@@ -372,10 +406,10 @@ ${vtable('exam')}
 <h4>Quick check</h4>
 <div class="lquiz" data-lquiz="q-l1"></div>
 `},
-{ n:2, week:1, title:'Level check: Speaking, and Writing Task 2 explained', html:`
+{ n:2, week:1, title:'First try: Speaking, and Writing Task 2 explained', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I try a full Speaking test, and I learn how to plan a Task 2 essay.</p>
-<h4>Language: giving your opinion</h4>
+<h4>Language: giving your opinion <span class="where">Out loud</span></h4>
 <div class="card"><p><b>Useful phrases</b></p><p>In my opinion, &hellip; &middot; I believe that &hellip; &middot; I (strongly) agree that &hellip; &middot; I partly agree that &hellip; &middot; I disagree that &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
 <p class="inst">Right or wrong? Fix the wrong sentences.</p>
 <ol>
@@ -395,9 +429,9 @@ ${vtable('exam')}
 <tr><td><b>4. Conclusion</b></td><td>Your opinion again, in different words (1&ndash;2 sentences).</td></tr>
 </tbody></table></div>
 <p class="inst">Time: 5 minutes to plan, 30 to write, 5 to check. At least 250 words.</p>
-<h4>Practice: write your introduction</h4>
+<h4>Practice: write your introduction <span class="where">In your journal</span></h4>
 <p class="inst">In your Writing journal, under the title “Week 1: First essay”. 10 minutes, 2&ndash;3 sentences: the question in your own words, then your opinion.</p>
-<h4>Speaking, Parts 1&ndash;3</h4>
+<h4>Speaking, Parts 1&ndash;3 <span class="where">Out loud</span></h4>
 <p><b>Part 1</b></p>
 <ol>
 <li>Do you work or are you a student? What are you studying?</li>
@@ -424,11 +458,11 @@ ${vtable('exam')}
 <h4>Today’s goal</h4>
 <p class="goal">I predict the answers in Listening Part 1, and I write names, numbers and dates correctly.</p>
 <h4>Vocabulary: Education</h4>
-<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+<p class="inst">Read each example and guess the meaning. Then tap the card to check the French.</p>
 ${vtable('edu')}
-<h4>Exercise 1: Dictation</h4>
+<h4>Exercise 1: Dictation <span class="where">On paper</span></h4>
 <p class="inst">Your teacher plays 10 names, numbers and dates. Write exactly what you hear, on paper.</p>
-<h4>Exercise 2: Greenfield College</h4>
+<h4>Exercise 2: Greenfield College <span class="where here">Type here</span></h4>
 <p class="inst">Evening course booking. Before you listen: what kind of answer goes in each gap? Write NO MORE THAN TWO WORDS AND/OR A NUMBER. You will hear the recording once.</p>
 <p>Course: <i>photography</i> (example)</p>
 <ol>
@@ -443,12 +477,12 @@ ${vtable('edu')}
 <li>Room: Arts Building, room <span class="blank"></span></li>
 <li>Found the course through: the college <span class="blank"></span></li>
 </ol>
-<h4>Exercise 3: Word limits</h4>
+<h4>Exercise 3: Word limits <span class="where">Out loud</span></h4>
 <p class="inst">The instruction says NO MORE THAN TWO WORDS AND/OR A NUMBER. Is each answer acceptable? Say yes or no, and why.</p>
 <ol>
 <li>memory card</li><li>a new memory card</li><li>24</li><li>the Arts Building</li><li>15 January</li><li>twelve weeks</li><li>on Wednesday evening</li><li>&pound;180</li>
 </ol>
-<h4>Speaking: Education</h4>
+<h4>Speaking: Education <span class="where">Out loud</span></h4>
 <p><b>Part 1</b></p>
 <ol>
 <li>Do you work or are you a student?</li>
@@ -471,7 +505,7 @@ ${vtable('edu')}
 { n:4, week:2, title:'Speaking Part 1 and present tenses', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I answer Part 1 questions in 2&ndash;3 sentences, with the right present tense.</p>
-<h4>Exercise 1: Present simple or present continuous?</h4>
+<h4>Exercise 1: Present simple or present continuous? <span class="where here">Type here</span></h4>
 <ol>
 <li>I usually <span class="blank"></span> (walk) to school, but this week I <span class="blank"></span> (take) the bus because my bike is broken.</li>
 <li>My brother <span class="blank"></span> (study) medicine in Rabat at the moment.</li>
@@ -484,20 +518,20 @@ ${vtable('edu')}
 <li>Right now we <span class="blank"></span> (learn) about Speaking Part 1.</li>
 <li>He <span class="blank"></span> (want) to study abroad next year.</li>
 </ol>
-<h4>Exercise 2: Correct the mistake</h4>
+<h4>Exercise 2: Correct the mistake <span class="where">Out loud</span></h4>
 <ol>
 <li>I am agree with you.</li><li>She don't like coffee.</li><li>I study English since three years.</li><li>My father work in a bank.</li><li>I am knowing the answer.</li><li>Do she play any sport?</li>
 </ol>
 <h4>How to answer Part 1: A-R-E</h4>
 <p><b>A</b>nswer, then a <b>R</b>eason, then an <b>E</b>xample. Two or three sentences.</p>
 <div class="card"><p><i>Do you like reading?</i></p><p>"Yes, I do, especially novels. I find it relaxing after a long day at school. For example, last month I read a detective story in just three days."</p></div>
-<h4>Exercise 3: Make these answers better (A-R-E)</h4>
+<h4>Exercise 3: Make these answers better (A-R-E) <span class="where">Out loud</span></h4>
 <ol>
 <li><i>Do you like your hometown?</i> "Yes."</li>
 <li><i>What do you do at weekends?</i> "Nothing special."</li>
 <li><i>Do you use your phone a lot?</i> "Yes, a lot."</li>
 </ol>
-<h4>Practice: Home</h4>
+<h4>Practice: Home <span class="where">In your journal</span></h4>
 <p class="inst">In your Writing journal, 10 minutes: an A-R-E answer to each question. Keywords are fine.</p>
 <ol>
 <li>Where do you live?</li>
@@ -505,7 +539,7 @@ ${vtable('edu')}
 <li>What do you like about your home?</li>
 <li>Is there anything you would like to change about it?</li>
 </ol>
-<h4>Speaking practice</h4>
+<h4>Speaking practice <span class="where">Out loud</span></h4>
 <p><b>Free time:</b> What do you do in your free time? Do you prefer staying at home or going out? Did you have the same hobbies as a child? Is there a new hobby you'd like to try?</p>
 <p><b>Food:</b> What's your favourite food? Do you cook? Do you prefer eating at home or in restaurants? Was there any food you didn't like as a child?</p>
 <p><b>Weekends:</b> How do you usually spend your weekends? Do you prefer busy or quiet weekends? Who do you spend your weekends with? What would be your perfect weekend?</p>
@@ -516,9 +550,9 @@ ${vtable('edu')}
 <h4>Today’s goal</h4>
 <p class="goal">I skim for the main idea and scan for answers, without reading every word.</p>
 <h4>Vocabulary: Free time</h4>
-<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+<p class="inst">Read each example and guess the meaning. Then tap the card to check the French.</p>
 ${vtable('free')}
-<h4>Exercise 1: Match the paraphrases</h4>
+<h4>Exercise 1: Match the paraphrases <span class="where">Out loud</span></h4>
 <p class="inst">Match each word in the question (1&ndash;8) with the words in the text (a&ndash;h).</p>
 <div class="scroll"><table><thead><tr><th>Question words</th><th>Text words</th></tr></thead><tbody>
 <tr><td>1. stop doing</td><td>a. phones and computers</td></tr>
@@ -532,7 +566,7 @@ ${vtable('free')}
 </tbody></table></div>
 <h4>Text: The rise of "slow" hobbies</h4>
 ${SLOW}
-<h4>Exercise 2: Questions 1&ndash;6</h4>
+<h4>Exercise 2: Questions 1&ndash;6 <span class="where here">Type here</span></h4>
 <p class="inst">Complete the sentences. Use NO MORE THAN TWO WORDS from the text. Underline the words in the text that give you each answer.</p>
 <ol>
 <li>Shops selling wool and gardening tools say their customers are <span class="blank"></span>.</li>
@@ -542,8 +576,8 @@ ${SLOW}
 <li>In many cities, people meet in <span class="blank"></span> to knit together.</li>
 <li>Some experts say people often <span class="blank"></span> a new hobby after a few months.</li>
 </ol>
-<p class="inst">Questions 7&ndash;10 are in your Week 3 homework.</p>
-<h4>Speaking: Free time</h4>
+<p class="inst">Questions 7&ndash;10 are in your homework.</p>
+<h4>Speaking: Free time <span class="where">Out loud</span></h4>
 <p><b>Part 1</b></p>
 <ol>
 <li>What do you do in your free time?</li>
@@ -565,7 +599,7 @@ ${SLOW}
 { n:6, week:3, title:'Writing: from sentence to paragraph', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I write one clear paragraph: a point, an explanation, an example and a link.</p>
-<h4>Exercise 1: Linking words</h4>
+<h4>Exercise 1: Linking words <span class="where here">Type here</span></h4>
 <p class="inst">Use: because &middot; so &middot; for example &middot; also &middot; however &middot; as a result</p>
 <ol>
 <li>I was tired, <span class="blank"></span> I went to bed early.</li>
@@ -581,11 +615,11 @@ ${SLOW}
 <p><b>P</b>oint (the main idea) &rarr; <b>E</b>xplain (why or how) &rarr; <b>E</b>xample (a specific case) &rarr; <b>L</b>ink (back to the question). One paragraph = one idea.</p>
 <div class="card"><p><i>Question: Is it important for teenagers to have a hobby?</i></p>
 <p><b>(P)</b> Having a hobby is important for teenagers because it reduces stress. <b>(E)</b> School can be very demanding, and students often spend their evenings doing homework or worrying about exams. A hobby gives them time to relax and think about something different. <b>(E)</b> For instance, a student who plays football twice a week can forget about school problems for a few hours and return to studying with more energy. <b>(L)</b> Therefore, hobbies help young people stay balanced.</p></div>
-<h4>Exercise 2: Choose the best topic sentence</h4>
+<h4>Exercise 2: Choose the best topic sentence <span class="where here">Type here</span></h4>
 <p><b>A.</b> "<span class="blank"></span>. Many people in big cities spend more than an hour every day in traffic. This time could be used for work, family or rest. In addition, cars produce pollution that makes the air unhealthy."<br><span class="opts-inline">a) Cities are big. &nbsp; b) Traffic in big cities causes serious problems. &nbsp; c) I don't like cars.</span></p>
 <p><b>B.</b> "<span class="blank"></span>. Online courses are often cheaper than traditional classes, and students can study at any time of day. They can also repeat lessons as many times as they need."<br><span class="opts-inline">a) Online learning has several advantages. &nbsp; b) The internet was invented a long time ago. &nbsp; c) Some teachers are very strict.</span></p>
 <p><b>C.</b> "<span class="blank"></span>. When families eat together, parents and children have time to talk about their day. This helps parents notice when their children have problems. It also teaches children good manners."<br><span class="opts-inline">a) Food is expensive nowadays. &nbsp; b) Eating together is good for family relationships. &nbsp; c) Many families eat dinner late.</span></p>
-<h4>Exercise 3: Put the sentences in order</h4>
+<h4>Exercise 3: Put the sentences in order <span class="where">Out loud</span></h4>
 <ul>
 <li>A. For example, a nurse who speaks English can apply for jobs in the UK or Canada.</li>
 <li>B. Learning a foreign language opens many doors.</li>
@@ -593,7 +627,7 @@ ${SLOW}
 <li>D. First, it allows people to work in other countries.</li>
 <li>E. In addition, many international companies prefer to hire people who speak more than one language.</li>
 </ul>
-<h4>Exercise 4: Write a paragraph</h4>
+<h4>Exercise 4: Write a paragraph <span class="where">In your journal</span></h4>
 <div class="card"><p><i>Many young people spend several hours a day on their phones.</i></p><p>Write one paragraph (80&ndash;100 words) in your Writing journal explaining <b>one</b> problem this causes. Use P-E-E-L. You have 10 minutes.</p></div>
 <p><b>Checklist</b></p>
 <ul>
@@ -604,7 +638,7 @@ ${SLOW}
 <li>Every sentence has a subject and a verb, and ends with a full stop.</li>
 <li>Verbs agree (he plays, not he play).</li>
 </ul>
-<h4>Speaking: Part 3</h4>
+<h4>Speaking: Part 3 <span class="where">Out loud</span></h4>
 <p class="inst">Answer like a spoken paragraph: your opinion, a reason, an example.</p>
 <ol>
 <li>Do young people spend too much time on their phones? Why?</li>
@@ -620,9 +654,9 @@ ${SLOW}
 <h4>Today’s goal</h4>
 <p class="goal">I underline keywords before I listen, and I don’t fall for distractors.</p>
 <h4>Vocabulary: Technology</h4>
-<p class="inst">Read each example and guess the meaning. Then check the French.</p>
+<p class="inst">Read each example and guess the meaning. Then tap the card to check the French.</p>
 ${vtable('tech')}
-<h4>Change signals</h4>
+<h4>Change signals <span class="where">Out loud</span></h4>
 <p class="inst">These words often mean the first idea is wrong: used to &hellip; but now &middot; actually &middot; in the end &middot; instead &middot; no, sorry &middot; however. What is true now?</p>
 <ol>
 <li>"We used to open on Sundays, but now we’re closed." <span class="opts-inline">Are they open on Sundays?</span></li>
@@ -630,7 +664,7 @@ ${vtable('tech')}
 <li>"The class is on Monday. No, sorry, it’s on Tuesday." <span class="opts-inline">Which day is the class?</span></li>
 <li>"Most people think it’s new. Actually, it’s 100 years old." <span class="opts-inline">Is it new?</span></li>
 </ol>
-<h4>Exercise 1: Spot the distractor</h4>
+<h4>Exercise 1: Spot the distractor <span class="where">Out loud</span></h4>
 <p class="inst">Listen and choose A, B or C. Then say why the other two are wrong.</p>
 <ol>
 <li>When will they meet? <span class="opts-inline">A 6:00 &nbsp; B 6:30 &nbsp; C 7:00</span></li>
@@ -638,7 +672,7 @@ ${vtable('tech')}
 <li>Where is the meeting this week? <span class="opts-inline">A room 12 &nbsp; B room 20 &nbsp; C room 2</span></li>
 <li>How do most students travel to school? <span class="opts-inline">A by bus &nbsp; B by bicycle &nbsp; C on foot</span></li>
 </ol>
-<h4>Exercise 2: Riverside Digital Library</h4>
+<h4>Exercise 2: Riverside Digital Library <span class="where here">Type here</span></h4>
 <p class="inst">Before you listen, underline the keywords in each question.</p>
 <p><b>Questions 1&ndash;4.</b> <span class="inst">Choose A, B or C.</span></p>
 <ol>
@@ -654,7 +688,7 @@ ${vtable('tech')}
 <li>To join, bring a document showing your <span class="blank"></span></li>
 <li>Membership for adults: &pound;<span class="blank"></span> a year</li>
 </ol>
-<h4>Speaking: Technology</h4>
+<h4>Speaking: Technology <span class="where">Out loud</span></h4>
 <p><b>Part 1</b></p>
 <ol>
 <li>How often do you use a computer?</li>
@@ -676,7 +710,7 @@ ${vtable('tech')}
 { n:8, week:4, title:'Speaking Part 2 and past tenses', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I make notes in 1 minute and talk for 1.5&ndash;2 minutes about something that happened, in the past simple.</p>
-<h4>Exercise 1: Past simple or past continuous?</h4>
+<h4>Exercise 1: Past simple or past continuous? <span class="where here">Type here</span></h4>
 <ol>
 <li>Last summer I <span class="blank"></span> (visit) my cousins in Agadir.</li>
 <li>I <span class="blank"></span> (buy) my first phone when I was 14.</li>
@@ -687,16 +721,16 @@ ${vtable('tech')}
 <li><span class="blank"></span> you <span class="blank"></span> (watch) the match yesterday?</li>
 <li>It <span class="blank"></span> (take) me two hours to fix my laptop.</li>
 </ol>
-<h4>Exercise 2: Irregular verbs</h4>
+<h4>Exercise 2: Irregular verbs <span class="where">On paper</span></h4>
 <p>Write the past simple: go &middot; buy &middot; take &middot; make &middot; think &middot; teach &middot; find &middot; feel &middot; spend &middot; write &middot; choose &middot; begin</p>
-<h4>Your note grid (1 minute)</h4>
+<h4>Your note grid (1 minute) <span class="where">On paper</span></h4>
 <div class="scroll"><table><thead><tr><th>Bullet</th><th>My keywords</th></tr></thead><tbody>
 <tr><td>What it was</td><td></td></tr><tr><td>When / where</td><td></td></tr><tr><td>What happened / what I did</td><td></td></tr><tr><td>Why / how I felt</td><td></td></tr>
 </tbody></table></div>
 <p class="inst">Keywords only, 2&ndash;3 words per bullet. Follow the bullets in order.</p>
 <h4>Cue card 1</h4>
 <div class="card"><b>Describe a piece of technology you use every day.</b><p>You should say: what it is &middot; when you got it &middot; how you use it<br>and explain why it is important to you.</p></div>
-<h4>Practice: notes for Cards 2 and 3</h4>
+<h4>Practice: notes for Cards 2 and 3 <span class="where">On paper</span></h4>
 <p class="inst">10 minutes. On paper, make a note grid for Card 2 and one for Card 3 (2 minutes each). Then write 3 sentences in the past simple that you want to use.</p>
 <h4>Cue cards 2 and 3</h4>
 <div class="card"><b>Card 2.</b> Describe a time when a piece of technology helped you.<p>You should say: what it was &middot; when it happened &middot; what you used it for<br>and explain how you felt about it.</p></div>
@@ -716,9 +750,9 @@ ${vtable('tech')}
 
 const WEEKS = {
   1: { theme: 'Getting started: a first look at IELTS' },
-  2: { theme: 'Theme: Education' },
-  3: { theme: 'Theme: Free time' },
-  4: { theme: 'Theme: Technology' }
+  2: { theme: 'Education' },
+  3: { theme: 'Free time' },
+  4: { theme: 'Technology' }
 };
 
 /* seeded shuffle so options stay in the same order every visit */
@@ -773,103 +807,238 @@ Object.assign(QUIZ, LQUIZ);
 
 const HW = {
   1: [
-    { id: 'w1-read', type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading test: “Rooftop farming” (20 minutes, before Lesson 2)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
-    { id: 'w1-log', type: 'tick', link: true, label: 'Start your error log at the top of your Writing journal', help: 'Four columns: Date · My sentence · Code · Correct sentence. Add the sentences from the Lesson 1 error clinic.' },
-    { id: 'w1-essay', type: 'tick', link: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Turn spell-check off and stop when the timer ends.' },
-    { id: 'w1-video', type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
-    { id: 'w1-typing', type: 'tick', label: 'Typing practice: 10 minutes a day on a free typing website', help: 'The real test is on a computer, so fast typing matters.' }
+    { id: 'w1-read', after: 1, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 2)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
+    { id: 'w1-log', after: 1, type: 'tick', link: true, label: 'Start your error log at the top of your Writing journal', help: 'Four columns: Date · My sentence · Code · Correct sentence. Add the sentences from the Lesson 1 error clinic.' },
+    { id: 'w1-essay', after: 2, type: 'tick', link: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Turn spell-check off and stop when the timer ends.' },
+    { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
+    { id: 'w1-typing', after: 1, type: 'tick', label: 'Typing practice: 10 minutes a day on a free typing website', help: 'The real test is on a computer, so fast typing matters.' }
   ],
   2: [
-    { id: 'w2-vedu', type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
-    { id: 'w2-cam-l1', type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 1', help: 'Listen once only. Check your answers and write each mistake in your error log.' },
-    { id: 'w2-journal', type: 'tick', link: true, label: 'Writing journal: answer the 5 Education questions from Lesson 3 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
-    { id: 'w2-record', type: 'tick', label: 'Record your answers to 6 questions from Lesson 4 and send them as WhatsApp voice notes', help: 'Listen back first and write 2 mistakes in your error log.' },
-    { id: 'w2-present', type: 'quiz', quiz: 'g-present', label: 'Grammar quiz: present simple or continuous' }
+    { id: 'w2-vedu', after: 3, type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
+    { id: 'w2-cam-l1', after: 3, type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 1', help: 'Listen once only. Check your answers and write each mistake in your error log.' },
+    { id: 'w2-journal', after: 3, type: 'tick', link: true, label: 'Writing journal: answer the 5 Education questions from Lesson 3 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
+    { id: 'w2-record', after: 4, type: 'tick', label: 'Record your answers to 6 questions from Lesson 4 and send them as WhatsApp voice notes', help: 'Listen back first and write 2 mistakes in your error log.' },
+    { id: 'w2-present', after: 4, type: 'quiz', quiz: 'g-present', label: 'Grammar quiz: present simple or continuous' }
   ],
   3: [
-    { id: 'w3-vfree', type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
-    { id: 'w3-slow', type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
-    { id: 'w3-para', type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
-    { id: 'w3-cam-r1', type: 'score', max: 13, mins: 20, label: 'Cambridge IELTS book, Test 1, Reading Passage 1 (20 minutes)', help: 'Use the timer. Write each mistake in your error log, with the question type.' },
-    { id: 'w3-journal', type: 'tick', link: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' }
+    { id: 'w3-vfree', after: 5, type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
+    { id: 'w3-slow', after: 5, type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
+    { id: 'w3-para', after: 5, type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
+    { id: 'w3-cam-r1', after: 5, type: 'score', max: 13, mins: 20, label: 'Cambridge IELTS book, Test 1, Reading Passage 1 (20 minutes)', help: 'Use the timer. Write each mistake in your error log, with the question type.' },
+    { id: 'w3-journal', after: 6, type: 'tick', link: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' }
   ],
   4: [
-    { id: 'w4-vtech', type: 'quiz', quiz: 'v-tech', label: 'Learn the Technology words, then do the quiz' },
-    { id: 'w4-cam-l2', type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 2', help: 'Underline keywords first. Listen once only. Write each mistake in your error log.' },
-    { id: 'w4-irreg', type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
-    { id: 'w4-card4', type: 'tick', label: 'Cue card 4: 1 minute of notes, then record yourself (aim for 1.5 minutes). Send it on WhatsApp.', help: 'Card 4 is at the end of Lesson 8.' },
-    { id: 'w4-journal', type: 'tick', link: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
-    { id: 'w4-review', type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' }
+    { id: 'w4-vtech', after: 7, type: 'quiz', quiz: 'v-tech', label: 'Learn the Technology words, then do the quiz' },
+    { id: 'w4-cam-l2', after: 7, type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 2', help: 'Underline keywords first. Listen once only. Write each mistake in your error log.' },
+    { id: 'w4-irreg', after: 8, type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
+    { id: 'w4-card4', after: 8, type: 'tick', label: 'Cue card 4: 1 minute of notes, then record yourself (aim for 1.5 minutes). Send it on WhatsApp.', help: 'Card 4 is at the end of Lesson 8.' },
+    { id: 'w4-journal', after: 8, type: 'tick', link: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
+    { id: 'w4-review', after: 8, type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' }
   ]
 };
+
+/* ---------- release dates ----------
+   Morocco time (GMT all year). Each lesson appears in her workbook from the start of its lesson day.
+   A lesson with no date stays hidden (use this for lessons not taught yet).
+   If a lesson moves, change its date here AND in the console (LESSON_AT there too). */
+const LESSON_AT = {
+  1: '2026-12-09 13:00', 2: '2026-12-13 09:00', 3: '2026-12-16 13:00', 4: '2026-12-20 09:00',
+  5: '2026-12-23 13:00', 6: '2026-12-27 09:00', 7: '2026-12-30 13:00', 8: '2027-01-03 09:00'
+};
+const PREVIEW = /(^|[?&])preview\b/.test(location.search);
 
 /* ---------- state ---------- */
 const MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).filter(m => m && m.wrong && m.right && Number.isInteger(m.lesson));
 const CODEMEAN = Object.fromEntries(CODES.map(c => [c[0], c[1]]));
 
 const KEY = 'ielts-workbook-v1';
-let S = { ticks: {}, scores: {}, quiz: {}, words: {} };
+let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const PICK = {};
-let week = 1;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const two = n => String(n).padStart(2, '0');
+const ALLHW = Object.values(HW).flat();
+
+/* ---------- dates ---------- */
+const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const atUTC = str => { const [d, t = '00:00'] = str.split(' '); const [y, mo, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number); return Date.UTC(y, mo - 1, dd, h, mi); };
+const isOpen = n => !!LESSON_AT[n] && Date.now() >= atUTC(LESSON_AT[n].split(' ')[0]);
+const canSee = n => PREVIEW || isOpen(n);
+const timeOf = n => { const d = new Date(atUTC(LESSON_AT[n])); return d.getUTCHours() + ':' + two(d.getUTCMinutes()); };
+const when = n => { if (!LESSON_AT[n]) return 'later'; const d = new Date(atUTC(LESSON_AT[n])); return `${DAYN[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}, ${timeOf(n)}`; };
+const isToday = n => new Date().toISOString().slice(0, 10) === LESSON_AT[n].slice(0, 10);
+const current = () => { const o = LESSONS.filter(l => isOpen(l.n)); return o.length ? o[o.length - 1] : null; };
+const nextLesson = () => LESSONS.find(l => LESSON_AT[l.n] && !isOpen(l.n));
+const visHW = w => (HW[w] || []).filter(it => canSee(it.after));
+
+/* ---------- homework ---------- */
 const isDone = it => it.type === 'tick' ? !!S.ticks[it.id] : it.type === 'score' ? S.scores[it.id] !== undefined && S.scores[it.id] !== '' : it.type === 'quiz' ? !!S.quiz[it.quiz] : !!(S.words[it.id] || '').trim();
 const status = it => {
-  if (it.type === 'quiz') { const r = S.quiz[it.quiz]; return r ? r.s + '/' + r.t : 'Not done'; }
-  if (it.type === 'score') { const v = S.scores[it.id]; return v !== undefined && v !== '' ? v + '/' + it.max : 'Not done'; }
-  return isDone(it) ? 'Done' : 'Not done';
+  if (!isDone(it)) return '';
+  if (it.type === 'quiz') { const r = S.quiz[it.quiz]; return r.s + '/' + r.t; }
+  if (it.type === 'score') return S.scores[it.id] + '/' + it.max;
+  return 'Done';
 };
 
 const quizHTML = id => {
-  const z = QUIZ[id]; const r = S.quiz[id];
+  const z = QUIZ[id], r = S.quiz[id], a = S.ans[id] || {};
   const items = z.items.map((it, i) => Array.isArray(it.opts)
-    ? `<li><span class="qq">${esc(it.q)}</span><div class="opts">${it.opts.map((o, j) => `<button type="button" class="opt" aria-pressed="false" data-quiz="${id}" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><span class="mark" id="m-${id}-${i}"></span></li>`
-    : `<li><label><span class="qq">${esc(it.q)}</span> &rarr; <input class="qinput" type="text" data-quiz="${id}" data-q="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></label><span class="mark" id="m-${id}-${i}"></span></li>`).join('');
-  return `<div class="quiz"><p class="ihelp">${esc(z.title)}</p><ol class="${/^\d+\./.test(z.items[0].q) ? 'nonum' : ''}">${items}</ol><div class="qbar"><button type="button" class="btn" data-check="${id}">Check my answers</button><button type="button" class="btn ghost" data-reset="${id}">Start again</button><span class="qres" id="r-${id}">${r ? 'Last score: ' + r.s + '/' + r.t : ''}</span></div></div>`;
+    ? `<li><span class="qq">${esc(it.q)}</span><div class="opts">${it.opts.map((o, j) => `<button type="button" class="opt" aria-pressed="${a[i] === j}" data-quiz="${id}" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><span class="mark" id="m-${id}-${i}"></span></li>`
+    : `<li><label><span class="qq">${esc(it.q)}</span> &rarr; <input class="qinput" type="text" data-quiz="${id}" data-q="${i}" value="${esc(a[i] || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"></label><span class="mark" id="m-${id}-${i}"></span></li>`).join('');
+  return `<div class="quiz"><p class="ihelp">${esc(z.title)}</p><ol class="${/^\d+\./.test(z.items[0].q) ? 'nonum' : ''}">${items}</ol><div class="qbar"><button type="button" class="btn" data-check="${id}">Check my answers</button><button type="button" class="btn ghost" data-reset="${id}">Start again</button><span class="qres" id="r-${id}">${r ? 'Your best: ' + r.s + '/' + r.t : ''}</span><span class="qmsg" id="g-${id}" role="status"></span></div></div>`;
 };
 
 const itemHTML = it => {
   const head = it.type === 'tick'
     ? `<div class="ihead"><input type="checkbox" id="${it.id}" data-tick="${it.id}"><label for="${it.id}">${esc(it.label)}</label><span class="badge" data-badge="${it.id}"></span></div>`
     : `<div class="ihead"><label>${esc(it.label)}</label><span class="badge" data-badge="${it.id}"></span></div>`;
+  const split = it.text && it.type === 'quiz';
   let body = '';
   if (it.help) body += `<p class="ihelp">${esc(it.help)}</p>`;
-  if (it.link) body += `<p class="ihelp"><a href="${JOURNAL}">Open my Writing journal</a></p>`;
+  if (it.link) body += `<p class="ihelp"><a href="${JOURNAL}" target="_blank" rel="noopener">Open my Writing journal &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
   if (it.mins) body += `<div class="timer"><button type="button" class="btn ghost" data-timer="${it.id}" data-mins="${it.mins}">Start ${it.mins}-minute timer</button><span class="tleft" id="t-${it.id}" role="timer" aria-live="off"></span></div>`;
-  if (it.text) body += `<details class="text" open><summary>The text</summary><div class="ws">${it.text}</div></details>`;
+  if (split) body += `<p class="phonenote">This one is easier on a computer, with the text and the questions side by side.</p><div class="splitbody"><details class="text" open><summary>The text</summary><div class="ws">${it.text}</div></details>${quizHTML(it.quiz)}</div>`;
+  else {
+    if (it.text) body += `<details class="text" open><summary>The text</summary><div class="ws">${it.text}</div></details>`;
+    if (it.type === 'quiz') body += quizHTML(it.quiz);
+  }
   if (it.type === 'score') body += `<div class="field"><label for="sc-${it.id}">My score</label><input type="number" inputmode="numeric" min="0" max="${it.max}" id="sc-${it.id}" data-score="${it.id}"> <span>/ ${it.max}</span></div>`;
   if (it.type === 'words') body += `<div class="field"><input type="text" data-words="${it.id}" aria-label="My 5 new words" placeholder="word, word, word, word, word"></div>`;
-  if (it.type === 'quiz') body += quizHTML(it.quiz);
-  return `<li class="item" data-item="${it.id}">${head}${body}</li>`;
+  return `<li class="item${split ? ' split' : ''}" data-item="${it.id}">${head}${body}</li>`;
 };
 
+const hwBody = w => {
+  const items = visHW(w), groups = [...new Set(items.map(it => it.after))];
+  return `<div class="meter" aria-hidden="true"><i data-meter="${w}" style="width:0"></i></div><span class="mlabel" data-mlabel="${w}"></span>
+    ${groups.map(g => `<h4 class="grp">After Lesson ${g}</h4><ul class="hw">${items.filter(it => it.after === g).map(itemHTML).join('')}</ul>`).join('')}
+    <div class="send"><h3>Send to my teacher</h3><p>Opens WhatsApp with a summary of your homework. Choose your teacher and press send.</p><a class="wa" data-wa="${w}" href="#" target="_blank" rel="noopener">Send Week ${w} on WhatsApp</a></div>`;
+};
+
+const summary = w => {
+  const items = visHW(w), done = items.filter(isDone), todo = items.filter(it => !isDone(it));
+  const line = it => { let s = '- ' + it.label; if (it.type === 'quiz' || it.type === 'score') s += ': ' + status(it); if (it.type === 'words') s += ': ' + S.words[it.id].trim(); return s; };
+  const qc = LESSONS.filter(l => l.week === w && S.quiz['q-l' + l.n]).map(l => `- Quick check, Lesson ${l.n}: ${S.quiz['q-l' + l.n].s}/${S.quiz['q-l' + l.n].t}`);
+  const lines = [`IELTS homework, Week ${w}`];
+  const dl = [...done.map(line), ...qc];
+  if (dl.length) lines.push('', 'Done:', ...dl);
+  if (todo.length) lines.push('', 'Still to do:', ...todo.map(it => '- ' + it.label));
+  lines.push('', `${done.length} of ${items.length} done.`);
+  return lines.join('\n');
+};
+
+/* ---------- lessons ---------- */
+const gapify = l => { let k = 0; return l.html.replace(/<span class="blank"><\/span>/g, () => `<input class="gap" type="text" data-gap="l${l.n}-${k++}" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">`); };
+const lessonHTML = (l, open) => `<details class="lesson${isOpen(l.n) ? '' : ' future'}" id="lesson${l.n}"${open ? ' open' : ''}><summary><span class="ln">Lesson ${l.n}</span><span class="lt">${esc(l.title)}${isOpen(l.n) ? '' : ` <span class="where">Opens ${esc(when(l.n))}</span>`}</span></summary><div class="ws">${gapify(l)}</div></details>`;
+const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const h4text = h => (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent : h.textContent).trim();
+const decorate = () => main.querySelectorAll('details.lesson[id^="lesson"]').forEach(d => {
+  const n = d.id.slice(6), ws = d.querySelector('.ws');
+  const hs = [...ws.querySelectorAll(':scope > h4')];
+  hs.forEach(h => { h.id = 'l' + n + '-' + slug(h4text(h)); });
+  if (hs.length > 2) ws.insertAdjacentHTML('afterbegin', `<ul class="secnav" aria-label="Sections of Lesson ${n}">${hs.map(h => `<li><a href="#lesson${n}/${h.id.slice(n.length + 2)}">${esc(h4text(h))}</a></li>`).join('')}</ul>`);
+});
+const findSection = (d, key) => {
+  const n = d.id.slice(6); let best = null, bl = 0;
+  d.querySelectorAll('.ws > h4').forEach(h => { const k = h.id.slice(n.length + 2); let i = 0; while (i < k.length && i < key.length && k[i] === key[i]) i++; if (i > bl) { bl = i; best = h; } });
+  return bl >= 4 ? best : null;
+};
+
+/* ---------- timers (kept across tabs and reloads) ---------- */
+const TKEY = 'ielts-workbook-timers';
+let TM = {};
+try { TM = JSON.parse(localStorage.getItem(TKEY)) || {}; } catch (e) {}
+const saveTM = () => { try { localStorage.setItem(TKEY, JSON.stringify(TM)); } catch (e) {} };
+let AC = null, UP = null;
+const chime = () => {
+  try {
+    if (AC) {
+      [0, 0.35].forEach((t, i) => { const o = AC.createOscillator(), g = AC.createGain(), at = AC.currentTime + t; o.frequency.value = i ? 784 : 659; g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.2, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.7); o.connect(g); g.connect(AC.destination); o.start(at); o.stop(at + 0.75); });
+    }
+  } catch (e) {}
+  try { if (navigator.vibrate) navigator.vibrate([300, 150, 300]); } catch (e) {}
+};
+const tname = id => { const it = ALLHW.find(x => x.id === id); return it ? it.label.replace(/\s*\(.*$/, '').replace(/:.*$/, '') : 'Timer'; };
+const mmss = sec => two(Math.floor(sec / 60)) + ':' + two(sec % 60);
+const tbar = document.getElementById('tbar');
+const paintTimers = () => {
+  const now = Date.now();
+  Object.keys(TM).forEach(id => { if (TM[id] <= now) { delete TM[id]; saveTM(); UP = id; chime(); } });
+  document.querySelectorAll('[data-timer]').forEach(b => {
+    const id = b.dataset.timer, out = document.getElementById('t-' + id);
+    if (TM[id]) { b.textContent = 'Stop timer'; if (out) { out.classList.remove('up'); out.textContent = mmss(Math.max(0, Math.round((TM[id] - now) / 1000))) + ' left'; } }
+    else { b.textContent = `Start ${b.dataset.mins}-minute timer`; if (out) { out.classList.toggle('up', UP === id); out.textContent = UP === id ? 'Time’s up. Stop here.' : ''; } }
+  });
+  const live = Object.keys(TM).sort((a, b) => TM[a] - TM[b]);
+  if (live.length) {
+    const id = live[0];
+    if (tbar.dataset.id !== id) { tbar.dataset.id = id; tbar.innerHTML = `<div class="wrap"><span class="tl">&#9201; ${esc(tname(id))}</span><span class="tv" role="timer"></span><button type="button" data-tstop="${id}">Stop</button></div>`; }
+    tbar.querySelector('.tv').textContent = mmss(Math.max(0, Math.round((TM[id] - now) / 1000)));
+    tbar.hidden = false;
+  } else if (UP) {
+    if (tbar.dataset.id !== 'up') { tbar.dataset.id = 'up'; tbar.innerHTML = `<div class="wrap"><span class="tl">Time’s up: ${esc(tname(UP))}. Stop here.</span><button type="button" data-tok="1">OK</button></div>`; }
+    tbar.hidden = false;
+  } else { tbar.hidden = true; tbar.dataset.id = ''; tbar.innerHTML = ''; }
+};
+const toggleTimer = b => {
+  const id = b.dataset.timer;
+  if (TM[id]) delete TM[id];
+  else {
+    TM[id] = Date.now() + (+b.dataset.mins) * 60000; UP = null;
+    try { if (!AC) { const A = window.AudioContext || window.webkitAudioContext; if (A) AC = new A(); } if (AC && AC.state === 'suspended') AC.resume(); } catch (e) {}
+  }
+  saveTM(); paintTimers();
+};
+tbar.addEventListener('click', e => {
+  const s = e.target.closest('[data-tstop]'); if (s) { delete TM[s.dataset.tstop]; saveTM(); paintTimers(); return; }
+  if (e.target.closest('[data-tok]')) { UP = null; paintTimers(); }
+});
+setInterval(paintTimers, 1000);
+window.addEventListener('beforeunload', e => { if (Object.keys(TM).length) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- views ---------- */
 const main = document.getElementById('main');
 const tabs = document.getElementById('tabs');
+let view = null;
 
+const earlierList = () => { const cur = current(); return LESSONS.filter(l => canSee(l.n) && (!cur || l.n !== cur.n)); };
 const renderTabs = () => {
-  tabs.innerHTML = [1, 2, 3, 4].map(w => `<button type="button" class="tab" role="tab" aria-selected="${w === week}" data-week="${w}">Week ${w}</button>`).join('')
-    + `<button type="button" class="tab" role="tab" aria-selected="${week === 'm'}" data-week="m">My mistakes${MISTAKES.length ? ' (' + MISTAKES.length + ')' : ''}</button>`;
-  const sel = tabs.querySelector('[aria-selected="true"]');
-  if (sel && (sel.offsetLeft + sel.offsetWidth > tabs.scrollLeft + tabs.clientWidth || sel.offsetLeft < tabs.scrollLeft)) tabs.scrollLeft = Math.max(0, sel.offsetLeft - 16);
+  const t = [['today', 'Today'], ...(earlierList().length ? [['earlier', 'Earlier lessons']] : []), ['m', 'My mistakes' + (MISTAKES.length ? ' (' + MISTAKES.length + ')' : '')]];
+  tabs.innerHTML = t.map(([k, lab]) => `<button type="button" class="tab" role="tab" aria-selected="${k === view}" data-view="${k}">${lab}</button>`).join('');
+};
+const previewNote = () => PREVIEW ? `<p class="preview">Teacher preview: you see every lesson. Without <b>?preview</b> in the address, she sees only the lessons up to today.</p>` : '';
+
+const renderToday = () => {
+  const cur = current(), nl = nextLesson();
+  if (!cur) {
+    main.innerHTML = `${previewNote()}<section class="whead"><h2>Welcome!</h2>
+      <p>${nl ? `Your first lesson is on ${esc(when(nl.n))} (Morocco time).` : ''} Your lesson and your homework will appear here on the day.</p>
+      <p>There is nothing to do before then. See you soon!</p></section>`;
+    return;
+  }
+  const w = cur.week, has = visHW(w).length;
+  main.innerHTML = `${previewNote()}
+  <section class="whead">
+    <p class="kick">${isToday(cur.n) ? 'Today’s lesson &middot; ' + timeOf(cur.n) : 'Latest lesson &middot; ' + esc(when(cur.n))}</p>
+    <h2>Lesson ${cur.n}: ${esc(cur.title)}</h2>
+    <p>Week ${w} &middot; ${esc(WEEKS[w].theme)}</p>
+    <div class="jump"><a class="btn" href="#lesson${cur.n}">Open the lesson</a>${has ? '<a class="btn ghost" href="#homework">My homework</a>' : ''}</div>
+  </section>
+  <section class="part">${lessonHTML(cur, false)}</section>
+  ${has ? `<section class="part" id="homework"><h3>Homework this week</h3>${hwBody(w)}</section>` : ''}
+  ${nl ? `<p class="nextl">Next lesson: ${esc(when(nl.n))} (Morocco time).</p>` : ''}`;
 };
 
-const TIMERS = {};
-const stopTimers = () => { Object.keys(TIMERS).forEach(k => { clearInterval(TIMERS[k]); delete TIMERS[k]; }); };
-const two = n => String(n).padStart(2, '0');
-const toggleTimer = b => {
-  const id = b.dataset.timer, out = document.getElementById('t-' + id);
-  if (TIMERS[id]) { clearInterval(TIMERS[id]); delete TIMERS[id]; b.textContent = `Start ${b.dataset.mins}-minute timer`; if (out) out.textContent = ''; return; }
-  const end = Date.now() + (+b.dataset.mins) * 60000;
-  b.textContent = 'Stop timer';
-  const tickT = () => {
-    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
-    if (out) out.textContent = left ? `${two(Math.floor(left / 60))}:${two(left % 60)} left` : 'Time’s up. Stop here.';
-    if (!left) { clearInterval(TIMERS[id]); delete TIMERS[id]; b.textContent = `Start ${b.dataset.mins}-minute timer`; if (out) out.classList.add('up'); }
-  };
-  if (out) out.classList.remove('up');
-  tickT(); TIMERS[id] = setInterval(tickT, 1000);
+const renderEarlier = () => {
+  const cur = current(), list = earlierList().slice().reverse();
+  const weeks = [...new Set(list.map(l => l.week))];
+  main.innerHTML = `${previewNote()}<section class="whead"><h2>Earlier lessons</h2><p>Your past lessons and homework, for revision. Newest first.</p></section>`
+    + weeks.map(w => `<section class="part" id="week${w}"><h3>Week ${w} &middot; ${esc(WEEKS[w].theme)}</h3>
+      ${list.filter(l => l.week === w).map(l => lessonHTML(l, false)).join('')}
+      ${(!cur || w !== cur.week) && visHW(w).length ? `<details class="lesson" id="hw${w}"><summary><span class="ln">Homework</span><span class="lt">Week ${w}</span></summary><div class="ws">${hwBody(w)}</div></details>` : ''}
+    </section>`).join('');
 };
 
 const renderMistakes = () => {
@@ -890,103 +1059,89 @@ const renderMistakes = () => {
   </section>`;
 };
 
-const render = openLesson => {
-  stopTimers();
+const render = v => {
+  view = v;
   renderTabs();
-  if (week === 'm') { renderMistakes(); return; }
-  const ls = LESSONS.filter(l => l.week === week);
-  main.innerHTML = `
-  <section class="whead">
-    <h2>Week ${week}</h2>
-    <p>${esc(WEEKS[week].theme)}</p>
-    <div class="meter" aria-hidden="true"><i id="meterbar" style="width:0"></i></div>
-    <span class="mlabel" id="meterlabel"></span>
-    ${codesHTML()}
-  </section>
-  <section class="part">
-    <h3>In class</h3>
-    ${ls.map(l => `<details class="lesson" id="lesson${l.n}"${openLesson === l.n ? ' open' : ''}><summary><span class="ln">Lesson ${l.n}</span><span class="lt">${esc(l.title)}</span></summary><div class="ws">${l.html}</div></details>`).join('')}
-  </section>
-  <section class="part">
-    <h3>Homework</h3>
-    <ul class="hw">${HW[week].map(itemHTML).join('')}</ul>
-    <div class="send">
-      <h3>Send to my teacher</h3>
-      <p>Opens WhatsApp with a summary of your homework. Choose your teacher and press send.</p>
-      <a class="wa" id="wa" href="#">Send Week ${week} on WhatsApp</a>
-    </div>
-  </section>`;
-  HW[week].forEach(it => {
-    if (it.type === 'tick') { const c = main.querySelector(`[data-tick="${it.id}"]`); if (c) c.checked = !!S.ticks[it.id]; }
-    if (it.type === 'score') { const c = main.querySelector(`[data-score="${it.id}"]`); if (c && S.scores[it.id] !== undefined) c.value = S.scores[it.id]; }
-    if (it.type === 'words') { const c = main.querySelector(`[data-words="${it.id}"]`); if (c) c.value = S.words[it.id] || ''; }
-  });
+  if (v === 'm') renderMistakes(); else if (v === 'earlier') renderEarlier(); else renderToday();
   main.querySelectorAll('[data-lquiz]').forEach(el => { if (QUIZ[el.dataset.lquiz]) el.innerHTML = quizHTML(el.dataset.lquiz); });
+  main.querySelectorAll('[data-tick]').forEach(c => { c.checked = !!S.ticks[c.dataset.tick]; });
+  main.querySelectorAll('[data-score]').forEach(c => { if (S.scores[c.dataset.score] !== undefined) c.value = S.scores[c.dataset.score]; });
+  main.querySelectorAll('[data-words]').forEach(c => { c.value = S.words[c.dataset.words] || ''; });
+  main.querySelectorAll('[data-gap]').forEach(c => { c.value = S.gaps[c.dataset.gap] || ''; });
+  decorate();
   refresh();
-  if (openLesson) { const el = document.getElementById('lesson' + openLesson); if (el) el.scrollIntoView({ block: 'start' }); }
+  paintTimers();
 };
 
 const refresh = () => {
-  const items = HW[week];
-  let done = 0;
-  items.forEach(it => {
-    const d = isDone(it); if (d) done++;
-    const li = main.querySelector(`[data-item="${it.id}"]`); if (li) li.classList.toggle('done', d);
-    const b = main.querySelector(`[data-badge="${it.id}"]`); if (b) b.textContent = status(it);
+  main.querySelectorAll('[data-item]').forEach(li => {
+    const it = ALLHW.find(x => x.id === li.dataset.item); if (!it) return;
+    li.classList.toggle('done', isDone(it));
+    const b = li.querySelector('[data-badge]'); if (b) b.textContent = status(it);
   });
-  const bar = document.getElementById('meterbar'); if (bar) bar.style.width = Math.round(done / items.length * 100) + '%';
-  const lab = document.getElementById('meterlabel'); if (lab) lab.textContent = `Homework: ${done} of ${items.length} done`;
-  const lines = [`IELTS homework, Week ${week}`, ''];
-  items.forEach(it => {
-    let line = (isDone(it) ? '[done] ' : '[not yet] ') + it.label;
-    if (it.type === 'quiz' || it.type === 'score') line += ': ' + status(it);
-    if (it.type === 'words' && (S.words[it.id] || '').trim()) line += ': ' + S.words[it.id].trim();
-    lines.push(line);
+  main.querySelectorAll('[data-meter]').forEach(bar => {
+    const w = +bar.dataset.meter, items = visHW(w), done = items.filter(isDone).length;
+    bar.style.width = (items.length ? Math.round(done / items.length * 100) : 0) + '%';
+    const lab = main.querySelector(`[data-mlabel="${w}"]`);
+    if (lab) lab.textContent = done ? `${done} of ${items.length} done` : `${items.length} things to do`;
   });
-  const qc = LESSONS.filter(l => l.week === week && S.quiz['q-l' + l.n]).map(l => { const r = S.quiz['q-l' + l.n]; return `Quick check, Lesson ${l.n}: ${r.s}/${r.t}`; });
-  if (qc.length) lines.push('', ...qc);
-  lines.push('', `${done} of ${items.length} done.`);
-  const wa = document.getElementById('wa'); if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(lines.join('\n'));
+  main.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/?text=' + encodeURIComponent(summary(+a.dataset.wa)); });
 };
 
+/* ---------- quizzes ---------- */
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/[.!,;:"“”]+$/g, '').trim().replace(/\s+/g, ' ');
+const PENDING = {};
+const answered = (it, v) => Array.isArray(it.opts) ? Number.isInteger(v) : !!String(v || '').trim();
 
 const check = id => {
-  const z = QUIZ[id]; let s = 0;
+  const z = QUIZ[id], a = S.ans[id] || {}, msg = document.getElementById('g-' + id);
+  const n = z.items.filter((it, i) => answered(it, a[i])).length, left = z.items.length - n;
+  if (!n) { if (msg) msg.textContent = 'Answer the questions first. Nothing is marked yet.'; return; }
+  if (left && !PENDING[id]) {
+    PENDING[id] = true;
+    if (msg) msg.textContent = `You have ${left} ${left === 1 ? 'question' : 'questions'} left. Answer ${left === 1 ? 'it' : 'them'}, or press “Check my answers” again to mark what you have.`;
+    return;
+  }
+  PENDING[id] = false; if (msg) msg.textContent = '';
+  let s = 0;
   z.items.forEach((it, i) => {
-    const m = document.getElementById(`m-${id}-${i}`);
-    const choice = Array.isArray(it.opts);
-    let ok = false;
-    if (choice) ok = (PICK[id] || {})[i] === it.a;
-    else { const inp = main.querySelector(`input[data-quiz="${id}"][data-q="${i}"]`); ok = !!inp && it.a.map(norm).includes(norm(inp.value)); }
+    const m = document.getElementById(`m-${id}-${i}`), choice = Array.isArray(it.opts);
+    const ok = choice ? a[i] === it.a : it.a.map(norm).includes(norm(a[i] || ''));
     if (ok) s++;
-    if (m) { m.className = 'mark ' + (ok ? 'ok' : 'no'); m.textContent = ok ? 'Correct' : 'Answer: ' + (choice ? it.opts[it.a] : it.a[0]); }
+    if (choice) main.querySelectorAll(`.opt[data-quiz="${id}"][data-q="${i}"]`).forEach(b => { const mine = +b.dataset.o === a[i]; b.classList.toggle('ok', ok && mine); b.classList.toggle('try', !ok && mine); });
+    else { const inp = main.querySelector(`input[data-quiz="${id}"][data-q="${i}"]`); if (inp) { inp.classList.toggle('ok', ok); inp.classList.toggle('try', !ok && answered(it, a[i])); } }
+    if (m) { m.className = 'mark ' + (ok ? 'ok' : 'right'); m.textContent = ok ? 'Correct' : 'Right answer: ' + (choice ? it.opts[it.a] : it.a[0]); }
   });
-  S.quiz[id] = { s, t: z.items.length }; save();
-  const r = document.getElementById('r-' + id); if (r) r.textContent = `Your score: ${s}/${z.items.length}`;
+  const t = z.items.length, prev = S.quiz[id];
+  if (!prev || s >= prev.s) S.quiz[id] = { s, t };
+  save();
+  const r = document.getElementById('r-' + id);
+  if (r) r.textContent = `Your score: ${s}/${t}` + (S.quiz[id].s > s ? ` · Your best: ${S.quiz[id].s}/${t}` : '');
   refresh();
 };
 
 const resetQuiz = id => {
-  PICK[id] = {};
-  main.querySelectorAll(`[data-quiz="${id}"]`).forEach(el => { if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', 'false'); else el.value = ''; });
+  delete S.ans[id]; PENDING[id] = false; save();
+  main.querySelectorAll(`[data-quiz="${id}"]`).forEach(el => { el.classList.remove('ok', 'try'); if (el.tagName === 'BUTTON') el.setAttribute('aria-pressed', 'false'); else el.value = ''; });
   QUIZ[id].items.forEach((_, i) => { const m = document.getElementById(`m-${id}-${i}`); if (m) { m.textContent = ''; m.className = 'mark'; } });
+  const g = document.getElementById('g-' + id); if (g) g.textContent = '';
 };
 
-const TABORDER = [1, 2, 3, 4, 'm'];
-const hashFor = w => w === 'm' ? 'mistakes' : 'week' + w;
-tabs.addEventListener('click', e => { const b = e.target.closest('[data-week]'); if (b) location.hash = hashFor(b.dataset.week === 'm' ? 'm' : +b.dataset.week); });
+/* ---------- events ---------- */
+const hashFor = v => v === 'm' ? 'mistakes' : v;
+tabs.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) location.hash = hashFor(b.dataset.view); });
 tabs.addEventListener('keydown', e => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-  const i = Math.min(TABORDER.length - 1, Math.max(0, TABORDER.indexOf(week) + (e.key === 'ArrowRight' ? 1 : -1)));
-  location.hash = hashFor(TABORDER[i]);
+  const bs = [...tabs.querySelectorAll('[data-view]')], i = bs.findIndex(b => b.dataset.view === view);
+  const nb = bs[Math.min(bs.length - 1, Math.max(0, i + (e.key === 'ArrowRight' ? 1 : -1)))];
+  if (nb) location.hash = hashFor(nb.dataset.view);
 });
 
 main.addEventListener('click', e => {
   const o = e.target.closest('.opt');
   if (o) {
     const id = o.dataset.quiz, q = +o.dataset.q;
-    PICK[id] = PICK[id] || {}; PICK[id][q] = +o.dataset.o;
+    S.ans[id] = S.ans[id] || {}; S.ans[id][q] = +o.dataset.o; PENDING[id] = false; save();
     o.parentElement.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === o ? 'true' : 'false'));
     return;
   }
@@ -1003,17 +1158,41 @@ main.addEventListener('change', e => {
 main.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.words) { S.words[t.dataset.words] = t.value; save(); refresh(); }
+  if (t.dataset.gap) { S.gaps[t.dataset.gap] = t.value; save(); }
+  if (t.classList.contains('qinput')) { const id = t.dataset.quiz; S.ans[id] = S.ans[id] || {}; S.ans[id][+t.dataset.q] = t.value; PENDING[id] = false; save(); }
 });
 
+/* ---------- routing ----------
+   #today · #earlier · #mistakes · #codes · #homework · #lesson3 · #lesson3/section-name · #week2
+   A lesson that is not open yet sends her back to Today (unless ?preview). */
 const route = () => {
-  const h = location.hash.slice(1);
-  let open = null;
-  const mw = /^week([1-4])$/.exec(h), ml = /^lesson([1-8])$/.exec(h);
-  if (mw) week = +mw[1];
-  else if (h === 'mistakes') week = 'm';
-  else if (ml) { open = +ml[1]; week = LESSONS[open - 1].week; }
-  else week = 1;
-  render(open);
+  const h = decodeURIComponent(location.hash.slice(1));
+  const cur = current();
+  let v = 'today', open = null, sec = null, target = null, m;
+  if (h === 'mistakes' || h === 'codes') { v = 'm'; if (h === 'codes') target = 'codes'; }
+  else if (h === 'earlier') v = earlierList().length ? 'earlier' : 'today';
+  else if (h === 'homework') target = 'homework';
+  else if ((m = /^lesson(\d+)(?:\/([\w-]+))?$/.exec(h))) {
+    const n = +m[1];
+    if (LESSONS.some(l => l.n === n) && canSee(n)) { open = n; sec = m[2] || null; v = cur && cur.n === n ? 'today' : 'earlier'; }
+    else history.replaceState(null, '', '#today');
+  } else if ((m = /^week(\d+)$/.exec(h))) {
+    const w = +m[1];
+    if (cur && cur.week === w) target = 'homework';
+    else if (LESSONS.some(l => l.week === w && canSee(l.n))) { v = 'earlier'; target = 'week' + w; }
+  }
+  if (v !== view) render(v); else renderTabs();
+  if (open) {
+    const d = document.getElementById('lesson' + open);
+    if (d) { d.open = true; const t = sec && findSection(d, sec); (t || d).scrollIntoView({ block: 'start' }); }
+    return;
+  }
+  if (target) {
+    const el = document.getElementById(target);
+    if (el) { if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); }
+    return;
+  }
+  window.scrollTo(0, 0);
 };
 window.addEventListener('hashchange', route);
 route();

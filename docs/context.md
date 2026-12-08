@@ -25,16 +25,18 @@ Read this before working on the course. `CLAUDE.md` explains how the files are b
 
 - **Separate from the English Hills admin platform** until there are more students. Then the course moves into the platform, where students have their own logins.
 - **Her link must not show "claude".** That's why the workbook lives on ielts.english-hills.com (Vercel) and the console stays private.
+- **She only sees lessons already taught** (decided 8 December 2026). Each lesson has a release date in the workbook and appears on its lesson day; earlier lessons stay for revision. It keeps her focused; it is not a lock (the page source still holds everything, which is fine because there are no answer keys). If a lesson moves, change its date in both files.
+- **Maroine teaches from the claude.ai copy of the console** (decided 8 December 2026). It is republished from `console/index.html` after each console change.
 - **Her privacy:** she's a minor. No personal details on the public site. Nothing records or watches her without her mother's consent.
 - **Zoom:** the AI meeting summary runs every lesson (she sees a notice). Cloud recording with Meeting coach only for Sessions 1–3, and only if her mother agrees. It's used to check Maroine's talk time. Claude can't join Zoom.
 - **Lesson design** (see `CLAUDE.md`): language before exam practice at Band 4; short sections in class; long timed work as homework; elicit, don't explain; feedback after speaking; error clinic with codes; 5-question quick check each lesson.
 
 ## How a lesson runs
 
-- **Before:** open the session in the console. In Zoom, start the meeting summary.
-- **During:** she has her workbook open on her side. Maroine tells her which section to open (the console shows it). He never shares his console. For listening he shares only computer audio (Share Screen → Advanced → Computer audio). He types her mistakes in Error notes while she speaks; the error clinic happens in the Zoom chat.
-- **After:** Save lesson in the console, then **Copy for her workbook**, paste into Claude Code, and the mistakes go into `workbook/mistakes.js` (see `CLAUDE.md`).
-- **Homework:** her results reach Maroine on WhatsApp from her workbook. Essays go in her Writing journal (a Google Doc shared with her as Editor).
+- **Before:** open the lesson in the console (Home shows the next one). In Zoom, start the meeting summary.
+- **During:** she has her workbook open on her side; it opens on today's lesson. Maroine tells her which section to open (the console shows it, and "Copy link for her" gives a link straight to that section for the Zoom chat). He never shares his console. For listening he shares only computer audio (Share Screen → Advanced → Computer audio). He adds her mistakes in Error notes (right-hand column, one row each) while she speaks; the error clinic happens in the Zoom chat.
+- **After:** open **Finish lesson** in the console and press **Save and copy for her workbook**, paste into Claude Code, and the mistakes go into `workbook/mistakes.js` (see `CLAUDE.md`).
+- **Homework:** shown under today's lesson, grouped by the lesson it follows. Her results reach Maroine on WhatsApp from her workbook. Essays go in her Writing journal (a Google Doc to share with her Google account as Editor; on 8 December 2026 it was not shared with anyone yet, and it must never be "anyone with the link").
 
 ## Other materials (on claude.ai, not in this repo)
 
