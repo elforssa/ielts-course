@@ -62,6 +62,20 @@ with sync_playwright() as p:
         problems.append('workbook: #lesson3 link did not open the lesson')
     pg.close()
 
+    # Her view on a date (?date=): today is really 8 Dec, the link shows 17 Dec
+    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    js_errors(pg, errs, 'workbook date view')
+    at(pg, '2026-12-08T12:00')
+    pg.goto(WB + '?date=2026-12-17'); pg.wait_for_timeout(300)
+    if 'Lesson 3' not in pg.text_content('.whead h2') or pg.locator('#lesson4').count():
+        problems.append('workbook ?date=2026-12-17: Today is not Lesson 3, or a later lesson shows')
+    if 'Thursday 17 December 2026' not in (pg.text_content('.preview') or ''):
+        problems.append('workbook ?date: the teacher note does not name the date')
+    pg.goto(WB + '?date=2026-12-09T08:00'); pg.wait_for_timeout(300)
+    if 'Lesson 1' not in pg.text_content('.whead h2'):
+        problems.append('workbook ?date=2026-12-09: Today is not Lesson 1')
+    pg.close()
+
     # Teacher preview: every lesson and its quick check
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
     js_errors(pg, errs, 'workbook preview')
@@ -153,6 +167,11 @@ with sync_playwright() as p:
     when = c.text_content('.when') or ''
     if not when.startswith('Next lesson: Wednesday 9 December') or 'Lesson 1:' not in c.text_content('h1'):
         problems.append(f'console: home should show Lesson 1 on 9 December ({when})')
+    if c.get_attribute('#asof-go', 'href') != 'https://ielts.english-hills.com/?date=2026-12-09T15:00':
+        problems.append(f"console: 'Her view on' link is {c.get_attribute('#asof-go', 'href')}")
+    c.fill('#asof-d', '2026-12-20')
+    if not (c.get_attribute('#asof-go', 'href') or '').endswith('?date=2026-12-20T15:00'):
+        problems.append('console: changing the date does not update the Her view link')
     c.evaluate("location.hash='week'"); c.wait_for_timeout(150)
     if c.locator('#weekgrid .wev').count() == 0:
         problems.append('console: teaching week calendar is empty')

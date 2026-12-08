@@ -610,6 +610,14 @@ const wbHref = (l, show, preview) => {
   return base + '#lesson' + l + (first ? '/' + slug(first) : '');
 };
 const wbLink = n => wbHref(n, '', true);
+/* Her view on a date: the workbook exactly as she sees it then (no preview). */
+const wbOn = (d, t) => WB + '?date=' + d + (t ? 'T' + t : '');
+const lessonDay = s => LESSON_AT[s.n] ? LESSON_AT[s.n].slice(0, 10) : '';
+const asofHTML = nx => {
+  const d = lessonDay(nx) || new Date().toISOString().slice(0, 10);
+  return `<div class="asof small" style="margin-top:18px"><b>Her view on</b> <input type="date" id="asof-d" value="${d}" aria-label="Date" style="min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 6px"> <a class="btn ghost" id="asof-go" href="${wbOn(d, '15:00')}" ${EXT}>Open what she sees</a>
+    <span class="muted" style="display:block;margin-top:4px">Shows her workbook as it will look on that day: only the lessons and homework open by then. To change something, tell Claude Code.</span></div>`;
+};
 
 let LOGS = {};
 let db = null, tts = null, localMode = false;
@@ -674,6 +682,7 @@ const renderHome = () => {
         <a class="btn" href="#s${nx.n}">Start teaching: Lesson ${nx.n}</a>
         <a class="btn ghost" href="${wbLink(nx.n)}" ${EXT}>Open Lesson ${nx.n} in her workbook</a>
       </div>
+      ${asofHTML(nx)}
       <div id="homeprev" style="margin-top:18px"></div>
       <div class="links small" style="margin-top:18px">
         <a href="${WB}" ${EXT}>Her workbook (what she sees)</a><a href="${WB}?preview" ${EXT}>Her workbook (all lessons)</a><a href="${JOURNAL}" ${EXT}>Her Writing journal</a><a href="${PLAN}" ${EXT}>Study plan</a>
@@ -685,6 +694,8 @@ const renderHome = () => {
       <ol class="sched">${nx.stages.map((x, i) => `<li><span class="t">${hm(st[i])}</span><span class="n">${esc(x.name)}</span><span class="m">${x.m} min</span></li>`).join('')}</ol>
     </div>
   </section>`;
+  const upd = () => { const d = $('#asof-d').value; if (d) $('#asof-go').href = wbOn(d, '15:00'); };
+  $('#asof-d').addEventListener('input', upd); $('#asof-d').addEventListener('change', upd);
   fillHome();
 };
 
@@ -957,7 +968,7 @@ const renderSession = () => {
 
   <details class="box"><summary>Answer key</summary><div class="in key">${s.key}</div></details>
 
-  ${s.n ? `<details class="box"><summary>Her homework</summary><div class="in"><p>Her homework is listed under each lesson in her workbook, grouped by the lesson it follows. <a href="${wbHref(s.n, '', true).replace(/#.*/, '')}#lesson${s.n}" ${EXT}>Open her workbook at Lesson ${s.n}</a>, then scroll to “Homework this week”.</p></div></details>` : ''}
+  ${s.n ? `<details class="box"><summary>Her homework</summary><div class="in"><p>Her homework is listed under each lesson in her workbook, grouped by the lesson it follows. <a href="${wbHref(s.n, '', true).replace(/#.*/, '')}#lesson${s.n}" ${EXT}>Open her workbook at Lesson ${s.n}</a>, then scroll to “Homework this week”.</p>${lessonDay(s) ? `<p><a href="${wbOn(lessonDay(s), '15:00')}" ${EXT}>See her workbook as she sees it on ${esc(longOf(s))}</a> (only what is open by then).</p>` : ''}</div></details>` : ''}
   <div style="height:40px"></div>`;
 
   $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goStage(+b.dataset.go); });
