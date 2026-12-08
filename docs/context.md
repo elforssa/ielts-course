@@ -10,7 +10,7 @@ Read this before working on the course. `CLAUDE.md` explains how the files are b
 
 ## Schedule
 
-- Lessons: **Wednesday 13:00–14:30 and Sunday 9:00–10:30, Morocco time** (China 21:00 and 17:00), on Zoom. First lesson: Wednesday 9 December 2026.
+- Lessons: **Wednesday 13:30–15:00 and Sunday 9:00–10:30, Morocco time** (China 21:30 and 17:00), on Zoom. First lesson: Wednesday 9 December 2026. Wednesday was moved from 13:00 to 13:30 at her mother's request (8 December).
 - Morocco is on GMT all year since 20 September 2026, so China is always 8 hours ahead.
 - Session 0 was the first call (6 December). Sessions 1–2 are level checks; Sessions 3–8 are Weeks 2–4.
 

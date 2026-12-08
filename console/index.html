@@ -278,8 +278,8 @@ const RHYTHM = [
    kind: core = works from China too · extra = Morocco only · catchup = only for moved lessons.
    who: set it when a slot is booked (e.g. 'Israa · IELTS'); leave it out when the slot is free. */
 const SLOTS = [
-  { day: 3, start: '13:00', end: '14:30', kind: 'core', who: 'Israa · IELTS', ielts: true },
-  { day: 3, start: '14:45', end: '16:15', kind: 'core' },
+  { day: 3, start: '13:30', end: '15:00', kind: 'core', who: 'Israa · IELTS', ielts: true },
+  { day: 3, start: '15:15', end: '16:45', kind: 'core' },
   { day: 6, start: '09:00', end: '10:30', kind: 'core' },
   { day: 6, start: '10:45', end: '12:15', kind: 'core' },
   { day: 0, start: '09:00', end: '10:30', kind: 'core', who: 'Israa · IELTS', ielts: true },
@@ -300,8 +300,8 @@ const slotLabel = (x, tz) => { const o = tz === 'cn' ? CHINA * 60 : 0; return fm
    If a lesson moves, change its date here AND in workbook/index.html (LESSON_AT there too). */
 const LESSON_AT = {
   0: '2026-12-06',
-  1: '2026-12-09 13:00', 2: '2026-12-13 09:00', 3: '2026-12-16 13:00', 4: '2026-12-20 09:00',
-  5: '2026-12-23 13:00', 6: '2026-12-27 09:00', 7: '2026-12-30 13:00', 8: '2027-01-03 09:00'
+  1: '2026-12-09 13:30', 2: '2026-12-13 09:00', 3: '2026-12-16 13:30', 4: '2026-12-20 09:00',
+  5: '2026-12-23 13:30', 6: '2026-12-27 09:00', 7: '2026-12-30 13:30', 8: '2027-01-03 09:00'
 };
 
 const S = [
@@ -696,10 +696,10 @@ const renderWeekPage = () => {
     <p class="muted small" id="weeksum"></p>
     <div id="weekgrid"></div>
     <ul class="weekrules small">
-      <li><b>Green slots</b> stay the same when you’re in China (17:00–00:15 China time). Long-term students go here.</li>
+      <li><b>Green slots</b> stay the same when you’re in China (17:00–00:45 China time). Long-term students go here.</li>
       <li><b>Twice-a-week students:</b> Wednesday + Saturday or Wednesday + Sunday. Never Saturday + Sunday: she needs days between lessons for homework.</li>
       <li><b>Blue slots</b> are Morocco only: give them to short courses that can stop when you travel. During Ramadan (about 8 February to 9 March) 18:00 is close to iftar: move or pause them.</li>
-      <li><b>China weeks:</b> Wednesday 14:45 ends at 00:15 China time. Move that lesson to the Sunday catch-up slot.</li>
+      <li><b>China weeks:</b> Wednesday 15:15 ends at 00:45 China time. Move that lesson to the Sunday catch-up slot.</li>
       <li><b>Catch-up</b> is only for lessons that had to move. If nothing moved, it’s free time. If one of her lessons moves, tell Claude: her workbook opens each lesson on its date.</li>
     </ul>
   </section>`;
