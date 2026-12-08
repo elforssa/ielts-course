@@ -1,6 +1,8 @@
 # IELTS course: 1-to-1 IELTS Academic preparation on Zoom
 
-Maroine teaches one student (17, IELTS Academic, starting around Band 4, target 6.0, two 90-minute Zoom lessons a week). This repo holds her workbook and his teaching console. He works on it after each lesson.
+Maroine teaches one student (17, IELTS Academic, starting around Band 4–4.5, target 6.0, two 90-minute Zoom lessons a week). This repo holds her workbook and his teaching console. He works on it after each lesson.
+
+**Read `docs/context.md` first**: who the student and her parent are, the schedule, what the family has been told, and the decisions behind this setup. Update it when any of that changes.
 
 ## What is where
 
@@ -56,6 +58,7 @@ Entries without a `right` sentence are hidden in the workbook.
 - Helpers: `Z` (Zoom reminders), `SPEAK`, `BREAK`, `CLINIC(n, extra)`, `CHECK(n, homework)`.
 - `audio`: `{ id, title, lines: [[speaker, text]] }` or `{ id, title, items: [[shown, spoken]] }`, with `solo` / `once` flags.
 - `WB` is the workbook address used for "Open in her workbook" links.
+- `SLOTS` is Maroine's teaching week, shown in "My teaching week" on the console home (Morocco time; China is +8 h). `kind`: `core` (works from China too), `extra` (Morocco only, short courses), `catchup` (only for moved lessons). To book a student, add `who: 'Name · course'` to the slot; to free it, remove `who`. `ielts: true` marks this student's lessons and drives the "Next lesson" date on the home page. Keep the rules shown under the calendar in mind: twice-weekly students take Wednesday + Saturday or Wednesday + Sunday, never Saturday + Sunday.
 - Saving and voices: opened as the claude.ai page, it uses the claude.ai database and voices. Opened anywhere else (for example the file on his computer), lessons save in that browser (`ielts-console-log`) and audio uses the computer's voices.
 - There is a claude.ai copy of the console at https://claude.ai/artifact/Df7rv7b4Bb2Dz18EN1D43S. It does not update from git. After changing the console, remind Maroine that the claude.ai copy needs republishing from a Claude chat if he teaches from it.
 

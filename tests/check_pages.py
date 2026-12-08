@@ -65,6 +65,10 @@ with sync_playwright() as p:
     c = b.new_page(viewport={'width': 1366, 'height': 900})
     js_errors(c, errs, 'console')
     c.goto(CON); c.wait_for_timeout(300)
+    if c.locator('#weekgrid .wev').count() == 0:
+        problems.append('console: teaching week calendar is empty')
+    if not (c.text_content('.when') or '').startswith(('Next lesson', 'Happening now')):
+        problems.append('console: next lesson date missing on home')
     for n in range(0, 9):
         c.evaluate(f"location.hash='s{n}'"); c.wait_for_timeout(80)
         total = c.text_content('#lclock') or ''

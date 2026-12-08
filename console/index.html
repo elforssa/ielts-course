@@ -137,6 +137,31 @@ body.tts .nottsnote{display:none}
 .key p{margin:6px 0}
 .logform{display:grid;gap:12px}
 .askbox{border-left:3px solid var(--acc);padding:2px 0 2px 14px}
+.when{font-size:17px;font-weight:600;margin:4px 0 14px}
+.weekhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tz{display:flex;gap:6px;flex-wrap:wrap}
+.tz .btn{min-height:40px;padding:0 14px}
+.tz .btn[aria-pressed="true"]{background:var(--acc);color:var(--on-acc)}
+.wgrid{display:grid;grid-template-columns:48px repeat(7,minmax(0,1fr));gap:0 6px;margin:12px 0 10px}
+.wgrid .dh{text-align:center;font-weight:600;font-size:14px;padding-bottom:8px}
+.wtimes,.wcol{position:relative;height:528px}
+.wtimes span{position:absolute;right:6px;transform:translateY(-50%);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wcol{border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 48px)}
+.wev{position:absolute;left:3px;right:3px;border-radius:8px;padding:4px 7px;font-size:13px;line-height:1.3;overflow:hidden}
+.wev b,.wslot b{font-weight:700;font-variant-numeric:tabular-nums}
+.wev b{display:block}
+.booked{background:var(--ok);color:var(--bg)}
+.core{background:light-dark(#e9f6ee,#12271c);color:var(--ok);border:1.5px solid var(--ok)}
+.extra{background:light-dark(#eef0fd,#171a33);color:var(--acc);border:1.5px dashed var(--acc)}
+.catchup{background:light-dark(#fdf4e2,#2a2210);color:light-dark(#7a4f00,#f1c26b);border:1.5px dashed light-dark(#c98a00,#d9a441)}
+.weeklist{display:none;list-style:none;padding:0;margin:12px 0;gap:14px}
+.wslot{border-radius:10px;padding:9px 12px;margin-top:6px;font-size:15px}
+.wlegend{display:flex;flex-wrap:wrap;gap:14px;color:var(--muted);margin-bottom:6px}
+.wlegend span{display:inline-flex;align-items:center;gap:6px}
+.wlegend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.weekrules{margin:10px 0 0;padding-left:1.1em;display:grid;gap:6px;color:var(--muted)}
+.weekrules b{color:var(--ink)}
+@media(max-width:760px){.wgrid{display:none}.weeklist{display:grid}}
 .askbox b{font-size:14px;color:var(--muted);font-weight:600}
 .ask{margin:4px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:18px}
 .zline{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
@@ -199,6 +224,42 @@ const RHYTHM = [
   ['Error clinic', 'Her sentences with codes; she fixes them herself.', 'She learns to notice and fix her own mistakes.'],
   ['Quick check and homework', '5 questions on today, then the week’s homework.', 'Regular quizzes on what you taught.']
 ];
+
+/* ---------- my teaching week ----------
+   Times are Morocco time (GMT all year). China is always +8 hours.
+   kind: core = works from China too · extra = Morocco only · catchup = only for moved lessons.
+   who: set it when a slot is booked (e.g. 'Israa · IELTS'); leave it out when the slot is free. */
+const SLOTS = [
+  { day: 3, start: '13:00', end: '14:30', kind: 'core', who: 'Israa · IELTS', ielts: true },
+  { day: 3, start: '14:45', end: '16:15', kind: 'core' },
+  { day: 6, start: '09:00', end: '10:30', kind: 'core' },
+  { day: 6, start: '10:45', end: '12:15', kind: 'core' },
+  { day: 0, start: '09:00', end: '10:30', kind: 'core', who: 'Israa · IELTS', ielts: true },
+  { day: 0, start: '10:45', end: '12:15', kind: 'core' },
+  { day: 0, start: '12:30', end: '14:00', kind: 'catchup' },
+  { day: 1, start: '18:00', end: '19:30', kind: 'extra' },
+  { day: 2, start: '18:00', end: '19:30', kind: 'extra' },
+  { day: 4, start: '18:00', end: '19:30', kind: 'extra' }
+];
+const CHINA = 8;
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const fmtMin = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+const slotLabel = (x, tz) => { const o = tz === 'cn' ? CHINA * 60 : 0; return fmtMin(toMin(x.start) + o) + '–' + fmtMin(toMin(x.end) + o); };
+const nextIelts = () => {
+  const now = new Date(), nowMin = now.getUTCDay() * 1440 + now.getUTCHours() * 60 + now.getUTCMinutes();
+  let best = null;
+  SLOTS.filter(x => x.ielts).forEach(x => {
+    const startW = x.day * 1440 + toMin(x.start), endW = x.day * 1440 + toMin(x.end);
+    let diff = startW - nowMin;
+    if (endW - nowMin > 0 && diff <= 0) diff = 0; else if (diff < 0) diff += 7 * 1440;
+    if (!best || diff < best.diff) best = { x, diff };
+  });
+  if (!best) return null;
+  const d = new Date(now.getTime() + best.diff * 60000);
+  return { x: best.x, now: best.diff === 0, date: d.getUTCDate() + ' ' + d.toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' }) };
+};
 
 const S = [
 { n:0, week:0, slot:'', kick:'First call · 20 minutes on Zoom · Share the slides', title:'First call: speaking chat and a short reading', theme:'First call', deck:true,
@@ -535,6 +596,7 @@ const renderHome = () => {
       <p class="kick">${nx.kick ? esc(nx.kick) : 'Next lesson · Week ' + nx.week + ' · Session ' + nx.slot + ' · ' + esc(nx.theme)}</p>
       <h1>${nx.n ? 'Session ' + nx.n + ': ' : ''}${esc(nx.title)}</h1>
       <p class="goal">${esc(nx.goal)}</p>
+      ${(() => { const w = nextIelts(); return w ? `<p class="when">${w.now ? 'Happening now' : 'Next lesson: ' + DAYS[w.x.day] + ' ' + w.date}, ${slotLabel(w.x, 'ma')} <span class="muted">· China ${slotLabel(w.x, 'cn')}</span></p>` : ''; })()}
       <div class="acts">
         <a class="btn" href="#s${nx.n}">Start teaching: ${nx.n ? 'Session ' + nx.n : 'First call'}</a>
         ${nx.deck ? `<a class="btn ghost" href="${DECK}">Open the slides</a>` : `<a class="btn ghost" href="${wbLink(nx.n)}">Open Lesson ${nx.n} in her workbook</a>`}
@@ -547,6 +609,21 @@ const renderHome = () => {
       <h3>The ${total(nx)} minutes</h3>
       <ol class="sched">${nx.stages.map((x, i) => `<li><span class="t">${hm(st[i])}</span><span class="n">${esc(x.name)}</span><span class="m">${x.m} min</span></li>`).join('')}</ol>
     </div>
+  </section>
+
+  <section class="sec" id="myweek">
+    <div class="weekhead"><h2>My teaching week</h2>
+      <div class="tz" role="group" aria-label="Time zone"><button type="button" class="btn ghost" data-tz="ma">Morocco time</button><button type="button" class="btn ghost" data-tz="cn">China time</button></div>
+    </div>
+    <p class="muted small" id="weeksum"></p>
+    <div id="weekgrid"></div>
+    <ul class="weekrules small">
+      <li><b>Green slots</b> stay the same when you’re in China (17:00–00:15 China time). Long-term students go here.</li>
+      <li><b>Twice-a-week students:</b> Wednesday + Saturday or Wednesday + Sunday. Never Saturday + Sunday: she needs days between lessons for homework.</li>
+      <li><b>Blue slots</b> are Morocco only: give them to short courses that can stop when you travel. During Ramadan (about 8 February to 9 March) 18:00 is close to iftar: move or pause them.</li>
+      <li><b>China weeks:</b> Wednesday 14:45 ends at 00:15 China time. Move that lesson to the Sunday catch-up slot.</li>
+      <li><b>Catch-up</b> is only for lessons that had to move. If nothing moved, it’s free time.</li>
+    </ul>
   </section>
 
   <section class="sec">
@@ -604,6 +681,32 @@ const calcOverall = () => {
   const band = Math.round(avg * 2) / 2;
   o.textContent = band.toFixed(1);
   return band;
+};
+
+const TZKEY = 'ielts-console-tz';
+const KINDTXT = { core: 'Free · works from China', extra: 'Free · Morocco only', catchup: 'Catch-up, only if needed' };
+const fmtH = h => (h % 1 ? h.toFixed(1) : String(h)) + ' h';
+const renderWeek = () => {
+  const box = $('#weekgrid'); if (!box) return;
+  const tz = lget(TZKEY) === 'cn' ? 'cn' : 'ma';
+  document.querySelectorAll('[data-tz]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.tz === tz)); b.onclick = () => { lset(TZKEY, b.dataset.tz); renderWeek(); }; });
+  const mins = x => toMin(x.end) - toMin(x.start);
+  const hrs = arr => arr.reduce((a, x) => a + mins(x), 0) / 60;
+  const booked = SLOTS.filter(x => x.who), freeCore = SLOTS.filter(x => x.kind === 'core' && !x.who), freeExtra = SLOTS.filter(x => x.kind === 'extra' && !x.who);
+  $('#weeksum').textContent = `Booked: ${fmtH(hrs(booked))} a week. Free slots that also work from China: ${freeCore.length} (${fmtH(hrs(freeCore))}). Free Morocco-only evening slots: ${freeExtra.length}. Times shown in ${tz === 'cn' ? 'China time (Morocco + 8 h)' : 'Morocco time'}.`;
+  const cls = x => x.who ? 'booked' : x.kind;
+  const txt = x => x.who ? esc(x.who) : KINDTXT[x.kind];
+  const START = 9 * 60, END = 20 * 60, PX = 0.8, off = tz === 'cn' ? CHINA * 60 : 0;
+  const hours = []; for (let m = START; m <= END; m += 60) hours.push(m);
+  const ev = x => `<div class="wev ${cls(x)}" style="top:${(toMin(x.start) - START) * PX}px;height:${mins(x) * PX - 4}px"><b>${slotLabel(x, tz)}</b>${txt(x)}</div>`;
+  box.innerHTML = `
+    <div class="wgrid" role="img" aria-label="Weekly teaching calendar">
+      <div></div>${WEEK_ORDER.map(d => `<div class="dh">${DAYS[d].slice(0, 3)}</div>`).join('')}
+      <div class="wtimes">${hours.map(m => `<span style="top:${(m - START) * PX}px">${fmtMin(m + off)}</span>`).join('')}</div>
+      ${WEEK_ORDER.map(d => `<div class="wcol">${SLOTS.filter(x => x.day === d).map(ev).join('')}</div>`).join('')}
+    </div>
+    <ul class="weeklist">${WEEK_ORDER.filter(d => SLOTS.some(x => x.day === d)).map(d => `<li><b>${DAYS[d]}</b>${SLOTS.filter(x => x.day === d).sort((a, b) => toMin(a.start) - toMin(b.start)).map(x => `<div class="wslot ${cls(x)}"><b>${slotLabel(x, tz)}</b> ${txt(x)}</div>`).join('')}</li>`).join('')}</ul>
+    <div class="wlegend small"><span><i class="booked"></i>Booked</span><span><i class="core"></i>Free, works from China</span><span><i class="extra"></i>Free, Morocco only</span><span><i class="catchup"></i>Catch-up</span></div>`;
 };
 
 const fillHome = () => {
@@ -896,7 +999,7 @@ const route = () => {
   const m = /^s([0-8])$/.exec(location.hash.slice(1));
   dirty = false;
   if (m) { cur = S.find(x => x.n === +m[1]); loadTimer(); renderSession(); }
-  else { cur = null; renderHome(); }
+  else { cur = null; renderHome(); renderWeek(); }
   renderChips();
   window.scrollTo(0, 0);
 };
