@@ -159,13 +159,39 @@ with sync_playwright() as p:
     m.goto(WB + '#today'); m.wait_for_timeout(200)
     m.screenshot(path=str(SHOTS / 'workbook_mobile.png'))
 
-    # ---------- console (outside claude.ai: local saving) ----------
+    # ---------- console (outside claude.ai: signed in, saving to the database) ----------
+    # ---------- console: Supabase is faked in the browser ----------
+    import json as _json
+    DBS = {'s1': {'date': '2026-12-09', 'notes': 'from the database', 'saved': '2026-12-09T15:00'}}
+    calls = []
+    def fake(route):
+        u = route.request.url
+        body = route.request.post_data or '{}'
+        calls.append(u.split('.co', 1)[-1])
+        if 'grant_type=password' in u:
+            ok = _json.loads(body).get('password') == 'right'
+            return route.fulfill(status=200 if ok else 400, content_type='application/json',
+                                 body=_json.dumps({'access_token': 'A', 'refresh_token': 'R', 'expires_in': 3600, 'user': {'email': 'teacher@example.com'}} if ok else {'error': 'invalid_grant'}))
+        if 'grant_type=refresh_token' in u:
+            return route.fulfill(status=200, content_type='application/json', body=_json.dumps({'access_token': 'A2', 'refresh_token': 'R2', 'expires_in': 3600}))
+        if u.endswith('/rpc/ielts_whoami'):
+            return route.fulfill(status=200, content_type='application/json', body='true')
+        if u.endswith('/rpc/ielts_list'):
+            return route.fulfill(status=200, content_type='application/json', body=_json.dumps(DBS))
+        if u.endswith('/rpc/ielts_put'):
+            a = _json.loads(body); DBS[a['p_id']] = a['p_data']
+            return route.fulfill(status=204, body='')
+        return route.fulfill(status=404, body='')
+    SESSION = "if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); localStorage.setItem('ielts-console-sb', JSON.stringify({access_token: 'A', refresh_token: 'R', expires_at: 4102444800, email: 'teacher@example.com'})); }"
+
     c = b.new_page(viewport={'width': 1366, 'height': 768})
     js_errors(c, errs, 'console')
+    c.route('https://qfdektgfjivrqsouteuh.supabase.co/**', fake)
+    c.add_init_script(SESSION)
     c.clock.install(time=datetime.datetime.fromisoformat('2026-12-08T11:00+00:00'))
     c.goto(CON); c.wait_for_timeout(300)
     when = c.text_content('.when') or ''
-    if not when.startswith('Next lesson: Wednesday 9 December') or 'Lesson 1:' not in c.text_content('h1'):
+    if not when.startswith('Next lesson: Wednesday 9 December') or 'Lesson 1:' not in c.text_content('#main h1'):
         problems.append(f'console: home should show Lesson 1 on 9 December ({when})')
     if c.get_attribute('#asof-go', 'href') != 'https://ielts.english-hills.com/?date=2026-12-09T15:00':
         problems.append(f"console: 'Her view on' link is {c.get_attribute('#asof-go', 'href')}")
@@ -229,9 +255,8 @@ with sync_playwright() as p:
         problems.append('console: workbook export looks wrong:\n' + wb)
     c.click('#logbox summary')
     c.fill('#l-notes', 'test note'); c.click('#l-savecopy'); c.wait_for_timeout(200)
-    saved = c.evaluate("JSON.parse(localStorage.getItem('ielts-console-log') || '{}')")
-    if 's3' not in saved or 'Ag' not in saved['s3'].get('errors', ''):
-        problems.append('console: lesson did not save locally')
+    if 's3' not in DBS or 'Ag' not in DBS['s3'].get('errors', ''):
+        problems.append('console: lesson did not save to the database')
     c.evaluate("location.hash='s4'"); c.wait_for_timeout(150)
     c.click('[data-go="0"]')
     if 'test note' not in (c.text_content('#sprev') or ''):
@@ -244,61 +269,41 @@ with sync_playwright() as p:
     c.screenshot(path=str(SHOTS / 'console_home.png'), full_page=False)
     c.close()
 
-    # ---------- console with the database (Supabase faked in the browser) ----------
-    import json as _json
-    DBS = {'s1': {'date': '2026-12-09', 'notes': 'from the database', 'saved': '2026-12-09T15:00'}}
-    calls = []
-    def fake(route):
-        u = route.request.url
-        body = route.request.post_data or '{}'
-        calls.append(u.split('.co', 1)[-1])
-        if 'grant_type=password' in u:
-            ok = _json.loads(body).get('password') == 'right'
-            return route.fulfill(status=200 if ok else 400, content_type='application/json',
-                                 body=_json.dumps({'access_token': 'A', 'refresh_token': 'R', 'expires_in': 3600, 'user': {'email': 'teacher@example.com'}} if ok else {'error': 'invalid_grant'}))
-        if 'grant_type=refresh_token' in u:
-            return route.fulfill(status=200, content_type='application/json', body=_json.dumps({'access_token': 'A2', 'refresh_token': 'R2', 'expires_in': 3600}))
-        if u.endswith('/rpc/ielts_whoami'):
-            return route.fulfill(status=200, content_type='application/json', body='true')
-        if u.endswith('/rpc/ielts_list'):
-            return route.fulfill(status=200, content_type='application/json', body=_json.dumps(DBS))
-        if u.endswith('/rpc/ielts_put'):
-            a = _json.loads(body); DBS[a['p_id']] = a['p_data']
-            return route.fulfill(status=204, body='')
-        return route.fulfill(status=404, body='')
+    DBS.clear(); DBS['s1'] = {'date': '2026-12-09', 'notes': 'from the database', 'saved': '2026-12-09T15:00'}
     c = b.new_page(viewport={'width': 1366, 'height': 768})
-    js_errors(c, errs, 'console db')
+    js_errors(c, errs, 'console gate')
     c.route('https://qfdektgfjivrqsouteuh.supabase.co/**', fake)
     c.clock.install(time=datetime.datetime.fromisoformat('2026-12-10T11:00+00:00'))
-    c.goto(CON); c.wait_for_timeout(300)
+    c.goto(CON + '#s3'); c.wait_for_timeout(300)
+    if not c.is_visible('#gate') or c.is_visible('#main') or c.is_visible('header.bar') or (c.text_content('#main') or '').strip():
+        problems.append('console gate: before signing in, the console content is shown')
     c.evaluate("localStorage.setItem('ielts-console-log', JSON.stringify({s0: {date: '2026-12-06', notes: 'local first call', saved: '2026-12-06T10:00'}}))")
-    c.fill('[data-sbform] [name=email]', 'teacher@example.com'); c.fill('[data-sbform] [name=password]', 'wrong')
-    c.click('[data-sbform] button'); c.wait_for_timeout(300)
-    if 'Wrong email or password' not in (c.text_content('[data-sbmsg]') or ''):
-        problems.append('console db: a wrong password does not say so')
-    c.fill('[data-sbform] [name=password]', 'right'); c.click('[data-sbform] button'); c.wait_for_timeout(500)
-    if 'Signed in as teacher@example.com' not in (c.text_content('[data-where]') or ''):
-        problems.append('console db: not signed in after the right password')
+    c.fill('#g-email', 'teacher@example.com'); c.fill('#g-pass', 'wrong')
+    c.click('#gate button'); c.wait_for_timeout(300)
+    if 'Wrong email or password' not in (c.text_content('#gate [data-sbmsg]') or '') or c.is_visible('#main'):
+        problems.append('console gate: a wrong password does not say so, or opens the console')
+    c.fill('#g-pass', 'right'); c.click('#gate button'); c.wait_for_timeout(500)
+    if c.is_visible('#gate') or 'Lesson 3' not in (c.text_content('#main') or ''):
+        problems.append('console gate: the right password does not open the console at the lesson asked for')
     if 's0' not in DBS:
         problems.append('console db: lessons saved in the browser did not move to the database')
+    c.evaluate("location.hash='home'"); c.wait_for_timeout(200)
+    if 'Signed in as teacher@example.com' not in (c.text_content('[data-where]') or ''):
+        problems.append('console db: Home does not say who is signed in')
     if 'from the database' not in (c.text_content('#homeprev') or ''):
         problems.append('console db: Home does not show notes loaded from the database')
-    c.evaluate("location.hash='s2'"); c.wait_for_timeout(150)
-    c.click('#logbox summary'); c.fill('#l-notes', 'db note'); c.click('#l-save'); c.wait_for_timeout(300)
-    if DBS.get('s2', {}).get('notes') != 'db note':
-        problems.append('console db: saving a lesson did not reach the database')
-    c.evaluate("location.hash='home'"); c.reload(); c.wait_for_timeout(500)
-    if 'Signed in as' not in (c.text_content('[data-where]') or ''):
-        problems.append('console db: sign-in did not survive a reload')
-    c.evaluate("location.hash='home'"); c.wait_for_timeout(150)
+    c.reload(); c.wait_for_timeout(500)
+    if c.is_visible('#gate'):
+        problems.append('console gate: sign-in did not survive a reload')
     c.click('[data-pastebtn]')
     c.fill('[data-pastetext]', _json.dumps({'kind': 'ielts-console-log', 'logs': {'s3': {'date': '2026-12-16', 'notes': 'pasted', 'saved': '2026-12-16T15:00'}}}))
     c.click('[data-pastego]'); c.wait_for_timeout(300)
     if DBS.get('s3', {}).get('notes') != 'pasted':
         problems.append('console db: pasting a log from the claude.ai copy did not import it')
     c.click('[data-sbout]'); c.wait_for_timeout(200)
-    if c.locator('[data-sbform]').count() != 1:
-        problems.append('console db: no sign-in form after signing out')
+    if not c.is_visible('#gate') or (c.text_content('#main') or '').strip():
+        problems.append('console gate: signing out does not go back to the login page')
+    c.screenshot(path=str(SHOTS / 'console_login.png'))
     c.close()
     b.close()
 

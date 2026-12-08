@@ -28,6 +28,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<style>
+body.gated header.bar, body.gated #main { display: none }
+#gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box }
+#gate[hidden] { display: none }
+.gatebox { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 14px; padding: 28px; background: var(--bg) }
+.gatebox h1 { margin: 0; font-size: 28px }
+.gatebox p { margin: 0 0 8px }
+.gatebox input { min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); padding: 0 12px; font: inherit; color: inherit }
+.gatebox .btn { margin-top: 10px }
+</style>
 
 <style>
 .bar{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
@@ -51,6 +61,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tbar .btn{min-height:38px;padding:0 14px}
 .dbnote:empty{display:none}
 </style>
+<div id="gate" hidden>
+  <form class="gatebox" data-sbform>
+    <h1>IELTS Console</h1>
+    <p class="muted small">Teacher sign-in</p>
+    <label class="small" for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="username" required>
+    <label class="small" for="g-pass">Password</label><input id="g-pass" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="small" data-sbmsg role="status"></p>
+  </form>
+</div>
 <header class="bar"><div class="wrap">
   <a class="brand" href="#home" title="Home">IELTS Console</a>
   <nav class="chips" id="chips" aria-label="Lessons and pages"></nav>
@@ -644,8 +664,9 @@ const sbToken = async () => {
 const sbRpc = async (fn, args) => sbCall('/rest/v1/rpc/' + fn, args, await sbToken());
 const sbLoad = async () => { LOGS = (await sbRpc('ielts_list', { p_coll: 'log' })) || {}; renderChips(); refreshPage(); };
 const sbStart = async (fresh) => {
-  if (!(await sbRpc('ielts_whoami', {}))) { sbOut(); note('This account can’t open the lesson log. Sign in with your teacher account.'); return; }
+  if (!(await sbRpc('ielts_whoami', {}))) { sbOut('This account can’t open the console.'); return; }
   localMode = false;
+  unlock();
   await sbLoad();
   /* lessons saved in this browser before signing in move to the database (newer copy wins) */
   const loc = lget(LKEY) || {}; let n = 0;
@@ -653,26 +674,24 @@ const sbStart = async (fresh) => {
   note(fresh && n ? `Signed in. ${n} lesson${n === 1 ? '' : 's'} saved in this browser moved to the database.` : '');
   refreshPage();
 };
-const sbOut = () => { sb = null; try { localStorage.removeItem(SBKEY); } catch (e) {} goLocal('Signed out. Lessons now save in this browser only.'); };
+/* Login page: outside claude.ai nothing of the console is shown until he signs in. */
+let gated = false;
+const lockGate = (msg) => {
+  gated = true; document.body.classList.add('gated'); cur = null;
+  main.innerHTML = ''; $('#chips').innerHTML = ''; note('');
+  $('#gate').hidden = false; $('#gate [data-sbmsg]').textContent = msg || '';
+  $('#gate [name=password]').value = '';
+  setTimeout(() => { try { $('#gate [name=' + ($('#gate [name=email]').value ? 'password' : 'email') + ']').focus(); } catch (e) {} }, 0);
+};
+const unlock = () => { if (!gated) return; gated = false; document.body.classList.remove('gated'); $('#gate').hidden = true; renderChips(); route(); };
+const sbOut = (msg) => { sb = null; LOGS = {}; try { localStorage.removeItem(SBKEY); } catch (e) {} lockGate(typeof msg === 'string' ? msg : 'Signed out.'); };
 const sbSignIn = async form => {
   const msg = form.querySelector('[data-sbmsg]'); msg.textContent = 'Signing in…';
   try {
     sbKeep(await sbCall('/auth/v1/token?grant_type=password', { email: form.querySelector('[name=email]').value.trim(), password: form.querySelector('[name=password]').value }));
     msg.textContent = '';
     await sbStart(true);
-  } catch (e) { msg.textContent = e.status === 400 ? 'Wrong email or password. First time here? Press Create my login.' : 'Could not sign in. Check your connection.'; }
-};
-/* First time only: creates the teacher login. It can't open the lessons until Claude links it (ielts.settings teacher_id). */
-const sbSignUp = async form => {
-  const msg = form.querySelector('[data-sbmsg]');
-  const email = form.querySelector('[name=email]').value.trim(), password = form.querySelector('[name=password]').value;
-  if (!email || password.length < 8) { msg.textContent = 'Type your email and a password of at least 8 characters.'; return; }
-  msg.textContent = 'Creating your login…';
-  try {
-    const j = await sbCall('/auth/v1/signup', { email, password });
-    if (j && j.access_token) { sbKeep(j); await sbStart(true); msg.textContent = ''; if (!sb) note('Login created. Tell Claude so it can link it to the lesson log, then sign in.'); }
-    else msg.textContent = 'Login created. If an email arrives, press its link. Then tell Claude so it can link it, and sign in.';
-  } catch (e) { msg.textContent = /registered|exists/i.test(e.message) ? 'This email already has a login: just sign in.' : 'Could not create the login (' + e.message + ').'; }
+  } catch (e) { msg.textContent = e.status === 400 ? 'Wrong email or password.' : 'Could not sign in. Check your connection.'; }
 };
 
 const canSave = () => !!db || !!sb || localMode;
@@ -720,22 +739,16 @@ const prevHTML = s => {
 };
 const whereText = () => db ? 'This is the claude.ai copy. It saves your lessons to claude.ai.'
   : sb ? `Signed in as ${sb.email}. Lessons save to the English Hills database, so they are there on any computer.`
-  : 'Lessons save in this browser only. Sign in to save them to the English Hills database.';
-const signinHTML = () => db || sb ? '' : `<form class="sbform" data-sbform style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0">
-  <input name="email" type="email" autocomplete="username" placeholder="Email" aria-label="Email" required style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px">
-  <input name="password" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px">
-  <button class="btn" type="submit">Sign in</button> <button class="btn ghost" type="button" data-sbup>Create my login</button> <span class="small" data-sbmsg role="status"></span></form>`;
+  : 'The database can’t be reached right now, so lessons save in this browser until it can.';
 const whereHTML = () => `<div data-wherebox style="margin:18px 0 0"><p class="small muted" style="margin:0"><span data-where>${whereText()}</span>
   ${sb ? '<button type="button" class="linkbtn" data-sbout>Sign out</button> · ' : ''}<button type="button" class="linkbtn" data-export>Export log</button> · <label class="linkbtn" style="display:inline-flex">Import log<input type="file" accept="application/json,.json" data-import hidden></label> · <button type="button" class="linkbtn" data-pastebtn>Paste log</button> <span class="saved" data-iomsg role="status"></span></p>
   <div data-pastebox hidden style="margin-top:6px"><textarea data-pastetext rows="4" placeholder="Paste the log copied by Export log in the other copy" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px"></textarea><button type="button" class="btn ghost" data-pastego>Import pasted log</button></div>
 </div>`;
-const signboxHTML = () => db || sb ? '<div data-signbox hidden></div>' : `<div data-signbox class="prevbox" style="margin:0 0 18px"><b>Sign in to save your lessons to the English Hills database</b><span class="small muted" style="display:block">First time? Type your email and a new password, then press Create my login.</span>${signinHTML()}</div>`;
 
 const renderHome = () => {
   const nx = nextSession(), st = startTimes(nx);
   const now = Date.now(), live = lessonStart(nx) !== null && now >= lessonStart(nx) && now < lessonEnd(nx);
   main.innerHTML = `
-  ${signboxHTML()}
   <section class="hero">
     <div>
       <p class="kick">Week ${nx.week} · ${esc(nx.theme)}</p>
@@ -871,7 +884,6 @@ const renderWeek = () => {
 
 const label = s => s.n ? 'Lesson ' + s.n : 'First call';
 const fillHome = () => {
-  document.querySelectorAll('[data-signbox]').forEach(x => { const d = document.createElement('div'); d.innerHTML = signboxHTML(); x.replaceWith(d.firstElementChild); });
   document.querySelectorAll('[data-wherebox]').forEach(x => { const d = document.createElement('div'); d.innerHTML = whereHTML(); x.replaceWith(d.firstElementChild); });
   const hp = $('#homeprev'); if (hp) { const nx = nextSession(); hp.innerHTML = prevHTML(nx); }
   const rows = $('#allrows');
@@ -935,11 +947,10 @@ const importLog = async (input, pasted) => {
 main.addEventListener('click', e => {
   const b = e.target.closest('[data-export]'); if (b) exportLog(b);
   if (e.target.closest('[data-sbout]')) sbOut();
-  if (e.target.closest('[data-sbup]')) sbSignUp(e.target.closest('[data-sbform]'));
   if (e.target.closest('[data-pastebtn]')) { const x = e.target.closest('[data-wherebox]').querySelector('[data-pastebox]'); x.hidden = !x.hidden; }
   const g = e.target.closest('[data-pastego]'); if (g) { const t = g.parentElement.querySelector('[data-pastetext]'); if (t.value.trim()) importLog(g, t.value.trim()).then(() => { t.value = ''; }); }
 });
-main.addEventListener('submit', e => { const f = e.target.closest('[data-sbform]'); if (f) { e.preventDefault(); sbSignIn(f); } });
+document.addEventListener('submit', e => { const f = e.target.closest('[data-sbform]'); if (f) { e.preventDefault(); sbSignIn(f); } });
 document.addEventListener('visibilitychange', () => { if (sb && !document.hidden) sbLoad().catch(() => {}); });
 main.addEventListener('change', e => { if (e.target.matches('[data-import]')) importLog(e.target); });
 
@@ -1324,6 +1335,7 @@ const saveLog = async copy => {
 
 /* ---------- routing ---------- */
 const route = () => {
+  if (gated) return;
   if (cur && T.run) { sync(); saveTimer(); }
   const h = location.hash.slice(1), m = /^s([0-8])$/.exec(h);
   dirty = false;
@@ -1349,7 +1361,7 @@ const note = (t, once) => {
   n.innerHTML = t ? esc(t) + (once ? ' <button type="button" id="notedone">OK</button>' : '') : '';
   if (once && t) $('#notedone').addEventListener('click', () => { lset(NOTEKEY, true); note(''); });
 };
-route();
+if (!(window.claude && typeof window.claude.use === 'function')) lockGate(''); else route();
 if (WS) { document.body.classList.add('tts'); try { WS.getVoices(); WS.onvoiceschanged = () => WS.getVoices(); } catch (e) {} }
 const C = window.claude;
 if (C && typeof C.use === 'function') {
@@ -1375,11 +1387,15 @@ if (C && typeof C.use === 'function') {
     refreshPage();
   }).catch(() => goLocal('Lessons are saved in this browser only.'));
 } else {
+  /* Signed in on this computer before: open once the database says it is him. Offline: open with browser saving. */
   sb = lget(SBKEY);
   if (sb && sb.refresh_token) {
-    LOGS = lget(LKEY) || {}; localMode = true;
-    sbStart(false).catch(e => { if (e.status === 400 || e.status === 401) sbOut(); else { note('The database can’t be reached right now. Lessons save in this browser until it can.'); sb = null; refreshPage(); } });
-  } else { sb = null; goLocal('Sign in on Home to save lessons to the English Hills database. Until then they save in this browser only.'); }
+    $('#gate [data-sbmsg]').textContent = 'Signing in…';
+    sbStart(false).catch(e => {
+      if (e.status === 400 || e.status === 401 || e.status === 403) sbOut('Please sign in again.');
+      else { sb = null; LOGS = lget(LKEY) || {}; localMode = true; unlock(); note('The database can’t be reached right now. Lessons save in this browser until it can.'); }
+    });
+  } else sb = null;
 }
 }
 </script>
