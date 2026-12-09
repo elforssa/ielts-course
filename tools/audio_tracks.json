@@ -4,10 +4,24 @@
   "lesson": 1,
   "title": "Riverside Sports Centre (form completion)",
   "voices": {
+   "Narrator": "Daniel",
    "Receptionist": "George",
    "Caller": "Alice"
   },
   "lines": [
+   [
+    "Narrator",
+    "Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 5."
+   ],
+   [
+    "Pause",
+    "30",
+    "Look at questions 1 to 5"
+   ],
+   [
+    "Narrator",
+    "Now listen carefully and answer questions 1 to 5."
+   ],
    [
     "Receptionist",
     "Good morning, Riverside Sports Centre. How can I help you?"
@@ -53,6 +67,19 @@
     "Improvers classes run on Tuesday and Thursday evenings. Tuesday is full at the moment, I’m afraid, so it would be Thursday."
    ],
    [
+    "Narrator",
+    "Before you hear the rest of the conversation, you have some time to look at questions 6 to 9."
+   ],
+   [
+    "Pause",
+    "30",
+    "Look at questions 6 to 9"
+   ],
+   [
+    "Narrator",
+    "Now listen and answer questions 6 to 9."
+   ],
+   [
     "Caller",
     "That’s fine. What time does it start?"
    ],
@@ -91,6 +118,15 @@
    [
     "Receptionist",
     "Lovely. You’re all booked in, Sarah."
+   ],
+   [
+    "Narrator",
+    "That is the end of Part 1. You now have half a minute to check your answers."
+   ],
+   [
+    "Pause",
+    "30",
+    "Check your answers"
    ]
   ]
  },
@@ -119,10 +155,24 @@
   "lesson": 3,
   "title": "Exercise 2: Greenfield College (play once)",
   "voices": {
+   "Narrator": "Daniel",
    "Man": "George",
    "Woman": "Lily"
   },
   "lines": [
+   [
+    "Narrator",
+    "Part 1. You will hear a man phoning a college about an evening course. First, you have some time to look at questions 1 to 4."
+   ],
+   [
+    "Pause",
+    "30",
+    "Look at questions 1 to 4"
+   ],
+   [
+    "Narrator",
+    "Now listen carefully and answer questions 1 to 4."
+   ],
    [
     "Woman",
     "Good afternoon, Greenfield College, student services. How can I help?"
@@ -162,6 +212,19 @@
    [
     "Man",
     "Monday’s difficult for me because of work, so Wednesday, please."
+   ],
+   [
+    "Narrator",
+    "Before you hear the rest of the conversation, you have some time to look at questions 5 to 10."
+   ],
+   [
+    "Pause",
+    "30",
+    "Look at questions 5 to 10"
+   ],
+   [
+    "Narrator",
+    "Now listen and answer questions 5 to 10."
    ],
    [
     "Woman",
@@ -210,6 +273,15 @@
    [
     "Man",
     "From your website."
+   ],
+   [
+    "Narrator",
+    "That is the end of Part 1. You now have half a minute to check your answers."
+   ],
+   [
+    "Pause",
+    "30",
+    "Check your answers"
    ]
   ]
  },
@@ -232,9 +304,23 @@
   "lesson": 7,
   "title": "Exercise 2: Riverside Digital Library (play once)",
   "voices": {
-   "*": "Lily"
+   "Narrator": "Daniel",
+   "Helen": "Lily"
   },
   "lines": [
+   [
+    "Narrator",
+    "Part 2. You will hear a guide talking to a group of new members at a library. First, you have some time to look at questions 1 to 4."
+   ],
+   [
+    "Pause",
+    "30",
+    "Look at questions 1 to 4"
+   ],
+   [
+    "Narrator",
+    "Now listen carefully and answer questions 1 to 4."
+   ],
    [
     "Helen",
     "Good morning, everyone, and welcome to the Riverside Digital Library. My name is Helen, and I’m going to tell you a bit about the library before you start using it."
@@ -256,6 +342,19 @@
     "Borrowing a laptop is free for members, and you can keep it for up to four hours. A lot of people ask if they can take the laptops home. I’m afraid that isn’t possible; they must stay in the building."
    ],
    [
+    "Narrator",
+    "Now look at questions 5 to 8."
+   ],
+   [
+    "Pause",
+    "20",
+    "Look at questions 5 to 8"
+   ],
+   [
+    "Narrator",
+    "Now listen and answer questions 5 to 8."
+   ],
+   [
     "Helen",
     "We also run free classes. The most popular is our coding class for teenagers, which takes place on Thursday afternoons. We used to offer a photography class too, but the teacher left, so that has stopped for now. There’s also a class on staying safe online, which is aimed at older people and runs every Tuesday morning."
    ],
@@ -266,6 +365,15 @@
    [
     "Helen",
     "Right, if you’d like to follow me, we’ll start with the computer room."
+   ],
+   [
+    "Narrator",
+    "That is the end of Part 2. You now have half a minute to check your answers."
+   ],
+   [
+    "Pause",
+    "30",
+    "Check your answers"
    ]
   ]
  },

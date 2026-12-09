@@ -182,6 +182,14 @@ body.tts.speaking .pausebtn.can{display:inline-flex}
 .script{margin:10px 0 0;padding:12px 16px;background:var(--soft);border-radius:12px;font-size:16px}
 .script p{margin:6px 0}
 .script b{color:var(--acc)}
+.script .narr,.script .narr b{color:var(--muted)}
+.spause{margin:6px 0;padding:2px 4px;font-size:14px;color:var(--muted);font-style:italic}
+.sline.now,.spause.now{background:var(--bg);box-shadow:inset 3px 0 0 var(--acc)}
+.iscript{padding-left:22px}.iscript li{margin:6px 0}
+.sbox{width:100%;margin-top:6px}.sbox>summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:40px;display:flex;align-items:center;gap:8px}
+.sbox .script{position:relative;max-height:46vh;overflow:auto;margin-top:4px}
+.acount{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc)}
+.acount[hidden]{display:none}
 .items{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
 .items li{display:flex;gap:10px;align-items:center}
 .play,.ttsrate,.stopall{display:none}
@@ -528,6 +536,9 @@ const S = [
   ],
   notes:['This is a level check: no band today, and no lecture. Every new idea starts with a question to her.','For a Band 4 student, expect about 3–5 out of 9 in this listening.','The Reading test is homework now: 20 minutes of silent reading in class is 20 minutes of you waiting. Her score arrives on WhatsApp.','Ask one question, then wait 5 seconds before you help. Silence while she thinks is fine.','If you recorded the lesson, check Meeting coach afterwards. In 1-to-1, you talking about half the time is normal. If it’s much more, cut explanations, not questions.'],
   audio:[{id:'a1', title:'Riverside Sports Centre (form completion)', lines:[
+    ['Narrator','Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 5.'],
+    ['Pause','30','Look at questions 1 to 5'],
+    ['Narrator','Now listen carefully and answer questions 1 to 5.'],
     ['Receptionist','Good morning, Riverside Sports Centre. How can I help you?'],
     ['Caller','Hi, I’d like to join the adult swimming classes, please.'],
     ['Receptionist','Of course. Can I take your name?'],
@@ -539,6 +550,9 @@ const S = [
     ['Receptionist','No problem. Oh seven six one, four four eight, nine oh two. Now, we have three levels: beginners, improvers and advanced.'],
     ['Caller','Well, I can swim a little, but not very well. I don’t think I’m a complete beginner, so improvers, I suppose.'],
     ['Receptionist','Improvers classes run on Tuesday and Thursday evenings. Tuesday is full at the moment, I’m afraid, so it would be Thursday.'],
+    ['Narrator','Before you hear the rest of the conversation, you have some time to look at questions 6 to 9.'],
+    ['Pause','30','Look at questions 6 to 9'],
+    ['Narrator','Now listen and answer questions 6 to 9.'],
     ['Caller','That’s fine. What time does it start?'],
     ['Receptionist','At a quarter past seven, and it finishes at eight fifteen.'],
     ['Caller','And how much does the course cost?'],
@@ -548,7 +562,9 @@ const S = [
     ['Caller','OK.'],
     ['Receptionist','And just for our records, how did you hear about us?'],
     ['Caller','A friend mentioned it, but actually I first saw your advert in the local newspaper.'],
-    ['Receptionist','Lovely. You’re all booked in, Sarah.']
+    ['Receptionist','Lovely. You’re all booked in, Sarah.'],
+    ['Narrator','That is the end of Part 1. You now have half a minute to check your answers.'],
+    ['Pause','30','Check your answers']
   ]}],
   key:`<p><b>Listening:</b> 1 Collins · 2 14 March 1995 · 3 0761 448 902 · 4 improvers · 5 Thursday · 6 7.15 / quarter past seven · 7 85 · 8 swimming cap · 9 newspaper</p>
 <p class="muted">Traps: Q3 the number is corrected · Q5 Tuesday comes first · Q7 95 is said before 85 · Q9 “a friend” comes first.</p>
@@ -603,6 +619,9 @@ const S = [
       ['The course starts in 2027 and lasts 13 weeks.','The course starts in twenty twenty-seven and lasts thirteen weeks.']
     ]},
     {id:'a3', title:'Exercise 2: Greenfield College (play once)', lines:[
+      ['Narrator','Part 1. You will hear a man phoning a college about an evening course. First, you have some time to look at questions 1 to 4.'],
+      ['Pause','30','Look at questions 1 to 4'],
+      ['Narrator','Now listen carefully and answer questions 1 to 4.'],
       ['Woman','Good afternoon, Greenfield College, student services. How can I help?'],
       ['Man','Hi, I’m calling about the evening courses. I’d like to sign up for the photography course.'],
       ['Woman','Certainly. Let me take some details. What’s your full name?'],
@@ -613,6 +632,9 @@ const S = [
       ['Man','Oh seven nine four five, three three oh, two one six.'],
       ['Woman','Lovely. The photography course runs on Monday or Wednesday evenings. Which would you prefer?'],
       ['Man','Monday’s difficult for me because of work, so Wednesday, please.'],
+      ['Narrator','Before you hear the rest of the conversation, you have some time to look at questions 5 to 10.'],
+      ['Pause','30','Look at questions 5 to 10'],
+      ['Narrator','Now listen and answer questions 5 to 10.'],
       ['Woman','Wednesday it is. Classes start on the fifteenth of January and run for twelve weeks.'],
       ['Man','And how much is it?'],
       ['Woman','The full price is a hundred and eighty pounds, but students and people over sixty pay a hundred and forty.'],
@@ -624,7 +646,9 @@ const S = [
       ['Woman','In the Arts Building, room nine.'],
       ['Man','Great.'],
       ['Woman','Finally, how did you find out about the course?'],
-      ['Man','From your website.']
+      ['Man','From your website.'],
+      ['Narrator','That is the end of Part 1. You now have half a minute to check your answers.'],
+      ['Pause','30','Check your answers']
     ]}
   ],
   key:`<p><b>Exercise 2:</b> 1 Whitmore · 2 24 · 3 07945 330 216 · 4 Wednesday · 5 15 / 15th · 6 12 · 7 180 · 8 memory card · 9 9 · 10 website</p>
@@ -719,14 +743,22 @@ const S = [
       ['4. How do most students travel?','Most students come by bus. Some cycle. Only a few walk, although the school is very close.']
     ]},
     {id:'a7', title:'Exercise 2: Riverside Digital Library (play once)', solo:true, lines:[
+      ['Narrator','Part 2. You will hear a guide talking to a group of new members at a library. First, you have some time to look at questions 1 to 4.'],
+      ['Pause','30','Look at questions 1 to 4'],
+      ['Narrator','Now listen carefully and answer questions 1 to 4.'],
       ['Helen','Good morning, everyone, and welcome to the Riverside Digital Library. My name is Helen, and I’m going to tell you a bit about the library before you start using it.'],
       ['Helen','The building opened just over two years ago. Many people think it was built as a library, but in fact it used to be a bus station. The city council bought it and spent three years changing it into what you see today.'],
       ['Helen','The library is open from nine in the morning until eight in the evening, Monday to Saturday. We used to open on Sunday afternoons too, but it was very expensive, so now we’re closed on Sundays.'],
       ['Helen','Let me tell you about the different floors. On the ground floor you’ll find the café and the information desk. The first floor is for quiet study, so no phones, please. The computer room is on the second floor, and that’s also where you can borrow laptops.'],
       ['Helen','Borrowing a laptop is free for members, and you can keep it for up to four hours. A lot of people ask if they can take the laptops home. I’m afraid that isn’t possible; they must stay in the building.'],
+      ['Narrator','Now look at questions 5 to 8.'],
+      ['Pause','20','Look at questions 5 to 8'],
+      ['Narrator','Now listen and answer questions 5 to 8.'],
       ['Helen','We also run free classes. The most popular is our coding class for teenagers, which takes place on Thursday afternoons. We used to offer a photography class too, but the teacher left, so that has stopped for now. There’s also a class on staying safe online, which is aimed at older people and runs every Tuesday morning.'],
       ['Helen','To become a member, you need to fill in a form at the information desk and show a document with your address on it, such as an electricity bill. Membership is free for people under eighteen. For adults, it’s ten pounds a year.'],
-      ['Helen','Right, if you’d like to follow me, we’ll start with the computer room.']
+      ['Helen','Right, if you’d like to follow me, we’ll start with the computer room.'],
+      ['Narrator','That is the end of Part 2. You now have half a minute to check your answers.'],
+      ['Pause','30','Check your answers']
     ]}
   ],
   key:`<p><b>Change signals:</b> 1 No · 2 a laptop · 3 Tuesday · 4 No, it’s 100 years old</p>
@@ -1160,8 +1192,10 @@ const canPause = () => RECORDED || (tts ? typeof tts.pause === 'function' : !!WS
 
 const audioCtrls = a => {
   const pause = `<button type="button" class="btn quiet pausebtn${canPause() ? ' can' : ''}" data-apause>Pause</button>`;
-  if (a.items) return `<div class="tools"><span class="ttl">${esc(a.title)}</span>${a.items.map((it, i) => `<button type="button" class="btn quiet play" data-play="${a.id}" data-item="${i}" title="${esc(it[0])}">Play ${i + 1}</button>`).join('')}${pause}<button type="button" class="btn quiet stopall" data-astop>Stop</button></div>`;
-  return `<div class="tools"><span class="ttl">${esc(a.title)}</span><button type="button" class="btn play" data-play="${a.id}">Play recording</button>${pause}<button type="button" class="btn quiet stopall" data-astop>Stop</button></div>`;
+  const tail = `${pause}<button type="button" class="btn quiet stopall" data-astop>Stop</button><span class="acount" hidden></span></div>
+  <details class="sbox" open><summary>Script <span class="muted small">(click a line to play from there)</span></summary>${scriptHTML(a)}</details>`;
+  if (a.items) return `<div class="tools"><span class="ttl">${esc(a.title)}</span>${a.items.map((it, i) => `<button type="button" class="btn quiet play" data-play="${a.id}" data-item="${i}" title="${esc(it[0])}">Play ${i + 1}</button>`).join('')}${tail}`;
+  return `<div class="tools"><span class="ttl">${esc(a.title)}</span><button type="button" class="btn play" data-play="${a.id}">Play recording</button>${tail}`;
 };
 
 const renderSession = () => {
@@ -1357,11 +1391,16 @@ const copyErrors = async () => {
 };
 
 /* ---------- audio ---------- */
-const audioHTML = a => {
-  if (a.items) return `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4></div><ul class="items">${a.items.map((it, i) => `<li><button type="button" class="btn quiet play" data-play="${a.id}" data-item="${i}" aria-label="Play item ${i + 1}">Play</button><span>${esc(it[0])}</span>${it[0] !== it[1] && a.once ? `<span class="muted small">“${esc(it[1])}”</span>` : ''}</li>`).join('')}</ul></div>`;
-  return `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4><button type="button" class="btn play" data-play="${a.id}">Play recording</button><button type="button" class="btn quiet pausebtn${canPause() ? ' can' : ''}" data-apause>Pause</button><button type="button" class="btn quiet stopall" data-astop>Stop</button></div>
-  <details><summary class="small" style="cursor:pointer;padding:8px 0;color:var(--acc)">Show script (click a line to play from there)</summary><div class="script">${a.lines.map((l, k) => `<p><button type="button" class="sline" data-play="${a.id}" data-from="${k}">${a.solo ? '' : '<b>' + esc(l[0]) + ':</b> '}${esc(l[1])}</button></p>`).join('')}</div></details></div>`;
-};
+/* A script line is [speaker, text]; ['Pause', seconds, label] is exam-style silence (reading or checking time). */
+const isPause = l => l[0] === 'Pause';
+const lineHTML = (a, l, k) => isPause(l)
+  ? `<p class="spause" data-pk="${a.id}-${k}">${esc(l[1])} seconds${l[2] ? ': ' + esc(l[2]) : ''}</p>`
+  : `<p><button type="button" class="sline${l[0] === 'Narrator' ? ' narr' : ''}" data-play="${a.id}" data-from="${k}">${a.solo && l[0] !== 'Narrator' ? '' : '<b>' + esc(l[0]) + ':</b> '}${esc(l[1])}</button></p>`;
+const scriptHTML = a => a.items
+  ? `<ol class="script iscript">${a.items.map((it, i) => `<li><button type="button" class="sline" data-play="${a.id}" data-item="${i}">${esc(it[0])}${it[0] !== it[1] ? ` <span class="muted">“${esc(it[1])}”</span>` : ''}</button></li>`).join('')}</ol>`
+  : `<div class="script">${a.lines.map((l, k) => lineHTML(a, l, k)).join('')}</div>`;
+const audioHTML = a => `<div class="audio"><div class="ahead"><h4>${esc(a.title)}</h4>${a.items ? '' : '<button type="button" class="btn play" data-play="' + a.id + '">Play recording</button>'}<button type="button" class="btn quiet pausebtn${canPause() ? ' can' : ''}" data-apause>Pause</button><button type="button" class="btn quiet stopall" data-astop>Stop</button><span class="acount" hidden></span></div>
+  <p class="small muted" style="margin:8px 0 0">Script: click a line to play from there.</p>${scriptHTML(a)}</div>`;
 
 const VOICES = ['airy', 'buttery', 'glassy'];
 const WS = 'speechSynthesis' in window ? window.speechSynthesis : null;
@@ -1383,25 +1422,48 @@ const webSpeak = lines => {
   });
 };
 /* Recorded voices: ElevenLabs mp3s in audio/ beside this page (made with tools/make_audio.py), one file per
-   script line or item: audio/<id>-<NN>.mp3. REC gives how many files each track has. A track not listed here,
-   or a file that won't load, uses the speech voices instead. */
-const REC = { a1:21, a3d:10, a3:22, a7d:4, a7:8, a8:3 };
+   script line or item: audio/<id>-<NN>.mp3 (pause lines have no file). REC lists the recorded tracks with a version
+   number (raise it after re-recording, so browsers fetch the new files). A track not in REC, or a file that won't
+   load, uses the speech voices instead. */
+const REC = { a1:2, a3d:2, a3:2, a7d:2, a7:2, a8:2 };
 const RECORDED = Object.keys(REC).length > 0;
-const recUrl = (id, k) => 'audio/' + id + '-' + pad(+k) + '.mp3';
+const recUrl = (id, k) => 'audio/' + id + '-' + pad(+k) + '.mp3?v=' + REC[id];
 let RP = null;
-const recStop = () => { if (!RP) return; clearTimeout(RP.t); if (RP.el) { RP.el.onended = RP.el.onerror = null; RP.el.pause(); } RP = null; };
-const recPlay = (urls, gap, onFail) => {
+const showCount = n => document.querySelectorAll('.acount').forEach(e => { e.hidden = n == null; e.innerHTML = n == null ? '' : `Pause: ${fmt(n)} <button type="button" class="btn quiet" data-askip>Skip</button>`; });
+const markLine = (id, st) => {
+  main.querySelectorAll('.now').forEach(e => e.classList.remove('now'));
+  if (!st) return;
+  const sel = st.item != null ? `.sline[data-play="${id}"][data-item="${st.item}"]` : st.pause != null ? `.spause[data-pk="${id}-${st.k}"]` : `.sline[data-play="${id}"][data-from="${st.k}"]`;
+  main.querySelectorAll(sel).forEach(e => e.classList.add('now'));
+  const vis = [...main.querySelectorAll('#stools ' + sel)].find(e => e.offsetParent);
+  if (vis && vis.closest('.script')) { const box = vis.closest('.script'); box.scrollTop = vis.offsetTop - box.offsetTop - 40; }
+};
+const recStop = () => { if (!RP) return; clearTimeout(RP.t); if (RP.el) { RP.el.onended = RP.el.onerror = null; RP.el.pause(); } RP = null; showCount(null); markLine(); };
+const recPlay = (id, steps, gap, onFail) => {
   recStop();
-  const me = RP = { k: 0, el: null, t: 0, wait: false };
-  const done = () => { if (RP === me) RP = null; document.body.classList.remove('speaking', 'paused'); paintPause(); };
-  const fail = () => { if (RP !== me) return; RP = null; onFail(me.k); };
+  const me = RP = { k: 0, el: null, t: 0, wait: false, left: 0 };
+  const done = () => { if (RP === me) RP = null; showCount(null); markLine(); document.body.classList.remove('speaking', 'paused'); paintPause(); };
+  const fail = () => { if (RP !== me) return; RP = null; showCount(null); markLine(); onFail(me.k); };
+  me.tick = () => {
+    if (RP !== me) return;
+    showCount(Math.max(0, me.left));
+    if (me.left <= 0) { showCount(null); me.k++; me.next(); return; }
+    me.t = setTimeout(() => { me.left--; me.tick(); }, 1000);
+  };
   me.next = () => {
     if (RP !== me) return;
     me.wait = false;
-    if (me.k >= urls.length) { done(); return; }
-    const el = me.el = new Audio(urls[me.k]);
+    if (me.k >= steps.length) { done(); return; }
+    const st = steps[me.k]; markLine(id, st);
+    if (st.pause != null) { me.wait = 'count'; me.left = st.pause; me.tick(); return; }
+    const el = me.el = new Audio(st.url);
     el.preservesPitch = true; el.playbackRate = RATE;
-    el.onended = () => { if (RP !== me) return; me.k++; if (me.k >= urls.length) { done(); return; } me.wait = true; me.t = setTimeout(me.next, gap); };
+    el.onended = () => {
+      if (RP !== me) return; me.k++;
+      if (me.k >= steps.length) { done(); return; }
+      if (steps[me.k].pause != null) { me.next(); return; }
+      me.wait = 'gap'; me.t = setTimeout(me.next, gap);
+    };
     el.onerror = fail;
     const p = el.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== 'AbortError') fail(); });
   };
@@ -1410,34 +1472,33 @@ const recPlay = (urls, gap, onFail) => {
 };
 const recPause = paused => {
   if (!RP) return false;
-  if (paused) { if (RP.wait) { clearTimeout(RP.t); RP.wait = 'held'; } else if (RP.el) RP.el.pause(); }
-  else if (RP.wait === 'held') RP.next();
+  if (paused) { if (RP.wait) { clearTimeout(RP.t); RP.held = RP.wait; } else if (RP.el) RP.el.pause(); }
+  else if (RP.held) { const h = RP.held; RP.held = false; if (h === 'count') RP.tick(); else RP.next(); }
   else if (RP.el) RP.el.play().catch(() => {});
   return true;
 };
+const recSkip = () => { if (!RP || RP.wait !== 'count') return; clearTimeout(RP.t); RP.held = false; RP.left = 0; document.body.classList.remove('paused'); paintPause(); RP.tick(); };
 const speakLines = async lines => {
-  if (!tts && !WS) return;
+  if (!lines.length || (!tts && !WS)) return;
   document.body.classList.remove('paused'); paintPause();
   if (!tts) { webSpeak(lines); return; }
   try { await tts.speak(lines.map(({ vi, ...x }) => x)); } catch (e) { if (e && e.code === 'not_granted') { if (WS) webSpeak(lines); else document.body.classList.remove('tts'); } }
 };
 const playAudio = async (id, item, from) => {
   const a = cur.audio.find(x => x.id === id); if (!a) return;
-  let lines;
+  let steps, lines;
   if (a.items) {
-    const say = a.items[+item][1];
-    lines = a.once ? [{ text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }] : [{ text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }, { text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE }];
+    const say = a.items[+item][1], one = { text: say, voice: 'rounded', vi: 0, language: 'en', rate: RATE };
+    steps = (a.once ? [0] : [0, 1]).map(() => ({ k: +item, item: +item, url: recUrl(id, +item) }));
+    lines = steps.map(() => one);
   } else {
-    const sp = [...new Set(a.lines.map(l => l[0]))];
-    lines = a.lines.slice(+from || 0).map(l => ({ text: l[1], voice: a.solo ? 'rounded' : VOICES.at(sp.indexOf(l[0]) % VOICES.length), vi: a.solo ? 0 : sp.indexOf(l[0]), language: 'en', rate: RATE }));
+    const sp = [...new Set(a.lines.filter(l => !isPause(l)).map(l => l[0]))];
+    steps = a.lines.map((l, k) => isPause(l) ? { k, pause: +l[1] || 0 } : { k, url: recUrl(id, k) }).slice(+from || 0);
+    lines = steps.map(st => { if (st.pause != null) return null; const l = a.lines[st.k]; return { text: l[1], voice: a.solo ? 'rounded' : VOICES.at(sp.indexOf(l[0]) % VOICES.length), vi: a.solo ? 0 : sp.indexOf(l[0]), language: 'en', rate: RATE }; });
   }
   stopAudio();
-  if (REC[id]) {
-    const ks = a.items ? (a.once ? [+item] : [+item, +item]) : a.lines.map((l, k) => k).slice(+from || 0);
-    recPlay(ks.map(k => recUrl(id, k)), a.items ? 1500 : 450, j => speakLines(lines.slice(j)));
-    return;
-  }
-  speakLines(lines);
+  if (REC[id]) { recPlay(id, steps, a.items ? 1500 : 450, j => speakLines(lines.slice(j).filter(Boolean))); return; }
+  speakLines(lines.filter(Boolean));
 };
 const paintPause = () => { const p = document.body.classList.contains('paused'); document.querySelectorAll('[data-apause]').forEach(b => { b.textContent = p ? 'Resume' : 'Pause'; }); };
 const pauseAudio = () => {
@@ -1452,6 +1513,7 @@ const pauseAudio = () => {
 const stopAudio = () => { recStop(); if (tts) { try { tts.stop(); } catch (e) {} } if (WS) WS.cancel(); document.body.classList.remove('speaking', 'paused'); paintPause(); };
 main.addEventListener('click', e => {
   const p = e.target.closest('[data-play]'); if (p && cur) { playAudio(p.dataset.play, p.dataset.item, p.dataset.from); return; }
+  if (e.target.closest('[data-askip]')) { recSkip(); return; }
   if (e.target.closest('[data-apause]')) { pauseAudio(); return; }
   if (e.target.closest('[data-astop]')) stopAudio();
 });
