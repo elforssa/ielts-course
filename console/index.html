@@ -233,6 +233,22 @@ body.tts .nottsnote{display:none}
 .ask{margin:4px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:18px}
 .zline{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
 .zline::before{content:"Zoom  ";font-weight:700;color:var(--acc)}
+.zs{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;background:var(--bg)}
+.zshead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zlabel{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.zbadge{font-size:14px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.zbadge.z-you{background:light-dark(#eef0fd,#171a33);color:var(--acc);border-color:var(--acc)}
+.zbadge.z-audio{background:light-dark(#fdf4e2,#2a2210);color:light-dark(#7a4f00,#f1c26b);border-color:light-dark(#c98a00,#d9a441)}
+.zbadge.z-her{background:light-dark(#e9f6ee,#12271c);color:var(--ok);border-color:var(--ok)}
+.zgrid{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.zgrid dt{color:var(--muted);font-weight:600}
+.zgrid dd{margin:0}
+.ztips{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:15px}
+.before .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.before h3{font-size:17px;margin:4px 0 6px}
+.before ol{font-size:15px}
+.before{margin-top:16px}
+.before .btn{white-space:normal;text-align:center;padding-block:8px}
 .errhint{margin:0}
 .linkbtn{all:unset;cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .linkbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -282,6 +298,59 @@ const SPEAK = 'Ask, then stay quiet. Don’t correct while she’s talking. If s
 const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drink some water.” Use the time to choose errors from her practice for the error clinic.', zoom:Z.brk };
 const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. She copies the corrected sentences into her error log.' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (in My mistakes)' });
 const CHECK = (n, hw) => ({ m:10, name:'Quick check and homework', do:`She does the Quick check at the end of Lesson ${n} and tells you her score. ${hw}`, zoom:Z.end, l:n, show:'Quick check' });
+/* ---------- Zoom setup for every stage ----------
+   share: none · you (you share one window) · audio (computer audio only) · her (she shares her screen).
+   A stage can set its own setup with zs:{ share, what, you, her, sees, tips:[] }; otherwise it comes from the kind of stage.
+   Rule: you only ever share the window called “her workbook” (or the slides). Never “Screen” or “Desktop”, so the console can’t appear. */
+const ZSHARE = { none: 'Nobody shares', you: 'You share one window', audio: 'You share computer audio only', her: 'She shares her screen' };
+const ZT = {
+  window: 'Share Screen → click the window with her workbook (not “Screen” or “Desktop”) → Share. She sees only that window, never the console.',
+  annotate: 'To point: in the share bar, Annotate → Spotlight (an arrow) or Draw. Clear it before you scroll.',
+  stop: 'Stop Share as soon as you’ve finished, so she goes back to your face.',
+  audio: 'Stop any other share first. Share Screen → Advanced → Computer audio → Share. She hears the recording and sees only your video.',
+  mutePlay: 'Mute your microphone while it plays (no echo, no typing noise). Ask her to mute too.',
+  stopAudio: 'When it ends, Stop Share. She reads her answers aloud; you mark them from the answer key on your screen.',
+  muteType: 'Mute your microphone while she talks, so she doesn’t hear you typing in Error notes.',
+  speaker: 'Speaker view, both cameras on. Look at the camera when you ask a question.',
+  silent: 'Turn your camera and microphone off. She unmutes and says “done” when she finishes.',
+  journal: 'Open her Writing journal on your side: you can watch her type live in Google Docs, with no screen share.',
+  herShare: 'Ask her: “Can you share your screen? Choose your workbook window.” If her Share button is grey: Security (shield icon) → tick Share Screen.',
+  chat: 'In Error notes press “Copy for Zoom chat”, then paste it in the Zoom chat (To: Everyone).'
+};
+const zsFor = (x, s) => {
+  if (x.zs) return x.zs;
+  const wb = s.n ? 'her workbook at Lesson ' + s.n : 'the slides';
+  const sec = x.show ? x.show.split(' · ')[0] : '';
+  if (x.slide) return { share: 'you', what: 'the slides window', you: 'The console here. The slides in their own window, at slide ' + x.slide + '.', her: 'Zoom only.', sees: 'Slide ' + x.slide + ': ' + (x.show || ''), tips: [ZT.window.replace('with her workbook', 'with the slides')] };
+  if (x.name === 'Break') return { share: 'none', you: 'Camera off, microphone muted. Leave the meeting running.', her: 'Camera off, muted.', sees: 'Two black tiles. Nothing else.', tips: ['Use the break to choose 4–6 errors for the error clinic.'] };
+  if (x.zoom === Z.audio || (x.play && /practice/i.test(x.name))) return { share: 'audio', what: 'computer audio (no screen)', you: 'The console at this stage, with the Play button. Microphone muted while it plays.', her: wb + (sec ? ', at “' + sec + '”' : '') + '. Paper and pen. Headphones on.', sees: 'Your video. She hears the recording through Zoom.', tips: [ZT.audio, ZT.mutePlay, ZT.stopAudio] };
+  if (x.zoom === Z.silent) { const j = /journal/i.test(x.do); return { share: 'none', you: 'Camera and microphone off. ' + (j ? 'Her Writing journal open on your side.' : 'The answer key on your screen.'), her: (j ? 'Her Writing journal' : wb + (sec ? ', at “' + sec + '”' : '')) + '. Zoom stays open.', sees: 'Your camera tile, off. Nothing shared.', tips: [ZT.silent].concat(j ? [ZT.journal] : []) }; }
+  if (x.errs) return { share: 'none', you: 'The console with Error notes. Zoom in Speaker view.', her: wb + (sec ? ', at “' + sec + '”' : '') + ', so she can see the questions or the cue card.', sees: 'Your face, big. Nothing shared.', tips: [ZT.speaker, ZT.muteType] };
+  if (x.name === 'Error clinic') return { share: 'none', you: 'Error notes in the console. The Zoom chat.', her: 'The Zoom chat, and her workbook at My mistakes → correction codes.', sees: 'Her sentences with codes in the Zoom chat.', tips: [ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] };
+  if (/Quick check/.test(x.name)) return { share: 'her', what: 'her workbook, for the homework only', you: 'The console at this stage. The Zoom chat.', her: wb + ', at the Quick check, then the homework under today’s lesson.', sees: 'Her own workbook.', tips: ['Quick check: nobody shares. She does it and tells you her score.', ZT.herShare, 'Before you end the meeting: copy anything you need from the chat.'] };
+  if (/^Goal/.test(x.name)) return { share: 'none', you: 'The console here. Her workbook in its own window, ready to share later.', her: wb + ' (it opens on today’s lesson). Zoom beside it.', sees: 'Your face, big. Nothing shared.', tips: [ZT.speaker, 'Press “Copy link for her” below and paste it in the Zoom chat, so she opens the right place.'] };
+  return { share: 'you', what: 'her workbook window', you: 'The console here. Her workbook in its own window' + (sec ? ', at “' + sec + '”' : '') + '.', her: wb + ' on her side too, to type her answers.', sees: 'Your workbook window and your annotations.', tips: [ZT.window, ZT.annotate, ZT.stop] };
+};
+const BEFORE = [
+  ['10 minutes before', [
+    'Turn on Do Not Disturb on your computer and phone. Close WhatsApp and email on the computer.',
+    'Window 1: this console. You never share this window.',
+    'Window 2: her workbook in its own browser window (the button below opens it). This is the only window you share. A shared window shows whichever tab is in front, so keep only her workbook in it.',
+    'Zoom: start the meeting 5 minutes early. Headphones on. Speaker view.'
+  ]],
+  ['Once, in zoom.us → Settings → In Meeting', [
+    'Annotation: on (so you can point, and she can write on your shared window).',
+    'Screen sharing → Who can share: All participants (for the homework check at the end).',
+    'Auto saving chats: on (the error clinic is in the chat).',
+    'Meeting summary with AI Companion: on. Cloud recording: only if her mother agreed.'
+  ]],
+  ['Her side (tell her before Lesson 1)', [
+    'A computer if possible: the real test is on a computer. Phone only if there is no computer.',
+    'Headphones, paper and a pen, a quiet room.',
+    'Her workbook (ielts.english-hills.com) in one window and Zoom in another, side by side.',
+    'Her phone on silent, away from the desk.'
+  ]]
+];
 const CODES = [['T','tense'],['Ag','agreement (he play)'],['WF','word form'],['WW','wrong word'],['A','a / an / the'],['^','missing word'],['WO','word order'],['Sp','spelling'],['P','punctuation'],['Pr','pronunciation'],['?','meaning unclear']];
 const RHYTHM = [
   ['Goal', 'She says today’s goal in her own words.', 'Small, clear goals keep her motivated.'],
@@ -353,14 +422,14 @@ const S = [
 { n:1, week:1, title:'Level check: Listening, and how IELTS works', theme:'Getting started',
   goal:'She understands how IELTS works and how your lessons run, and you get a Listening score. The Reading test goes home, timed.',
   stages:[
-    {m:5, name:'Goal', do:'Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
-    {m:15, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
-    {m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
-    {m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
+    {zs:{ share:'none', you:'The console here. Her workbook in its own window, ready to share in stage 3.', her:'Zoom, and her workbook beside it (it opens on Lesson 1).', sees:'Your face, big. Nothing shared.', tips:['First check: “Can you hear me well? Do you have headphones, paper and a pen?”', Z.rec, 'Tell her: “Zoom writes notes of our lesson. That’s the notice you see.”', 'Press “Copy link for her” below and paste it in the Zoom chat.'] }, m:5, name:'Goal', do:'Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
+    {zs:{ share:'none', you:'The console here. Her workbook window ready, not shared.', her:'Her workbook at Lesson 1, scrolled to the top (the table not open yet).', sees:'Your face. Nothing shared while she guesses, so she can’t see the answers.', tips:['When she has guessed, she opens “IELTS at a glance” in her own workbook and checks.', 'Exam words: she taps each card on her side to see the French.', 'If she gets lost, share your workbook window for a moment and point with Annotate → Spotlight, then Stop Share.'] }, m:15, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
+    {zs:{ share:'you', what:'her workbook window, at the Riverside form', you:'The console here. Her workbook window at “Listening: Riverside Sports Centre”.', her:'Your shared window, big. Her own workbook stays open behind Zoom.', sees:'The form, with your underlining and her notes on it.', tips:[ZT.window, 'Think aloud for Question 1 and underline with Annotate → Draw.', 'Then let her write: in the share bar, More → Enable annotation for others (if it says Disable, it’s already on). She writes “number”, “date”, “day” next to each gap with Annotate → Text.', 'Clear the drawings and Stop Share before the recording.'] }, m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
+    {zs:{ share:'audio', what:'computer audio (no screen)', you:'The console at this stage, with the Play button. Microphone muted while it plays.', her:'Her workbook at the Riverside form. Paper and pen. Headphones on.', sees:'Your video. She hears the recording through Zoom.', tips:[ZT.audio, ZT.mutePlay, ZT.stopAudio, 'Second play: share Computer audio again the same way.'] }, m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
     BREAK,
     {m:20, name:'Speaking: about you', do:SPEAK + ' Ask the 8 questions in her workbook, one at a time.', errs:true, l:1, show:'Speaking: about you'},
-    CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'),
-    CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.')
+    Object.assign(CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'), { zs:{ share:'none', you:'Error notes in the console. The Zoom chat.', her:'The Zoom chat, and her workbook at My mistakes → correction codes.', sees:'Her sentences with codes in the Zoom chat.', tips:['First time: share your workbook window at the correction codes and do one example together, then Stop Share.', ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] } }),
+    Object.assign(CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.'), { zs:{ share:'her', what:'her workbook, for the homework only', you:'The console at this stage. The Zoom chat.', her:'Her workbook: the Quick check, then the homework under Lesson 1.', sees:'Her own workbook on her screen.', tips:['Quick check: nobody shares. She does it and tells you her score.', ZT.herShare, 'While she shares, check she is on the computer she will use every time: her ticks are saved on that device.', 'To end: stop sharing, stop recording, copy anything you need from the chat, then End meeting.'] } })
   ],
   notes:['This is a level check: no band today, and no lecture. Every new idea starts with a question to her.','For a Band 4 student, expect about 3–5 out of 9 in this listening.','The Reading test is homework now: 20 minutes of silent reading in class is 20 minutes of you waiting. Her score arrives on WhatsApp.','Ask one question, then wait 5 seconds before you help. Silence while she thinks is fine.','If you recorded the lesson, check Meeting coach afterwards. In 1-to-1, you talking about half the time is normal. If it’s much more, cut explanations, not questions.'],
   audio:[{id:'a1', title:'Riverside Sports Centre (form completion)', lines:[
@@ -945,6 +1014,7 @@ const importLog = async (input, pasted) => {
   if (!pasted) input.value = '';
 };
 main.addEventListener('click', e => {
+  const w = e.target.closest('[data-win]'); if (w) { const o = window.open(w.dataset.win, 'herworkbook', 'popup=yes,width=1100,height=800'); if (!o) window.open(w.dataset.win, '_blank', 'noopener'); }
   const b = e.target.closest('[data-export]'); if (b) exportLog(b);
   if (e.target.closest('[data-sbout]')) sbOut();
   if (e.target.closest('[data-pastebtn]')) { const x = e.target.closest('[data-wherebox]').querySelector('[data-pastebox]'); x.hidden = !x.hidden; }
@@ -967,8 +1037,17 @@ const steps = text => {
   while (out.length > 4) { let k = 0, best = Infinity; for (let j = 0; j < out.length - 1; j++) { const l = out[j].length + out[j + 1].length; if (l < best) { best = l; k = j; } } out.splice(k, 2, out[k] + ' ' + out[k + 1]); }
   return out;
 };
-const ZKEEP = [Z.audio, Z.clinic, Z.end];
-const showZoom = x => x.zoom && (cur.n <= 3 || ZKEEP.includes(x.zoom));
+const zsHTML = (z, x) => {
+  const tips = (z.tips || []).slice();
+  if (!x.zs && x.zoom && !tips.includes(x.zoom) && x.zoom !== Z.audio && x.zoom !== Z.silent && x.zoom !== Z.clinic) tips.unshift(x.zoom);
+  return `<div class="zshead"><span class="zlabel">Zoom setup</span><span class="zbadge z-${z.share}">${ZSHARE[z.share]}${z.what ? ': ' + esc(z.what) : ''}</span></div>
+  <dl class="zgrid"><dt>You</dt><dd>${esc(z.you)}</dd><dt>She</dt><dd>${esc(z.her)}</dd><dt>She sees</dt><dd>${esc(z.sees)}</dd></dl>
+  ${tips.length ? `<ul class="ztips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
+};
+const beforeHTML = s => `<details class="box before" id="beforebox"${T.el > 0 ? '' : ' open'}><summary>Before the lesson: Zoom setup</summary><div class="in">
+  <div class="bgrid">${BEFORE.map(b => `<div><h3>${esc(b[0])}</h3><ol>${b[1].map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div>
+  <p class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${s.deck ? `<button type="button" class="btn ghost" data-win="${DECK}">Open the slides in a new window</button>` : `<button type="button" class="btn ghost" data-win="${wbHref(s.n, '', false)}">Open her workbook in a new window (to share)</button>`}</p>
+</div></details>`;
 const canPause = () => (tts ? typeof tts.pause === 'function' : !!WS);
 
 const audioCtrls = a => {
@@ -991,6 +1070,7 @@ const renderSession = () => {
     </div>
   </section>
 
+  ${beforeHTML(s)}
   <section class="teach">
     <div class="planc">
       <h2 style="font-size:20px;margin:0 0 8px">Plan · ${total(s)} min</h2>
@@ -1010,10 +1090,10 @@ const renderSession = () => {
         <button type="button" class="btn quiet" id="plusbtn">+1 min</button>
       </div>
       <div id="sprev"></div>
+      <div class="zs" id="szs"></div>
       <div class="askbox" id="saskbox"><b>Ask her:</b><ul class="ask" id="sask"></ul></div>
       <ol class="steps" id="sdo"></ol>
       <div id="stools"></div>
-      <p class="zline" id="szoom"></p>
       <div class="show" id="sshow"></div>
       <div><button type="button" class="linkbtn" id="keybtn" aria-expanded="false">Show answer key</button><div class="skey key" id="skey" hidden>${s.key}</div></div>
       <div id="sfinish"></div>
@@ -1286,8 +1366,7 @@ const renderStage = () => {
   $('#sdo').innerHTML = steps(x.do).map(t => `<li>${esc(t)}</li>`).join('');
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
   $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
-  $('#szoom').style.display = showZoom(x) ? '' : 'none';
-  $('#szoom').textContent = showZoom(x) ? x.zoom : '';
+  $('#szs').innerHTML = zsHTML(zsFor(x, cur), x);
   renderPrev();
   const sh = $('#sshow');
   if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}" ${EXT}>Open slide ${x.slide}</a>`; }
