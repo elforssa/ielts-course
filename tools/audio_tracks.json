@@ -1,0 +1,294 @@
+[
+ {
+  "id": "a1",
+  "lesson": 1,
+  "title": "Riverside Sports Centre (form completion)",
+  "voices": {
+   "Receptionist": "George",
+   "Caller": "Alice"
+  },
+  "lines": [
+   [
+    "Receptionist",
+    "Good morning, Riverside Sports Centre. How can I help you?"
+   ],
+   [
+    "Caller",
+    "Hi, I’d like to join the adult swimming classes, please."
+   ],
+   [
+    "Receptionist",
+    "Of course. Can I take your name?"
+   ],
+   [
+    "Caller",
+    "Yes, it’s Sarah Collins. That’s C, O, double L, I, N, S."
+   ],
+   [
+    "Receptionist",
+    "Thank you. And your date of birth?"
+   ],
+   [
+    "Caller",
+    "The fourteenth of March, nineteen ninety-five."
+   ],
+   [
+    "Receptionist",
+    "And a phone number we can reach you on?"
+   ],
+   [
+    "Caller",
+    "It’s oh seven six one, four four eight, nine two oh. Oh, sorry, the last part is nine oh two, not nine two oh."
+   ],
+   [
+    "Receptionist",
+    "No problem. Oh seven six one, four four eight, nine oh two. Now, we have three levels: beginners, improvers and advanced."
+   ],
+   [
+    "Caller",
+    "Well, I can swim a little, but not very well. I don’t think I’m a complete beginner, so improvers, I suppose."
+   ],
+   [
+    "Receptionist",
+    "Improvers classes run on Tuesday and Thursday evenings. Tuesday is full at the moment, I’m afraid, so it would be Thursday."
+   ],
+   [
+    "Caller",
+    "That’s fine. What time does it start?"
+   ],
+   [
+    "Receptionist",
+    "At a quarter past seven, and it finishes at eight fifteen."
+   ],
+   [
+    "Caller",
+    "And how much does the course cost?"
+   ],
+   [
+    "Receptionist",
+    "It’s ten weeks, normally ninety-five pounds, but there’s a discount this month, so you’d pay eighty-five."
+   ],
+   [
+    "Caller",
+    "Great. Do I need to bring anything?"
+   ],
+   [
+    "Receptionist",
+    "We provide towels, but you must bring a swimming cap. Goggles are optional."
+   ],
+   [
+    "Caller",
+    "OK."
+   ],
+   [
+    "Receptionist",
+    "And just for our records, how did you hear about us?"
+   ],
+   [
+    "Caller",
+    "A friend mentioned it, but actually I first saw your advert in the local newspaper."
+   ],
+   [
+    "Receptionist",
+    "Lovely. You’re all booked in, Sarah."
+   ]
+  ]
+ },
+ {
+  "id": "a3d",
+  "lesson": 3,
+  "title": "Exercise 1: Dictation (each item plays twice)",
+  "voices": {
+   "*": "Alice"
+  },
+  "items": [
+   "My surname is Okafor. O, K, A, F, O, R.",
+   "The postcode is B, H, seven, four, Q, T.",
+   "My number is oh seven seven two three, five nine oh, one eight four.",
+   "The meeting is on the twenty-third of September.",
+   "It costs fourteen pounds fifty.",
+   "Go to room three one five.",
+   "There are thirty students in the class.",
+   "I live at Flat six, nineteen Wellington Road.",
+   "Her name is Jessica Bennett. B, E, double N, E, double T.",
+   "The course starts in twenty twenty-seven and lasts thirteen weeks."
+  ]
+ },
+ {
+  "id": "a3",
+  "lesson": 3,
+  "title": "Exercise 2: Greenfield College (play once)",
+  "voices": {
+   "Man": "George",
+   "Woman": "Lily"
+  },
+  "lines": [
+   [
+    "Woman",
+    "Good afternoon, Greenfield College, student services. How can I help?"
+   ],
+   [
+    "Man",
+    "Hi, I’m calling about the evening courses. I’d like to sign up for the photography course."
+   ],
+   [
+    "Woman",
+    "Certainly. Let me take some details. What’s your full name?"
+   ],
+   [
+    "Man",
+    "Daniel Whitmore. Whitmore is W, H, I, T, M, O, R, E."
+   ],
+   [
+    "Woman",
+    "Thank you. And your address?"
+   ],
+   [
+    "Man",
+    "It’s forty-two Station Road. No, sorry, twenty-four Station Road, Hillford."
+   ],
+   [
+    "Woman",
+    "Twenty-four Station Road. And a contact number?"
+   ],
+   [
+    "Man",
+    "Oh seven nine four five, three three oh, two one six."
+   ],
+   [
+    "Woman",
+    "Lovely. The photography course runs on Monday or Wednesday evenings. Which would you prefer?"
+   ],
+   [
+    "Man",
+    "Monday’s difficult for me because of work, so Wednesday, please."
+   ],
+   [
+    "Woman",
+    "Wednesday it is. Classes start on the fifteenth of January and run for twelve weeks."
+   ],
+   [
+    "Man",
+    "And how much is it?"
+   ],
+   [
+    "Woman",
+    "The full price is a hundred and eighty pounds, but students and people over sixty pay a hundred and forty."
+   ],
+   [
+    "Man",
+    "I’m not a student, so the full price, then."
+   ],
+   [
+    "Woman",
+    "Fine. Do you have your own camera?"
+   ],
+   [
+    "Man",
+    "Yes, I do."
+   ],
+   [
+    "Woman",
+    "Good. You’ll also need a memory card. We don’t provide those."
+   ],
+   [
+    "Man",
+    "OK. And where are the classes?"
+   ],
+   [
+    "Woman",
+    "In the Arts Building, room nine."
+   ],
+   [
+    "Man",
+    "Great."
+   ],
+   [
+    "Woman",
+    "Finally, how did you find out about the course?"
+   ],
+   [
+    "Man",
+    "From your website."
+   ]
+  ]
+ },
+ {
+  "id": "a7d",
+  "lesson": 7,
+  "title": "Exercise 1: Mini-dialogues (one at a time)",
+  "voices": {
+   "*": "Lily"
+  },
+  "items": [
+   "We were going to meet at six, but the film starts at seven, so let’s say half past six.",
+   "I thought about buying a tablet, and my brother suggested a laptop, but in the end I chose a desktop computer.",
+   "The meeting is usually in room twelve, but this week it’s in room twenty, because room twelve is being painted.",
+   "Most students come by bus. Some cycle. Only a few walk, although the school is very close."
+  ]
+ },
+ {
+  "id": "a7",
+  "lesson": 7,
+  "title": "Exercise 2: Riverside Digital Library (play once)",
+  "voices": {
+   "*": "Lily"
+  },
+  "lines": [
+   [
+    "Helen",
+    "Good morning, everyone, and welcome to the Riverside Digital Library. My name is Helen, and I’m going to tell you a bit about the library before you start using it."
+   ],
+   [
+    "Helen",
+    "The building opened just over two years ago. Many people think it was built as a library, but in fact it used to be a bus station. The city council bought it and spent three years changing it into what you see today."
+   ],
+   [
+    "Helen",
+    "The library is open from nine in the morning until eight in the evening, Monday to Saturday. We used to open on Sunday afternoons too, but it was very expensive, so now we’re closed on Sundays."
+   ],
+   [
+    "Helen",
+    "Let me tell you about the different floors. On the ground floor you’ll find the café and the information desk. The first floor is for quiet study, so no phones, please. The computer room is on the second floor, and that’s also where you can borrow laptops."
+   ],
+   [
+    "Helen",
+    "Borrowing a laptop is free for members, and you can keep it for up to four hours. A lot of people ask if they can take the laptops home. I’m afraid that isn’t possible; they must stay in the building."
+   ],
+   [
+    "Helen",
+    "We also run free classes. The most popular is our coding class for teenagers, which takes place on Thursday afternoons. We used to offer a photography class too, but the teacher left, so that has stopped for now. There’s also a class on staying safe online, which is aimed at older people and runs every Tuesday morning."
+   ],
+   [
+    "Helen",
+    "To become a member, you need to fill in a form at the information desk and show a document with your address on it, such as an electricity bill. Membership is free for people under eighteen. For adults, it’s ten pounds a year."
+   ],
+   [
+    "Helen",
+    "Right, if you’d like to follow me, we’ll start with the computer room."
+   ]
+  ]
+ },
+ {
+  "id": "a8",
+  "lesson": 8,
+  "title": "Model answer, Card 1 (technology you use every day)",
+  "voices": {
+   "*": "Alice"
+  },
+  "lines": [
+   [
+    "Model",
+    "I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well."
+   ],
+   [
+    "Model",
+    "I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France."
+   ],
+   [
+    "Model",
+    "The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it."
+   ]
+  ]
+ }
+]
