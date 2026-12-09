@@ -253,7 +253,7 @@ with sync_playwright() as p:
     wb = c.evaluate('window.__c') or ''
     if "lesson: 3" not in wb or "date: '16 Dec'" not in wb or "right: 'I agree with you.'" not in wb or "wrong: 'She don\\'t like maths.'" not in wb:
         problems.append('console: workbook export looks wrong:\n' + wb)
-    c.click('#logbox summary')
+    c.click('[data-open="logbox"]')
     c.fill('#l-notes', 'test note'); c.click('#l-savecopy'); c.wait_for_timeout(200)
     if 's3' not in DBS or 'Ag' not in DBS['s3'].get('errors', ''):
         problems.append('console: lesson did not save to the database')
