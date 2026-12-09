@@ -179,7 +179,74 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .future>summary .ln{color:var(--muted)}
 .phonenote{display:none;font-size:15px;color:var(--muted);margin:0}
 @media(max-width:700px){.phonenote{display:block}}
-@media(min-width:1000px){.item.split{width:min(1240px,94vw);margin-left:calc(50% - min(620px,47vw))}.item.split .splitbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.item.split .splitbody>*{max-height:78vh;overflow:auto;margin:0}}
+@media(min-width:1000px){.item.split .splitbody{width:min(1240px,94vw);margin-left:calc(50% - min(620px,47vw));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.item.split .splitbody>*{max-height:78vh;overflow:auto;margin:0}}
+</style>
+<style>
+/* Short pages: Today = two cards; a lesson = steps that fold away; each homework task = its own page. */
+.box{border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.box>h3{font-size:24px;margin:0 0 8px}
+.whead.box{margin-top:22px;padding-top:18px}
+.whead.box h2{font-size:clamp(26px,4vw,34px)}
+.btn.big{min-height:50px;font-size:17px;flex:1 1 100%;justify-content:center;max-width:420px}
+.sbar{display:flex;gap:4px;margin:6px 0 0}
+.sbar i{flex:1;height:8px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.sbar i.d{background:var(--ok);border-color:var(--ok)}
+.meter i{background:var(--ok)}
+.grp{font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin:16px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.todo,.llist{list-style:none;padding:0;margin:0}
+.todo li+li{border-top:1px solid var(--line)}
+.trow,.lcard{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 2px;text-decoration:none;color:var(--ink)}
+.tdot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--on-acc)}
+.trow.done .tdot{background:var(--ok);border-color:var(--ok)}
+.trow.done .tdot::after{content:"\2713"}
+.trow.done .tt{color:var(--muted)}
+.tt{flex:1;line-height:1.35}
+.tt small{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.chev{flex:none;color:var(--muted);font-size:24px;line-height:1}
+.trow .badge{background:var(--okbg,var(--soft));color:var(--ok)}
+.llist li{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 14px}
+.lcard .ln{flex:none;font-size:14px;font-weight:600;color:var(--acc)}
+.lcard .lt{flex:1;font-family:Spectral,Georgia,serif;font-size:20px;line-height:1.2}
+.back{display:inline-flex;align-items:center;min-height:40px;font-weight:600;font-size:15px;text-decoration:none}
+.lhead{padding-top:12px}
+.lhead h2{font-size:clamp(26px,4vw,36px)}
+.lhead .kick{margin-top:-4px}
+.ws.steps{padding:6px 0 10px}
+.step{border:1px solid var(--line);border-radius:14px;margin:0 0 10px;background:var(--bg);scroll-margin-top:60px}
+.step[open]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px}
+.step>summary::-webkit-details-marker{display:none}
+.ws .step>summary h4{flex:1;margin:0;padding:0;border:0;font-size:20px;line-height:1.25}
+.sdot{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 14px/1 Inter,system-ui,sans-serif;color:var(--muted)}
+.sdot::after{content:attr(data-n)}
+.step[open] .sdot{border-color:var(--acc);color:var(--acc)}
+.step.done .sdot{background:var(--ok);border-color:var(--ok);color:var(--on-acc)}
+.step.done .sdot::after{content:"\2713"}
+.sx::after{content:"+";font-size:22px;color:var(--acc)}
+.step[open] .sx::after{content:"\2212"}
+.sbody{padding:0 16px 16px}
+.sbody>h4:first-child{margin-top:0}
+.snav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.snav .btn{flex:1 1 140px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pager{margin:24px 0 30px}
+.fin{font-size:19px;font-weight:600;color:var(--ok);background:var(--soft);border-radius:12px;padding:14px 16px}
+.how{margin:0;padding-left:0;list-style:none;counter-reset:h;display:grid;gap:8px}
+.how li{counter-increment:h;display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.how li::before{content:counter(h);flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.item.task{border:0;padding:0;gap:14px}
+.text>summary .tap{font-weight:400;font-size:14px;color:var(--muted);margin-left:8px}
+.text[open]>summary .tap{display:none}
+.donebox{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;justify-self:start}
+.donebox input{width:26px;height:26px;margin:0;accent-color:var(--ok)}
+.item.done .donebox{border-color:var(--ok);color:var(--ok)}
+.swipe{display:none;font-size:14px;color:var(--muted);margin:-2px 0 8px}
+@media(max-width:600px){
+  .vgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}
+  .vgrid .vcard{flex:0 0 74%;scroll-snap-align:start}
+  .swipe{display:block}
+  .box{padding:16px 14px}
+  .sbody{padding:0 12px 14px}
+}
 </style>
 <main class="wrap" id="main" aria-live="polite">
   <p style="padding:40px 0;color:var(--muted)">Loading your workbook&hellip;</p>
@@ -855,9 +922,9 @@ const MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).filter(
 const CODEMEAN = Object.fromEntries(CODES.map(c => [c[0], c[1]]));
 
 const KEY = 'ielts-workbook-v1';
-let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {} };
+let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -894,30 +961,32 @@ const quizHTML = id => {
   return `<div class="quiz"><p class="ihelp">${esc(z.title)}</p><ol class="${/^\d+\./.test(z.items[0].q) ? 'nonum' : ''}">${items}</ol><div class="qbar"><button type="button" class="btn" data-check="${id}">Check my answers</button><button type="button" class="btn ghost" data-reset="${id}">Start again</button><span class="qres" id="r-${id}">${r ? 'Your best: ' + r.s + '/' + r.t : ''}</span><span class="qmsg" id="g-${id}" role="status"></span></div></div>`;
 };
 
-const itemHTML = it => {
-  const head = it.type === 'tick'
-    ? `<div class="ihead"><input type="checkbox" id="${it.id}" data-tick="${it.id}"><label for="${it.id}">${esc(it.label)}</label><span class="badge" data-badge="${it.id}"></span></div>`
-    : `<div class="ihead"><label>${esc(it.label)}</label><span class="badge" data-badge="${it.id}"></span></div>`;
-  const split = it.text && it.type === 'quiz';
+/* Each homework task has its own page (#task/id). The week's list is a short checklist. */
+const splitLabel = it => { const m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(it.label); return m ? [m[1], m[2]] : [it.label, it.mins ? `about ${it.mins} minutes` : '']; };
+const howTo = help => { const parts = help.split(/(?<=[.!?])\s+(?=[A-Z])/); return parts.length > 1 ? `<ol class="how">${parts.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : `<p class="ihelp">${esc(help)}</p>`; };
+const taskBody = it => {
+  const split = it.text && it.type === 'quiz', wide = window.matchMedia('(min-width:1000px)').matches;
+  const text = `<details class="text"${wide ? ' open' : ''}><summary>The text <span class="tap">tap to open</span></summary><div class="ws">${it.text}</div></details>`;
   let body = '';
-  if (it.help) body += `<p class="ihelp">${esc(it.help)}</p>`;
+  if (it.help) body += howTo(it.help);
   if (it.link) body += `<p class="ihelp"><a href="${JOURNAL}" target="_blank" rel="noopener">Open my Writing journal &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
-  if (it.mins) body += `<div class="timer"><button type="button" class="btn ghost" data-timer="${it.id}" data-mins="${it.mins}">Start ${it.mins}-minute timer</button><span class="tleft" id="t-${it.id}" role="timer" aria-live="off"></span></div>`;
-  if (split) body += `<p class="phonenote">This one is easier on a computer, with the text and the questions side by side.</p><div class="splitbody"><details class="text" open><summary>The text</summary><div class="ws">${it.text}</div></details>${quizHTML(it.quiz)}</div>`;
+  if (it.mins) body += `<div class="timer"><button type="button" class="btn" data-timer="${it.id}" data-mins="${it.mins}">Start ${it.mins}-minute timer</button><span class="tleft" id="t-${it.id}" role="timer" aria-live="off"></span></div>`;
+  if (split) body += `<p class="phonenote">This one is easier on a computer, with the text and the questions side by side.</p><div class="splitbody">${text}${quizHTML(it.quiz)}</div>`;
   else {
-    if (it.text) body += `<details class="text" open><summary>The text</summary><div class="ws">${it.text}</div></details>`;
+    if (it.text) body += text;
     if (it.type === 'quiz') body += quizHTML(it.quiz);
   }
   if (it.type === 'score') body += `<div class="field"><label for="sc-${it.id}">My score</label><input type="number" inputmode="numeric" min="0" max="${it.max}" id="sc-${it.id}" data-score="${it.id}"> <span>/ ${it.max}</span></div>`;
   if (it.type === 'words') body += `<div class="field"><input type="text" data-words="${it.id}" aria-label="My 5 new words" placeholder="word, word, word, word, word"></div>`;
-  return `<li class="item${split ? ' split' : ''}" data-item="${it.id}">${head}${body}</li>`;
+  if (it.type === 'tick') body += `<label class="donebox"><input type="checkbox" id="${it.id}" data-tick="${it.id}"> <span>I did this</span></label>`;
+  return `<div class="item task${split ? ' split' : ''}" data-item="${it.id}">${body}</div>`;
 };
-
-const hwBody = w => {
+const rowHTML = it => { const [t, meta] = splitLabel(it); return `<li><a class="trow" href="#task/${it.id}" data-row="${it.id}"><span class="tdot" aria-hidden="true"></span><span class="tt">${esc(t)}${meta ? `<small>${esc(meta)}</small>` : ''}</span><span class="badge" data-badge="${it.id}"></span><span class="chev" aria-hidden="true">&rsaquo;</span></a></li>`; };
+const hwList = w => {
   const items = visHW(w), groups = [...new Set(items.map(it => it.after))];
   return `<div class="meter" aria-hidden="true"><i data-meter="${w}" style="width:0"></i></div><span class="mlabel" data-mlabel="${w}"></span>
-    ${groups.map(g => `<h4 class="grp">After Lesson ${g}</h4><ul class="hw">${items.filter(it => it.after === g).map(itemHTML).join('')}</ul>`).join('')}
-    <div class="send"><h3>Send to my teacher</h3><p>Opens WhatsApp with a summary of your homework. Choose your teacher and press send.</p><a class="wa" data-wa="${w}" href="#" target="_blank" rel="noopener">Send Week ${w} on WhatsApp</a></div>`;
+    ${groups.map(g => `<p class="grp">After Lesson ${g}</p><ul class="todo">${items.filter(it => it.after === g).map(rowHTML).join('')}</ul>`).join('')}
+    <div class="send"><h3>Send to my teacher</h3><p>When you finish, this opens WhatsApp with a summary of your homework. Choose your teacher and press send.</p><a class="wa" data-wa="${w}" href="#" target="_blank" rel="noopener">Send Week ${w} on WhatsApp</a></div>`;
 };
 
 const summary = w => {
@@ -934,18 +1003,33 @@ const summary = w => {
 
 /* ---------- lessons ---------- */
 const gapify = l => { let k = 0; return l.html.replace(/<span class="blank"><\/span>/g, () => `<input class="gap" type="text" data-gap="l${l.n}-${k++}" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">`); };
-const lessonHTML = (l, open) => `<details class="lesson${isOpen(l.n) ? '' : ' future'}" id="lesson${l.n}"${open ? ' open' : ''}><summary><span class="ln">Lesson ${l.n}</span><span class="lt">${esc(l.title)}${isOpen(l.n) ? '' : ` <span class="where">Opens ${esc(when(l.n))}</span>`}</span></summary><div class="ws">${gapify(l)}</div></details>`;
+/* A lesson is shown one step at a time: each <h4> section is a step that folds away. */
+const stepsOf = l => {
+  const box = document.createElement('div'); box.innerHTML = gapify(l);
+  const steps = []; let cur = null;
+  [...box.childNodes].forEach(nd => { if (nd.nodeType === 1 && nd.tagName === 'H4') { cur = { h: nd, body: document.createElement('div') }; steps.push(cur); } else if (cur) cur.body.appendChild(nd); });
+  return steps;
+};
+const stepCount = l => (l.html.match(/<h4[\s>]/g) || []).length;
+const doneSteps = n => (S.steps['l' + n] || []).filter(i => Number.isInteger(i));
 const slug = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const h4text = h => (h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent : h.textContent).trim();
-const decorate = () => main.querySelectorAll('details.lesson[id^="lesson"]').forEach(d => {
-  const n = d.id.slice(6), ws = d.querySelector('.ws');
-  const hs = [...ws.querySelectorAll(':scope > h4')];
-  hs.forEach(h => { h.id = 'l' + n + '-' + slug(h4text(h)); });
-  if (hs.length > 2) ws.insertAdjacentHTML('afterbegin', `<ul class="secnav" aria-label="Sections of Lesson ${n}">${hs.map(h => `<li><a href="#lesson${n}/${h.id.slice(n.length + 2)}">${esc(h4text(h))}</a></li>`).join('')}</ul>`);
-});
-const findSection = (d, key) => {
-  const n = d.id.slice(6); let best = null, bl = 0;
-  d.querySelectorAll('.ws > h4').forEach(h => { const k = h.id.slice(n.length + 2); let i = 0; while (i < k.length && i < key.length && k[i] === key[i]) i++; if (i > bl) { bl = i; best = h; } });
+const lessonBody = l => {
+  const steps = stepsOf(l), n = l.n, last = steps.length - 1;
+  return steps.map((st, i) => {
+    st.h.id = 'l' + n + '-' + slug(h4text(st.h));
+    return `<details class="step" data-step="${i}" id="st${n}-${i}"><summary><span class="sdot" aria-hidden="true" data-n="${i + 1}"></span>${st.h.outerHTML}<span class="sx" aria-hidden="true"></span></summary><div class="sbody">${st.body.innerHTML}<div class="snav">${i ? `<button type="button" class="btn ghost" data-go="${i - 1}">Back</button>` : ''}<button type="button" class="btn" data-next="${i}">${i < last ? 'Next step' : 'Finish the lesson'}</button></div></div></details>`;
+  }).join('') + `<p class="fin" id="fin${n}" hidden>Well done! You finished Lesson ${n}. Now look at your homework.</p>`;
+};
+const openStep = (n, i, scroll) => {
+  const box = document.getElementById('lesson' + n); if (!box) return;
+  box.querySelectorAll('details.step').forEach(d => { d.open = +d.dataset.step === i; });
+  const d = document.getElementById(`st${n}-${i}`);
+  if (d && scroll) d.scrollIntoView({ block: 'start' });
+};
+const findSection = (n, key) => {
+  let best = null, bl = 0;
+  document.querySelectorAll(`#lesson${n} details.step`).forEach(d => { const h = d.querySelector('h4'); const k = h.id.slice(String(n).length + 2); let i = 0; while (i < k.length && i < key.length && k[i] === key[i]) i++; if (i > bl) { bl = i; best = d; } });
   return bl >= 4 ? best : null;
 };
 
@@ -1007,12 +1091,17 @@ const tabs = document.getElementById('tabs');
 let view = null;
 
 const earlierList = () => { const cur = current(); return LESSONS.filter(l => canSee(l.n) && (!cur || l.n !== cur.n)); };
+const tabOf = v => v.startsWith('lesson:') ? (current() && current().n === +v.slice(7) ? 'today' : 'earlier') : v.startsWith('task:') ? (() => { const it = ALLHW.find(x => x.id === v.slice(5)); const cur = current(); return it && cur && HW[cur.week].includes(it) ? 'today' : 'earlier'; })() : v;
 const renderTabs = () => {
   const t = [['today', 'Today'], ...(earlierList().length ? [['earlier', 'Earlier lessons']] : []), ['m', 'My mistakes' + (MISTAKES.length ? ' (' + MISTAKES.length + ')' : '')]];
-  tabs.innerHTML = t.map(([k, lab]) => `<button type="button" class="tab" role="tab" aria-selected="${k === view}" data-view="${k}">${lab}</button>`).join('');
+  const on = tabOf(view || 'today');
+  tabs.innerHTML = t.map(([k, lab]) => `<button type="button" class="tab" role="tab" aria-selected="${k === on}" data-view="${k}">${lab}</button>`).join('');
 };
 const previewNote = () => PREVIEW ? `<p class="preview">Teacher preview: you see every lesson. Without <b>?preview</b> in the address, she sees only the lessons up to today.</p>`
   : ASOF !== null ? (d => `<p class="preview">Teacher view: this is what she sees on ${DAYN[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${d.getUTCHours()}:${two(d.getUTCMinutes())} (Morocco time). The ticks and answers are the ones saved in this browser, not hers.</p>`)(new Date(ASOF)) : '';
+
+const weekOf = it => +Object.keys(HW).find(w => HW[w].includes(it));
+const lessonMeter = n => `<div class="sbar" data-sbar="${n}" aria-hidden="true">${Array.from({ length: stepCount(LESSONS.find(l => l.n === n)) }, () => '<i></i>').join('')}</div><span class="mlabel" data-slabel="${n}"></span>`;
 
 const renderToday = () => {
   const cur = current(), nl = nextLesson();
@@ -1024,25 +1113,53 @@ const renderToday = () => {
   }
   const w = cur.week, has = visHW(w).length;
   main.innerHTML = `${previewNote()}
-  <section class="whead">
+  <section class="whead box">
     <p class="kick">${isToday(cur.n) ? 'Today’s lesson &middot; ' + timeOf(cur.n) : 'Latest lesson &middot; ' + esc(when(cur.n))}</p>
     <h2>Lesson ${cur.n}: ${esc(cur.title)}</h2>
     <p>Week ${w} &middot; ${esc(WEEKS[w].theme)}</p>
-    <div class="jump"><a class="btn" href="#lesson${cur.n}">Open the lesson</a>${has ? '<a class="btn ghost" href="#homework">My homework</a>' : ''}</div>
+    ${lessonMeter(cur.n)}
+    <div class="jump"><a class="btn big" href="#lesson${cur.n}" data-open="${cur.n}">Open the lesson</a></div>
   </section>
-  <section class="part">${lessonHTML(cur, false)}</section>
-  ${has ? `<section class="part" id="homework"><h3>Homework this week</h3>${hwBody(w)}</section>` : ''}
+  ${has ? `<section class="box" id="homework"><h3>Homework this week</h3>${hwList(w)}</section>` : ''}
   ${nl ? `<p class="nextl">Next lesson: ${esc(when(nl.n))} (Morocco time).</p>` : ''}`;
 };
 
+const lcard = l => `<li><a class="lcard" href="#lesson${l.n}"><span class="ln">Lesson ${l.n}</span><span class="lt">${esc(l.title)}</span><span class="badge" data-lbadge="${l.n}"></span><span class="chev" aria-hidden="true">&rsaquo;</span></a></li>`;
 const renderEarlier = () => {
   const cur = current(), list = earlierList().slice().reverse();
   const weeks = [...new Set(list.map(l => l.week))];
   main.innerHTML = `${previewNote()}<section class="whead"><h2>Earlier lessons</h2><p>Your past lessons and homework, for revision. Newest first.</p></section>`
     + weeks.map(w => `<section class="part" id="week${w}"><h3>Week ${w} &middot; ${esc(WEEKS[w].theme)}</h3>
-      ${list.filter(l => l.week === w).map(l => lessonHTML(l, false)).join('')}
-      ${(!cur || w !== cur.week) && visHW(w).length ? `<details class="lesson" id="hw${w}"><summary><span class="ln">Homework</span><span class="lt">Week ${w}</span></summary><div class="ws">${hwBody(w)}</div></details>` : ''}
+      <ul class="llist">${list.filter(l => l.week === w).map(lcard).join('')}</ul>
+      ${(!cur || w !== cur.week) && visHW(w).length ? `<div class="box" id="hw${w}"><h3>Homework, Week ${w}</h3>${hwList(w)}</div>` : ''}
     </section>`).join('');
+};
+
+const renderLesson = n => {
+  const l = LESSONS.find(x => x.n === n), cur = current(), isCur = cur && cur.n === n;
+  main.innerHTML = `${previewNote()}
+  <section class="whead lhead">
+    <a class="back" href="${isCur ? '#today' : '#week' + l.week}">&lsaquo; ${isCur ? 'Today' : 'Earlier lessons'}</a>
+    <p class="kick">Lesson ${n} &middot; Week ${l.week}${isOpen(n) ? '' : ' &middot; opens ' + esc(when(n))}</p>
+    <h2>${esc(l.title)}</h2>
+    ${lessonMeter(n)}
+  </section>
+  <div class="ws steps" id="lesson${n}">${lessonBody(l)}</div>
+  ${isCur && visHW(l.week).length ? `<p class="nextl"><a href="#homework">Go to my homework &rsaquo;</a></p>` : ''}`;
+};
+
+const renderTask = id => {
+  const it = ALLHW.find(x => x.id === id), w = weekOf(it), items = visHW(w), i = items.indexOf(it), cur = current();
+  const isCur = cur && cur.week === w, back = isCur ? '#homework' : '#week' + w;
+  const [t, meta] = splitLabel(it), prev = items[i - 1], next = items[i + 1];
+  main.innerHTML = `${previewNote()}
+  <section class="whead lhead">
+    <a class="back" href="${back}">&lsaquo; My homework</a>
+    <p class="kick">Homework ${i + 1} of ${items.length}${meta ? ' &middot; ' + esc(meta) : ''}</p>
+    <h2>${esc(t)}</h2>
+  </section>
+  ${taskBody(it)}
+  <div class="snav pager">${prev ? `<a class="btn ghost" href="#task/${prev.id}">&lsaquo; Previous</a>` : `<a class="btn ghost" href="${back}">&lsaquo; My homework</a>`}${next ? `<a class="btn" href="#task/${next.id}">Next task &rsaquo;</a>` : `<a class="btn" href="${back}">Back to my list</a>`}</div>`;
 };
 
 const renderMistakes = () => {
@@ -1066,13 +1183,16 @@ const renderMistakes = () => {
 const render = v => {
   view = v;
   renderTabs();
-  if (v === 'm') renderMistakes(); else if (v === 'earlier') renderEarlier(); else renderToday();
+  if (v === 'm') renderMistakes(); else if (v === 'earlier') renderEarlier();
+  else if (v.startsWith('lesson:')) renderLesson(+v.slice(7));
+  else if (v.startsWith('task:')) renderTask(v.slice(5));
+  else renderToday();
   main.querySelectorAll('[data-lquiz]').forEach(el => { if (QUIZ[el.dataset.lquiz]) el.innerHTML = quizHTML(el.dataset.lquiz); });
   main.querySelectorAll('[data-tick]').forEach(c => { c.checked = !!S.ticks[c.dataset.tick]; });
   main.querySelectorAll('[data-score]').forEach(c => { if (S.scores[c.dataset.score] !== undefined) c.value = S.scores[c.dataset.score]; });
   main.querySelectorAll('[data-words]').forEach(c => { c.value = S.words[c.dataset.words] || ''; });
   main.querySelectorAll('[data-gap]').forEach(c => { c.value = S.gaps[c.dataset.gap] || ''; });
-  decorate();
+  main.querySelectorAll('.vgrid').forEach(g => { if (g.children.length > 1) g.insertAdjacentHTML('afterend', `<p class="swipe">Swipe for more words &rarr; (${g.children.length} words)</p>`); });
   refresh();
   paintTimers();
 };
@@ -1081,14 +1201,28 @@ const refresh = () => {
   main.querySelectorAll('[data-item]').forEach(li => {
     const it = ALLHW.find(x => x.id === li.dataset.item); if (!it) return;
     li.classList.toggle('done', isDone(it));
-    const b = li.querySelector('[data-badge]'); if (b) b.textContent = status(it);
   });
+  main.querySelectorAll('[data-row]').forEach(a => { const it = ALLHW.find(x => x.id === a.dataset.row); if (it) a.classList.toggle('done', isDone(it)); });
+  main.querySelectorAll('[data-badge]').forEach(b => { const it = ALLHW.find(x => x.id === b.dataset.badge); const st = it ? status(it) : ''; b.textContent = st === 'Done' ? '' : st; });
   main.querySelectorAll('[data-meter]').forEach(bar => {
     const w = +bar.dataset.meter, items = visHW(w), done = items.filter(isDone).length;
     bar.style.width = (items.length ? Math.round(done / items.length * 100) : 0) + '%';
     const lab = main.querySelector(`[data-mlabel="${w}"]`);
-    if (lab) lab.textContent = done ? `${done} of ${items.length} done` : `${items.length} things to do`;
+    if (lab) lab.textContent = !done ? `${items.length} things to do` : done === items.length ? `All ${items.length} done. Well done!` : `${done} of ${items.length} done`;
   });
+  main.querySelectorAll('[data-sbar]').forEach(bar => {
+    const n = +bar.dataset.sbar, d = doneSteps(n), segs = [...bar.children];
+    segs.forEach((s, i) => s.classList.toggle('d', d.includes(i)));
+    const lab = main.querySelector(`[data-slabel="${n}"]`);
+    if (lab) lab.textContent = !d.length ? `${segs.length} short steps` : d.length >= segs.length ? `All ${segs.length} steps done` : `${d.length} of ${segs.length} steps done`;
+  });
+  main.querySelectorAll('[data-open]').forEach(a => {
+    const n = +a.dataset.open, d = doneSteps(n), total = stepCount(LESSONS.find(l => l.n === n));
+    const nxt = [...Array(total).keys()].find(i => !d.includes(i));
+    a.textContent = !d.length ? 'Open the lesson' : nxt === undefined ? 'Open the lesson again' : `Carry on: step ${nxt + 1}`;
+  });
+  main.querySelectorAll('[data-lbadge]').forEach(b => { const n = +b.dataset.lbadge, d = doneSteps(n).length, t = stepCount(LESSONS.find(l => l.n === n)); b.textContent = d >= t ? 'Done' : d ? `${d}/${t}` : ''; });
+  main.querySelectorAll('details.step').forEach(st => { const n = +st.id.slice(2).split('-')[0]; st.classList.toggle('done', doneSteps(n).includes(+st.dataset.step)); });
   main.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/?text=' + encodeURIComponent(summary(+a.dataset.wa)); });
 };
 
@@ -1151,8 +1285,26 @@ main.addEventListener('click', e => {
   }
   const tb = e.target.closest('[data-timer]'); if (tb) { toggleTimer(tb); return; }
   const c = e.target.closest('[data-check]'); if (c) { check(c.dataset.check); return; }
-  const r = e.target.closest('[data-reset]'); if (r) { resetQuiz(r.dataset.reset); }
+  const r = e.target.closest('[data-reset]'); if (r) { resetQuiz(r.dataset.reset); return; }
+  const nx = e.target.closest('[data-next]');
+  if (nx) {
+    const box = nx.closest('.steps'), n = +box.id.slice(6), i = +nx.dataset.next, key = 'l' + n;
+    S.steps[key] = [...new Set([...doneSteps(n), i])].sort((a, b) => a - b); save();
+    const total = box.querySelectorAll('details.step').length;
+    if (i + 1 < total) openStep(n, i + 1, true);
+    else { openStep(n, -1, false); const f = document.getElementById('fin' + n); if (f) { f.hidden = false; f.scrollIntoView({ block: 'center' }); } }
+    refresh(); return;
+  }
+  const bk = e.target.closest('[data-go]');
+  if (bk) { const n = +bk.closest('.steps').id.slice(6); openStep(n, +bk.dataset.go, true); }
 });
+/* one step open at a time */
+main.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains('step') || !d.open) return;
+  d.parentElement.querySelectorAll(':scope > details.step[open]').forEach(x => { if (x !== d) x.open = false; });
+  if (d.getBoundingClientRect().top < 0) d.scrollIntoView({ block: 'start' });
+}, true);
 
 main.addEventListener('change', e => {
   const t = e.target;
@@ -1167,29 +1319,35 @@ main.addEventListener('input', e => {
 });
 
 /* ---------- routing ----------
-   #today · #earlier · #mistakes · #codes · #homework · #lesson3 · #lesson3/section-name · #week2
-   A lesson that is not open yet sends her back to Today (unless ?preview). */
+   #today · #earlier · #mistakes · #codes · #homework · #weekN · #lessonN · #lessonN/section-name · #task/homework-id
+   A lesson or task that is not open yet sends her back to Today (unless ?preview). */
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   const cur = current();
-  let v = 'today', open = null, sec = null, target = null, m;
+  let v = 'today', sec = null, target = null, m;
   if (h === 'mistakes' || h === 'codes') { v = 'm'; if (h === 'codes') target = 'codes'; }
   else if (h === 'earlier') v = earlierList().length ? 'earlier' : 'today';
   else if (h === 'homework') target = 'homework';
   else if ((m = /^lesson(\d+)(?:\/([\w-]+))?$/.exec(h))) {
     const n = +m[1];
-    if (LESSONS.some(l => l.n === n) && canSee(n)) { open = n; sec = m[2] || null; v = cur && cur.n === n ? 'today' : 'earlier'; }
+    if (LESSONS.some(l => l.n === n) && canSee(n)) { v = 'lesson:' + n; sec = m[2] || ''; }
+    else history.replaceState(null, '', '#today');
+  } else if ((m = /^task\/([\w-]+)$/.exec(h))) {
+    const it = ALLHW.find(x => x.id === m[1]);
+    if (it && canSee(it.after)) v = 'task:' + it.id;
     else history.replaceState(null, '', '#today');
   } else if ((m = /^week(\d+)$/.exec(h))) {
     const w = +m[1];
     if (cur && cur.week === w) target = 'homework';
     else if (LESSONS.some(l => l.week === w && canSee(l.n))) { v = 'earlier'; target = 'week' + w; }
   }
-  if (v !== view) render(v); else renderTabs();
-  if (open) {
-    const d = document.getElementById('lesson' + open);
-    if (d) { d.open = true; const t = sec && findSection(d, sec); (t || d).scrollIntoView({ block: 'start' }); }
-    return;
+  const same = v === view;
+  if (!same) render(v); else renderTabs();
+  if (sec !== null) {
+    const n = +v.slice(7), d = sec && findSection(n, sec);
+    if (d) { openStep(n, +d.dataset.step, true); return; }
+    if (!same) { const dn = doneSteps(n), total = stepCount(LESSONS.find(l => l.n === n)); const nxt = [...Array(total).keys()].find(i => !dn.includes(i)); if (nxt !== undefined) openStep(n, nxt, false); }
+    window.scrollTo(0, 0); return;
   }
   if (target) {
     const el = document.getElementById(target);
