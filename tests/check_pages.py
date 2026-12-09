@@ -245,11 +245,46 @@ with sync_playwright() as p:
             c.evaluate(f"document.querySelector('[data-go=\"{i}\"]').click()")
             if not (c.text_content('#sdo') or '').strip():
                 problems.append(f'console S{n} stage {i}: no instructions')
+            # teaching guide: rows run from 0 to the stage's minutes with no gaps; Lesson 1 has one on every stage
+            rows = c.eval_on_selector_all('#sguide .gt li', 'e => e.map(x => [+x.dataset.a, +x.dataset.b])')
+            mins = int(re.search(r'(\d+) minutes', c.text_content('#sn') or '').group(1))
+            if rows:
+                at = 0
+                for r in rows:
+                    if r[0] != at or r[1] <= r[0]:
+                        problems.append(f'console S{n} stage {i}: guide row {r} does not follow minute {at}'); break
+                    at = r[1]
+                if at != mins:
+                    problems.append(f'console S{n} stage {i}: guide ends at {at} but the step is {mins} minutes')
+            elif n > 0:
+                problems.append(f'console S{n} stage {i}: no teaching guide')
             link = c.get_attribute('#sshow a', 'href') if c.locator('#sshow a').count() else None
             if n > 0 and link and not link.startswith('https://ielts.english-hills.com/?preview#'):
                 problems.append(f'console S{n} stage {i}: workbook link is {link}')
             if c.locator('#stools [data-play]').count() == 0 and 'Play' in (c.text_content('#sdo') or '') and n > 0:
                 problems.append(f'console S{n} stage {i}: says play but has no Play button')
+    # recorded voices: every track in REC has all its files, the right length, and Play loads them
+    src = (ROOT / 'console' / 'index.html').read_text(encoding='utf-8')
+    m = re.search(r"const REC = \{([^}]*)\}", src)
+    recd = dict((k.strip(), int(v)) for k, v in (x.split(':') for x in m.group(1).split(',') if x.strip())) if m else {}
+    tracks = {t['id']: [l[0] != 'Pause' for l in t['lines']] if 'lines' in t else [True] * len(t['items']) for t in json.loads((ROOT / 'tools' / 'audio_tracks.json').read_text(encoding='utf-8'))}
+    for tid in recd:
+        if tid not in tracks:
+            problems.append(f'console audio {tid}: not in tools/audio_tracks.json'); continue
+        for k, has in enumerate(tracks[tid]):
+            if not has: continue
+            f = ROOT / 'console' / 'audio' / f'{tid}-{k:02d}.mp3'
+            if not f.exists() or f.stat().st_size < 1000:
+                problems.append(f'console audio: {f.name} is missing'); break
+    if recd.get('a1'):
+        heard = []
+        c.on('request', lambda r: '/audio/' in r.url and heard.append(r.url.rsplit('/', 1)[-1].split('?')[0]))
+        c.evaluate("location.hash='s1'"); c.wait_for_timeout(150)
+        c.evaluate("document.querySelector('[data-go=\"3\"]').click()")
+        c.click('#stools [data-play]'); c.wait_for_timeout(400)
+        c.click('#stools [data-astop]')
+        if 'a1-00.mp3' not in heard:
+            problems.append('console audio: Play on Lesson 1 does not load the recording')
     # timer: real clock, no arrow-key reset, restart needs a confirmation
     c.evaluate("location.hash='s3'"); c.wait_for_timeout(150)
     c.click('[data-go="0"]'); c.click('#startbtn'); c.clock.run_for(65000); c.wait_for_timeout(300)
