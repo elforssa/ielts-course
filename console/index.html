@@ -78,7 +78,7 @@ body.gated header.bar, body.gated #main { display: none }
 </div>
 <div class="tbar" id="tbar" hidden><div class="wrap">
   <span class="tstage" id="tstage"></span><span class="tel" id="tel"></span><span class="tclock" id="tclock"></span>
-  <button type="button" class="btn" id="tstart">Start</button><button type="button" class="btn quiet" id="tnext">Next stage &rarr;</button>
+  <button type="button" class="btn" id="tstart">Start</button><button type="button" class="btn quiet" id="tnext">Next step &rsaquo;</button>
 </div></div></header>
 
 <style>
@@ -126,24 +126,12 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .tips{margin:0;padding-left:1.2em;display:grid;gap:6px}
 @media(max-width:820px){.hero{grid-template-columns:1fr}}
 </style>
+
 <main id="main" class="wrap"><p class="muted" style="padding:40px 0">Loading&hellip;</p></main>
 
 <style>
-.shead{padding:28px 0 18px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line)}
-.shead h1{font-size:clamp(30px,4vw,44px)}
-.shead .kick{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:6px}
-.shead p{margin:8px 0 0;max-width:68ch}
-.teach{display:grid;grid-template-columns:220px minmax(0,1fr) 360px;grid-template-areas:'plan stage err';gap:20px;padding:18px 0;align-items:start}
-.teach .planc{grid-area:plan}.teach .stage{grid-area:stage}.teach .errcol{grid-area:err}
-.planc .sched button,.planc .sched li{grid-template-columns:3.2em minmax(0,1fr)}
-.planc .sched .m{display:none}
-.errcol{border:1px solid var(--line);border-radius:16px;padding:14px;position:sticky;top:120px;max-height:calc(100vh - 130px);overflow:auto;display:grid;gap:8px}
+.errcol{display:grid;gap:8px;align-content:start}
 .errcol h2{font-size:21px}
-@media(max-width:1180px){.teach{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:'stage err' 'plan plan'}.planc .sched .m{display:inline}}
-@media(max-width:860px){.teach{grid-template-columns:1fr;grid-template-areas:'stage' 'err' 'plan'}.errcol{position:static;max-height:none}}
-.shead.compact{padding:10px 0}
-.shead.compact .kick,.shead.compact p{display:none}
-.shead.compact h1{font-size:22px}
 .steps{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:18px;line-height:1.45}
 .prevbox{border-left:3px solid var(--ok);padding:4px 0 4px 14px;font-size:15px}
 .prevbox b{font-size:14px;color:var(--muted)}
@@ -233,6 +221,22 @@ body.tts .nottsnote{display:none}
 .ask{margin:4px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:18px}
 .zline{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line)}
 .zline::before{content:"Zoom  ";font-weight:700;color:var(--acc)}
+.zs{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;background:var(--bg)}
+.zshead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zlabel{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.zbadge{font-size:14px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.zbadge.z-you{background:light-dark(#eef0fd,#171a33);color:var(--acc);border-color:var(--acc)}
+.zbadge.z-audio{background:light-dark(#fdf4e2,#2a2210);color:light-dark(#7a4f00,#f1c26b);border-color:light-dark(#c98a00,#d9a441)}
+.zbadge.z-her{background:light-dark(#e9f6ee,#12271c);color:var(--ok);border-color:var(--ok)}
+.zgrid{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+.zgrid dt{color:var(--muted);font-weight:600}
+.zgrid dd{margin:0}
+.ztips{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:15px}
+.before .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.before h3{font-size:17px;margin:4px 0 6px}
+.before ol{font-size:15px}
+.before{margin-top:16px}
+.before .btn{white-space:normal;text-align:center;padding-block:8px}
 .errhint{margin:0}
 .linkbtn{all:unset;cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .linkbtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -246,6 +250,113 @@ body.tts .nottsnote{display:none}
 @media(max-width:700px){.rhythm li{grid-template-columns:4.2em minmax(0,1fr)}.rhythm .why{grid-column:2}}
 </style>
 
+<style>
+/* ---------- 2026-12 redesign: matches her workbook (minimal, two panes on a computer, one column on a phone) ---------- */
+:root{--okbg:light-dark(#e9f6ee,#12271c)}
+body.lesson .wrap{max-width:1560px}
+.zquick{display:inline-flex;margin-left:4px}
+.bar{height:auto}
+.bar .wrap{min-height:64px;flex-wrap:nowrap;gap:24px}
+.chips{justify-content:flex-end;gap:22px;overflow:visible;align-items:center}
+.tl{flex:none;color:var(--muted);text-decoration:none;font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;cursor:pointer;list-style:none;white-space:nowrap}
+.tl::-webkit-details-marker{display:none}
+.tl:hover{color:var(--ink)}
+.tl.on{color:var(--ink);border-bottom-color:var(--acc)}
+.lmenu{position:relative;flex:none}
+.lpop{position:absolute;right:0;top:calc(100% + 6px);width:340px;max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgb(0 0 0 / .12);z-index:20}
+.lpop a{display:flex;gap:12px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.35}
+.lpop a:hover,.lpop a.on{background:var(--soft)}
+.lpop .small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.nextb{font-size:11px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-left:4px}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.dot.done{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.tbar{border-top:1px solid var(--line);background:var(--bg)}
+body:not(.clockoff) .tbar{display:none}
+.btn{min-height:48px;padding:0 22px}
+.btn.quiet{background:transparent}
+/* lesson: list | step | error notes */
+.teach{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:0;padding:0;align-items:start;min-height:calc(100vh - 64px)}
+.planc{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;border-right:1px solid var(--line);padding:32px 20px 32px 0}
+.planfold>summary{display:none}
+.lhead{padding:0 0 6px}
+.lmeta{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.lhead h1{font-size:23px;line-height:1.2}
+.lgoal{font-size:14px;color:var(--muted);margin:8px 0 0}
+.lab{display:flex;justify-content:space-between;gap:8px;margin:22px 0 6px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lab #lclock{text-transform:none;letter-spacing:0;font-weight:500;font-variant-numeric:tabular-nums}
+.sched.side{gap:0}
+.sched.side li{display:block;padding:0;border-radius:10px}
+.sched.side button{display:flex;gap:12px;align-items:center;padding:8px 10px;min-height:44px;border-radius:10px;line-height:1.3}
+.sched.side .n{flex:1}
+.sched.side .m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sched.side li.cur{background:var(--soft);box-shadow:none}
+.sched.side li.cur .n{color:var(--acc);font-weight:600}
+.sched.side li.cur .dot{border-color:var(--acc);color:var(--acc)}
+.sched.side li.past .dot{background:var(--ok);border-color:var(--ok);color:transparent;position:relative}
+.sched.side li.past .dot::after{content:"✓";color:var(--bg);position:absolute}
+.sched.side li.past .n{color:var(--muted)}
+.side-links{display:grid;gap:4px;margin:0;padding:0 10px;font-size:15px}
+.side-links a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.planc .menu{margin:16px 10px 0}
+.pane{padding:32px clamp(24px,4vw,56px) 60px;display:grid;gap:16px;align-content:start}
+.stage{border:0;border-radius:0;padding:0;gap:16px;max-width:760px}
+.stage .sn{font-size:15px;font-weight:500;color:var(--muted);margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage .sn .zbadge{font-size:13px;padding:2px 10px}
+.stage h2{font-size:clamp(30px,3vw,40px)}
+.clockrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.clock{font-size:clamp(48px,5.5vw,72px)}
+.prog{height:4px;border:0}
+.steps{list-style:none;padding:0;counter-reset:st;gap:12px;font-size:18px}
+.steps li{counter-increment:st;display:flex;gap:14px;align-items:flex-start}
+.steps li::before{content:counter(st);flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--acc);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.askbox{border-left:0;padding:14px 16px;background:var(--soft);border-radius:12px}
+.askbox b{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.show{background:transparent;border:1px solid var(--line);padding:10px 14px}
+.show .btn{min-height:40px;padding:0 14px}
+.navrow{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.navrow .btn{min-width:140px}
+.prevbox{border-left:2px solid var(--ok)}
+.pane .box{max-width:760px;margin:0;border-radius:12px;scroll-margin-top:80px}
+.pane .box>summary{font-size:19px}
+.before{margin-top:0}
+.pane>.box>summary{pointer-events:none}
+.pane>.box>summary::after{display:none}
+.pane [hidden]{display:none!important}
+.backstep{justify-self:start}
+.errcol{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;border:0;border-left:1px solid var(--line);border-radius:0;padding:32px 0 32px 20px}
+.erow{border-radius:10px}
+/* home */
+.hero{padding:48px 0 24px;gap:clamp(24px,5vw,72px)}
+.hero .kick{color:var(--muted);font-weight:500}
+.hero h1{font-size:clamp(32px,4vw,44px)}
+.plancard{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 clamp(16px,3vw,40px)}
+.plancard h3{font-size:13px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 10px 8px}
+.sec>h2{font-size:30px}
+@media(max-width:1279px){
+  .teach{grid-template-columns:280px minmax(0,1fr)}
+  .errcol{grid-column:2;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:24px clamp(24px,4vw,56px) 48px}
+}
+@media(max-width:899px){
+  .bar .wrap{flex-wrap:wrap;gap:0 16px;min-height:56px}
+  .chips{flex:1 1 100%;justify-content:flex-start;gap:18px;overflow-x:auto}
+  .brand{padding-top:10px}
+  .lpop{position:fixed;left:12px;right:12px;top:110px;width:auto}
+  .teach{grid-template-columns:1fr;min-height:0}
+  .planc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:12px 0}
+  .planfold>summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;cursor:pointer;list-style:none;font-weight:600}
+  .planfold>summary::-webkit-details-marker{display:none}
+  .planfold>summary::after{content:"\25BE";color:var(--acc)}
+  .planfold[open]>summary::after{content:"\25B4"}
+  .pane{padding:20px 0 40px}
+  .errcol{grid-column:1;padding:24px 0 40px}
+  .navrow .btn{min-width:0;flex:1}
+  .tbar .tel{display:none}
+  .tbar .wrap{flex-wrap:nowrap;gap:8px}
+  .tbar .btn{padding:0 10px;min-height:40px}
+  .hero{padding-top:28px}
+  .plancard{border-left:0;padding:0;border-top:1px solid var(--line);padding-top:16px}
+}
+</style>
 <script>
 {
 const WB = 'https://ielts.english-hills.com/';
@@ -282,6 +393,59 @@ const SPEAK = 'Ask, then stay quiet. Don’t correct while she’s talking. If s
 const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drink some water.” Use the time to choose errors from her practice for the error clinic.', zoom:Z.brk };
 const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. She copies the corrected sentences into her error log.' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (in My mistakes)' });
 const CHECK = (n, hw) => ({ m:10, name:'Quick check and homework', do:`She does the Quick check at the end of Lesson ${n} and tells you her score. ${hw}`, zoom:Z.end, l:n, show:'Quick check' });
+/* ---------- Zoom setup for every stage ----------
+   share: none · you (you share one window) · audio (computer audio only) · her (she shares her screen).
+   A stage can set its own setup with zs:{ share, what, you, her, sees, tips:[] }; otherwise it comes from the kind of stage.
+   Rule: you only ever share the window called “her workbook” (or the slides). Never “Screen” or “Desktop”, so the console can’t appear. */
+const ZSHARE = { none: 'Nobody shares', you: 'You share one window', audio: 'You share computer audio only', her: 'She shares her screen' };
+const ZT = {
+  window: 'Share Screen → click the window with her workbook (not “Screen” or “Desktop”) → Share. She sees only that window, never the console.',
+  annotate: 'To point: in the share bar, Annotate → Spotlight (an arrow) or Draw. Clear it before you scroll.',
+  stop: 'Stop Share as soon as you’ve finished, so she goes back to your face.',
+  audio: 'Stop any other share first. Share Screen → Advanced → Computer audio → Share. She hears the recording and sees only your video.',
+  mutePlay: 'Mute your microphone while it plays (no echo, no typing noise). Ask her to mute too.',
+  stopAudio: 'When it ends, Stop Share. She reads her answers aloud; you mark them from the answer key on your screen.',
+  muteType: 'Mute your microphone while she talks, so she doesn’t hear you typing in Error notes.',
+  speaker: 'Speaker view, both cameras on. Look at the camera when you ask a question.',
+  silent: 'Turn your camera and microphone off. She unmutes and says “done” when she finishes.',
+  journal: 'Open her Writing journal on your side: you can watch her type live in Google Docs, with no screen share.',
+  herShare: 'Ask her: “Can you share your screen? Choose your workbook window.” If her Share button is grey: Security (shield icon) → tick Share Screen.',
+  chat: 'In Error notes press “Copy for Zoom chat”, then paste it in the Zoom chat (To: Everyone).'
+};
+const zsFor = (x, s) => {
+  if (x.zs) return x.zs;
+  const wb = s.n ? 'her workbook at Lesson ' + s.n : 'the slides';
+  const sec = x.show ? x.show.split(' · ')[0] : '';
+  if (x.slide) return { share: 'you', what: 'the slides window', you: 'The console here. The slides in their own window, at slide ' + x.slide + '.', her: 'Zoom only.', sees: 'Slide ' + x.slide + ': ' + (x.show || ''), tips: [ZT.window.replace('with her workbook', 'with the slides')] };
+  if (x.name === 'Break') return { share: 'none', you: 'Camera off, microphone muted. Leave the meeting running.', her: 'Camera off, muted.', sees: 'Two black tiles. Nothing else.', tips: ['Use the break to choose 4–6 errors for the error clinic.'] };
+  if (x.zoom === Z.audio || (x.play && /practice/i.test(x.name))) return { share: 'audio', you: 'The console at this stage, with the Play button. Microphone muted while it plays.', her: wb + (sec ? ', at “' + sec + '”' : '') + '. Paper and pen. Headphones on.', sees: 'Your video. She hears the recording through Zoom.', tips: [ZT.audio, ZT.mutePlay, ZT.stopAudio] };
+  if (x.zoom === Z.silent) { const j = /journal/i.test(x.do); return { share: 'none', you: 'Camera and microphone off. ' + (j ? 'Her Writing journal open on your side.' : 'The answer key on your screen.'), her: (j ? 'Her Writing journal' : wb + (sec ? ', at “' + sec + '”' : '')) + '. Zoom stays open.', sees: 'Your camera tile, off. Nothing shared.', tips: [ZT.silent].concat(j ? [ZT.journal] : []) }; }
+  if (x.errs) return { share: 'none', you: 'The console with Error notes. Zoom in Speaker view.', her: wb + (sec ? ', at “' + sec + '”' : '') + ', so she can see the questions or the cue card.', sees: 'Your face, big. Nothing shared.', tips: [ZT.speaker, ZT.muteType] };
+  if (x.name === 'Error clinic') return { share: 'none', you: 'Error notes in the console. The Zoom chat.', her: 'The Zoom chat, and her workbook at My mistakes → correction codes.', sees: 'Her sentences with codes in the Zoom chat.', tips: [ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] };
+  if (/Quick check/.test(x.name)) return { share: 'her', what: 'her workbook, for the homework only', you: 'The console at this stage. The Zoom chat.', her: wb + ', at the Quick check, then the homework under today’s lesson.', sees: 'Her own workbook.', tips: ['Quick check: nobody shares. She does it and tells you her score.', ZT.herShare, 'Before you end the meeting: copy anything you need from the chat.'] };
+  if (/^Goal/.test(x.name)) return { share: 'none', you: 'The console here. Her workbook in its own window, ready to share later.', her: wb + ' (it opens on today’s lesson). Zoom beside it.', sees: 'Your face, big. Nothing shared.', tips: [ZT.speaker, 'Press “Copy link for her” below and paste it in the Zoom chat, so she opens the right place.'] };
+  return { share: 'you', what: 'her workbook window', you: 'The console here. Her workbook in its own window' + (sec ? ', at “' + sec + '”' : '') + '.', her: wb + ' on her side too, to type her answers.', sees: 'Your workbook window and your annotations.', tips: [ZT.window, ZT.annotate, ZT.stop] };
+};
+const BEFORE = [
+  ['10 minutes before', [
+    'Turn on Do Not Disturb on your computer and phone. Close WhatsApp and email on the computer.',
+    'Window 1: this console. You never share this window.',
+    'Window 2: her workbook in its own browser window (the button below opens it). This is the only window you share. A shared window shows whichever tab is in front, so keep only her workbook in it.',
+    'Zoom: start the meeting 5 minutes early. Headphones on. Speaker view.'
+  ]],
+  ['Once, in zoom.us → Settings → In Meeting', [
+    'Annotation: on (so you can point, and she can write on your shared window).',
+    'Screen sharing → Who can share: All participants (for the homework check at the end).',
+    'Auto saving chats: on (the error clinic is in the chat).',
+    'Meeting summary with AI Companion: on. Cloud recording: only if her mother agreed.'
+  ]],
+  ['Her side (tell her before Lesson 1)', [
+    'A computer if possible: the real test is on a computer. Phone only if there is no computer.',
+    'Headphones, paper and a pen, a quiet room.',
+    'Her workbook (ielts.english-hills.com) in one window and Zoom in another, side by side.',
+    'Her phone on silent, away from the desk.'
+  ]]
+];
 const CODES = [['T','tense'],['Ag','agreement (he play)'],['WF','word form'],['WW','wrong word'],['A','a / an / the'],['^','missing word'],['WO','word order'],['Sp','spelling'],['P','punctuation'],['Pr','pronunciation'],['?','meaning unclear']];
 const RHYTHM = [
   ['Goal', 'She says today’s goal in her own words.', 'Small, clear goals keep her motivated.'],
@@ -353,14 +517,14 @@ const S = [
 { n:1, week:1, title:'Level check: Listening, and how IELTS works', theme:'Getting started',
   goal:'She understands how IELTS works and how your lessons run, and you get a Listening score. The Reading test goes home, timed.',
   stages:[
-    {m:5, name:'Goal', do:'Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
-    {m:15, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
-    {m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
-    {m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
+    {zs:{ share:'none', you:'The console here. Her workbook in its own window, ready to share in stage 3.', her:'Zoom, and her workbook beside it (it opens on Lesson 1).', sees:'Your face, big. Nothing shared.', tips:['First check: “Can you hear me well? Do you have headphones, paper and a pen?”', Z.rec, 'Tell her: “Zoom writes notes of our lesson. That’s the notice you see.”', 'Press “Copy link for her” below and paste it in the Zoom chat.'] }, m:5, name:'Goal', do:'Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
+    {zs:{ share:'none', you:'The console here. Her workbook window ready, not shared.', her:'Her workbook at Lesson 1, scrolled to the top (the table not open yet).', sees:'Your face. Nothing shared while she guesses, so she can’t see the answers.', tips:['When she has guessed, she opens “IELTS at a glance” in her own workbook and checks.', 'Exam words: she taps each card on her side to see the French.', 'If she gets lost, share your workbook window for a moment and point with Annotate → Spotlight, then Stop Share.'] }, m:15, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
+    {zs:{ share:'you', what:'her workbook window, at the Riverside form', you:'The console here. Her workbook window at “Listening: Riverside Sports Centre”.', her:'Your shared window, big. Her own workbook stays open behind Zoom.', sees:'The form, with your underlining and her notes on it.', tips:[ZT.window, 'Think aloud for Question 1 and underline with Annotate → Draw.', 'Then let her write: in the share bar, More → Enable annotation for others (if it says Disable, it’s already on). She writes “number”, “date”, “day” next to each gap with Annotate → Text.', 'Clear the drawings and Stop Share before the recording.'] }, m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
+    {zs:{ share:'audio', you:'The console at this stage, with the Play button. Microphone muted while it plays.', her:'Her workbook at the Riverside form. Paper and pen. Headphones on.', sees:'Your video. She hears the recording through Zoom.', tips:[ZT.audio, ZT.mutePlay, ZT.stopAudio, 'Second play: share Computer audio again the same way.'] }, m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
     BREAK,
     {m:20, name:'Speaking: about you', do:SPEAK + ' Ask the 8 questions in her workbook, one at a time.', errs:true, l:1, show:'Speaking: about you'},
-    CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'),
-    CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.')
+    Object.assign(CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'), { zs:{ share:'none', you:'Error notes in the console. The Zoom chat.', her:'The Zoom chat, and her workbook at My mistakes → correction codes.', sees:'Her sentences with codes in the Zoom chat.', tips:['First time: share your workbook window at the correction codes and do one example together, then Stop Share.', ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] } }),
+    Object.assign(CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.'), { zs:{ share:'her', what:'her workbook, for the homework only', you:'The console at this stage. The Zoom chat.', her:'Her workbook: the Quick check, then the homework under Lesson 1.', sees:'Her own workbook on her screen.', tips:['Quick check: nobody shares. She does it and tells you her score.', ZT.herShare, 'While she shares, check she is on the computer she will use every time: her ticks are saved on that device.', 'To end: stop sharing, stop recording, copy anything you need from the chat, then End meeting.'] } })
   ],
   notes:['This is a level check: no band today, and no lecture. Every new idea starts with a question to her.','For a Band 4 student, expect about 3–5 out of 9 in this listening.','The Reading test is homework now: 20 minutes of silent reading in class is 20 minutes of you waiting. Her score arrives on WhatsApp.','Ask one question, then wait 5 seconds before you help. Silence while she thinks is fine.','If you recorded the lesson, check Meeting coach afterwards. In 1-to-1, you talking about half the time is normal. If it’s much more, cut explanations, not questions.'],
   audio:[{id:'a1', title:'Riverside Sports Centre (form completion)', lines:[
@@ -721,9 +885,11 @@ const refreshPage = () => { if (cur) { fillLog(); renderPrev(); } else fillHome(
 /* ---------- nav ---------- */
 const LESSONS = S.filter(s => s.n > 0);
 const renderChips = () => {
-  const on = k => (page === k ? ' on' : '');
-  $('#chips').innerHTML = LESSONS.map(s => `<a class="chip${cur && cur.n === s.n ? ' on' : ''}" href="#s${s.n}" title="${esc(s.title)}">${LOGS['s' + s.n] ? '<span class="dot" aria-label="taught"></span>' : ''}L${s.n}${shortOf(s) ? ' <span class="muted">' + shortOf(s) + '</span>' : ''}</a>`).join('')
-    + `<a class="chip view sep${on('week')}" href="#week">Calendar</a><a class="chip view${on('student')}" href="#student">Student</a><a class="chip view${on('guide')}" href="#guide">Guide</a>`;
+  const on = k => (!cur && page === k ? ' on' : '');
+  const nx = nextSession();
+  $('#chips').innerHTML = `<a class="tl${on('home')}" href="#home">Home</a>`
+    + `<details class="lmenu"><summary class="tl${cur ? ' on' : ''}">${cur ? (cur.n ? 'Lesson ' + cur.n : 'First call') : 'Lessons'} &#9662;</summary><div class="lpop">${S.map(s => `<a href="#s${s.n}" class="${cur && cur.n === s.n ? 'on' : ''}"><span class="dot${LOGS['s' + s.n] ? ' done' : ''}">${LOGS['s' + s.n] ? '✓' : s.n}</span><span>${s.n ? 'Lesson ' + s.n : 'First call'}${s === nx ? ' <b class="nextb">next</b>' : ''}<br><span class="muted small">${shortOf(s) || '–'} · ${esc(s.title)}</span></span></a>`).join('')}</div></details>`
+    + `<a class="tl${on('week')}" href="#week">Calendar</a><a class="tl${on('student')}" href="#student">Student</a><a class="tl${on('guide')}" href="#guide">Guide</a>`;
 };
 
 /* ---------- home ---------- */
@@ -945,6 +1111,7 @@ const importLog = async (input, pasted) => {
   if (!pasted) input.value = '';
 };
 main.addEventListener('click', e => {
+  const w = e.target.closest('[data-win]'); if (w) { const o = window.open(w.dataset.win, 'herworkbook', 'popup=yes,width=1100,height=800'); if (!o) window.open(w.dataset.win, '_blank', 'noopener'); }
   const b = e.target.closest('[data-export]'); if (b) exportLog(b);
   if (e.target.closest('[data-sbout]')) sbOut();
   if (e.target.closest('[data-pastebtn]')) { const x = e.target.closest('[data-wherebox]').querySelector('[data-pastebox]'); x.hidden = !x.hidden; }
@@ -967,8 +1134,28 @@ const steps = text => {
   while (out.length > 4) { let k = 0, best = Infinity; for (let j = 0; j < out.length - 1; j++) { const l = out[j].length + out[j + 1].length; if (l < best) { best = l; k = j; } } out.splice(k, 2, out[k] + ' ' + out[k + 1]); }
   return out;
 };
-const ZKEEP = [Z.audio, Z.clinic, Z.end];
-const showZoom = x => x.zoom && (cur.n <= 3 || ZKEEP.includes(x.zoom));
+const zsHTML = (z, x) => {
+  const tips = (z.tips || []).slice();
+  if (!x.zs && x.zoom && !tips.includes(x.zoom) && x.zoom !== Z.audio && x.zoom !== Z.silent && x.zoom !== Z.clinic) tips.unshift(x.zoom);
+  return `<div class="zshead"><span class="zlabel">Zoom setup</span><span class="zbadge z-${z.share}">${ZSHARE[z.share]}${z.what ? ': ' + esc(z.what) : ''}</span></div>
+  <dl class="zgrid"><dt>You</dt><dd>${esc(z.you)}</dd><dt>She</dt><dd>${esc(z.her)}</dd><dt>She sees</dt><dd>${esc(z.sees)}</dd></dl>
+  ${tips.length ? `<ul class="ztips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
+};
+let VIEW = 'stage';
+/* The right pane shows one thing at a time: the current step, the Zoom setup, or one of the reference boxes. */
+const setView = v => {
+  VIEW = v; const pane = $('#pane'); if (!pane) return;
+  pane.querySelectorAll(':scope > .box').forEach(d => { const on = d.id === v; d.hidden = !on; if (on) d.open = true; });
+  pane.querySelector('.stage').hidden = v !== 'stage';
+  $('#backstep').hidden = v === 'stage' || v === 'beforebox';
+  main.querySelectorAll('[data-open]').forEach(b => b.closest('li').classList.toggle('cur', b.dataset.open === v));
+  main.querySelectorAll('#sched li').forEach((li, i) => li.classList.toggle('cur', v === 'stage' && i === T.i));
+  window.scrollTo(0, 0);
+};
+const beforeHTML = s => `<details class="box before" id="beforebox" open><summary>Before the lesson: Zoom setup</summary><div class="in">
+  <div class="bgrid">${BEFORE.map(b => `<div><h3>${esc(b[0])}</h3><ol>${b[1].map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div>
+  <p class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" data-view="stage">Go to step 1</button>${s.deck ? `<button type="button" class="btn ghost" data-win="${DECK}">Open the slides in a new window</button>` : `<button type="button" class="btn ghost" data-win="${wbHref(s.n, '', false)}">Open her workbook in a new window (to share)</button>`}</p>
+</div></details>`;
 const canPause = () => (tts ? typeof tts.pause === 'function' : !!WS);
 
 const audioCtrls = a => {
@@ -980,55 +1167,52 @@ const audioCtrls = a => {
 const renderSession = () => {
   const s = cur, st = startTimes(s);
   main.innerHTML = `
-  <section class="shead" id="shead">
-    <div>
-      <p class="kick">${s.kick ? esc(s.kick) : 'Lesson ' + s.n + ' · Week ' + s.week + ' · ' + esc(s.theme)}${isTimed(s) ? ' · ' + longOf(s) + ', ' + spanOf(s) : ''}</p>
-      <h1>${s.n ? 'Lesson ' + s.n + ': ' : ''}${esc(s.title)}</h1>
-      <p>${esc(s.goal)}</p>
-    </div>
-    <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap">
-      ${s.deck ? `<a class="btn ghost" href="${DECK}" ${EXT}>Open the slides</a>` : `<a class="btn ghost" href="${wbLink(s.n)}" ${EXT}>Her workbook: Lesson ${s.n}</a><a class="btn quiet" href="${JOURNAL}" ${EXT}>Writing journal</a>`}
-    </div>
-  </section>
-
   <section class="teach">
-    <div class="planc">
-      <h2 style="font-size:20px;margin:0 0 8px">Plan · ${total(s)} min</h2>
-      <ol class="sched" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="t">${hm(st[i])}</span><span class="n">${esc(x.name)}</span><span class="m">${x.m} min</span></button></li>`).join('')}</ol>
-      <p class="lclock" id="lclock" style="margin:12px 10px 0"></p>
-      <details class="menu"><summary>More &#9662;</summary><button type="button" class="btn quiet" id="resetbtn">Restart lesson…</button><p class="small" id="resetask" hidden>Restart the lesson? The lesson clock goes back to 0:00 and you return to stage 1.<br><button type="button" class="btn quiet" id="resetyes">Yes, restart</button> <button type="button" class="btn quiet" id="resetno">Cancel</button></p></details>
-    </div>
-    <div class="stage" aria-live="polite">
-      <span class="sn" id="sn"></span>
-      <h2 id="sname"></h2>
-      <div class="clock" id="clock">00:00</div>
-      <div class="prog" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
-      <div class="ctrls">
-        <button type="button" class="btn" id="startbtn">Start</button>
-        <button type="button" class="btn quiet" id="prevbtn">&larr; Back</button>
-        <button type="button" class="btn quiet" id="nextbtn">Next stage &rarr;</button>
-        <button type="button" class="btn quiet" id="plusbtn">+1 min</button>
+    <nav class="planc" aria-label="Lesson steps">
+      <details class="planfold" id="planfold" open><summary><span>Steps</span><span class="muted small" id="planfoldn"></span></summary>
+      <div class="lhead">
+        <p class="lmeta">${s.kick ? esc(s.kick) : (isTimed(s) ? longOf(s) + ' · ' + spanOf(s) : 'Week ' + s.week + ' · ' + esc(s.theme))}</p>
+        <h1 id="shead">${s.n ? 'Lesson ' + s.n + ': ' : ''}${esc(s.title)}</h1>
+        <p class="lgoal">${esc(s.goal)}</p>
       </div>
+      <p class="lab"><span>Before</span></p>
+      <ul class="sched side"><li><button type="button" data-open="beforebox"><span class="dot">0</span><span class="n">Zoom setup</span></button></li></ul>
+      <p class="lab"><span>The lesson</span><span id="lclock"></span></p>
+      <ol class="sched side" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="dot">${i + 1}</span><span class="n">${esc(x.name)}</span><span class="m">${hm(st[i])}</span></button></li>`).join('')}</ol>
+      <p class="lab"><span>After and reference</span></p>
+      <ul class="sched side">
+        <li><button type="button" data-open="logbox"><span class="dot">✓</span><span class="n">Finish lesson</span></button></li>
+        <li><button type="button" data-open="notesbox"><span class="dot">i</span><span class="n">Teacher notes</span></button></li>
+        ${s.audio.length ? '<li><button type="button" data-open="audiobox"><span class="dot">♪</span><span class="n">Audio and scripts</span></button></li>' : ''}
+        <li><button type="button" data-open="keybox"><span class="dot">K</span><span class="n">Answer key</span></button></li>
+        ${s.n ? '<li><button type="button" data-open="hwbox"><span class="dot">H</span><span class="n">Her homework</span></button></li>' : ''}
+      </ul>
+      <p class="lab"><span>Open</span></p>
+      <p class="side-links">${s.deck ? `<a href="${DECK}" ${EXT}>The slides ↗</a>` : `<a href="${wbLink(s.n)}" ${EXT}>Her workbook: Lesson ${s.n} ↗</a><a href="${JOURNAL}" ${EXT}>Writing journal ↗</a>`}</p>
+      <details class="menu"><summary>More &#9662;</summary><button type="button" class="btn quiet" id="resetbtn">Restart lesson…</button><p class="small" id="resetask" hidden>Restart the lesson? The lesson clock goes back to 0:00 and you return to stage 1.<br><button type="button" class="btn quiet" id="resetyes">Yes, restart</button> <button type="button" class="btn quiet" id="resetno">Cancel</button></p></details>
+      </details>
+    </nav>
+    <div class="pane" id="pane">
+    <button type="button" class="linkbtn backstep" id="backstep" hidden>&lsaquo; Back to the lesson</button>
+    ${beforeHTML(s)}
+    <div class="stage" aria-live="polite">
+      <p class="sn"><span id="sn"></span> <span class="zbadge" id="szq"></span></p>
+      <h2 id="sname"></h2>
+      <div class="clockrow">
+        <div class="clock" id="clock">00:00</div>
+        <div class="ctrls"><button type="button" class="btn" id="startbtn">Start</button><button type="button" class="btn quiet" id="plusbtn">+1 min</button></div>
+      </div>
+      <div class="prog" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
       <div id="sprev"></div>
-      <div class="askbox" id="saskbox"><b>Ask her:</b><ul class="ask" id="sask"></ul></div>
       <ol class="steps" id="sdo"></ol>
+      <div class="askbox" id="saskbox"><b>Ask her</b><ul class="ask" id="sask"></ul></div>
       <div id="stools"></div>
-      <p class="zline" id="szoom"></p>
       <div class="show" id="sshow"></div>
+      <div class="zs" id="szs"></div>
       <div><button type="button" class="linkbtn" id="keybtn" aria-expanded="false">Show answer key</button><div class="skey key" id="skey" hidden>${s.key}</div></div>
       <div id="sfinish"></div>
+      <div class="navrow"><button type="button" class="btn ghost" id="prevbtn">&lsaquo; Back</button><button type="button" class="btn" id="nextbtn">Next step &rsaquo;</button></div>
     </div>
-    <aside class="errcol" id="errbox" aria-label="Error notes">
-      <h2>Error notes</h2>
-      <p class="small muted" style="margin:0">One row per mistake: her sentence word for word, a code, and the correct version if you like (it never goes in the Zoom chat). Enter adds a row.</p>
-      <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> ${esc(c[1])}</button>`).join('')}</div>
-      <div id="erows"></div>
-      <div><button type="button" class="linkbtn" id="addrow">+ Add a mistake</button></div>
-      <div class="ctrls" style="align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button><button type="button" class="btn ghost" id="copywb">Copy for her workbook</button></div>
-      <span class="saved" id="errmsg" role="status"></span>
-    </aside>
-  </section>
-
   <details class="box" id="logbox"><summary>Finish lesson</summary><div class="in">
     <form class="logform" id="logform">
       <div class="grid">
@@ -1042,20 +1226,36 @@ const renderSession = () => {
     </form>
   </div></details>
 
-  <details class="box"><summary>Teacher notes</summary><div class="in"><ul>${s.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
+  <details class="box" id="notesbox"><summary>Teacher notes</summary><div class="in"><ul>${s.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
 
-  ${s.audio.length ? `<details class="box"><summary>Audio and scripts</summary><div class="in">
+  ${s.audio.length ? `<details class="box" id="audiobox"><summary>Audio and scripts</summary><div class="in">
     <p class="nottsnote">Voice playback isn’t available here: read the scripts aloud yourself.</p>
     <div class="ctrls" style="margin-bottom:10px"><label class="ttsrate small" style="align-items:center;gap:8px">Speed <select id="rate" style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px"><option value="0.85">Slower (practice)</option><option value="0.9">Slightly slower</option><option value="1">Test speed</option></select></label></div>
     ${s.audio.map(audioHTML).join('')}
   </div></details>` : ''}
 
-  <details class="box"><summary>Answer key</summary><div class="in key">${s.key}</div></details>
+  <details class="box" id="keybox"><summary>Answer key</summary><div class="in key">${s.key}</div></details>
 
-  ${s.n ? `<details class="box"><summary>Her homework</summary><div class="in"><p>Her homework is listed under each lesson in her workbook, grouped by the lesson it follows. <a href="${wbHref(s.n, '', true).replace(/#.*/, '')}#lesson${s.n}" ${EXT}>Open her workbook at Lesson ${s.n}</a>, then scroll to “Homework this week”.</p>${lessonDay(s) ? `<p><a href="${wbOn(lessonDay(s), '15:00')}" ${EXT}>See her workbook as she sees it on ${esc(longOf(s))}</a> (only what is open by then).</p>` : ''}</div></details>` : ''}
-  <div style="height:40px"></div>`;
+  ${s.n ? `<details class="box" id="hwbox"><summary>Her homework</summary><div class="in"><p>Her homework is listed under each lesson in her workbook, grouped by the lesson it follows. <a href="${wbHref(s.n, '', true).replace(/#.*/, '')}#lesson${s.n}" ${EXT}>Open her workbook at Lesson ${s.n}</a>, then scroll to “Homework this week”.</p>${lessonDay(s) ? `<p><a href="${wbOn(lessonDay(s), '15:00')}" ${EXT}>See her workbook as she sees it on ${esc(longOf(s))}</a> (only what is open by then).</p>` : ''}</div></details>` : ''}
+    </div>
+    <aside class="errcol" id="errbox" aria-label="Error notes">
+      <h2>Error notes</h2>
+      <p class="small muted" style="margin:0">Her sentence word for word, then a code. The correction is optional and never goes in the chat.</p>
+      <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> ${esc(c[1])}</button>`).join('')}</div>
+      <div id="erows"></div>
+      <div><button type="button" class="linkbtn" id="addrow">+ Add a mistake</button></div>
+      <div class="ctrls" style="align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button><button type="button" class="btn ghost" id="copywb">Copy for her workbook</button></div>
+      <span class="saved" id="errmsg" role="status"></span>
+    </aside>
+  </section>`;
 
-  $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goStage(+b.dataset.go); });
+  $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { goStage(+b.dataset.go); if (innerWidth < 900) { $('#planfold').open = false; $('.stage').scrollIntoView({ block: 'start' }); } } });
+  main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { setView(b.dataset.open); if (innerWidth < 900) $('#planfold').open = false; }));
+  main.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { if (b.dataset.view === 'stage' && VIEW === 'beforebox') goStage(0); setView('stage'); }));
+  $('#backstep').addEventListener('click', () => setView('stage'));
+  setView(T.el > 0 || T.i > 0 ? 'stage' : 'beforebox');
+  if (innerWidth < 900) $('#planfold').open = false;
+  new IntersectionObserver(es => document.body.classList.toggle('clockoff', !es[0].isIntersecting)).observe($('#clock'));
   $('#startbtn').addEventListener('click', startStop);
   $('#nextbtn').addEventListener('click', () => goStage(T.i + 1));
   $('#prevbtn').addEventListener('click', () => goStage(T.i - 1));
@@ -1226,7 +1426,7 @@ const loadTimer = () => {
 const saveTimer = () => { if (cur) lset(tkey(), { i: T.i, rem: T.rem, el: T.el, run: T.run, t0: T.t0, rem0: T.rem0, el0: T.el0, ch: T.ch }); };
 const startStop = () => {
   if (T.run) { sync(); T.run = false; }
-  else { T.run = true; rebase(); }
+  else { T.run = true; rebase(); if (VIEW === 'beforebox') setView('stage'); }
   saveTimer(); paintTimer();
 };
 const goStage = i => {
@@ -1235,7 +1435,7 @@ const goStage = i => {
   const n = Math.max(0, Math.min(cur.stages.length - 1, i));
   T.i = n; T.rem = cur.stages[n].m * 60; T.ch = -1;
   if (T.run) rebase();
-  saveTimer(); renderStage();
+  saveTimer(); renderStage(); if (VIEW !== 'stage') setView('stage');
 };
 const resetLesson = () => {
   T = { i: 0, rem: cur.stages[0].m * 60, el: 0, run: false, ch: -1 }; saveTimer(); renderStage();
@@ -1260,8 +1460,8 @@ const paintTimer = () => {
     c.classList.toggle('over', rem < 0);
     $('#sprog').style.width = Math.min(100, Math.max(0, (full - T.rem) / full * 100)) + '%';
     $('#startbtn').textContent = T.run ? 'Pause' : (T.el > 0 ? 'Resume' : 'Start');
-    $('#lclock').textContent = 'Lesson time: ' + fmt(el) + ' of ' + total(cur) + ':00' + (rem < 0 ? ' · this stage is over time' : '');
-    $('#shead').classList.toggle('compact', T.run || T.el > 0);
+    $('#lclock').textContent = fmt(el) + ' of ' + total(cur) + ':00' + (rem < 0 ? ' · over time' : '');
+    const pf = $('#planfoldn'); if (pf) pf.textContent = 'Step ' + (T.i + 1) + ' of ' + cur.stages.length + ' · ' + x.name;
   }
   $('#tstage').textContent = (T.i + 1) + '/' + cur.stages.length + ' · ' + x.name;
   $('#tclock').textContent = fmt(rem);
@@ -1280,14 +1480,13 @@ $('#tnext').addEventListener('click', () => goStage(T.i + 1));
 const renderPrev = () => { const b = $('#sprev'); if (b) b.innerHTML = T.i === 0 ? prevHTML(cur) : ''; };
 const renderStage = () => {
   const x = cur.stages[T.i];
-  main.querySelectorAll('#sched li').forEach((li, i) => { li.classList.toggle('cur', i === T.i); li.classList.toggle('past', i < T.i); });
-  $('#sn').textContent = 'Stage ' + (T.i + 1) + ' of ' + cur.stages.length + ' · ' + x.m + ' minutes';
+  main.querySelectorAll('#sched li').forEach((li, i) => { li.classList.toggle('cur', VIEW === 'stage' && i === T.i); li.classList.toggle('past', i < T.i); });
+  $('#sn').textContent = (cur.n ? 'Lesson ' + cur.n + ' · ' : '') + 'Step ' + (T.i + 1) + ' of ' + cur.stages.length + ' · ' + x.m + ' minutes';
   $('#sname').textContent = x.name;
   $('#sdo').innerHTML = steps(x.do).map(t => `<li>${esc(t)}</li>`).join('');
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
   $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
-  $('#szoom').style.display = showZoom(x) ? '' : 'none';
-  $('#szoom').textContent = showZoom(x) ? x.zoom : '';
+  const z = zsFor(x, cur); $('#szs').innerHTML = zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
   renderPrev();
   const sh = $('#sshow');
   if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}" ${EXT}>Open slide ${x.slide}</a>`; }
@@ -1299,8 +1498,8 @@ const renderStage = () => {
   else { sh.style.display = 'none'; sh.innerHTML = ''; }
   $('#stools').innerHTML = (x.play || []).map(id => cur.audio.find(a => a.id === id)).filter(Boolean).map(audioCtrls).join('');
   const last = T.i === cur.stages.length - 1;
-  $('#sfinish').innerHTML = last ? '<button type="button" class="btn ghost" id="gofinish">Finish lesson &darr;</button>' : '';
-  if (last) $('#gofinish').addEventListener('click', () => { const b = $('#logbox'); b.open = true; b.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  $('#sfinish').innerHTML = last ? '<button type="button" class="btn" id="gofinish">Finish lesson &darr;</button>' : '';
+  if (last) $('#gofinish').addEventListener('click', () => setView('logbox'));
   $('#prevbtn').disabled = T.i === 0;
   $('#nextbtn').disabled = last;
   paintTimer();
@@ -1339,6 +1538,7 @@ const route = () => {
   if (cur && T.run) { sync(); saveTimer(); }
   const h = location.hash.slice(1), m = /^s([0-8])$/.exec(h);
   dirty = false;
+  document.body.classList.toggle('lesson', !!m);
   if (m) { cur = S.find(x => x.n === +m[1]); page = 'lesson'; loadTimer(); renderSession(); $('#tbar').hidden = false; }
   else {
     cur = null; $('#tbar').hidden = true; document.title = TITLE;
