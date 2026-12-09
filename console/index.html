@@ -251,6 +251,9 @@ body.tts .nottsnote{display:none}
 .gm{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gel{display:grid;gap:6px;margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
 .gel p{margin:0}
+.filler{margin-top:16px;border:1.5px dashed var(--acc);border-radius:12px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
+.filler p{margin:0}
+.filler .zlabel{color:var(--acc)}
 .before .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .before h3{font-size:17px;margin:4px 0 6px}
 .before ol{font-size:15px}
@@ -1495,7 +1498,8 @@ const zsHTML = (z, x) => {
 const gfmt = t => esc(t).replace(/(^|\s)(Say|Ask|She|Check|You):/g, '$1<b>$2:</b>').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" ${EXT}>Open it</a>`);
 const guideHTML = x => !x.g ? '' : `<details class="guide" id="sguidebox"${lget('ielts-console-guide') === false ? '' : ' open'}><summary><span class="zlabel">Teaching guide</span><span class="small muted">minute by minute</span></summary>
   <ol class="gt">${x.g.t.map(r => `<li data-a="${r[0]}" data-b="${r[1]}"><span class="gm">${r[0]}–${r[1]}</span><span>${gfmt(r[2])}</span></li>`).join('')}</ol>
-  ${x.g.early || x.g.late ? `<div class="gel">${x.g.early ? `<p><b>Running early?</b> ${gfmt(x.g.early)}</p>` : ''}${x.g.late ? `<p><b>Running late?</b> ${gfmt(x.g.late)}</p>` : ''}</div>` : ''}</details>`;
+  ${x.g.late ? `<div class="gel"><p><b>Running late?</b> ${gfmt(x.g.late)}</p></div>` : ''}</details>
+  ${x.g.early ? `<div class="filler"><span class="zlabel">Filler: if you finish early</span><p>${gfmt(x.g.early)}</p></div>` : ''}`;
 let VIEW = 'stage';
 /* The right pane shows one thing at a time: the current step, the Zoom setup, or one of the reference boxes. */
 const setView = v => {
