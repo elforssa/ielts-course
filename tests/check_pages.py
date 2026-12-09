@@ -36,10 +36,10 @@ with sync_playwright() as p:
     js_errors(pg, errs, 'workbook')
     at(pg, '2026-12-08T12:00')
     pg.goto(WB); pg.wait_for_timeout(300)
-    if 'Welcome' not in pg.text_content('#main') or pg.locator('details.lesson').count():
+    if 'Welcome' not in pg.text_content('#main') or pg.locator('#nav .nrow').count():
         problems.append('workbook: before 9 Dec it should show only the welcome, no lessons')
     pg.goto(WB + '#lesson3'); pg.wait_for_timeout(200)
-    if pg.locator('#lesson3').count():
+    if 'Lesson 3' in pg.text_content('#app'):
         problems.append('workbook: a future lesson opened from a direct link')
     pg.close()
 
@@ -47,19 +47,27 @@ with sync_playwright() as p:
     js_errors(pg, errs, 'workbook')
     at(pg, '2026-12-17T10:00')  # day after Lesson 3
     pg.goto(WB); pg.wait_for_timeout(300)
-    if 'Lesson 3' not in pg.text_content('.whead h2'):
+    if 'Lesson 3' not in pg.text_content('.hello h2') or 'Lesson 3' not in pg.text_content('#nav .ntitle'):
         problems.append('workbook 17 Dec: Today is not Lesson 3')
-    if pg.locator('#lesson4').count() or 'Week 3' in pg.text_content('body'):
+    if 'Lesson 4' in pg.text_content('#app') or 'Week 3' in pg.text_content('body'):
         problems.append('workbook 17 Dec: a future lesson or week is visible')
-    groups = pg.eval_on_selector_all('#homework .grp', 'e => e.map(x => x.textContent)')
-    if groups != ['After Lesson 3']:
-        problems.append(f'workbook 17 Dec: homework groups are {groups}')
+    if pg.locator('#nav [data-step]').count() < 3 or pg.locator('#nav [data-row]').count() == 0:
+        problems.append('workbook 17 Dec: the list should show the lesson steps and this week’s homework')
+    if pg.locator('#main .quiz, #main .ws').count():
+        problems.append('workbook 17 Dec: Today should show no lesson or homework content, only the start card')
     pg.goto(WB + '#earlier'); pg.wait_for_timeout(200)
-    if pg.locator('#lesson1').count() != 1 or pg.locator('#lesson2').count() != 1 or pg.locator('#hw1').count() != 1:
+    if pg.locator('.plist a[href="#lesson1"]').count() != 1 or pg.locator('.plist a[href="#lesson2"]').count() != 1 or pg.locator('#hw1').count() != 1:
         problems.append('workbook: Earlier lessons should list Lessons 1–2 and Week 1 homework')
-    pg.goto(WB + '#lesson3/exam-words'); pg.wait_for_timeout(200)
-    if not pg.evaluate("document.getElementById('lesson3').open"):
-        problems.append('workbook: #lesson3 link did not open the lesson')
+    pg.goto(WB + '#lesson3/vocabulary-education'); pg.wait_for_timeout(200)
+    if pg.locator('#main h2#l3-vocabulary-education').count() != 1 or pg.locator('#nav .nrow.on').count() != 1:
+        problems.append('workbook: #lesson3/vocabulary-education did not open that step')
+    # one step at a time; Next marks the step done and opens the next
+    pg.click('#main [data-next]'); pg.wait_for_timeout(200)
+    if 'Step 3 of' not in pg.text_content('#main .kick') or pg.locator('#nav .nrow.done').count() != 1:
+        problems.append('workbook: Next did not mark the step done and open the next step')
+    pg.goto(WB + '#task/w4-vtech'); pg.wait_for_timeout(200)
+    if pg.evaluate('location.hash') != '#today':
+        problems.append('workbook: a homework task from a future week opened')
     pg.close()
 
     # Her view on a date (?date=): today is really 8 Dec, the link shows 17 Dec
@@ -67,12 +75,12 @@ with sync_playwright() as p:
     js_errors(pg, errs, 'workbook date view')
     at(pg, '2026-12-08T12:00')
     pg.goto(WB + '?date=2026-12-17'); pg.wait_for_timeout(300)
-    if 'Lesson 3' not in pg.text_content('.whead h2') or pg.locator('#lesson4').count():
+    if 'Lesson 3' not in pg.text_content('.hello h2') or 'Lesson 4' in pg.text_content('#app'):
         problems.append('workbook ?date=2026-12-17: Today is not Lesson 3, or a later lesson shows')
     if 'Thursday 17 December 2026' not in (pg.text_content('.preview') or ''):
         problems.append('workbook ?date: the teacher note does not name the date')
     pg.goto(WB + '?date=2026-12-09T08:00'); pg.wait_for_timeout(300)
-    if 'Lesson 1' not in pg.text_content('.whead h2'):
+    if 'Lesson 1' not in pg.text_content('.hello h2'):
         problems.append('workbook ?date=2026-12-09: Today is not Lesson 1')
     pg.close()
 
@@ -83,21 +91,23 @@ with sync_playwright() as p:
     pg.goto(WB + '?preview#earlier'); pg.wait_for_timeout(300)
     for n in range(1, 9):
         pg.evaluate(f"location.hash='lesson{n}'"); pg.wait_for_timeout(100)
-        if not pg.is_visible(f'#lesson{n} .ws'):
-            problems.append(f'workbook: lesson {n} does not open in preview')
-        if pg.eval_on_selector_all(f'#lesson{n} .lquiz .opt, #lesson{n} .lquiz .qinput', 'e => e.length') == 0:
-            problems.append(f'workbook: lesson {n} quick check missing')
-        if pg.locator(f'#lesson{n} .secnav a').count() < 3:
-            problems.append(f'workbook: lesson {n} has no section list')
+        if pg.locator(f'#nav [data-step^="{n}:"]').count() < 3:
+            problems.append(f'workbook: lesson {n} does not open in preview, or has fewer than 3 steps')
+        pg.click('#nav [data-step]:last-of-type >> nth=-1'); pg.wait_for_timeout(100)
+        if pg.eval_on_selector_all('#main .lquiz .opt, #main .lquiz .qinput', 'e => e.length') == 0:
+            problems.append(f'workbook: lesson {n} quick check missing (last step)')
     for w in range(1, 5):
         pg.evaluate(f"location.hash='week{w}'"); pg.wait_for_timeout(100)
-        if pg.locator(f'#hw{w} .hw .item').count() == 0:
+        if pg.locator('#main [data-item]').count() != 1 or pg.locator('#nav [data-row]').count() == 0:
             problems.append(f'workbook: week {w} has no homework')
-    # console section links land on a section
+    for it in re.findall(r"\{ id: '([\w-]+)', after:", (ROOT / 'workbook' / 'index.html').read_text()):
+        pg.evaluate(f"location.hash='task/{it}'"); pg.wait_for_timeout(60)
+        if pg.locator(f'[data-item="{it}"]').count() != 1:
+            problems.append(f'workbook: homework task {it} has no page')
+    # console section links open the best-matching step
     pg.evaluate("location.hash='lesson3/exercise-2-the-form'"); pg.wait_for_timeout(150)
-    top = pg.evaluate("document.getElementById('l3-exercise-2-greenfield-college').getBoundingClientRect().top")
-    if not (0 <= top < 120):
-        problems.append(f'workbook: section link did not scroll to the section (top={top})')
+    if pg.locator('#l3-exercise-2-greenfield-college').count() != 1:
+        problems.append('workbook: console section link did not open the right step')
     pg.close()
 
     # Quizzes: an empty check marks nothing; marking keeps the best score; answers survive a reload
@@ -105,6 +115,7 @@ with sync_playwright() as p:
     js_errors(pg, errs, 'workbook quiz')
     at(pg, '2026-12-10T10:00')
     pg.goto(WB + '#homework'); pg.wait_for_timeout(300)
+    pg.click('#nav [data-row="w1-read"]'); pg.wait_for_timeout(200)
     pg.click('[data-check="r-roof"]')
     if 'Your score' in pg.text_content('#r-r-roof') or pg.evaluate("JSON.parse(localStorage.getItem('ielts-workbook-v1')||'{}').quiz?.['r-roof']"):
         problems.append('workbook: an empty quiz was marked or saved')
@@ -124,12 +135,19 @@ with sync_playwright() as p:
     pg.click('[data-reset="r-roof"]'); pg.click('[data-quiz="r-roof"][data-q="0"][data-o="0"]'); pg.click('[data-check="r-roof"]'); pg.click('[data-check="r-roof"]')
     if pg.evaluate("JSON.parse(localStorage.getItem('ielts-workbook-v1')).quiz['r-roof'].s") != 2:
         problems.append('workbook: best score was not kept')
+    pg.evaluate("location.hash='homework'"); pg.wait_for_timeout(150)
     wa = urllib.parse.unquote(pg.get_attribute('[data-wa="1"]', 'href'))
     if 'Done:' not in wa or 'Still to do:' not in wa or wa.index('Done:') > wa.index('Still to do:'):
         problems.append('workbook: WhatsApp summary should list done first, then still to do')
+    pg.evaluate("location.hash='task/w1-log'"); pg.wait_for_timeout(150)
+    pg.check('[data-tick="w1-log"]')
+    if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
+        problems.append('workbook: a ticked task is not shown as done in the checklist')
+    pg.evaluate("location.hash='task/w1-log'"); pg.wait_for_timeout(150)
     if pg.get_attribute('.item [href*="docs.google.com"]', 'target') != '_blank' or pg.get_attribute('#journal', 'target') != '_blank':
         problems.append('workbook: Writing journal does not open in a new tab')
     # timer survives a change of tab
+    pg.evaluate("location.hash='task/w1-read'"); pg.wait_for_timeout(150)
     pg.click('[data-timer="w1-read"]'); pg.evaluate("location.hash='mistakes'"); pg.wait_for_timeout(1200)
     if pg.is_hidden('#tbar'):
         problems.append('workbook: running timer is not shown after changing tab')
@@ -150,13 +168,27 @@ with sync_playwright() as p:
     m = b.new_page(viewport={'width': 390, 'height': 844})
     js_errors(m, errs, 'workbook mobile')
     at(m, '2027-01-04T10:00')
-    for h in ['#today', '#lesson8', '#earlier', '#mistakes', '#homework']:
+    for h in ['#today', '#lesson8', '#lesson1/exam-words', '#earlier', '#mistakes', '#homework', '#task/w1-read', '#task/w4-card4']:
         m.goto(WB + h); m.wait_for_timeout(200)
         if m.evaluate('document.documentElement.scrollWidth') > 392:
             problems.append(f'workbook mobile {h}: page wider than the screen')
-        if m.evaluate('[...document.querySelectorAll(".tab")].some(t => t.getBoundingClientRect().right > 390)'):
-            problems.append(f'workbook mobile {h}: a tab is cut off')
+        if m.evaluate('[...document.querySelectorAll("#tabs a")].some(t => t.getBoundingClientRect().right > 390)'):
+            problems.append(f'workbook mobile {h}: a header link is cut off')
+        if h in ('#today', '#homework') and (m.is_visible('#main') or not m.is_visible('#nav')):
+            problems.append(f'workbook mobile {h}: the phone home should be the list only')
+        if h.startswith('#task') and (m.is_visible('#nav') or not m.is_visible('.pback')):
+            problems.append(f'workbook mobile {h}: a task should be full screen with a back link')
     m.goto(WB + '#today'); m.wait_for_timeout(200)
+    if m.evaluate('document.documentElement.scrollHeight') > 844 * 3:
+        problems.append('workbook mobile: Today is longer than 3 phone screens')
+    d = b.new_page(viewport={'width': 1440, 'height': 900})
+    js_errors(d, errs, 'workbook computer')
+    at(d, '2026-12-10T10:00')
+    d.goto(WB + '#task/w1-read'); d.wait_for_timeout(200)
+    if not (d.is_visible('#nav') and d.is_visible('#main')) or d.evaluate("document.querySelector('.splitbody').children[0].getBoundingClientRect().top !== document.querySelector('.splitbody').children[1].getBoundingClientRect().top"):
+        problems.append('workbook computer: list and task should sit side by side, with the text beside the questions')
+    d.screenshot(path=str(SHOTS / 'workbook_computer.png'))
+    d.close()
     m.screenshot(path=str(SHOTS / 'workbook_mobile.png'))
 
     # ---------- console (outside claude.ai: signed in, saving to the database) ----------
