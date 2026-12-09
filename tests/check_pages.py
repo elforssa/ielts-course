@@ -235,17 +235,18 @@ with sync_playwright() as p:
     src = (ROOT / 'console' / 'index.html').read_text(encoding='utf-8')
     m = re.search(r"const REC = \{([^}]*)\}", src)
     recd = dict((k.strip(), int(v)) for k, v in (x.split(':') for x in m.group(1).split(',') if x.strip())) if m else {}
-    tracks = {t['id']: len(t.get('lines') or t.get('items')) for t in json.loads((ROOT / 'tools' / 'audio_tracks.json').read_text(encoding='utf-8'))}
-    for tid, cnt in recd.items():
-        if tracks.get(tid) != cnt:
-            problems.append(f'console audio {tid}: REC says {cnt} files but the script has {tracks.get(tid)} lines')
-        for k in range(cnt):
+    tracks = {t['id']: [l[0] != 'Pause' for l in t['lines']] if 'lines' in t else [True] * len(t['items']) for t in json.loads((ROOT / 'tools' / 'audio_tracks.json').read_text(encoding='utf-8'))}
+    for tid in recd:
+        if tid not in tracks:
+            problems.append(f'console audio {tid}: not in tools/audio_tracks.json'); continue
+        for k, has in enumerate(tracks[tid]):
+            if not has: continue
             f = ROOT / 'console' / 'audio' / f'{tid}-{k:02d}.mp3'
             if not f.exists() or f.stat().st_size < 1000:
                 problems.append(f'console audio: {f.name} is missing'); break
     if recd.get('a1'):
         heard = []
-        c.on('request', lambda r: '/audio/' in r.url and heard.append(r.url.rsplit('/', 1)[-1]))
+        c.on('request', lambda r: '/audio/' in r.url and heard.append(r.url.rsplit('/', 1)[-1].split('?')[0]))
         c.evaluate("location.hash='s1'"); c.wait_for_timeout(150)
         c.evaluate("document.querySelector('[data-go=\"3\"]').click()")
         c.click('#stools [data-play]'); c.wait_for_timeout(400)
