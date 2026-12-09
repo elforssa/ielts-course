@@ -398,5 +398,39 @@
     "The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it."
    ]
   ]
+ },
+ {
+  "id": "a7m",
+  "lesson": 7,
+  "title": "Extra: Library map (play once)",
+  "voices": {
+   "*": "Lily"
+  },
+  "lines": [
+   [
+    "Guide",
+    "Welcome to the ground floor of the library. You’re standing at the main entrance now. On your right, just next to the entrance, is the reception desk, where you can ask us anything."
+   ],
+   [
+    "Guide",
+    "A lot of people think the café is upstairs, but actually it’s down here: it’s on your left as you come in."
+   ],
+   [
+    "Guide",
+    "If you go straight ahead, you come to the stairs. To the left of the stairs is the laptop desk. That’s where you borrow a laptop."
+   ],
+   [
+    "Guide",
+    "The children’s corner used to be next to the café, but it was too noisy there, so now it’s in the top left-hand corner, at the back of the building."
+   ],
+   [
+    "Guide",
+    "The quiet study room is in the opposite corner, at the back on the right, as far as possible from the entrance."
+   ],
+   [
+    "Guide",
+    "And finally, the toilets are at the back too, in the middle, just behind the stairs."
+   ]
+  ]
  }
 ]

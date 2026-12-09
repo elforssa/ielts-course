@@ -367,11 +367,42 @@ with sync_playwright() as p:
     c.click('[data-pastego]'); c.wait_for_timeout(300)
     if DBS.get('s3', {}).get('notes') != 'pasted':
         problems.append('console db: pasting a log from the claude.ai copy did not import it')
+    # progress chart on the Student page: starting level plus a band check against the 6.0 target
+    DBS['diag'] = {'Listening': 4, 'Reading': 4.5, 'Writing': 4, 'Speaking': 4.5, 'overall': 4.5, 'saved': '2026-12-13T12:00'}
+    c.reload(); c.wait_for_timeout(500)
+    c.evaluate("location.hash='student'"); c.wait_for_timeout(200)
+    c.fill('#b-label', 'Mock test 1'); c.fill('#b-date', '2027-03-01')
+    for k, v in (('Listening', '5'), ('Reading', '5'), ('Writing', '4.5'), ('Speaking', '5')):
+        c.select_option('#b-' + k, v)
+    c.click('#b-save'); c.wait_for_timeout(300)
+    if len((DBS.get('bands') or {}).get('checks') or []) != 1 or c.locator('#bandchart circle').count() != 2 or 'Target 6.0' not in (c.text_content('#bandchart') or ''):
+        problems.append('console student: adding a band check does not save it or show it on the progress chart')
     c.click('[data-sbout]'); c.wait_for_timeout(200)
     if not c.is_visible('#gate') or (c.text_content('#main') or '').strip():
         problems.append('console gate: signing out does not go back to the login page')
     c.screenshot(path=str(SHOTS / 'console_login.png'))
     c.close()
+    # workbook extras: progress page, 60-second sprint, Task 1 chart, map labelling
+    w = b.new_page(viewport={'width': 390, 'height': 844})
+    js_errors(w, errs, 'workbook extras')
+    w.clock.install(time=datetime.datetime.fromisoformat('2027-01-04T10:00+00:00'))
+    w.goto(WB + '#progress'); w.wait_for_timeout(300)
+    if 'My progress' not in (w.text_content('#main') or '') or not w.is_visible('#sp-go'):
+        problems.append('workbook: My progress or the word sprint is missing')
+    w.click('#sp-go'); w.wait_for_timeout(100)
+    w.fill('#sp-in', 'zzz'); w.press('#sp-in', 'Enter'); w.wait_for_timeout(100)
+    if not (w.text_content('#sp-fr') or '').strip() or '0 correct' not in (w.text_content('#sp-score') or ''):
+        problems.append('workbook: the word sprint does not move on after an answer')
+    if w.evaluate("document.body.scrollWidth > 392"):
+        problems.append('workbook: My progress is wider than a 390 px phone')
+    w.goto(WB + '#task/w4-task1'); w.wait_for_timeout(300)
+    if w.locator('.chart svg rect.bar').count() != 5:
+        problems.append('workbook: the Task 1 bar chart does not show five bars')
+    w.goto(WB + '#lesson7/extra-label-the-map'); w.wait_for_timeout(300)
+    if w.locator('.chart svg circle.spot').count() != 7:
+        problems.append('workbook: the Lesson 7 map does not show places A–G')
+    w.close()
+
     b.close()
 
 problems += errs

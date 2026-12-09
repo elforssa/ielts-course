@@ -128,6 +128,25 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .cbadge b{color:var(--ink);margin-right:4px}
 .fix>summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:44px;display:flex;align-items:center}
 .common{font-size:16px}
+.chart{margin:10px 0;max-width:520px}
+.chart svg{width:100%;height:auto;display:block;font:13px Inter,system-ui,sans-serif;fill:var(--ink)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .bar{fill:var(--acc)}
+.chart .axis{fill:var(--muted)}
+.chart .wall{fill:none;stroke:var(--ink);stroke-width:2}
+.chart .stairs{fill:var(--soft);stroke:var(--line)}
+.chart .spot{fill:var(--bg);stroke:var(--acc);stroke-width:2}
+.chart .big{font-weight:700;font-size:16px;fill:var(--acc)}
+.chart figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.bars{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.bars li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.bars .meter{height:12px}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.sprint{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;max-width:520px}
+.sprint .fr{font-size:22px;font-weight:600;min-height:1.4em}
+.sprint .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sprint .clock{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.plink{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .empty{color:var(--muted);font-size:18px;padding:18px;border:1px dashed var(--line);border-radius:12px}
 .ws .goal{font-size:20px;font-family:Spectral,Georgia,serif;margin:4px 0;padding:10px 14px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0}
 .ws .steps{display:grid;gap:4px}
@@ -761,6 +780,22 @@ ${vtable('tech')}
 <li>To join, bring a document showing your <span class="blank"></span></li>
 <li>Membership for adults: &pound;<span class="blank"></span> a year</li>
 </ol>
+<h4>Extra: label the map <span class="where here">Type here</span></h4>
+<p class="inst">The ground floor of the library. Listen to the guide and write the correct letter, A&ndash;G, for each place. You hear it once.</p>
+<figure class="chart"><svg viewBox="0 0 330 250" role="img" aria-label="Map of the library ground floor. Top row: A on the left, B in the middle, C on the right. Middle row: D on the left, the stairs in the middle, E on the right. Bottom row: F on the left, the entrance in the middle, G on the right.">
+<path d="M140 220 H10 V10 H320 V220 H190" class="wall"/>
+<rect x="125" y="88" width="80" height="54" class="stairs"/><text x="165" y="120" text-anchor="middle">Stairs</text>
+<path d="M165 238 v-22 m-6 8 l6 -8 l6 8" class="wall"/><text x="165" y="214" text-anchor="middle" class="axis">Entrance</text>
+${[['A', 62, 48], ['B', 165, 48], ['C', 268, 48], ['D', 62, 120], ['E', 268, 120], ['F', 62, 190], ['G', 268, 190]].map(r => `<circle cx="${r[1]}" cy="${r[2] - 6}" r="17" class="spot"/><text x="${r[1]}" y="${r[2]}" text-anchor="middle" class="big">${r[0]}</text>`).join('')}
+</svg></figure>
+<p>Example: Reception &rarr; <b>G</b></p>
+<ol>
+<li>Café <span class="blank"></span></li>
+<li>Laptop desk <span class="blank"></span></li>
+<li>Children’s corner <span class="blank"></span></li>
+<li>Quiet study room <span class="blank"></span></li>
+<li>Toilets <span class="blank"></span></li>
+</ol>
 <h4>Speaking: Technology <span class="where">Out loud</span></h4>
 <p><b>Part 1</b></p>
 <ol>
@@ -871,6 +906,14 @@ const QUIZ = {
     { q: 'leave', a: ['left'] }, { q: 'meet', a: ['met'] }, { q: 'pay', a: ['paid'] }, { q: 'say', a: ['said'] },
     { q: 'tell', a: ['told'] }, { q: 'understand', a: ['understood'] }, { q: 'win', a: ['won'] }, { q: 'lose', a: ['lost'] }
   ]},
+  'w-chart1': { title: 'Writing Task 1: read the bar chart', kind: 'choice', items: [
+    { q: 'Which age group spends the most time on screens?', opts: ['11–13', '17–19', '30–49'], a: 1 },
+    { q: 'How many hours a day do 14–16-year-olds spend on screens?', a: ['6', 'six', '6 hours', 'six hours'] },
+    { q: 'From age 11 to age 19, screen time…', opts: ['rises', 'falls', 'stays the same'], a: 0 },
+    { q: 'Which sentence is the best overview?', opts: ['Young people love their phones.', 'Overall, screen time is highest for 17–19-year-olds and lowest for adults aged 30–49.', 'The chart has five bars.'], a: 1 },
+    { q: 'In Task 1, should you give your opinion?', opts: ['Yes', 'No'], a: 1 },
+    { q: 'How many words do you need in Task 1?', opts: ['at least 100', 'at least 150', 'at least 250'], a: 1 }
+  ]},
   'v-review': { title: 'Review, weeks 2 to 4: choose the English word', kind: 'choice', items: REVIEW.map((r, i) => {
     const opts = shuffle([r[1], ...shuffle(POOL.filter(p => p !== r[1]), 'rv' + i).slice(0, 2)], 'ro' + i);
     return { q: r[0], opts, a: opts.indexOf(r[1]) };
@@ -878,10 +921,21 @@ const QUIZ = {
 };
 Object.assign(QUIZ, LQUIZ);
 
+/* Writing Task 1, first look: a bar chart (made-up data for practice). */
+const BARS = [['11–13', 4], ['14–16', 6], ['17–19', 7], ['20–29', 5], ['30–49', 3]];
+const CHART1 = `<p class="inst">In Writing Task 1 you see a graph or chart. You describe the main points in at least 150 words, in 20 minutes. You don’t give your opinion.</p>
+<figure class="chart"><svg viewBox="0 0 340 230" role="img" aria-label="Bar chart: average hours of screen time per day. Age 11 to 13: 4 hours. 14 to 16: 6. 17 to 19: 7. 20 to 29: 5. 30 to 49: 3.">
+${[0, 2, 4, 6, 8].map(v => `<line x1="34" x2="330" y1="${190 - v * 21}" y2="${190 - v * 21}" class="grid"/><text x="26" y="${194 - v * 21}" text-anchor="end">${v}</text>`).join('')}
+${BARS.map((b, i) => `<rect x="${46 + i * 57}" y="${190 - b[1] * 21}" width="38" height="${b[1] * 21}" class="bar"/><text x="${65 + i * 57}" y="208" text-anchor="middle">${b[0]}</text>`).join('')}
+<text x="182" y="226" text-anchor="middle" class="axis">Age group</text></svg>
+<figcaption>Average hours of screen time per day, by age group</figcaption></figure>
+<p><b>Useful words:</b> the highest &middot; the lowest &middot; rise / increase &middot; fall / decrease &middot; about &middot; compared with &middot; Overall, &hellip;</p>`;
+
 const HW = {
   1: [
     { id: 'w1-read', after: 1, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 2)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
     { id: 'w1-log', after: 1, type: 'tick', link: true, label: 'Start your error log at the top of your Writing journal', help: 'Four columns: Date · My sentence · Code · Correct sentence. Add the sentences from the Lesson 1 error clinic.' },
+    { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Use the Part 2 card from Lesson 2: a place in your city where you like to spend time. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
     { id: 'w1-essay', after: 2, type: 'tick', link: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Turn spell-check off and stop when the timer ends.' },
     { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
     { id: 'w1-typing', after: 1, type: 'tick', label: 'Typing practice: 10 minutes a day on a free typing website', help: 'The real test is on a computer, so fast typing matters.' }
@@ -906,7 +960,9 @@ const HW = {
     { id: 'w4-irreg', after: 8, type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
     { id: 'w4-card4', after: 8, type: 'tick', label: 'Cue card 4: 1 minute of notes, then record yourself (aim for 1.5 minutes). Send it on WhatsApp.', help: 'Card 4 is at the end of Lesson 8.' },
     { id: 'w4-journal', after: 8, type: 'tick', link: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
-    { id: 'w4-review', after: 8, type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' }
+    { id: 'w4-review', after: 8, type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' },
+    { id: 'w4-task1', after: 7, type: 'quiz', quiz: 'w-chart1', text: CHART1, label: 'Writing Task 1, first look: read a bar chart', help: 'Look at the chart for 1 minute first: which bar is the biggest, and which is the smallest? Then answer the questions.' },
+    { id: 'w4-after', after: 8, type: 'tick', label: 'Record the same card again: your “after” recording', help: 'The same card as in Week 1: a place in your city where you like to spend time. 1 minute of notes, up to 2 minutes. Listen to your “before” recording, then to this one. Send it on WhatsApp with one thing that is better now.' }
   ]
 };
 
@@ -928,9 +984,9 @@ const MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).filter(
 const CODEMEAN = Object.fromEntries(CODES.map(c => [c[0], c[1]]));
 
 const KEY = 'ielts-workbook-v1';
-let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: {} };
+let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: {}, sprint: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1126,6 +1182,7 @@ const renderHome = n => {
     <p class="sub">Week ${l.week} &middot; ${esc(WEEKS[l.week].theme)}</p>
     <div class="stats"><div><b data-scount="${n}"></b><span>lesson steps done</span></div>${items.length ? `<div><b data-hcount="${l.week}"></b><span>homework done</span></div>` : ''}</div>
     ${go}
+    <p><a class="plink" href="#progress">My progress and the 60-second word sprint &rsaquo;</a></p>
   </section>`;
 };
 
@@ -1185,13 +1242,63 @@ const renderMistakes = () => {
   </section>`;
 };
 
+/* ---------- my progress and the 60-second word sprint ----------
+   Quick check scores by lesson and practice scores, from her own browser. Nothing leaves the device.
+   The sprint shows a French meaning; she types the English word (spelling counts). Words come from the lessons already open. */
+const SPRINT_SETS = [[1, 'exam'], [3, 'edu'], [5, 'free'], [7, 'tech']];
+const sprintWords = () => SPRINT_SETS.filter(x => canSee(x[0])).flatMap(x => VOCAB[x[1]]);
+const barRow = (label, s, t) => `<li><span>${esc(label)}</span><span class="meter"><i style="width:${Math.round(s / t * 100)}%"></i></span><b>${s}/${t}</b></li>`;
+const renderProgress = () => {
+  const open = LESSONS.filter(l => canSee(l.n));
+  const qc = open.filter(l => S.quiz['q-l' + l.n]).map(l => barRow('Lesson ' + l.n, S.quiz['q-l' + l.n].s, S.quiz['q-l' + l.n].t));
+  const hw = ALLHW.filter(it => canSee(it.after) && ((it.type === 'quiz' && S.quiz[it.quiz]) || (it.type === 'score' && S.scores[it.id] !== undefined && S.scores[it.id] !== '')))
+    .map(it => { const [t] = splitLabel(it); return it.type === 'quiz' ? barRow(t, S.quiz[it.quiz].s, S.quiz[it.quiz].t) : barRow(t, Math.min(+S.scores[it.id] || 0, it.max), it.max); });
+  const words = sprintWords(), sp = S.sprint;
+  pane.innerHTML = `${previewNote()}<a class="pback" href="#today">&lsaquo; Today</a>
+  <section class="hello" style="padding-top:0"><h2>My progress</h2><p class="sub">Your scores in this workbook. Try to beat your own score each week.</p></section>
+  <section class="part">
+    <h3>Quick checks</h3>${qc.length ? `<ul class="bars">${qc.join('')}</ul>` : '<p class="empty">Do the Quick check at the end of each lesson, and your scores appear here.</p>'}
+    <h3>Homework scores</h3>${hw.length ? `<ul class="bars">${hw.join('')}</ul>` : '<p class="empty">Your quiz and practice test scores appear here.</p>'}
+    <h3 id="sprint">60-second word sprint</h3>
+    ${words.length ? `<div class="sprint" id="sprintbox">
+      <p class="ihelp">You see a French meaning. Type the English word and press Enter. Spelling counts, like in the real test. ${words.length} words from your lessons.</p>
+      <p class="fr" id="sp-fr" aria-live="polite">Press Start when you’re ready.</p>
+      <div class="row"><input class="qinput" id="sp-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="English word" disabled><button type="button" class="btn ghost" id="sp-skip" disabled>Skip</button></div>
+      <div class="row"><button type="button" class="btn" id="sp-go">Start</button><span class="clock" id="sp-clock">1:00</span><span id="sp-score" role="status">${sp.best ? 'Your best: ' + sp.best : ''}</span></div>
+    </div>` : '<p class="empty">Your first words arrive with Lesson 1.</p>'}
+  </section>`;
+  if (words.length) sprintInit(words);
+};
+let SPT = null;
+const sprintInit = words => {
+  const $s = id => document.getElementById(id);
+  let order = [], k = 0, got = 0, miss = [], end = 0;
+  const show = () => { $s('sp-fr').textContent = order[k][1]; $s('sp-in').value = ''; $s('sp-in').focus(); };
+  const stop = () => {
+    clearInterval(SPT); SPT = null; $s('sp-in').disabled = $s('sp-skip').disabled = true;
+    const best = Math.max(S.sprint.best || 0, got); S.sprint = { best, last: got }; save();
+    $s('sp-fr').textContent = 'Time’s up!';
+    $s('sp-score').textContent = `${got} correct · Your best: ${best}` + (miss.length ? ` · Learn: ${miss.slice(-3).join(', ')}` : '');
+    $s('sp-go').textContent = 'Try again'; $s('sp-go').disabled = false;
+  };
+  $s('sp-go').onclick = () => {
+    order = shuffle(words, 'sp' + Date.now()); k = 0; got = 0; miss = []; end = Date.now() + 60000;
+    $s('sp-in').disabled = $s('sp-skip').disabled = false; $s('sp-go').disabled = true; $s('sp-score').textContent = '0 correct';
+    show(); clearInterval(SPT);
+    SPT = setInterval(() => { const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); if (!$s('sp-clock')) { clearInterval(SPT); return; } $s('sp-clock').textContent = '0:' + two(left); if (!left) stop(); }, 200);
+  };
+  const next = ok => { if (ok) got++; else miss.push(order[k][0]); k = (k + 1) % order.length; $s('sp-score').textContent = got + ' correct'; show(); };
+  $s('sp-in').onkeydown = e => { if (e.key !== 'Enter' || !SPT) return; e.preventDefault(); const v = norm($s('sp-in').value); if (!v) return; next(v === norm(order[k][0])); };
+  $s('sp-skip').onclick = () => { if (SPT) next(false); };
+};
+
 const render = v => {
   view = v;
   const n = lessonOf(v), isHome = (v === 'today' || v.startsWith('lesson:')) && !!n;
   pane.classList.remove('wide');
   renderTabs();
   renderNav(n);
-  if (v === 'm') renderMistakes(); else if (v === 'earlier') renderEarlier();
+  if (v === 'm') renderMistakes(); else if (v === 'p') renderProgress(); else if (v === 'earlier') renderEarlier();
   else if (v.startsWith('step:')) renderStep(n, +v.split(':')[2]);
   else if (v.startsWith('task:')) renderTask(v.slice(5));
   else if (n) renderHome(n); else renderWelcome();
@@ -1294,13 +1401,14 @@ root.addEventListener('input', e => {
 });
 
 /* ---------- routing ----------
-   #today · #earlier · #mistakes · #codes · #homework · #weekN · #lessonN · #lessonN/section-name (one step) · #task/homework-id
+   #today · #earlier · #mistakes · #codes · #progress · #sprint · #homework · #weekN · #lessonN · #lessonN/section-name (one step) · #task/homework-id
    A lesson or task that is not open yet sends her back to Today (unless ?preview). */
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   const cur = current();
   let v = 'today', target = null, m;
   if (h === 'mistakes' || h === 'codes') { v = 'm'; if (h === 'codes') target = 'codes'; }
+  else if (h === 'progress' || h === 'sprint') { v = current() || PREVIEW ? 'p' : 'today'; if (h === 'sprint') target = 'sprint'; }
   else if (h === 'earlier') v = earlierList().length ? 'earlier' : 'today';
   else if ((m = /^lesson(\d+)(?:\/([\w-]+))?$/.exec(h))) {
     const n = +m[1];
