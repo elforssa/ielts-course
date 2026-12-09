@@ -224,8 +224,8 @@ with sync_playwright() as p:
                     at = r[1]
                 if at != mins:
                     problems.append(f'console S{n} stage {i}: guide ends at {at} but the step is {mins} minutes')
-            elif n == 1:
-                problems.append(f'console S1 stage {i}: no teaching guide')
+            elif n > 0:
+                problems.append(f'console S{n} stage {i}: no teaching guide')
             link = c.get_attribute('#sshow a', 'href') if c.locator('#sshow a').count() else None
             if n > 0 and link and not link.startswith('https://ielts.english-hills.com/?preview#'):
                 problems.append(f'console S{n} stage {i}: workbook link is {link}')
