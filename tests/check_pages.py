@@ -218,6 +218,27 @@ with sync_playwright() as p:
                 problems.append(f'console S{n} stage {i}: workbook link is {link}')
             if c.locator('#stools [data-play]').count() == 0 and 'Play' in (c.text_content('#sdo') or '') and n > 0:
                 problems.append(f'console S{n} stage {i}: says play but has no Play button')
+    # recorded voices: every track in REC has all its files, the right length, and Play loads them
+    src = (ROOT / 'console' / 'index.html').read_text(encoding='utf-8')
+    m = re.search(r"const REC = \{([^}]*)\}", src)
+    recd = dict((k.strip(), int(v)) for k, v in (x.split(':') for x in m.group(1).split(',') if x.strip())) if m else {}
+    tracks = {t['id']: len(t.get('lines') or t.get('items')) for t in json.loads((ROOT / 'tools' / 'audio_tracks.json').read_text(encoding='utf-8'))}
+    for tid, cnt in recd.items():
+        if tracks.get(tid) != cnt:
+            problems.append(f'console audio {tid}: REC says {cnt} files but the script has {tracks.get(tid)} lines')
+        for k in range(cnt):
+            f = ROOT / 'console' / 'audio' / f'{tid}-{k:02d}.mp3'
+            if not f.exists() or f.stat().st_size < 1000:
+                problems.append(f'console audio: {f.name} is missing'); break
+    if recd.get('a1'):
+        heard = []
+        c.on('request', lambda r: '/audio/' in r.url and heard.append(r.url.rsplit('/', 1)[-1]))
+        c.evaluate("location.hash='s1'"); c.wait_for_timeout(150)
+        c.evaluate("document.querySelector('[data-go=\"3\"]').click()")
+        c.click('#stools [data-play]'); c.wait_for_timeout(400)
+        c.click('#stools [data-astop]')
+        if 'a1-00.mp3' not in heard:
+            problems.append('console audio: Play on Lesson 1 does not load the recording')
     # timer: real clock, no arrow-key reset, restart needs a confirmation
     c.evaluate("location.hash='s3'"); c.wait_for_timeout(150)
     c.click('[data-go="0"]'); c.click('#startbtn'); c.clock.run_for(65000); c.wait_for_timeout(300)

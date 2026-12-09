@@ -1156,7 +1156,7 @@ const beforeHTML = s => `<details class="box before" id="beforebox" open><summar
   <div class="bgrid">${BEFORE.map(b => `<div><h3>${esc(b[0])}</h3><ol>${b[1].map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div>
   <p class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" data-view="stage">Go to step 1</button>${s.deck ? `<button type="button" class="btn ghost" data-win="${DECK}">Open the slides in a new window</button>` : `<button type="button" class="btn ghost" data-win="${wbHref(s.n, '', false)}">Open her workbook in a new window (to share)</button>`}</p>
 </div></details>`;
-const canPause = () => (tts ? typeof tts.pause === 'function' : !!WS);
+const canPause = () => RECORDED || (tts ? typeof tts.pause === 'function' : !!WS);
 
 const audioCtrls = a => {
   const pause = `<button type="button" class="btn quiet pausebtn${canPause() ? ' can' : ''}" data-apause>Pause</button>`;
@@ -1264,7 +1264,7 @@ const renderSession = () => {
   $('#resetno').addEventListener('click', () => { $('#resetask').hidden = true; $('#resetbtn').hidden = false; $('.menu').open = false; });
   $('#resetyes').addEventListener('click', resetLesson);
   $('#keybtn').addEventListener('click', () => { const k = $('#skey'), b = $('#keybtn'); k.hidden = !k.hidden; b.setAttribute('aria-expanded', String(!k.hidden)); b.textContent = k.hidden ? 'Show answer key' : 'Hide answer key'; });
-  const rs = $('#rate'); if (rs) { rs.value = String(RATE); rs.addEventListener('change', () => { RATE = parseFloat(rs.value) || 0.9; lset('ielts-console-rate', RATE); }); }
+  const rs = $('#rate'); if (rs) { rs.value = String(RATE); rs.addEventListener('change', () => { RATE = parseFloat(rs.value) || 0.9; lset('ielts-console-rate', RATE); if (RP && RP.el) RP.el.playbackRate = RATE; }); }
   $('#logform').addEventListener('input', () => { dirty = true; });
   $('#logform').addEventListener('submit', e => { e.preventDefault(); saveLog(false); });
   $('#l-savecopy').addEventListener('click', () => saveLog(true));
@@ -1382,8 +1382,46 @@ const webSpeak = lines => {
     WS.speak(u);
   });
 };
-const playAudio = async (id, item, from) => {
+/* Recorded voices: ElevenLabs mp3s in audio/ beside this page (made with tools/make_audio.py), one file per
+   script line or item: audio/<id>-<NN>.mp3. REC gives how many files each track has. A track not listed here,
+   or a file that won't load, uses the speech voices instead. */
+const REC = { a1:21, a3d:10, a3:22, a7d:4, a7:8, a8:3 };
+const RECORDED = Object.keys(REC).length > 0;
+const recUrl = (id, k) => 'audio/' + id + '-' + pad(+k) + '.mp3';
+let RP = null;
+const recStop = () => { if (!RP) return; clearTimeout(RP.t); if (RP.el) { RP.el.onended = RP.el.onerror = null; RP.el.pause(); } RP = null; };
+const recPlay = (urls, gap, onFail) => {
+  recStop();
+  const me = RP = { k: 0, el: null, t: 0, wait: false };
+  const done = () => { if (RP === me) RP = null; document.body.classList.remove('speaking', 'paused'); paintPause(); };
+  const fail = () => { if (RP !== me) return; RP = null; onFail(me.k); };
+  me.next = () => {
+    if (RP !== me) return;
+    me.wait = false;
+    if (me.k >= urls.length) { done(); return; }
+    const el = me.el = new Audio(urls[me.k]);
+    el.preservesPitch = true; el.playbackRate = RATE;
+    el.onended = () => { if (RP !== me) return; me.k++; if (me.k >= urls.length) { done(); return; } me.wait = true; me.t = setTimeout(me.next, gap); };
+    el.onerror = fail;
+    const p = el.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== 'AbortError') fail(); });
+  };
+  document.body.classList.add('speaking'); document.body.classList.remove('paused'); paintPause();
+  me.next();
+};
+const recPause = paused => {
+  if (!RP) return false;
+  if (paused) { if (RP.wait) { clearTimeout(RP.t); RP.wait = 'held'; } else if (RP.el) RP.el.pause(); }
+  else if (RP.wait === 'held') RP.next();
+  else if (RP.el) RP.el.play().catch(() => {});
+  return true;
+};
+const speakLines = async lines => {
   if (!tts && !WS) return;
+  document.body.classList.remove('paused'); paintPause();
+  if (!tts) { webSpeak(lines); return; }
+  try { await tts.speak(lines.map(({ vi, ...x }) => x)); } catch (e) { if (e && e.code === 'not_granted') { if (WS) webSpeak(lines); else document.body.classList.remove('tts'); } }
+};
+const playAudio = async (id, item, from) => {
   const a = cur.audio.find(x => x.id === id); if (!a) return;
   let lines;
   if (a.items) {
@@ -1393,20 +1431,25 @@ const playAudio = async (id, item, from) => {
     const sp = [...new Set(a.lines.map(l => l[0]))];
     lines = a.lines.slice(+from || 0).map(l => ({ text: l[1], voice: a.solo ? 'rounded' : VOICES.at(sp.indexOf(l[0]) % VOICES.length), vi: a.solo ? 0 : sp.indexOf(l[0]), language: 'en', rate: RATE }));
   }
-  document.body.classList.remove('paused'); paintPause();
-  if (!tts) { webSpeak(lines); return; }
-  try { await tts.speak(lines.map(({ vi, ...x }) => x)); } catch (e) { if (e && e.code === 'not_granted') { if (WS) webSpeak(lines); else document.body.classList.remove('tts'); } }
+  stopAudio();
+  if (REC[id]) {
+    const ks = a.items ? (a.once ? [+item] : [+item, +item]) : a.lines.map((l, k) => k).slice(+from || 0);
+    recPlay(ks.map(k => recUrl(id, k)), a.items ? 1500 : 450, j => speakLines(lines.slice(j)));
+    return;
+  }
+  speakLines(lines);
 };
 const paintPause = () => { const p = document.body.classList.contains('paused'); document.querySelectorAll('[data-apause]').forEach(b => { b.textContent = p ? 'Resume' : 'Pause'; }); };
 const pauseAudio = () => {
   const p = document.body.classList.contains('paused');
   try {
-    if (tts && typeof tts.pause === 'function') { if (p) tts.resume(); else tts.pause(); }
+    if (recPause(!p)) {}
+    else if (tts && typeof tts.pause === 'function') { if (p) tts.resume(); else tts.pause(); }
     else if (WS) { if (p) WS.resume(); else WS.pause(); }
   } catch (e) {}
   document.body.classList.toggle('paused', !p); paintPause();
 };
-const stopAudio = () => { if (tts) { try { tts.stop(); } catch (e) {} } if (WS) WS.cancel(); document.body.classList.remove('speaking', 'paused'); paintPause(); };
+const stopAudio = () => { recStop(); if (tts) { try { tts.stop(); } catch (e) {} } if (WS) WS.cancel(); document.body.classList.remove('speaking', 'paused'); paintPause(); };
 main.addEventListener('click', e => {
   const p = e.target.closest('[data-play]'); if (p && cur) { playAudio(p.dataset.play, p.dataset.item, p.dataset.from); return; }
   if (e.target.closest('[data-apause]')) { pauseAudio(); return; }
@@ -1562,6 +1605,7 @@ const note = (t, once) => {
   if (once && t) $('#notedone').addEventListener('click', () => { lset(NOTEKEY, true); note(''); });
 };
 if (!(window.claude && typeof window.claude.use === 'function')) lockGate(''); else route();
+if (RECORDED) document.body.classList.add('tts');
 if (WS) { document.body.classList.add('tts'); try { WS.getVoices(); WS.onvoiceschanged = () => WS.getVoices(); } catch (e) {} }
 const C = window.claude;
 if (C && typeof C.use === 'function') {
