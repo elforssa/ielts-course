@@ -213,6 +213,19 @@ with sync_playwright() as p:
             c.evaluate(f"document.querySelector('[data-go=\"{i}\"]').click()")
             if not (c.text_content('#sdo') or '').strip():
                 problems.append(f'console S{n} stage {i}: no instructions')
+            # teaching guide: rows run from 0 to the stage's minutes with no gaps; Lesson 1 has one on every stage
+            rows = c.eval_on_selector_all('#sguide .gt li', 'e => e.map(x => [+x.dataset.a, +x.dataset.b])')
+            mins = int(re.search(r'(\d+) minutes', c.text_content('#sn') or '').group(1))
+            if rows:
+                at = 0
+                for r in rows:
+                    if r[0] != at or r[1] <= r[0]:
+                        problems.append(f'console S{n} stage {i}: guide row {r} does not follow minute {at}'); break
+                    at = r[1]
+                if at != mins:
+                    problems.append(f'console S{n} stage {i}: guide ends at {at} but the step is {mins} minutes')
+            elif n == 1:
+                problems.append(f'console S1 stage {i}: no teaching guide')
             link = c.get_attribute('#sshow a', 'href') if c.locator('#sshow a').count() else None
             if n > 0 and link and not link.startswith('https://ielts.english-hills.com/?preview#'):
                 problems.append(f'console S{n} stage {i}: workbook link is {link}')

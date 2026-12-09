@@ -232,6 +232,17 @@ body.tts .nottsnote{display:none}
 .zgrid dt{color:var(--muted);font-weight:600}
 .zgrid dd{margin:0}
 .ztips{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:15px}
+.guide{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.guide>summary{cursor:pointer;list-style:none;padding:12px 14px;display:flex;gap:10px;align-items:baseline;min-height:44px}
+.guide>summary::-webkit-details-marker{display:none}
+.guide>summary::after{content:"+";margin-left:auto;color:var(--acc)}
+.guide[open]>summary::after{content:"–"}
+.gt{list-style:none;margin:0;padding:0 14px 6px;display:grid;gap:2px;font-size:15px}
+.gt li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 8px;border-radius:8px}
+.gt li.now{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.gm{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gel{display:grid;gap:6px;margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.gel p{margin:0}
 .before .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .before h3{font-size:17px;margin:4px 0 6px}
 .before ol{font-size:15px}
@@ -390,7 +401,11 @@ const Z = {
   end: 'Before you end the meeting, copy anything you need from the Zoom chat. Afterwards, open Finish lesson below and press “Save and copy for her workbook”.'
 };
 const SPEAK = 'Ask, then stay quiet. Don’t correct while she’s talking. If she stops for 5 seconds, say “Tell me more” or point to the next bullet. Type her mistakes word for word in Error notes, plus one thing she did well.';
-const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drink some water.” Use the time to choose errors from her practice for the error clinic.', zoom:Z.brk };
+const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drink some water.” Use the time to choose errors from her practice for the error clinic.', zoom:Z.brk,
+  g:{ t:[[0,1,'Say: “Five-minute break. Stand up, drink some water. See you at …” Say the exact clock time. Both cameras off.'],
+    [1,4,'Get the next step ready: open the right section, read the questions. If Error notes already has her mistakes, give each one a code and star the 4–6 clearest ones for the clinic.'],
+    [4,5,'Camera on 30 seconds early. Press Start when she is back. Say: “Ready? Let’s talk.”']],
+    late:'More than 5 minutes behind? Make the break 3 minutes, not 0. A tired, nervous student loses more than 2 minutes.' } };
 const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. She copies the corrected sentences into her error log.' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (in My mistakes)' });
 const CHECK = (n, hw) => ({ m:10, name:'Quick check and homework', do:`She does the Quick check at the end of Lesson ${n} and tells you her score. ${hw}`, zoom:Z.end, l:n, show:'Quick check' });
 /* ---------- Zoom setup for every stage ----------
@@ -451,7 +466,7 @@ const RHYTHM = [
   ['Goal', 'She says today’s goal in her own words.', 'Small, clear goals keep her motivated.'],
   ['Language', 'The words or grammar she needs today. You ask, she works it out.', 'At Band 4, language comes before exam practice.'],
   ['The task', 'What the question type tests, and one example you think aloud.', 'Knowing why a task exists makes practice useful.'],
-  ['Short practice', '10 minutes alone with your camera off, then she explains her answers.', 'Short sections in class; long timed tests go home.'],
+  ['Short practice', 'A short task on her own (reading or writing: your camera off; listening: you play the recording), then she explains her answers.', 'Short sections in class; long timed tests go home.'],
   ['Break', 'Both cameras off.', 'A reset before the speaking half.'],
   ['Speaking', 'She talks; you listen and note her mistakes.', 'Feedback after speaking, not during, keeps her talking.'],
   ['Error clinic', 'Her sentences with codes; she fixes them herself.', 'She learns to notice and fix her own mistakes.'],
@@ -517,14 +532,14 @@ const S = [
 { n:1, week:1, title:'Level check: Listening, and how IELTS works', theme:'Getting started',
   goal:'She understands how IELTS works and how your lessons run, and you get a Listening score. The Reading test goes home, timed.',
   stages:[
-    {zs:{ share:'none', you:'The console here. Her workbook in its own window, ready to share in stage 3.', her:'Zoom, and her workbook beside it (it opens on Lesson 1).', sees:'Your face, big. Nothing shared.', tips:['First check: “Can you hear me well? Do you have headphones, paper and a pen?”', Z.rec, 'Tell her: “Zoom writes notes of our lesson. That’s the notice you see.”', 'Press “Copy link for her” below and paste it in the Zoom chat.'] }, m:5, name:'Goal', do:'Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
-    {zs:{ share:'none', you:'The console here. Her workbook window ready, not shared.', her:'Her workbook at Lesson 1, scrolled to the top (the table not open yet).', sees:'Your face. Nothing shared while she guesses, so she can’t see the answers.', tips:['When she has guessed, she opens “IELTS at a glance” in her own workbook and checks.', 'Exam words: she taps each card on her side to see the French.', 'If she gets lost, share your workbook window for a moment and point with Annotate → Spotlight, then Stop Share.'] }, m:15, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
+    {zs:{ share:'none', you:'The console here. Her workbook in its own window, ready to share in stage 3.', her:'Zoom, and her workbook beside it (it opens on Lesson 1).', sees:'Your face, big. Nothing shared.', tips:['First check: “Can you hear me well? Do you have headphones, paper and a pen?”', Z.rec, 'Tell her: “Zoom writes notes of our lesson. That’s the notice you see.”', 'Press “Copy link for her” below and paste it in the Zoom chat.'] }, m:7, name:'Goal', play:['a1'], do:'Test the sound with 5 seconds of the recording, so step 4 works. Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], zoom:Z.rec, l:1, show:'Today’s goal · How our lessons work'},
+    {zs:{ share:'none', you:'The console here. Her workbook window ready, not shared.', her:'Her workbook at Lesson 1, scrolled to the top (the table not open yet).', sees:'Your face. Nothing shared while she guesses, so she can’t see the answers.', tips:['When she has guessed, she opens “IELTS at a glance” in her own workbook and checks.', 'Exam words: she taps each card on her side to see the French.', 'If she gets lost, share your workbook window for a moment and point with Annotate → Spotlight, then Stop Share.'] }, m:12, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
     {zs:{ share:'you', what:'her workbook window, at the Riverside form', you:'The console here. Her workbook window at “Listening: Riverside Sports Centre”.', her:'Your shared window, big. Her own workbook stays open behind Zoom.', sees:'The form, with your underlining and her notes on it.', tips:[ZT.window, 'Think aloud for Question 1 and underline with Annotate → Draw.', 'Then let her write: in the share bar, More → Enable annotation for others (if it says Disable, it’s already on). She writes “number”, “date”, “day” next to each gap with Annotate → Text.', 'Clear the drawings and Stop Share before the recording.'] }, m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
-    {zs:{ share:'audio', you:'The console at this stage, with the Play button. Microphone muted while it plays.', her:'Her workbook at the Riverside form. Paper and pen. Headphones on.', sees:'Your video. She hears the recording through Zoom.', tips:[ZT.audio, ZT.mutePlay, ZT.stopAudio, 'Second play: share Computer audio again the same way.'] }, m:15, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
+    {zs:{ share:'audio', you:'The console at this stage, with the Play button. Microphone muted while it plays.', her:'Her workbook at the Riverside form. Paper and pen. Headphones on.', sees:'Your video. She hears the recording through Zoom.', tips:[ZT.audio, ZT.mutePlay, ZT.stopAudio, 'Second play: share Computer audio again the same way.'] }, m:12, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
     BREAK,
     {m:20, name:'Speaking: about you', do:SPEAK + ' Ask the 8 questions in her workbook, one at a time.', errs:true, l:1, show:'Speaking: about you'},
-    Object.assign(CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'), { zs:{ share:'none', you:'Error notes in the console. The Zoom chat.', her:'The Zoom chat, and her workbook at My mistakes → correction codes.', sees:'Her sentences with codes in the Zoom chat.', tips:['First time: share your workbook window at the correction codes and do one example together, then Stop Share.', ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] } }),
-    Object.assign(CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.'), { zs:{ share:'her', what:'her workbook, for the homework only', you:'The console at this stage. The Zoom chat.', her:'Her workbook: the Quick check, then the homework under Lesson 1.', sees:'Her own workbook on her screen.', tips:['Quick check: nobody shares. She does it and tells you her score.', ZT.herShare, 'While she shares, check she is on the computer she will use every time: her ticks are saved on that device.', 'To end: stop sharing, stop recording, copy anything you need from the chat, then End meeting.'] } })
+    Object.assign(CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'), { m:12, zs:{ share:'none', you:'Error notes in the console. The Zoom chat.', her:'The Zoom chat, and her workbook at My mistakes → correction codes.', sees:'Her sentences with codes in the Zoom chat.', tips:['First time: share your workbook window at the correction codes and do one example together, then Stop Share.', ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] } }),
+    Object.assign(CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.'), { m:12, zs:{ share:'you', what:'her workbook window, at the homework', you:'The console at this stage. Her workbook window at the homework under Lesson 1.', her:'Her workbook: the Quick check, then the homework under Lesson 1.', sees:'Quick check: nothing shared. Homework: your workbook window.', tips:['Quick check: nobody shares. She does it and tells you her score.', 'Homework: you share your workbook window. Today this is safer than asking her to share: the first time on a Mac, Zoom asks her for permission and must restart.', 'Ask her: “Is this the computer you will use every time?” Her ticks are saved on that device.', 'To end: stop recording, copy anything you need from the chat, then End meeting.'] } })
   ],
   notes:['This is a level check: no band today, and no lecture. Every new idea starts with a question to her.','For a Band 4 student, expect about 3–5 out of 9 in this listening.','The Reading test is homework now: 20 minutes of silent reading in class is 20 minutes of you waiting. Her score arrives on WhatsApp.','Ask one question, then wait 5 seconds before you help. Silence while she thinks is fine.','If you recorded the lesson, check Meeting coach afterwards. In 1-to-1, you talking about half the time is normal. If it’s much more, cut explanations, not questions.'],
   audio:[{id:'a1', title:'Riverside Sports Centre (form completion)', lines:[
@@ -768,6 +783,64 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d
 const fmt = sec => { const neg = sec < 0; const a = Math.abs(sec); return (neg ? '+' : '') + pad(Math.floor(a / 60)) + ':' + pad(a % 60); };
 const startTimes = s => { let t = 0; return s.stages.map(st => { const r = t; t += st.m; return r; }); };
 const hm = min => Math.floor(min / 60) + ':' + pad(min % 60);
+/* ---------- teaching guides ----------
+   GUIDE[n][i] is the minute-by-minute guide for stage i of lesson n: { t:[[from, to, text]], early, late }.
+   The rows must cover the stage from 0 to its minutes with no gaps (the checks test it). null = no guide yet (BREAK has its own).
+   In the text, “Say:”, “Ask:”, “She:”, “Check:” and “You:” are shown in bold. */
+const GUIDE = {
+1: [
+  { t:[[0,2,'Say: “Hi! Can you hear me well? Can you see me?” Check: headphones on, paper and a pen ready, her workbook open. Start the meeting summary (and the recording only if her mother agreed). Say: “Zoom writes notes of our lesson. That’s the notice you see.”'],
+    [2,3,'Sound test, so step 4 works: Share Screen → Advanced → Computer audio, press Play recording below, then Stop after 5 seconds and Stop Share. Ask: “Did you hear the voice clearly?” If not, fix it now: her speaker in Zoom, her headphones.'],
+    [3,5,'Small talk, no corrections. Ask: “How was your week?” “What did you do this morning?” One follow-up each time (“Really? Why?”). Smile. The goal is to make her relax.'],
+    [5,7,'Press “Copy link for her” and paste it in the Zoom chat. She opens “How our lessons work” and reads the 8 steps. Say: “Every lesson is the same, so you always know what’s next.” Ask: “In your own words: what are we doing today?” Accept a short answer and praise it.']],
+    early:'Move on. Every minute you save goes to Speaking (step 6).',
+    late:'If the sound test fails, fix it now even if it takes 5 minutes. Then in step 2 do only 3 exam words.' },
+  { t:[[0,1,'Say: “Before I tell you anything about IELTS, I want you to guess. There are no wrong answers.” The table stays closed.'],
+    [1,5,'Ask the 4 questions in “Ask her”, one at a time. After each answer: “Why do you think so?” Don’t say if she is right. Remember her guesses.'],
+    [5,7,'She opens “IELTS at a glance” and checks her guesses aloud: “I said three parts. It’s four.” Ask: “What surprised you?” Point to two things only: Listening is played once; Writing Task 2 is an essay of 250 words.'],
+    [7,11,'Exam words, about 40 seconds each. She reads the example aloud, guesses the meaning, then taps for the French. For “paraphrase”, ask her to paraphrase “expensive” (“costs a lot”). For “distractor”, say: “You’ll meet one in 10 minutes.”'],
+    [11,12,'Check: say “niveau”, “piège”, “mot-clé”; she says the English word. Then: “Good. Now a real Listening task.”']],
+    early:'She makes one sentence about herself with two exam words, for example “My target band is 6.” Then move on.',
+    late:'Do 3 exam words now: band, paraphrase, distractor (they are in the Quick check). She reads the other 3 at home.' },
+  { t:[[0,1,'Share your workbook window at the Riverside form. Say: “This is Listening Part 1. Someone is on the phone, and you complete a form.”'],
+    [1,3,'Think aloud for Question 1, underlining with Annotate → Draw: “Surname: a family name. They will probably spell it letter by letter, so I must write every letter.”'],
+    [3,7,'Turn on annotation for her (More → Enable annotation for others). Gaps 2–9: she says what kind of answer each one needs and writes it next to the gap: a date, a number, a day, a time, a price, a thing. Ask “Why?” two or three times. Check: gap 7 is a number (the £ is printed); gap 8 is a thing after “a”.'],
+    [7,9,'Word limit. Ask: “What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?” Then test her: “For gap 8, is ‘a swimming cap’ OK?” (No: “a” is printed, so “swimming cap”.) “For gap 2, how do you write a date?” (14 March 1995, or 14/03/1995.)'],
+    [9,10,'Say: “In the real test you get about 30 seconds to read the questions first. You’ve done that, so you’re ready.” Clear the drawings. Stop Share.']],
+    early:'Ask: “Sometimes the speaker changes their mind. Where could that happen?” (the phone number, the day, the price). Don’t confirm; she will hear it.',
+    late:'Skip her annotating: she says the answer types aloud. Keep the word-limit questions: they cost real marks.' },
+  { t:[[0,1,'Say: “You’ll hear it once, like the real test. Write on paper. If you miss one, don’t stop: go to the next.” She mutes; you mute.'],
+    [1,4,'Share Computer audio (Share Screen → Advanced → Computer audio) and press Play recording. Look away from the camera and don’t react to her face. Stop Share when it ends.'],
+    [4,7,'Say: “Read me your answers, 1 to 9.” For each one say only “Yes” or “Not quite”. Don’t give the right answer yet. Tell her the score with a smile and note it for the lesson log.'],
+    [7,11,'Second play, for the traps. Say: “Listen again. Say ‘stop’ when the answer changes.” Share Computer audio again. At each stop, pause and ask: “What did they say first? What’s the answer?” The 4 traps: the phone number, Tuesday or Thursday, 95 or 85, a friend or the newspaper.'],
+    [11,12,'Stop Share. Ask: “Which question was the hardest? Why?” Say one thing she did well, for example her spelling of Collins.']],
+    early:'Replay only the parts she missed: open “Show script” and click the line just before the answer. Or a 2-minute dictation: say 3 phone numbers and 2 prices; she writes them.',
+    late:'Second play: click the script line with the phone number and stop after the price. Skip the last trap.' },
+  null,
+  { t:[[0,1,'Say: “Now we just talk. I’ll ask about you. I won’t stop you to correct you; I’m only taking notes. Take your time.” Mute your microphone while you type.'],
+    [1,10,'Round 1: the 8 questions, one at a time, about a minute each. After each answer, one follow-up: “Why?”, “For example?” or “Tell me more.” Type her mistakes word for word in Error notes, and one thing she did well.'],
+    [10,11,'Say one thing she did well. Then: “In the exam, very short answers lose marks. Now try 2 or 3 sentences: your answer, why, and an example.”'],
+    [11,17,'Round 2: she chooses 3 questions and answers them again, longer. Don’t correct. If she stops after one sentence, wait 5 seconds, then: “Why?”'],
+    [17,19,'Swap: she asks you 2 questions from the list. Answer simply. Note mistakes in her questions (word order, do or does).'],
+    [19,20,'Say: “Thank you, that was really good.” Choose 4 clear mistakes in Error notes for the clinic and give each one a code.']],
+    early:'Ask 2–3 more: “What’s your favourite place in your city? Why?” “Who do you study with?” “What do you want to do after the bac?”',
+    late:'Skip the swap. Round 2: 2 questions instead of 3. Never cut Round 1: it’s your speaking level check.' },
+  { t:[[0,3,'Share your workbook window at My mistakes → correction codes. Say: “When you make a mistake, I give you a code, not the answer. You fix it.” Show only 5 codes: T, Ag, WW, A, ^. Do the example together: “I am agree with you.” (Ag). Stop Share.'],
+    [3,4,'In Error notes, press “Copy for Zoom chat” and paste her 4 sentences in the chat.'],
+    [4,10,'One sentence at a time, about 90 seconds each. She reads it aloud, looks at the code and types the fixed sentence in the chat. Give a hint first (“Look at the verb.”); give the answer only after two tries.'],
+    [10,12,'Ask: “Which mistake do you think you make most?” Tell her these 4 sentences start her error log (it’s in her homework). Type the corrections in Error notes now, if you have them.']],
+    early:'Add a 5th sentence, or one correct sentence: “Right or wrong?” Spotting correct sentences matters too.',
+    late:'Do 3 sentences. She fixes the 4th in her error log at home.' },
+  { t:[[0,1,'Say: “Last thing: 5 quick questions about today. No stress.” Press “Copy link for her” and paste it in the chat.'],
+    [1,4,'She does the Quick check, presses Check my answers and tells you her score. For a wrong one, ask: “Why did you choose that?” Explain in one sentence.'],
+    [4,9,'Homework. Share your workbook window at the homework under Lesson 1. Go through the 4 items: Reading practice (20 minutes with the timer, before Sunday), start her error log, one English video with 5 new words, typing 10 minutes a day. Ask: “When will you do the reading? Which day?”'],
+    [9,11,'Stop Share. Ask: “Is this the computer you will use every time?” Say: “Your ticks and scores are saved on this computer, so always use the same one.” Remind her to send her results on WhatsApp from her workbook.'],
+    [11,12,'Say: “Thank you, you did really well today. See you on Sunday at 9.” Stop recording, copy anything you need from the chat, End meeting. Then open Finish lesson.']],
+    early:'She starts the Reading practice for 2 minutes so she sees how the timer works, then stops it. Or she tells you the 4 homework items back.',
+    late:'Say: “Everything is under today’s lesson in your workbook. Do the Reading first, before Sunday.” End on time.' }
+]
+};
+S.forEach(s => (GUIDE[s.n] || []).forEach((g, i) => { if (g) s.stages[i] = Object.assign({}, s.stages[i], { g }); }));
 const total = s => s.stages.reduce((a, b) => a + b.m, 0);
 const lget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -1141,6 +1214,10 @@ const zsHTML = (z, x) => {
   <dl class="zgrid"><dt>You</dt><dd>${esc(z.you)}</dd><dt>She</dt><dd>${esc(z.her)}</dd><dt>She sees</dt><dd>${esc(z.sees)}</dd></dl>
   ${tips.length ? `<ul class="ztips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
 };
+const gfmt = t => esc(t).replace(/(^|\s)(Say|Ask|She|Check|You):/g, '$1<b>$2:</b>');
+const guideHTML = x => !x.g ? '' : `<details class="guide" id="sguidebox"${lget('ielts-console-guide') === false ? '' : ' open'}><summary><span class="zlabel">Teaching guide</span><span class="small muted">minute by minute</span></summary>
+  <ol class="gt">${x.g.t.map(r => `<li data-a="${r[0]}" data-b="${r[1]}"><span class="gm">${r[0]}–${r[1]}</span><span>${gfmt(r[2])}</span></li>`).join('')}</ol>
+  ${x.g.early || x.g.late ? `<div class="gel">${x.g.early ? `<p><b>Running early?</b> ${gfmt(x.g.early)}</p>` : ''}${x.g.late ? `<p><b>Running late?</b> ${gfmt(x.g.late)}</p>` : ''}</div>` : ''}</details>`;
 let VIEW = 'stage';
 /* The right pane shows one thing at a time: the current step, the Zoom setup, or one of the reference boxes. */
 const setView = v => {
@@ -1208,6 +1285,7 @@ const renderSession = () => {
       <div class="askbox" id="saskbox"><b>Ask her</b><ul class="ask" id="sask"></ul></div>
       <div id="stools"></div>
       <div class="show" id="sshow"></div>
+      <div id="sguide"></div>
       <div class="zs" id="szs"></div>
       <div><button type="button" class="linkbtn" id="keybtn" aria-expanded="false">Show answer key</button><div class="skey key" id="skey" hidden>${s.key}</div></div>
       <div id="sfinish"></div>
@@ -1497,6 +1575,8 @@ const paintTimer = () => {
   if (!cur) return;
   const x = cur.stages[T.i], full = x.m * 60, rem = Math.ceil(T.rem), el = Math.floor(T.el);
   if (T.run && rem <= 0 && T.ch !== T.i) { T.ch = T.i; saveTimer(); chime(); }
+  const gmin = (full - T.rem) / 60;
+  document.querySelectorAll('#sguide .gt li').forEach((li, k, all) => li.classList.toggle('now', T.el > 0 && (gmin >= +li.dataset.a && gmin < +li.dataset.b || (k === all.length - 1 && gmin >= +li.dataset.b))));
   const c = $('#clock');
   if (c) {
     c.textContent = fmt(rem);
@@ -1529,6 +1609,8 @@ const renderStage = () => {
   $('#sdo').innerHTML = steps(x.do).map(t => `<li>${esc(t)}</li>`).join('');
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
   $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
+  $('#sguide').innerHTML = guideHTML(x);
+  const gb = $('#sguidebox'); if (gb) gb.addEventListener('toggle', () => lset('ielts-console-guide', gb.open));
   const z = zsFor(x, cur); $('#szs').innerHTML = zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
   renderPrev();
   const sh = $('#sshow');
