@@ -84,6 +84,8 @@ Entries without a `right` sentence are hidden in the workbook.
 
 ## How the lessons are designed (keep this when adding sessions)
 
+- **English first, then the exam** (decided 10 Dec 2026): until she reaches a better level, most class time is general English; the exam share grows later (see `docs/context.md`).
+- **Weekly pattern from Lesson 3:** Wednesday (odd lessons 3, 5, 7…) is an English lesson on the week's topic: warm-up, a speaking task, a short text or recording read for meaning, the language that came up (vocabulary, one grammar point), then the same task again. Sunday (even lessons 4, 6, 8…) is the exam lesson on the same topic: question types, exam practice, IELTS Speaking. Homework mixes "English for fun" (`w*-fun`) with exam practice.
 - At Band 4, language comes before exam practice: vocabulary and grammar first, then the question type, then short practice.
 - Short sections in class. Long timed practice (full reading passages, full essays) is homework, with the timer.
 - Elicit, don't explain: every stage gives questions for him to ask her.

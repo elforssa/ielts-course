@@ -63,7 +63,7 @@ with sync_playwright() as p:
         problems.append('workbook: #lesson3/vocabulary-education did not open that step')
     # one step at a time; Next marks the step done and opens the next
     pg.click('#main [data-next]'); pg.wait_for_timeout(200)
-    if 'Step 3 of' not in pg.text_content('#main .kick') or pg.locator('#nav .nrow.done').count() != 1:
+    if 'Step 6 of' not in pg.text_content('#main .kick') or pg.locator('#nav .nrow.done').count() != 1:
         problems.append('workbook: Next did not mark the step done and open the next step')
     pg.goto(WB + '#task/w4-vtech'); pg.wait_for_timeout(200)
     if pg.evaluate('location.hash') != '#today':
@@ -105,15 +105,15 @@ with sync_playwright() as p:
         if pg.locator(f'[data-item="{it}"]').count() != 1:
             problems.append(f'workbook: homework task {it} has no page')
     # console section links open the best-matching step
-    pg.evaluate("location.hash='lesson3/exercise-2-the-form'"); pg.wait_for_timeout(150)
-    if pg.locator('#l3-exercise-2-greenfield-college').count() != 1:
+    pg.evaluate("location.hash='lesson4/exercise-2-the-form'"); pg.wait_for_timeout(150)
+    if pg.locator('#l4-exercise-2-greenfield-college').count() != 1:
         problems.append('workbook: console section link did not open the right step')
     pg.close()
 
     # Quizzes: an empty check marks nothing; marking keeps the best score; answers survive a reload
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
     js_errors(pg, errs, 'workbook quiz')
-    at(pg, '2026-12-10T10:00')
+    at(pg, '2026-12-14T10:00')
     pg.goto(WB + '#homework'); pg.wait_for_timeout(300)
     pg.click('#nav [data-row="w1-read"]'); pg.wait_for_timeout(200)
     pg.click('[data-check="r-roof"]')
@@ -183,7 +183,7 @@ with sync_playwright() as p:
         problems.append('workbook mobile: Today is longer than 3 phone screens')
     d = b.new_page(viewport={'width': 1440, 'height': 900})
     js_errors(d, errs, 'workbook computer')
-    at(d, '2026-12-10T10:00')
+    at(d, '2026-12-14T10:00')
     d.goto(WB + '#task/w1-read'); d.wait_for_timeout(200)
     if not (d.is_visible('#nav') and d.is_visible('#main')) or d.evaluate("document.querySelector('.splitbody').children[0].getBoundingClientRect().top !== document.querySelector('.splitbody').children[1].getBoundingClientRect().top"):
         problems.append('workbook computer: list and task should sit side by side, with the text beside the questions')
@@ -398,7 +398,7 @@ with sync_playwright() as p:
     w.goto(WB + '#task/w4-task1'); w.wait_for_timeout(300)
     if w.locator('.chart svg rect.bar').count() != 5:
         problems.append('workbook: the Task 1 bar chart does not show five bars')
-    w.goto(WB + '#lesson7/extra-label-the-map'); w.wait_for_timeout(300)
+    w.goto(WB + '#lesson8/extra-label-the-map'); w.wait_for_timeout(300)
     if w.locator('.chart svg circle.spot').count() != 7:
         problems.append('workbook: the Lesson 7 map does not show places A–G')
     w.close()
