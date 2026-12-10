@@ -747,7 +747,7 @@ const S = [
     {m:5, name:'Goal', do:'Tell her you marked her two paragraphs with codes: she’ll fix them in the error clinic. Then say today’s goal; she says it back.', ask:['How long did the two paragraphs take you?','In your own words: what are we doing today?'], zoom:Z.start, l:7, show:'Today’s goal'},
     {m:15, name:'Language: Technology words and change signals', do:'Words: she guesses each meaning from the example, then checks the French. Then the 4 change-signal sentences: for each one, ask what is true now.', ask:['“We used to open on Sundays, but now we’re closed.” Are they open on Sundays?','Which words tell you that something changed?'], l:7, show:'Vocabulary: Technology · Change signals'},
     {m:10, name:'The task: keywords and distractors', do:'Think aloud on Exercise 2, Question 1: underline “before”, then read the three options. She underlines keywords in Questions 2–4. Then Exercise 1: play each mini-dialogue once; she chooses and says why the other two are wrong.', play:['a7d'], ask:['Which words did you underline? Why those?','Option A was mentioned too. Why is it wrong?'], l:7, show:'Exercise 1 · Exercise 2'},
-    {m:15, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, play:['a7'], l:7, show:'Exercise 2: Riverside Digital Library'},
+    {m:15, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, play:['a7', 'a7m'], l:7, show:'Exercise 2: Riverside Digital Library'},
     BREAK,
     {m:20, name:'Speaking: Technology', do:SPEAK + ' Part 1: the 5 Technology questions. Part 3: the 4 questions in her workbook. Ask “Why?” only after she finishes. Then a short Part 2: “Describe an app you use a lot.”', errs:true, l:7, show:'Speaking: Technology'},
     CLINIC(7, 'Include 2 sentences from her homework paragraphs.'),
@@ -778,12 +778,21 @@ const S = [
       ['Helen','Right, if you’d like to follow me, we’ll start with the computer room.'],
       ['Narrator','That is the end of Part 2. You now have half a minute to check your answers.'],
       ['Pause','30','Check your answers']
+    ]},
+    {id:'a7m', title:'Extra: Library map (play once)', solo:true, lines:[
+      ['Guide','Welcome to the ground floor of the library. You’re standing at the main entrance now. On your right, just next to the entrance, is the reception desk, where you can ask us anything.'],
+      ['Guide','A lot of people think the café is upstairs, but actually it’s down here: it’s on your left as you come in.'],
+      ['Guide','If you go straight ahead, you come to the stairs. To the left of the stairs is the laptop desk. That’s where you borrow a laptop.'],
+      ['Guide','The children’s corner used to be next to the café, but it was too noisy there, so now it’s in the top left-hand corner, at the back of the building.'],
+      ['Guide','The quiet study room is in the opposite corner, at the back on the right, as far as possible from the entrance.'],
+      ['Guide','And finally, the toilets are at the back too, in the middle, just behind the stairs.']
     ]}
   ],
   key:`<p><b>Change signals:</b> 1 No · 2 a laptop · 3 Tuesday · 4 No, it’s 100 years old</p>
 <p><b>Exercise 1:</b> 1 B · 2 C · 3 B · 4 A</p>
 <p><b>Exercise 2:</b> 1 B · 2 A · 3 C · 4 B · 5 Thursday · 6 older · 7 address · 8 10</p>
 <p class="muted">Distractors: Q1 “many people think it was built as a library” · Q2 “used to open on Sunday afternoons” · Q4 taking laptops home is not possible · Q5 Tuesday is the online safety class.</p>
+<p><b>Extra, map:</b> 1 Café F · 2 Laptop desk D · 3 Children’s corner A · 4 Quiet study room C · 5 Toilets B <span class="muted">(E is not used. Trap: the children’s corner “used to be next to the café”.)</span></p>
 <p><b>Quick check:</b> 1 No · 2 depend on · 3 mentioned, then rejected or changed · 4 a machine like a phone or tablet · 5 underline keywords in the questions</p>`,
   log:['Exercise 1 (out of 4)','Exercise 2 (out of 8)','Quick check (out of 5)'] },
 
@@ -799,7 +808,7 @@ const S = [
     CLINIC(8),
     CHECK(8, 'Homework: Card 4 recording. Tell her Week 5 starts next lesson.')
   ],
-  notes:['Part 2: a card with a topic and bullet points, 1 minute of notes, then 1–2 minutes of talk, then one or two follow-up questions.','Notes = keywords, 2–3 per bullet. The bullets are her map; she follows them in order.','To talk longer: who, where, when, what she saw, how she felt.','Band 4 speakers stop after 30–40 seconds. If she stops, point to the next bullet; don’t ask a question.','Time each talk: the goal is a little longer each time.','Common errors: present instead of past (“Last year I go”), “buyed”. In the error clinic, focus on the most frequent one.'],
+  notes:['Part 2: a card with a topic and bullet points, 1 minute of notes, then 1–2 minutes of talk, then one or two follow-up questions.','Notes = keywords, 2–3 per bullet. The bullets are her map; she follows them in order.','To talk longer: who, where, when, what she saw, how she felt.','Band 4 speakers stop after 30–40 seconds. If she stops, point to the next bullet; don’t ask a question.','Time each talk: the goal is a little longer each time.','Common errors: present instead of past (“Last year I go”), “buyed”. In the error clinic, focus on the most frequent one.','After the lesson she sends her “after” recording of the Week 1 card. Listen to “before” and “after” one after the other, time both, and reply with two specific things that got better. Score both with the Scoring guide: it’s your first measured speaking progress.'],
   audio:[{id:'a8', title:'Model answer, Card 1 (technology you use every day)', solo:true, lines:[
     ['Model','I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well.'],
     ['Model','I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France.'],
@@ -941,7 +950,7 @@ Object.assign(GUIDE, {
     early:'One more Part 3 question: “Is it better to live in a city or a village? Why?”',
     late:'Skip the second Part 2. Never cut the test itself: it’s your level check.' },
   gClinic(10),
-  gCheck(10, 'The essay: “40 minutes with the timer: 5 to plan, 30 to write, 5 to check. Continue from your introduction in your journal. Spell-check off.”', 'Wednesday at 13:30')
+  gCheck(10, 'The essay: “40 minutes with the timer: 5 to plan, 30 to write, 5 to check. Continue from your introduction in your journal. Spell-check off.” And the “before” recording: today’s Part 2 card, sent on WhatsApp. Keep it for Week 4.', 'Wednesday at 13:30')
 ],
 3: [
   gGoal('Ask: “Did you finish the essay? How did the 40 minutes feel? What was hardest: ideas, words or time?” Don’t mark the essay now: your feedback comes in writing.', 'Today: Listening Part 1. You predict the answers, and you write names, numbers and dates correctly.'),
@@ -1076,7 +1085,7 @@ Object.assign(GUIDE, {
     [12,13,'Stop Share. Ask: “Option A was mentioned too. Why was it wrong?”']],
     early:'She underlines keywords in Questions 5–8 as well.',
     late:'Exercise 1: play 3 of the 4 mini-dialogues.' },
-  gListen(13, 'Riverside Digital Library', 8, 'Stop at each distractor.'),
+  Object.assign(gListen(13, 'Riverside Digital Library', 8, 'Stop at each distractor.'), { early:'Map labelling (5 min): she opens “Extra: label the map” in her workbook and looks at it for 30 seconds. Share Computer audio and press Play on “Extra: Library map”, once. She reads her letters; mark them with the key. Map questions are common in Listening Part 2.' }),
   null,
   { t:[[0,1,'Say: “Now we talk about technology. I’m only taking notes.”'],
     [1,6,'Part 1: the 5 questions, A-R-E. Her mistakes word for word in Error notes.'],
@@ -1086,7 +1095,7 @@ Object.assign(GUIDE, {
     early:'More Part 3: “Will robots replace teachers? Why or why not?”',
     late:'Skip the short Part 2.' },
   gClinic(12, 'Include 2 sentences from her homework paragraphs.'),
-  gCheck(10, 'Go through it: the Technology words quiz and Cambridge Test 1 Listening Part 2 (she types her score).', 'Sunday at 9')
+  gCheck(10, 'Go through it: the Technology words quiz, Cambridge Test 1 Listening Part 2 (she types her score) and her first look at Writing Task 1: a bar chart. Say: “Task 1 is a chart. We start it properly in Week 5.”', 'Sunday at 9')
 ],
 8: [
   gGoal('Ask: “Which homework was the hardest this week?” Ask her Cambridge Listening Part 2 score.', 'Today: Speaking Part 2. You make notes in 1 minute and talk for 1.5 to 2 minutes, in the past simple.'),
@@ -1117,7 +1126,7 @@ Object.assign(GUIDE, {
     early:'Card 1, which she hasn’t done yet: 1 minute of notes, then talk.',
     late:'Skip Card 2 again.' },
   gClinic(12, 'Start with the past tense mistakes.'),
-  gCheck(10, 'Go through it: the irregular verbs quiz, Cue card 4 recorded on WhatsApp, 5 sentences about last weekend and the vocabulary review. Tell her Week 5 starts next lesson.', 'Wednesday at 13:30')
+  gCheck(10, 'Go through it: the irregular verbs quiz, Cue card 4 recorded on WhatsApp, 5 sentences about last weekend the vocabulary review and the “after” recording (the same card as her Week 1 “before” recording). Tell her Week 5 starts next lesson.', 'Wednesday at 13:30')
 ]
 });
 Object.keys(MINS).forEach(n => { const s = S.find(x => x.n === +n); MINS[n].forEach((m, i) => { s.stages[i] = Object.assign({}, s.stages[i], { m }); }); });
@@ -1334,6 +1343,19 @@ const renderStudent = () => {
     </form>
   </section>
   <section class="sec">
+    <h2>Her progress</h2>
+    <p class="muted small">Her starting level, then every band check you add (mock tests, full practice tests). The dashed line is her target, 6.0. Use it to show her, and her mother, real progress.</p>
+    <div id="bandchart"></div>
+    <form class="logform" id="bandform">
+      <div class="grid">
+        <div class="field"><label for="b-label">What</label><input id="b-label" placeholder="Mock test 1"></div>
+        <div class="field"><label for="b-date">Date</label><input id="b-date" type="date"></div>
+        ${SKILLS.map(k => `<div class="field"><label for="b-${k}">${k}</label><select id="b-${k}"><option value="">–</option>${[3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5].map(v => `<option value="${v}">${v.toFixed(1)}</option>`).join('')}</select></div>`).join('')}
+      </div>
+      <div><button class="btn" type="submit" id="b-save">Add band check</button> <span class="saved" id="b-msg" role="status"></span></div>
+    </form>
+  </section>
+  <section class="sec">
     <h2>Lesson log</h2>
     <div class="scroll"><table class="stack"><thead><tr><th>Lesson</th><th>Date</th><th>Results</th><th>Notes</th></tr></thead><tbody id="logrows"></tbody></table></div>
     ${whereHTML()}
@@ -1341,6 +1363,53 @@ const renderStudent = () => {
   fillHome();
   $('#diagform').addEventListener('input', () => { dirty = true; calcOverall(); });
   $('#diagform').addEventListener('submit', e => { e.preventDefault(); saveDiag(); });
+  $('#b-date').value = today();
+  $('#bandform').addEventListener('submit', e => { e.preventDefault(); addBand(); });
+  $('#bandchart').addEventListener('click', e => { const b = e.target.closest('[data-bdel]'); if (b) delBand(+b.dataset.bdel); });
+  renderBands();
+};
+const SKILLS = ['Listening', 'Reading', 'Writing', 'Speaking'];
+const overallOf = c => { const v = SKILLS.map(k => parseFloat(c[k])).filter(x => x > 0); return v.length === 4 ? Math.round(v.reduce((a, b) => a + b, 0) / 4 * 2) / 2 : null; };
+const bandChecks = () => ((LOGS.bands && Array.isArray(LOGS.bands.checks)) ? LOGS.bands.checks : []);
+const bandPoints = () => {
+  const d = LOGS.diag, pts = [];
+  if (d && overallOf(d) !== null) pts.push(Object.assign({ label: 'Start', date: String(d.saved || '').slice(0, 10), start: true }, d));
+  bandChecks().forEach((c, i) => pts.push(Object.assign({ i }, c)));
+  return pts;
+};
+const renderBands = () => {
+  const box = $('#bandchart'); if (!box) return;
+  const pts = bandPoints();
+  if (!pts.length) { box.innerHTML = '<p class="muted">Nothing yet. Fill in her starting level above after Lesson 2; band checks you add appear here.</p>'; }
+  else {
+    const W = 640, H = 220, L = 40, R = 20, T = 14, B = 34, lo = 3, hi = 7.5;
+    const x = i => pts.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (pts.length - 1);
+    const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+    const grid = [3, 4, 5, 6, 7].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+    const ov = pts.map((p, i) => [x(i), y(overallOf(p))]);
+    box.innerHTML = `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Overall band over time against a target of 6.0" style="width:100%;min-width:420px;height:auto;font:13px Inter,sans-serif;fill:var(--ink)">${grid}
+      <line x1="${L}" x2="${W - R}" y1="${y(6)}" y2="${y(6)}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W - R}" y="${y(6) - 6}" text-anchor="end" style="fill:var(--ok);font-weight:600">Target 6.0</text>
+      <polyline points="${ov.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="3"/>
+      ${pts.map((p, i) => `<circle cx="${ov[i][0]}" cy="${ov[i][1]}" r="5" style="fill:var(--acc)"/><text x="${ov[i][0]}" y="${ov[i][1] - 10}" text-anchor="middle" style="font-weight:700">${overallOf(p).toFixed(1)}</text><text x="${ov[i][0]}" y="${H - 10}" text-anchor="middle" style="fill:var(--muted)">${esc(p.label || '')}</text>`).join('')}
+    </svg></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Date</th>${SKILLS.map(k => `<th>${k}</th>`).join('')}<th>Overall</th><th></th></tr></thead><tbody>${pts.map(p => `<tr><td><b>${esc(p.label || '')}</b></td><td>${esc(p.date || '')}</td>${SKILLS.map(k => `<td>${p[k] ? (+p[k]).toFixed(1) : '–'}</td>`).join('')}<td><b>${overallOf(p).toFixed(1)}</b></td><td>${p.start ? '' : `<button type="button" class="linkbtn" data-bdel="${p.i}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  if ($('#b-save')) $('#b-save').disabled = !canSave();
+};
+const addBand = async () => {
+  if (!canSave()) return;
+  const c = { label: $('#b-label').value.trim() || 'Band check', date: $('#b-date').value || today() };
+  SKILLS.forEach(k => { const v = parseFloat($('#b-' + k).value); c[k] = isNaN(v) ? null : v; });
+  const m = $('#b-msg');
+  if (overallOf(c) === null) { m.textContent = 'Choose a band for all four skills.'; return; }
+  const checks = bandChecks().concat([c]).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  try { await saveDoc('bands', { checks }); m.textContent = 'Added'; SKILLS.forEach(k => { $('#b-' + k).value = ''; }); $('#b-label').value = ''; renderBands(); }
+  catch (e) { m.textContent = 'Could not save. Try again.'; }
+};
+const delBand = async i => {
+  if (!canSave()) return;
+  const checks = bandChecks().filter((_, k) => k !== i);
+  try { await saveDoc('bands', { checks }); renderBands(); } catch (e) { $('#b-msg').textContent = 'Could not save. Try again.'; }
 };
 
 const renderGuide = () => {
@@ -1420,6 +1489,7 @@ const fillHome = () => {
     calcOverall();
   }
   if ($('#d-save')) $('#d-save').disabled = !canSave();
+  renderBands();
 };
 
 const saveDiag = async () => {
@@ -1429,7 +1499,7 @@ const saveDiag = async () => {
   data.overall = calcOverall();
   const b = $('#d-save'), m = $('#d-msg');
   b.disabled = true;
-  try { await saveDoc('diag', data); m.textContent = 'Saved'; dirty = false; }
+  try { await saveDoc('diag', data); m.textContent = 'Saved'; dirty = false; renderBands(); }
   catch (e) { m.textContent = e && e.code === 'quota_exceeded' ? 'Storage is full.' : 'Could not save. Try again.'; }
   b.disabled = false;
 };
