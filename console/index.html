@@ -251,6 +251,11 @@ body.tts .nottsnote{display:none}
 .gm{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gel{display:grid;gap:6px;margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
 .gel p{margin:0}
+.gsay{margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.gsay ul{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
+.teachgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 22px}
+.teachgrid h3{font:600 15px/1.35 Inter,system-ui,sans-serif;margin:0 0 6px}
+.teachgrid ul{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:15px}
 .filler{margin-top:16px;border:1.5px dashed var(--acc);border-radius:12px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
 .filler p{margin:0}
 .filler .zlabel{color:var(--acc)}
@@ -471,7 +476,8 @@ const BEFORE = [
     'She guesses before you explain. Ask, then count to 5 in your head. In Lesson 1 you said 84% of the words; aim for under 60%.',
     'On the second play of a recording, she says “stop” at each trap, not you.',
     'Your model answers are 3 sentences (Answer, Reason, Example), never 2 minutes. They are in the answer key.',
-    'Keep the error clinic, even when you are late. Cut a filler or a second round instead.'
+    'Keep the error clinic, even when you are late. Cut a filler or a second round instead.',
+    'The rest (one-sentence answers, French, how to correct, scores): “How to teach her” under After and reference. Each step’s guide ends with “Words to use”.'
   ]],
   ['Her side (tell her before Lesson 1)', [
     'A computer if possible: the real test is on a computer. Phone only if there is no computer.',
@@ -1504,8 +1510,14 @@ const delBand = async i => {
   try { await saveDoc('bands', { checks }); renderBands(); } catch (e) { $('#b-msg').textContent = 'Could not save. Try again.'; }
 };
 
+const teachHTML = () => `<div class="teachgrid">${TEACH.map(b => `<div><h3>${esc(b[0])}</h3><ul>${b[1].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
 const renderGuide = () => {
   main.innerHTML = `
+  <section class="sec" id="teach">
+    <h2>How to teach her</h2>
+    <p class="muted small" style="margin-top:-6px">From the Lesson 1 transcript. Every step’s teaching guide also has “Words to use” for that kind of step.</p>
+    ${teachHTML()}
+  </section>
   <section class="sec">
     <h2>How every lesson runs</h2>
     <p class="muted small" style="margin-top:-6px">Lessons 1–8 all follow this rhythm. Your job is to ask, wait and listen; long silent work goes home as homework.</p>
@@ -1517,7 +1529,7 @@ const renderGuide = () => {
       <li>Keep this console on your own screen. She opens her workbook on her side, or you share only the workbook tab: answers never appear there.</li>
       <li>Her workbook shows only the lessons up to today. To see every lesson, open it with <b>?preview</b> (the “Open in her workbook” buttons do this). To send her a section, use “Copy link for her”: that link has no preview.</li>
       <li>Start of every lesson: click the AI sparkle and start the meeting summary. Zoom shows her a notice, so tell her and her mother beforehand.</li>
-      <li>Lessons 1–3: if her mother agreed, also record to the cloud with Smart recording and Meeting coach turned on. Afterwards, note your talk-listen ratio in Finish lesson.</li>
+      <li>Every lesson: her mother agreed to recording, so record to the cloud too. Afterwards, give the transcript to Claude for the lesson review, and note your talk-listen ratio in Finish lesson.</li>
       <li>Silent practice: turn your camera and microphone off. She unmutes and says “done”.</li>
       <li>To play a recording: Share Screen → Advanced → Computer audio, so she hears it without seeing your screen. The Play buttons are on the stage that needs them.</li>
       <li>Error clinic: add her mistakes in Error notes while she speaks, pick a code, then copy them into the Zoom chat.</li>
@@ -1657,10 +1669,97 @@ const zsHTML = (z, x) => {
   <dl class="zgrid"><dt>You</dt><dd>${esc(z.you)}</dd><dt>She</dt><dd>${esc(z.her)}</dd><dt>She sees</dt><dd>${esc(z.sees)}</dd></dl>
   ${tips.length ? `<ul class="ztips">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
 };
+/* ---------- How to teach her (from the Lesson 1 transcript) ----------
+   TEACH: the one-page toolkit, shown on the Guide page and as “How to teach her” in every lesson.
+   sayFor(stage): the exact words for that kind of step, shown under the minute-by-minute rows as “Words to use”. */
+const TEACH = [
+  ['1. Talk less (Lesson 1: you said 84% of the words; aim for under 60%)', [
+    'Ask one question, then stop. Count to 5 in your head. Silence is her thinking time, not a problem to fix.',
+    'Don’t answer your own question. If she says nothing after 5 seconds, make it easier (two choices), don’t explain.',
+    'Give instructions in one or two short sentences, then show: do the first example together.',
+    'Model answers are 3 sentences (Answer, Reason, Example). If you talk for more than 20 seconds, stop and ask her something.'
+  ]],
+  ['2. Check instructions, not understanding', [
+    'Never “Do you understand?” or “Is it clear?”: a nervous 17-year-old always says yes.',
+    'Ask about the task instead: “How many minutes do you have?” “Do you write sentences or only words?” “How many words for each answer?”',
+    'Check a new word or grammar point with a yes/no question about its meaning. Each lesson’s language step gives you the questions.'
+  ]],
+  ['3. Elicit before you explain', [
+    'Before you give a word: “How do you say … in English?” or “What’s the word for …? It starts with p.”',
+    'Before you give a rule: show two example sentences and ask “What’s different?”',
+    'Before you mark: “Which answer are you not sure about?” Then play only that part again.',
+    'She says “stop” at the traps on the second play, not you.'
+  ]],
+  ['4. When she gives one-sentence answers', [
+    'Lesson 1: she answered in one sentence and said “I don’t know why”. That is level, not attitude.',
+    'Hold up fingers: one finger = Answer, two = Reason (“Why?”), three = Example (“For example?”). After a few lessons, just show the fingers.',
+    '“I don’t know” → “Guess. There’s no wrong answer.” or give two choices: “Is it the people or the place?”',
+    'Then the second round: the same question again, and she must use all three. The second answer is always better; tell her so.'
+  ]],
+  ['5. When she switches to French', [
+    'Let her finish the idea in French. Don’t stop her.',
+    'Give the English word once, clearly. Then: “Now say the whole sentence again in English.”',
+    'Type the word in Error notes, so it becomes homework, not a one-off.',
+    'Teach her the two phrases for missing words: “I’m not sure of the word, but it’s a kind of …” and “How do you say … in English?” The first one also works in the real Speaking test.'
+  ]],
+  ['6. Correcting: when', [
+    'Speaking for fluency (speaking tasks, Part 1, Part 2): no correction while she talks. Type the sentence word for word in Error notes. Correct later in the clinic.',
+    'Accuracy steps (grammar, vocabulary, the language step, the clinic): correct at once, but she fixes it herself first.',
+    'Only stop her during fluency work if you truly can’t understand. Then just ask: “Sorry, you mean …?”'
+  ]],
+  ['7. Correcting: how (go down the ladder, stop as soon as she fixes it)', [
+    'Show there is a mistake: repeat her sentence up to the mistake, with a rising voice: “Yesterday I go…?”',
+    'Name the area: “Tense?” “Word?” “Missing word?” (the same as her correction codes).',
+    'Give a choice: “go or went?”',
+    'Last: say it correctly, and she repeats the whole sentence. Never leave a correction without her saying it.'
+  ]],
+  ['8. Scores and praise', [
+    'Give the exact number: “4 out of 9”, never a percentage or “80%”. She will believe the number later.',
+    'Praise one specific thing: “Good, you gave a reason.” “You used ‘however’.” not “Very good”.',
+    'A low score: “This tells me what to teach next. That’s useful.” Then one thing to do about it.',
+    'Never promise a band, to her or her mother.'
+  ]],
+  ['9. Pacing', [
+    'Glance at the clock at the start of every step. The step list shows the planned times.',
+    'Behind by more than 3 minutes: use the step’s “Running late?” line. Cut a filler or a second example, never the error clinic or her speaking.',
+    'Early: use the step’s filler. Don’t start chatting: a filler is still her talking.',
+    'Tech problems: give it 2 minutes, then use the plan B (the link in the chat, the script read aloud by you).'
+  ]],
+  ['10. Things not to say (they came up in Lesson 1)', [
+    '“Capital letters lose points in Listening.” They don’t: IELTS Listening accepts any capitals.',
+    'Speaking has 3 parts (interview, a 2-minute talk, discussion). Check the facts in the answer key before you tell her.',
+    'Homework: tell her what her workbook says. If you change it, tell me and I change the workbook, so she never hears two versions.',
+    '“Don’t worry, it’s easy.” If it then feels hard, she thinks she’s weak. Say: “This is hard at first for everyone. We’ll practise.”'
+  ]]
+];
+/* Language-step meaning checks, by lesson (yes/no questions about meaning). */
+const CCQ = {
+  'Language: dictation and spelling': ['Ask: “In a phone number, what is ‘oh’?” (zero)', 'Say “fifteen” and “fifty”. Ask: “Where is the stress?” (fif-TEEN, FIF-ty)', 'Ask: “Quarter past six. Is it before or after six?” (after)'],
+  'Language: giving your opinion': ['Write: “In my opinion, parks are important.” Ask: “Is this a fact, or what I think?” (what I think)', 'Ask: “Can I say ‘According to me’?” (no, say ‘In my opinion’)'],
+  'Language: words and present tenses': ['Write: “I study every day.” Ask: “Is it a habit or only now?” (a habit)', 'Write: “I’m studying for an exam this month.” Ask: “Is it finished?” (no) “Is it forever?” (no, only now / this month)', 'Ask: “I am agree or I agree?” (I agree: agree is not -ing)'],
+  'Language: words, paraphrases and used to': ['Write: “I used to play the piano.” Ask: “Do I play now?” (no) “Did I play once or many times?” (many times)', 'Ask: “I enjoy to swim or I enjoy swimming?” (swimming)', 'Paraphrase: “hobby” and “free-time activity”. Ask: “Same meaning or different?” (same)'],
+  'Language: words and past tenses': ['Write: “I was doing my homework when the power went off.” Ask: “Which was longer?” (the homework) “Which happened suddenly?” (the power went off)', 'Ask: “Is it finished?” (yes, it’s the past)', 'Irregular verbs: you say the verb, she says the past: “buy?” (bought) “teach?” (taught)'],
+  'Language: linking words': ['Write: “I like the city. However, it’s noisy.” Ask: “Same idea or a different idea?” (different)', 'Ask: “‘Also’: same idea or different?” (same) “‘Because’: a reason or a result?” (a reason)'],
+  'Language: change signals': ['Play or say: “It’s on Monday… actually, no, Tuesday.” Ask: “Is Monday the answer?” (no) “Which word told you?” (actually)', 'Ask: “After ‘but’ or ‘sorry, I mean’, does the answer change?” (often yes)']
+};
+const sayFor = x => {
+  const n = x.name || '';
+  if (CCQ[n]) return ['Elicit first: “How do you say … in English?” before you give a word.'].concat(CCQ[n]);
+  if (/^Goal|Today’s plan|Welcome/.test(n)) return ['Say: “Today you will …” (one sentence, from the lesson goal). Then: “Last lesson, we learned … Tell me one thing you remember.”', 'Ask, don’t tell: “What do you think we practise today?” if she can guess from the title.'];
+  if (/^(Real task|The task)/.test(n)) return ['Say: “Look at the task. You have 2 minutes to plan. Only words, no sentences.” Then do the first line together.', 'Check the task: “How many minutes?” “Words or sentences?” Not “Do you understand?”', 'While she plans: say nothing. Camera on, microphone muted.'];
+  if (/^Task again/.test(n)) return ['Say: “Same task again. This time, use 3 new words from today. They’re on your screen.”', 'Afterwards: “What was better the second time?” She answers first, then you add one specific thing.'];
+  if (/^(Read|Listen|Set up the reading|Reading test)|practice/i.test(n)) return ['Gist first: “Is it positive or negative?” “What is it mostly about?” Before any detail question.', 'When she answers: “Which word told you? Show me the line.” Right answers need a reason too.', 'Marking: say the exact number: “5 out of 9.” Then: “Which one are you not sure about?” Replay or reread only that part.'];
+  if (/^(Speaking|Chat about|A place)/.test(n)) return ['One-sentence answer: one finger up and ask “Why?”, then “For example?”.', '“I don’t know”: “Guess. There’s no wrong answer.” Or two choices: “Is it the people or the place?”', 'French: let her finish, give the English word once, then “Say the whole sentence again.”', 'No corrections while she talks. Type her sentences in Error notes. Praise one specific thing at the end.'];
+  if (/^Writing/.test(n)) return ['Say before she starts: “Write anything. We fix it together later.”', 'Check: “How many sentences in your paragraph?” “What comes after the Point?”'];
+  if (n === 'Error clinic') return ['Say: “Read the sentence. Look at the code. Fix it.” Then wait 5 seconds.', 'If she can’t: repeat up to the mistake (“Yesterday I go…?”), then a choice (“go or went?”), and only then the answer.', 'Every corrected sentence: she says the whole sentence again, then copies it.'];
+  if (/Quick check/.test(n)) return ['Say: “5 quick questions. It’s not a test, it shows me what to teach next.”', 'After: “How many did you get?” Say the number back: “4 out of 5. Which one was hard?”', 'Homework: read it from her workbook, not from memory, so she never hears two versions.'];
+  return [];
+};
 const gfmt = t => esc(t).replace(/(^|\s)(Say|Ask|She|Check|You):/g, '$1<b>$2:</b>').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" ${EXT}>Open it</a>`);
 const guideHTML = x => !x.g ? '' : `<details class="guide" id="sguidebox"${lget('ielts-console-guide') === false ? '' : ' open'}><summary><span class="zlabel">Teaching guide</span><span class="small muted">minute by minute</span></summary>
   <ol class="gt">${x.g.t.map(r => `<li data-a="${r[0]}" data-b="${r[1]}"><span class="gm">${r[0]}–${r[1]}</span><span>${gfmt(r[2])}</span></li>`).join('')}</ol>
-  ${x.g.late ? `<div class="gel"><p><b>Running late?</b> ${gfmt(x.g.late)}</p></div>` : ''}</details>
+  ${x.g.late ? `<div class="gel"><p><b>Running late?</b> ${gfmt(x.g.late)}</p></div>` : ''}
+  ${sayFor(x).length ? `<div class="gsay"><span class="zlabel">Words to use</span><ul>${sayFor(x).map(w => `<li>${gfmt(w)}</li>`).join('')}</ul></div>` : ''}</details>
   ${x.g.early ? `<div class="filler"><span class="zlabel">Filler: if you finish early</span><p>${gfmt(x.g.early)}</p></div>` : ''}`;
 let VIEW = 'stage';
 /* The right pane shows one thing at a time: the current step, the Zoom setup, or one of the reference boxes. */
@@ -1706,6 +1805,7 @@ const renderSession = () => {
       <ul class="sched side">
         <li><button type="button" data-open="logbox"><span class="dot">✓</span><span class="n">Finish lesson</span></button></li>
         <li><button type="button" data-open="notesbox"><span class="dot">i</span><span class="n">Teacher notes</span></button></li>
+        ${s.n ? '<li><button type="button" data-open="teachbox"><span class="dot">T</span><span class="n">How to teach her</span></button></li>' : ''}
         ${s.audio.length ? '<li><button type="button" data-open="audiobox"><span class="dot">♪</span><span class="n">Audio and scripts</span></button></li>' : ''}
         <li><button type="button" data-open="keybox"><span class="dot">K</span><span class="n">Answer key</span></button></li>
         ${s.n ? '<li><button type="button" data-open="hwbox"><span class="dot">H</span><span class="n">Her homework</span></button></li>' : ''}
@@ -1750,6 +1850,7 @@ const renderSession = () => {
     </form>
   </div></details>
 
+  ${s.n ? `<details class="box" id="teachbox"><summary>How to teach her</summary><div class="in">${teachHTML()}</div></details>` : ''}
   <details class="box" id="notesbox"><summary>Teacher notes</summary><div class="in"><ul>${s.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
 
   ${s.audio.length ? `<details class="box" id="audiobox"><summary>Audio and scripts</summary><div class="in">
