@@ -113,7 +113,7 @@ with sync_playwright() as p:
     # Quizzes: an empty check marks nothing; marking keeps the best score; answers survive a reload
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
     js_errors(pg, errs, 'workbook quiz')
-    at(pg, '2026-12-10T10:00')
+    at(pg, '2026-12-14T10:00')
     pg.goto(WB + '#homework'); pg.wait_for_timeout(300)
     pg.click('#nav [data-row="w1-read"]'); pg.wait_for_timeout(200)
     pg.click('[data-check="r-roof"]')
@@ -183,7 +183,7 @@ with sync_playwright() as p:
         problems.append('workbook mobile: Today is longer than 3 phone screens')
     d = b.new_page(viewport={'width': 1440, 'height': 900})
     js_errors(d, errs, 'workbook computer')
-    at(d, '2026-12-10T10:00')
+    at(d, '2026-12-14T10:00')
     d.goto(WB + '#task/w1-read'); d.wait_for_timeout(200)
     if not (d.is_visible('#nav') and d.is_visible('#main')) or d.evaluate("document.querySelector('.splitbody').children[0].getBoundingClientRect().top !== document.querySelector('.splitbody').children[1].getBoundingClientRect().top"):
         problems.append('workbook computer: list and task should sit side by side, with the text beside the questions')

@@ -383,10 +383,10 @@ const LQUIZ = {
     { q: '10. Which customers often come back to the wool shop?', a: ['youngest customers', 'her youngest customers', 'the youngest customers', 'the youngest'] }
   ]},
   'q-l1': { title: 'Quick check: Lesson 1', items: [
-    { q: 'How many papers are in IELTS?', opts: ['three', 'four', 'five'], a: 1 },
+    { q: 'How many parts are in IELTS?', opts: ['three', 'four', 'five'], a: 1 },
     { q: 'How many times do you hear each Listening recording?', opts: ['once', 'twice'], a: 0 },
     { q: 'Your target overall band is…', opts: ['5.0', '6.0', '7.0'], a: 1 },
-    { q: 'A paraphrase is…', opts: ['the same idea in different words', 'a very long text', 'a spelling mistake'], a: 0 },
+    { q: 'In a phone number, “oh” means…', opts: ['zero', 'the letter O', 'one'], a: 0 },
     { q: 'Writing Task 2 asks you to write…', opts: ['a letter', 'an essay of at least 250 words', 'a description of a graph'], a: 1 }
   ]},
   'q-l2': { title: 'Quick check: Lesson 2', items: [
@@ -501,6 +501,7 @@ ${vtable('exam')}
 { n:2, week:1, title:'First try: Speaking, and Writing Task 2 explained', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I try a full Speaking test, and I learn how to plan a Task 2 essay.</p>
+<div class="card"><p><b>Words for our lessons</b></p><p><b>part</b>: IELTS has four parts (Listening, Reading, Writing, Speaking) &middot; <b>Next / Back</b>: the buttons under each step &middot; <b>share your screen</b>: show me your screen in Zoom &middot; <b>the chat</b>: where we type in Zoom &middot; <b>unmute</b>: turn your microphone on &middot; <b>fee</b>: the price you pay &middot; <b>quick check</b>: 5 questions at the end</p></div>
 <h4>Language: giving your opinion <span class="where">Out loud</span></h4>
 <div class="card"><p><b>Useful phrases</b></p><p>In my opinion, &hellip; &middot; I believe that &hellip; &middot; I (strongly) agree that &hellip; &middot; I partly agree that &hellip; &middot; I disagree that &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
 <p class="inst">Right or wrong? Fix the wrong sentences.</p>
@@ -524,6 +525,7 @@ ${vtable('exam')}
 <h4>Practice: write your introduction <span class="where">In your journal</span></h4>
 <p class="inst">In your Writing journal, under the title “Week 1: First essay”. 10 minutes, 2&ndash;3 sentences: the question in your own words, then your opinion.</p>
 <h4>Speaking, Parts 1&ndash;3 <span class="where">Out loud</span></h4>
+<div class="card"><p><b>Answer in 3 sentences: A-R-E</b></p><p><b>A</b>nswer &middot; <b>R</b>eason (because&hellip;) &middot; <b>E</b>xample (For example, &hellip;)</p><p><b>When you don’t know a word</b>, don’t stop and don’t use French. Say: “I’m not sure how to say it, but it’s like&hellip;” or “It’s a kind of&hellip;”</p></div>
 <p><b>Part 1</b></p>
 <ol>
 <li>Do you work or are you a student? What are you studying?</li>
@@ -538,9 +540,7 @@ ${vtable('exam')}
 <p>You should say:</p><ul><li>where it is</li><li>when you usually go there</li><li>what you do there</li></ul><p>and explain why you like spending time there.</p></div>
 <p><b>Part 3</b></p>
 <ol>
-<li>Why do young people and older people often prefer different places in a city?</li>
 <li>Should cities spend more money on parks and public spaces? Why or why not?</li>
-<li>How have public places in Morocco changed in the last 20 years?</li>
 <li>Some people say technology makes people spend less time outdoors. Do you agree?</li>
 </ol>
 <h4>Quick check</h4>
@@ -901,6 +901,10 @@ const QUIZ = {
     { q: 'rise', opts: ['increase', 'decrease', 'remain'], a: 0 },
     { q: 'every day', opts: ['weekly', 'daily', 'yearly'], a: 1 }
   ]},
+  'sp-double': { title: 'Spelling: fix each word', kind: 'typed', items: [
+    { q: 'swiming', a: ['swimming'] }, { q: 'adress', a: ['address'] }, { q: 'begining', a: ['beginning'] }, { q: 'tommorow', a: ['tomorrow'] }, { q: 'improvrs', a: ['improvers'] },
+    { q: 'apointment', a: ['appointment'] }, { q: 'accomodation', a: ['accommodation'] }, { q: 'necesary', a: ['necessary'] }, { q: 'diner (the evening meal)', a: ['dinner'] }, { q: 'diferent', a: ['different'] }
+  ]},
   'g-irregular': { title: 'Irregular verbs: type the past simple', kind: 'typed', items: [
     { q: 'see', a: ['saw'] }, { q: 'come', a: ['came'] }, { q: 'give', a: ['gave'] }, { q: 'get', a: ['got'] },
     { q: 'leave', a: ['left'] }, { q: 'meet', a: ['met'] }, { q: 'pay', a: ['paid'] }, { q: 'say', a: ['said'] },
@@ -933,15 +937,16 @@ ${BARS.map((b, i) => `<rect x="${46 + i * 57}" y="${190 - b[1] * 21}" width="38"
 
 const HW = {
   1: [
-    { id: 'w1-read', after: 1, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 2)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
-    { id: 'w1-log', after: 1, type: 'tick', link: true, label: 'Start your error log at the top of your Writing journal', help: 'Four columns: Date · My sentence · Code · Correct sentence. Add the sentences from the Lesson 1 error clinic.' },
+    { id: 'w1-read', after: 2, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
+    { id: 'w1-log', after: 2, type: 'tick', link: true, label: 'Start your error log at the top of your Writing journal', help: 'Four columns: Date · My sentence · Code · Correct sentence. Add the sentences from the Lesson 2 error clinic.' },
     { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Use the Part 2 card from Lesson 2: a place in your city where you like to spend time. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
-    { id: 'w1-essay', after: 2, type: 'tick', link: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Turn spell-check off and stop when the timer ends.' },
+    { id: 'w1-essay', after: 2, type: 'tick', link: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Write for 40 minutes, then stop. Any length is fine: 250 words is the goal for later. Turn spell-check off.' },
     { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
-    { id: 'w1-typing', after: 1, type: 'tick', label: 'Typing practice: 10 minutes a day on a free typing website', help: 'The real test is on a computer, so fast typing matters.' }
+    { id: 'w1-typing', after: 1, type: 'tick', label: 'Typing practice: 10 minutes a week on the typing website from your teacher', help: 'The real test is on a computer, so fast typing matters. Your teacher will tell you which keyboard to practise on.' }
   ],
   2: [
     { id: 'w2-vedu', after: 3, type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
+    { id: 'w2-spell', after: 3, type: 'quiz', quiz: 'sp-double', label: 'Spelling: 10 words people often get wrong in Listening (5 minutes)', help: 'Type each word correctly. Look for letters that are double, like the m in swimming. Spelling counts in the test; capital letters don’t.' },
     { id: 'w2-cam-l1', after: 3, type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 1', help: 'Listen once only. Check your answers and write each mistake in your error log.' },
     { id: 'w2-journal', after: 3, type: 'tick', link: true, label: 'Writing journal: answer the 5 Education questions from Lesson 3 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
     { id: 'w2-record', after: 4, type: 'tick', label: 'Record your answers to 6 questions from Lesson 4 and send them as WhatsApp voice notes', help: 'Listen back first and write 2 mistakes in your error log.' },
