@@ -138,8 +138,18 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .prevbox p{margin:2px 0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tools .ttl{font-size:14px;color:var(--muted);width:100%}
-.skey{border-top:1px solid var(--line);padding-top:10px}
-.skey p{margin:6px 0}
+.sans{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sans>summary{cursor:pointer;list-style:none;padding:12px 14px;display:flex;gap:10px;align-items:baseline;min-height:44px}
+.sans>summary::-webkit-details-marker{display:none}
+.sans>summary::after{content:"+";margin-left:auto;color:var(--acc)}
+.sans[open]>summary::after{content:"–"}
+.sans>.in{padding:0 14px 12px;font-size:15px}
+.sans p{margin:6px 0}
+.gher{margin-top:4px}
+.gher>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:32px;color:var(--acc);font-weight:600;font-size:14px}
+.gher>div{margin-top:4px;padding:8px 10px;border-radius:8px;background:var(--soft);display:grid;gap:4px}
+.gher p{margin:0}
+.gher table{font-size:14px}
 .erow{border:1px solid var(--line);border-radius:10px;padding:6px;display:grid;gap:6px}
 .erow.nocode{border-color:var(--warn)}
 .erow input,.erow select{min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px;width:100%}
@@ -246,8 +256,8 @@ body.tts .nottsnote{display:none}
 .guide>summary::after{content:"+";margin-left:auto;color:var(--acc)}
 .guide[open]>summary::after{content:"–"}
 .gt{list-style:none;margin:0;padding:0 14px 6px;display:grid;gap:2px;font-size:15px}
-.gt li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 8px;border-radius:8px}
-.gt li.now{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.gt>li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 8px;border-radius:8px}
+.gt>li.now{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
 .gm{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gel{display:grid;gap:6px;margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
 .gel p{margin:0}
@@ -929,17 +939,17 @@ const gListen = (m, title, n, traps) => ({ t:[[0,1,'Say: “You’ll hear it onc
     [1,4,'Share Computer audio (Share Screen → Advanced → Computer audio) and press Play recording: “' + title + '”. Look away from the camera. Stop Share when it ends.'],
     [4,7,'Say: “Read me your answers, 1 to ' + n + '.” Say only “Yes” or “Not quite”, not the right answer yet. Tell her the score with a smile and note it for the lesson log.'],
     [7,m-1,'Second play: “Say ‘stop’ when you hear a trap.” At each stop, pause and ask: “What did they say first? What’s the answer?” ' + traps],
-    [m-1,m,'Stop Share. Ask: “Which question was the hardest? Why?” Compare with her last listening score.']],
+    [m-1,m,'Stop Share. Ask: “Which question was the hardest? Why?” Compare with her last listening score.', 'For example: “Question 2 was the hardest, because the speaker changed the answer. I wrote the first one.”']],
   early:'Replay only the parts she missed: open “Show script” and click the line before the answer.',
   late:'Second play: click the script line before the first trap and stop after the second one.' });
 const gClinic = (m, note) => ({ t:[[0,1,'In Error notes, press “Copy for Zoom chat” and paste 4–6 sentences in the chat. Say: “Read each one, look at the code, and fix it.”'],
     [1,m-2,'One sentence at a time, about 90 seconds each. She reads it aloud and types the fixed sentence in the chat. Hint first (“Look at the verb.”); give the answer only after two tries. Praise each fix.' + (note ? ' ' + note : '')],
-    [m-2,m,'Ask: “Which mistake do you make most often?” She adds the fixed sentences to her error log (at home if time is short). Type the corrections in Error notes.']],
+    [m-2,m,'Ask: “Which mistake do you make most often?” She adds the fixed sentences to her error log (at home if time is short). Type the corrections in Error notes.', 'For example: “I think tenses. I often use the present when I talk about the past.” Any honest answer is fine; check it against her error log.']],
   early:'She says each fixed sentence again without looking, or makes a new sentence with the same grammar.',
   late:'Do 3 sentences. She fixes the rest in her error log at home.' });
 const gCheck = (m, hw, next) => ({ t:[[0,1,'Say: “5 quick questions about today.” Press “Copy link for her” and paste it in the chat.'],
-    [1,4,'She does the Quick check, presses Check my answers and tells you her score. For a wrong one, ask: “Why did you choose that?” Explain in one sentence.'],
-    [4,m-1,'Homework: share your workbook window at the homework under today’s lesson. ' + hw + ' Ask: “Which day will you do it?”'],
+    [1,4,'She does the Quick check, presses Check my answers and tells you her score. For a wrong one, ask: “Why did you choose that?” Explain in one sentence.', ['#Quick check']],
+    [4,m-1,'Homework: share your workbook window at the homework under today’s lesson. ' + hw + ' Ask: “Which day will you do it?”', 'For example: “I will do the quizzes on Thursday after school, and the rest on Saturday morning.” A real day for each part, not “later”.'],
     [m-1,m,'Stop Share. Say: “Thank you, see you on ' + next + '.” Stop recording, copy anything you need from the chat, End meeting. Then Finish lesson.']],
   early:'She tells you the homework back in her own words, and when she will do each part.',
   late:'Score only, no discussion. Say: “Everything is under today’s lesson in your workbook.” End on time.' });
@@ -1230,6 +1240,188 @@ const MODELS = {
 S.forEach(s => { if (MODELS[s.n]) s.key += '<p><b>Model answers for the swap</b> (she asks, you answer in 3 sentences: Answer · Reason · Example)</p><ul>' + MODELS[s.n].map(m => '<li><b>' + m[0] + '</b> ' + m[1] + '</li>').join('') + '</ul>'; });
 Object.keys(MINS).forEach(n => { const s = S.find(x => x.n === +n); MINS[n].forEach((m, i) => { s.stages[i] = Object.assign({}, s.stages[i], { m }); }); });
 S.forEach(s => (GUIDE[s.n] || []).forEach((g, i) => { if (g) s.stages[i] = Object.assign({}, s.stages[i], { g }); }));
+/* ---------- answers, step by step ----------
+   STEPANS[n][i]: the answers for stage i of lesson n, shown in a closed “Answers for this step” box under the step.
+   HER[n][i][from]: her answer for the guide row of stage i that starts at minute “from”, shown in a closed “Her answer” line under that row.
+   Use them only for rows where you ask her something. Exact answers for short questions; for speaking, a 3-sentence model at her level.
+   An answer is a string or a list. An item starting with “#” pulls the answer-key paragraph whose bold label starts with that text (“#Quick check”),
+   so the full key under After and reference stays the only copy. When a guide row moves to another minute, move its answer too (the checks test it). */
+const STEPANS = {
+  0: { 2: ['#Speaking: what to listen for'], 3: ['#Speaking: what to listen for'], 5: ['#Reading', '#Rough reading signal'] },
+  1: { 1: ['IELTS has four parts (papers): Listening 30 min, Reading 60 min, Writing 60 min, Speaking 11–14 min. Each recording is played once only. Each paper has a band from 0 to 9; the overall band is the average. Her target: 6.0.', 'Exam words: band = niveau, note · paper = épreuve · keyword = mot-clé · paraphrase = reformulation · word limit = nombre de mots maximum · distractor = piège.'],
+    2: ['Answer types: 1 a surname, spelled · 2 a date · 3 a phone number · 4 a level (a word) · 5 a day · 6 a time · 7 a number (the £ is printed) · 8 a thing (“a” is printed) · 9 a thing or place (“the local” is printed).'],
+    3: ['#Listening'], 7: ['#Quick check', '#Reading practice'] },
+  2: { 0: ['Warm-up: 6.15 · 9.30 · 7.45 · 15, then 50 · 0766 402'], 1: ['#Giving your opinion'],
+    2: ['Keywords: teenagers · required (they must) · unpaid work · local community · part of their education. “To what extent do you agree” = how much do you agree: completely, partly or not at all, and why. At least 250 words, 40 minutes (5 to plan, 30 to write, 5 to check).', '#Model introduction'],
+    3: ['#Model introduction'], 5: ['#Model answers for the swap'], 6: ['#Her Lesson 1 sentences'], 7: ['#Quick check'] },
+  3: { 0: ['#Warm-up'], 2: ['#Read'], 3: ['#Grammar', '#Correct the mistake'], 7: ['#Quick check'] },
+  4: { 1: ['Dictation: 1 Okafor · 2 BH7 4QT · 3 07723 590 184 · 4 23rd September · 5 £14.50 · 6 room 315 · 7 30 (thirty) · 8 Flat 6, 19 Wellington Road · 9 Bennett · 10 2027, 13 weeks', 'Your times and number: 7.15 · 4.30 · 8.45 · 5.50 · 022 55 401'],
+    2: ['Answer types: 1 a surname, spelled · 2 a number (the street is printed) · 3 a phone number · 4 a day · 5 a number (a date: “January” is printed) · 6 a number of weeks · 7 a price · 8 a thing (“a” is printed) · 9 a number · 10 a thing (“the college” is printed).', '#Exercise 3'],
+    3: ['#Exercise 2'], 5: ['#A-R-E', '#Model answers for the swap'], 7: ['#Quick check'] },
+  5: { 0: ['#Warm-up'], 2: ['#Read'], 3: ['#Same meaning', '#Grammar'], 7: ['#Quick check'] },
+  6: { 1: ['#Questions 1–6'], 2: ['#Questions 1–6'], 3: ['#Linking words'], 4: ['#Best first sentence', '#Paragraph (model)'], 6: ['#Model answers for the swap'], 8: ['#Quick check', '#Questions 7–10'] },
+  7: { 0: ['#Warm-up'], 2: ['#Listen'], 3: ['#Grammar', '#Irregular verbs'], 7: ['#Quick check'] },
+  8: { 1: ['#Change signals'], 2: ['#Exercise 1'], 3: ['#Exercise 2', '#Extra, map'], 5: ['Card 1 model: the laptop talk from Lesson 7 (its script is under “Audio and scripts” in Lesson 7). Models for Cards 2 and 3 and Part 3 are in the “Her answer” lines of the teaching guide.'], 8: ['#Quick check'] }
+};
+const HER = {
+  1: {
+    0: { 3: 'For example: “My week was good but busy. I had two tests at school. This morning I studied at home.”',
+      5: '“Today I learn how IELTS works and how our lessons work. Then I try my first Listening test.”' },
+    1: { 1: ['Four parts: Listening, Reading, Writing, Speaking. Each recording: once only. 6.0 = her overall band, the average of the four parts, out of 9.', 'Hardest part: any answer with a reason, for example “Writing, because I don’t write much in English.”'],
+      4: 'For example: “I was surprised that you hear the recording only once. I thought it was twice.”',
+      7: 'Paraphrase “expensive”: costs a lot · not cheap · costly.',
+      11: 'niveau → band (or level) · piège → distractor (or trap) · mot-clé → keyword' },
+    2: { 3: '1 a surname · 2 a date · 3 a phone number · 4 a level (a word) · 5 a day · 6 a time · 7 a number (a price) · 8 a thing · 9 a thing or place',
+      7: 'Up to three words, or a number, or words and a number. Gap 8: “swimming cap” (“a” is printed). Gap 2: 14 March 1995 (or 14/03/1995).' },
+    3: { 4: ['#Listening'],
+      7: 'What they said first → the answer: phone “nine two oh” → 902 · Tuesday (full) → Thursday · £95 (normal price) → £85 · a friend → the local newspaper',
+      11: 'For example: “Question 3 was the hardest, because he changed the last part of the number.”' },
+    5: { 1: ['Short models (A-R-E), one per question:',
+        'Where you live: “I live in a flat in the city centre. I like it, because everything is close. For example, my school is ten minutes on foot.”',
+        'Studying: “I’m in my last year of school, and I’m studying science. I like biology most, because it explains how the body works.”',
+        'Why IELTS: “I want to study at a university abroad. They ask for an IELTS score, usually 6.0.”',
+        'Country or university: “I’m thinking about a university in Canada or the UK. They have good business courses.”',
+        'After school: “I usually do my homework and then I relax. For example, I watch a series or go for a walk.”',
+        'Last weekend: “Last weekend I visited my grandparents. We had lunch together and I helped my grandmother in the kitchen.”',
+        'Music or films: “I like comedy films, because they help me relax. For example, I watch one every Friday night.”',
+        'Easy or difficult: “Listening is easy for me, because I watch videos in English. Writing is difficult, because I make a lot of mistakes.”'],
+      17: 'Her questions, correct form: “Where do you live?” · “What do you do after work?” · “What did you do last weekend?” · “What kind of films do you like?” Watch for do / does and word order.' },
+    6: { 0: '“I am agree with you.” → “I agree with you.” (no “am” before agree)',
+      10: 'For example: “I think verbs. I say ‘I am agree’ because in French it’s ‘je suis d’accord’.”' },
+    7: { 1: ['#Quick check'],
+      4: 'For example: “I will do the reading on Friday after school, because I have more time.”' }
+  },
+  2: {
+    0: { 1: 'She types: 6.15 · 9.30 · 7.45 · 15, then 50 · 0766 402',
+      4: '“Today I try a full Speaking test, and I learn how to plan an essay.”' },
+    1: { 1: ['Wrong: 1, 2, 4, 6. Right: 3, 5.', '#Giving your opinion'],
+      7: 'For example: “I partly agree that teenagers should do unpaid work. This is because they learn useful skills, like working in a team. For example, helping in a hospital teaches them to be patient.”',
+      10: '“I am agree.” → “I agree.” · “Teenagers should to help.” → “Teenagers should help.”' },
+    2: { 0: 'Topic: teenagers doing unpaid work in their community as part of school. “To what extent do you agree” = how much do I agree (completely, partly or not at all), and why.',
+      5: 'Any position is fine. For example: “I partly agree. Reason 1: they learn skills like teamwork and responsibility. Reason 2: but it takes time away from studying.”',
+      9: 'Reason 1 → Body 1, Reason 2 → Body 2. Introduction: the question in her words, then her opinion. Conclusion: her opinion again. At least 250 words; 40 minutes (5 plan, 30 write, 5 check).' },
+    3: { 10: 'For example: “Because volunteering teaches useful skills, but school is already very busy.”',
+      12: ['Own words, for example: required → must · unpaid work → volunteering · local community → their area.', '#Model introduction'] },
+    5: { 0: 'Part 1: questions about her (4–5 min). Part 2: 1 minute of notes, then talk for up to 2 minutes. Part 3: a discussion, harder questions (4–5 min).',
+      2: 'Your model: “Yes, I like it a lot (Answer). It’s quiet, and my friends live near me (Reason). For example, we walk to the café together after school (Example).”',
+      4: ['#Model answers for the swap'],
+      7: 'Model (Part 2): “I’d like to talk about a park near the sea in my city. I usually go there on Saturday afternoons with my friends. We walk, talk and sometimes eat ice cream. I like it because it’s quiet and green, and it helps me relax after a busy week.”',
+      11: ['Parks: “Yes, I think cities should spend more on parks. People need green places to relax, because cities are noisy. For example, families can have a picnic there for free.”',
+        'Technology: “I partly agree. Many young people stay at home on their phones. But some apps, like maps, help people go out and discover new places.”'] },
+    6: { 0: '“Last weekend I was to a concert.” (T) → “Last weekend I went to a concert.”',
+      4: ['#Her Lesson 1 sentences'],
+      10: 'For example: “Tenses. I use the present when I talk about the past, like ‘When I came back home, I eat’.”' }
+  },
+  3: {
+    0: { 1: ['#Warm-up'], 3: '“Today I talk about school life, and I use the present simple and the present continuous.”' },
+    1: { 6: 'Model: “In my perfect school day, school starts at ten, because I can sleep more. There are only three lessons: English, art and sport. There are two long breaks, and lunch is free. There is no homework, and school finishes at two.”',
+      8: 'For example: “My perfect day is better, because it starts later. In my real day school starts at eight, and I am always tired in the first lesson.”' },
+    2: { 0: 'Any guesses. In the text: school starts at seven years old, a break after every lesson, free lunch, little homework, no national exams until 18.',
+      2: 'B, “A different kind of school day”. A is only one detail (lunch). C is wrong: there are no exams until 18.',
+      10: ['#Read', 'Teachers being men or women: the text doesn’t say → NOT GIVEN.'],
+      13: 'For example: “Yes, I would. There is less homework, so students have time to rest. For example, I could do sport after school.”' },
+    3: { 0: 'tuition fees: money you pay for lessons · assignment: work you give to the teacher · deadline: the last day to give it · attendance: being in class · lecture: a long talk at university (cours magistral, not “lecture” = reading)',
+      4: ['For example: “Every Monday I have maths and physics.” · “These days I’m studying for my exams.”', 'Rule: every Monday = a habit → present simple. These days, now → present continuous.'],
+      7: ['#Grammar'],
+      12: ['#Correct the mistake', 'Codes: 1 Ag · 2 Ag · 3 T · 4 Ag · 5 T · 6 Ag'] },
+    5: { 0: 'Model: “On a normal school day I get up at seven and school starts at eight. This year I’m studying for the bac, so I have a lot of homework. In my perfect day there is no homework, but in my real week I do homework every evening. I’d like to have more sport, because now we only have it once a week.”',
+      11: 'For example: “The last round, because I knew what to say. I used the new phrases.”' }
+  },
+  4: {
+    0: { 1: ['For example: “The words quiz was the easiest. The grammar quiz was the hardest, because I mix up the two present tenses.”', 'deadline: “I must finish my assignment before the deadline.” · assignment: “Our physics assignment is very long.” · attendance: “Attendance at my school is compulsory.”'],
+      3: '“Today I practise Listening Part 1 and Speaking Part 1, about school.”' },
+    1: { 1: 'Okafor · BH7 4QT · 07723 590 184 · 23rd September · £14.50 · room 315 · 30 (thirty) · Flat 6, 19 Wellington Road · Bennett · 2027, 13 weeks',
+      7: '7.15 · 4.30 · 8.45 · 5.50 · 022 55 401',
+      9: 'For example: “Thirteen and thirty were hard. And the double N in Bennett.”' },
+    2: { 3: '4 a day · 5 a number (a date) · 6 a number of weeks · 7 a price · 8 a thing · 9 a number · 10 a thing (“the college” is printed)',
+      6: ['#Exercise 3', '“On Wednesday evening” = three words. “15 January” = a word and a number: OK.'] },
+    3: { 4: ['#Exercise 2'], 7: 'What they said first → the answer: 42 → 24 · Monday (rejected) → Wednesday · £140 (student price) → £180' },
+    5: { 0: ['Model: Answer “Yes, I do, especially novels.” Reason “I find it relaxing after a long day at school.” Example “Last month I read a detective story in three days.”', '#A-R-E'],
+      3: ['Do you work or are you a student? “I’m a student, in my last year of school. I’m studying science, because I want to go to university.”', '#Model answers for the swap'],
+      10: 'Model (Part 2): “I’d like to talk about my English teacher in middle school. She taught us English for two years. She helped me because she spoke slowly, gave us fun games and answered my questions after class. I remember her because she made me love English.”',
+      17: ['A good teacher: “A good teacher is patient. Students learn better when they are not afraid of mistakes. For example, my best teacher never laughed at wrong answers.”',
+        'Big or small class: “A small class is better, because the teacher has time for every student. For example, in a class of fifteen you can ask more questions.”',
+        'Homework: “Yes, homework is useful, but not too much. It helps you remember the lesson. For example, a short quiz at home helps me learn new words.”'] }
+  },
+  5: {
+    0: { 1: ['#Warm-up', 'For example: “I always finish my assignment before the deadline.”'], 3: '“Today I talk about hobbies, with ‘used to’ and ‘enjoy + -ing’.”' },
+    1: { 1: ['Phrases she needs: “How about the museum? It’s free.” · “I’d rather go bowling, because it’s more fun.” · “That’s a good idea, but it’s too expensive.”', 'A plan that fits 200 DH for two: museum (free) + escape room (150 DH for two) + beach (free) = 150 DH. Cinema for two = 120, bowling for two = 160.'],
+      7: 'For example: “First we go to the museum, because it’s free. Then we do the escape room; it costs 150 dirhams for two. After that we go to the beach, and we have 50 dirhams left for ice cream.”',
+      9: '“How about going to the cinema on Sunday?” · “I’d rather stay at home, because I’m tired.”' },
+    2: { 0: 'An old, calm activity you do with your hands, like knitting, baking bread or growing vegetables.',
+      2: '“Many young people now enjoy old hobbies like knitting and baking, because they want a break from screens.”',
+      5: ['#Read'],
+      10: 'For example: “Yes, I’d like to try baking bread. It’s relaxing, and at the end you can eat the result. My grandmother used to bake bread, so she can teach me.”' },
+    3: { 0: 'leisure time: free time · take up: start an activity · give up: stop doing · screen time: time on phones and computers · achievement: a success (réussite)',
+      4: ['#Same meaning'],
+      7: ['For example: “When I was ten, I used to play outside every afternoon.” · “At weekends I enjoy going out with my friends.”', 'Rules: used to + verb (a past habit that stopped). enjoy + -ing, never enjoy to.'],
+      10: ['#Grammar'] },
+    5: { 0: 'Model: “I would like to try rock climbing. I could do it at a sports centre, and I need special shoes. When I was a child, I used to climb trees in my grandparents’ garden. Now I enjoy watching climbing videos, so I want to try it for real.”',
+      11: 'For example: “The last round, because I knew what to say.”' }
+  },
+  6: {
+    0: { 1: ['For example: “The paraphrase quiz was the hardest.”', 'take up: “I took up swimming last year.” · give up: “She gave up the piano after two months.” · achievement: “Passing my exam was a big achievement.”'],
+      3: '“Today I find answers fast in a text and copy them exactly. Then I write one good paragraph.”' },
+    1: { 0: '“No, I only look for the numbers.” That is scanning.',
+      5: 'Question 2: the text says “tired of constant messages and notifications” → notifications.' },
+    2: { 9: ['#Questions 1–6', 'Where: 3 “require attention but not stress” · 4 “this sense of achievement” · 5 “clubs where people meet once a week” · 6 “give up after a few months”'] },
+    3: { 0: 'Reason: I was tired. Result: I went to bed. because + a reason; so + a result.', 2: ['#Linking words'] },
+    4: { 0: 'P: “Having a hobby is important… because it reduces stress.” (the main idea) · E: “School can be very demanding… A hobby gives them time to relax.” · E: “For instance, a student who plays football…” · L: “Therefore, hobbies help young people stay balanced.”',
+      3: ['#Best first sentence', 'a is too general; c is only a personal feeling.'],
+      14: ['#Paragraph (model)'] },
+    6: { 1: ['#Model answers for the swap'],
+      5: ['Phones: “Yes, I think they do. Apps are made to keep us looking at them, so it’s hard to stop. For example, many students check their phone every five minutes, even in class.”',
+        'One hobby or many: “I think one or two hobbies are better. You can get really good at one thing. For example, if you play the guitar every day, you improve fast.”',
+        'Schools: “Yes, schools should teach cooking or music. They are useful for life, and they help students relax. For example, a cooking class teaches teenagers to eat healthy food.”'] }
+  },
+  7: {
+    0: { 1: ['#Warm-up', 'For example: “I gave up the piano when I was twelve.”'], 3: '“Today I talk about technology in my life, and I tell a story in the past.”' },
+    1: { 3: 'For example: “My number one is my smartphone, because I use it for everything: messages, music and maps. I couldn’t live a week without it, because my family contacts me on WhatsApp.”',
+      6: 'For example: “I don’t agree. A fridge is important, but my phone is more important than a fridge, because I use it all day.”' },
+    2: { 0: 'For example: to study, for online lessons, to watch films, to talk to friends.',
+      2: '“It’s about why the speaker’s laptop is important to them.”',
+      9: ['#Listen', 'Present forms: got → get · started → start · was → be · had → have'],
+      12: 'For example: “Yes, my phone is very important to me too. I use it for school and to talk to my friends. For example, I watch English videos on it every evening.”' },
+    3: { 0: 'device: a machine like a phone or tablet · download: get a file from the internet · update: a new version · data: information · rely on: depend on',
+      4: ['For example: “Last weekend I visited my grandmother.” · “At 9 o’clock last night I was watching a series.”', 'Rule: “was watching” = in progress at a time in the past. “watched” = a finished action.'],
+      7: ['#Grammar', 'While / when: the long action is past continuous (was doing); the short action that interrupts it is past simple (rang).'],
+      12: ['#Irregular verbs'] },
+    5: { 0: 'Model: “Last year I was in a new city with my family, and we got lost. It was dark and my mother was worried. I opened a maps app on my phone, and it showed us the way to the hotel in ten minutes. I felt very relieved.”',
+      11: 'For example: “The last round, because I knew the story. All my verbs were in the past.”' }
+  },
+  8: {
+    0: { 1: ['For example: “The Task 1 chart was the hardest.”', 'download: “Yesterday I downloaded an app to learn words.” · rely on: “When I was younger, I relied on my mother’s phone.”'],
+      3: '“Today I practise Listening Part 2 and Speaking Part 2, about technology.”' },
+    1: { 1: ['#Change signals', 'The words: 1 used to… but now · 2 in the end · 3 no, sorry · 4 actually'] },
+    2: { 3: ['#Exercise 1', 'Why: 1 six was the old plan, seven is the film · 2 the tablet and laptop were ideas; “in the end” a desktop · 3 room 12 is the usual room, not this week · 4 most come by bus; some cycle, a few walk'],
+      9: 'It was mentioned, but then rejected or changed.' },
+    3: { 4: ['#Exercise 2'], 7: 'Q1 “many people think it was built as a library” → a bus station · Q2 “used to open on Sunday afternoons” → closed because it cost too much · Q4 taking laptops home: not possible → up to four hours · Q5 Tuesday is the online safety class → coding is Thursday' },
+    5: { 0: '1 minute to prepare; 1 to 2 minutes to talk.',
+      4: 'Model (Card 1): “I’d like to talk about my phone. I got it two years ago, as a present from my parents. I use it for school, for music and to talk to my family. It’s important to me because I can study and stay in contact anywhere.”',
+      7: 'First: what it is. Last: why it is important. The same order as the bullets on the card.' },
+    6: { 1: 'Model (Card 2): “I’d like to talk about a time a translator app helped me. It happened last summer, on holiday with my family. We were in a restaurant and couldn’t read the menu, so I used the app with my phone camera. I felt really happy, because I could order for everyone.”',
+      8: 'Model (Card 3): “I’d like to talk about the time I learned to make a cake online. I found a video on YouTube. It took me about an hour to watch it and make the cake. I wanted to learn because it was my mother’s birthday, and I wanted to surprise her.”',
+      12: ['Better lives: “Yes, mostly. We can talk to family far away for free. For example, many people video-call their relatives every week.”',
+        'Under 12: “No, I don’t think so. Young children need to play outside and sleep well. A simple phone for calls is enough.”',
+        'In 20 years: “I think we will use artificial intelligence everywhere. It will help doctors and teachers. For example, maybe cars will drive alone.”'] }
+  }
+};
+/* The answer-key paragraphs of a lesson, by their bold label. */
+const keyBlocks = s => s._kb || (s._kb = s.key.split(/(?=<p><b>)/).map(h => { const m = h.match(/^<p><b>([^<]*)<\/b>/); return m ? [m[1].replace(/:$/, ''), h] : null; }).filter(Boolean));
+const keyBlock = (s, label) => (keyBlocks(s).find(b => b[0].startsWith(label)) || [])[1];
+const ansParts = (s, a) => [].concat(a).map(t => t.startsWith('#') ? (keyBlock(s, t.slice(1)) || '') : `<p>${gfmt(t)}</p>`).join('');
+/* Attach them, and list anything that points at nothing (the checks read CONSOLE_PROBLEMS). */
+window.CONSOLE_PROBLEMS = [];
+const badRefs = (s, a, where) => [].concat(a).forEach(t => { if (t.startsWith('#') && !keyBlock(s, t.slice(1))) CONSOLE_PROBLEMS.push(where + ': no answer-key paragraph “' + t.slice(1) + '”'); });
+S.forEach(s => {
+  Object.keys(STEPANS[s.n] || {}).forEach(i => { const st = s.stages[i]; if (!st) return CONSOLE_PROBLEMS.push('STEPANS ' + s.n + ': no stage ' + i); badRefs(s, STEPANS[s.n][i], 'STEPANS ' + s.n + '/' + i); s.stages[i] = Object.assign({}, st, { ans: STEPANS[s.n][i] }); });
+  s.stages.forEach((st, i) => { if (!st.g) return; const her = (HER[s.n] || {})[i] || {};
+    Object.keys(her).forEach(f => { const r = st.g.t.find(r => r[0] === +f); if (!r) CONSOLE_PROBLEMS.push('HER ' + s.n + '/' + i + ': no guide row starting at minute ' + f); });
+    const t = st.g.t.map(r => her[r[0]] ? [r[0], r[1], r[2], her[r[0]]] : r);
+    t.forEach(r => r[3] && badRefs(s, r[3], 'guide ' + s.n + '/' + i + '/' + r[0]));
+    s.stages[i] = Object.assign({}, st, { g: Object.assign({}, st.g, { t }) }); });
+  Object.keys(HER[s.n] || {}).forEach(i => { if (!(s.stages[i] && s.stages[i].g)) CONSOLE_PROBLEMS.push('HER ' + s.n + ': stage ' + i + ' has no guide'); });
+});
 const total = s => s.stages.reduce((a, b) => a + b.m, 0);
 const lget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -1758,7 +1950,7 @@ const sayFor = x => {
 };
 const gfmt = t => esc(t).replace(/(^|\s)(Say|Ask|She|Check|You):/g, '$1<b>$2:</b>').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" ${EXT}>Open it</a>`);
 const guideHTML = x => !x.g ? '' : `<details class="guide" id="sguidebox"${lget('ielts-console-guide') === false ? '' : ' open'}><summary><span class="zlabel">Teaching guide</span><span class="small muted">minute by minute</span></summary>
-  <ol class="gt">${x.g.t.map(r => `<li data-a="${r[0]}" data-b="${r[1]}"><span class="gm">${r[0]}–${r[1]}</span><span>${gfmt(r[2])}</span></li>`).join('')}</ol>
+  <ol class="gt">${x.g.t.map(r => `<li data-a="${r[0]}" data-b="${r[1]}"><span class="gm">${r[0]}–${r[1]}</span><span>${gfmt(r[2])}${r[3] ? `<details class="gher"><summary>Her answer</summary><div>${ansParts(cur, r[3])}</div></details>` : ''}</span></li>`).join('')}</ol>
   ${x.g.late ? `<div class="gel"><p><b>Running late?</b> ${gfmt(x.g.late)}</p></div>` : ''}
   ${sayFor(x).length ? `<div class="gsay"><span class="zlabel">Words to use</span><ul>${sayFor(x).map(w => `<li>${gfmt(w)}</li>`).join('')}</ul></div>` : ''}</details>
   ${x.g.early ? `<div class="filler"><span class="zlabel">Filler: if you finish early</span><p>${gfmt(x.g.early)}</p></div>` : ''}`;
@@ -1834,7 +2026,7 @@ const renderSession = () => {
       <div class="show" id="sshow"></div>
       <div id="sguide"></div>
       <div class="zs" id="szs"></div>
-      <div><button type="button" class="linkbtn" id="keybtn" aria-expanded="false">Show answer key</button><div class="skey key" id="skey" hidden>${s.key}</div></div>
+      <div id="sans"></div>
       <div id="sfinish"></div>
       <div class="navrow"><button type="button" class="btn ghost" id="prevbtn">&lsaquo; Back</button><button type="button" class="btn" id="nextbtn">Next step &rsaquo;</button></div>
     </div>
@@ -1889,7 +2081,6 @@ const renderSession = () => {
   $('#resetbtn').addEventListener('click', () => { $('#resetask').hidden = false; $('#resetbtn').hidden = true; });
   $('#resetno').addEventListener('click', () => { $('#resetask').hidden = true; $('#resetbtn').hidden = false; $('.menu').open = false; });
   $('#resetyes').addEventListener('click', resetLesson);
-  $('#keybtn').addEventListener('click', () => { const k = $('#skey'), b = $('#keybtn'); k.hidden = !k.hidden; b.setAttribute('aria-expanded', String(!k.hidden)); b.textContent = k.hidden ? 'Show answer key' : 'Hide answer key'; });
   const rs = $('#rate'); if (rs) { rs.value = String(RATE); rs.addEventListener('change', () => { RATE = parseFloat(rs.value) || 0.9; lset('ielts-console-rate', RATE); if (RP && RP.el) RP.el.playbackRate = RATE; }); }
   $('#logform').addEventListener('input', () => { dirty = true; });
   $('#logform').addEventListener('submit', e => { e.preventDefault(); saveLog(false); });
@@ -2152,7 +2343,7 @@ const paintTimer = () => {
   const x = cur.stages[T.i], full = x.m * 60, rem = Math.ceil(T.rem), el = Math.floor(T.el);
   if (T.run && rem <= 0 && T.ch !== T.i) { T.ch = T.i; saveTimer(); chime(); }
   const gmin = (full - T.rem) / 60;
-  document.querySelectorAll('#sguide .gt li').forEach((li, k, all) => li.classList.toggle('now', T.el > 0 && (gmin >= +li.dataset.a && gmin < +li.dataset.b || (k === all.length - 1 && gmin >= +li.dataset.b))));
+  document.querySelectorAll('#sguide .gt > li').forEach((li, k, all) => li.classList.toggle('now', T.el > 0 && (gmin >= +li.dataset.a && gmin < +li.dataset.b || (k === all.length - 1 && gmin >= +li.dataset.b))));
   const c = $('#clock');
   if (c) {
     c.textContent = fmt(rem);
@@ -2186,6 +2377,8 @@ const renderStage = () => {
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
   $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
   $('#sguide').innerHTML = guideHTML(x);
+  $('#sans').innerHTML = x.ans ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
+  const fk = $('#fullkey'); if (fk) fk.addEventListener('click', () => setView('keybox'));
   const gb = $('#sguidebox'); if (gb) gb.addEventListener('toggle', () => lset('ielts-console-guide', gb.open));
   const z = zsFor(x, cur); $('#szs').innerHTML = zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
   renderPrev();

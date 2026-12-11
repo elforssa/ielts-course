@@ -235,6 +235,9 @@ with sync_playwright() as p:
         problems.append('console: teaching week calendar is empty')
     if c.evaluate("document.querySelector('#chips').scrollWidth > document.querySelector('#chips').clientWidth + 2"):
         problems.append('console: the top bar does not fit at 1366 px')
+    for msg in c.evaluate('window.CONSOLE_PROBLEMS || []'):
+        problems.append('console answers: ' + msg)
+    seen_ans, seen_her = {}, {}
     for n in range(0, 9):
         c.evaluate(f"location.hash='s{n}'"); c.wait_for_timeout(80)
         total = c.text_content('#lclock') or ''
@@ -246,7 +249,7 @@ with sync_playwright() as p:
             if not (c.text_content('#sdo') or '').strip():
                 problems.append(f'console S{n} stage {i}: no instructions')
             # teaching guide: rows run from 0 to the stage's minutes with no gaps; Lesson 1 has one on every stage
-            rows = c.eval_on_selector_all('#sguide .gt li', 'e => e.map(x => [+x.dataset.a, +x.dataset.b])')
+            rows = c.eval_on_selector_all('#sguide .gt > li', 'e => e.map(x => [+x.dataset.a, +x.dataset.b])')
             mins = int(re.search(r'(\d+) minutes', c.text_content('#sn') or '').group(1))
             if rows:
                 at = 0
@@ -258,11 +261,19 @@ with sync_playwright() as p:
                     problems.append(f'console S{n} stage {i}: guide ends at {at} but the step is {mins} minutes')
             elif n > 0:
                 problems.append(f'console S{n} stage {i}: no teaching guide')
+            # answers: each step's box and each guide row's “Her answer” must hold something
+            if c.evaluate("[...document.querySelectorAll('#sans .in, #sguide .gher > div')].some(e => !e.textContent.trim())"):
+                problems.append(f'console S{n} stage {i}: an answers box is empty')
+            seen_ans[n] = seen_ans.get(n, 0) + c.locator('#sans .sans').count()
+            seen_her[n] = seen_her.get(n, 0) + c.locator('#sguide .gher').count()
             link = c.get_attribute('#sshow a', 'href') if c.locator('#sshow a').count() else None
             if n > 0 and link and not link.startswith('https://ielts.english-hills.com/?preview#'):
                 problems.append(f'console S{n} stage {i}: workbook link is {link}')
             if c.locator('#stools [data-play]').count() == 0 and 'Play' in (c.text_content('#sdo') or '') and n > 0:
                 problems.append(f'console S{n} stage {i}: says play but has no Play button')
+    for n in range(1, 9):
+        if not seen_ans.get(n) or not seen_her.get(n):
+            problems.append(f'console S{n}: no “Answers for this step” box or no “Her answer” line')
     # recorded voices: every track in REC has all its files, the right length, and Play loads them
     src = (ROOT / 'console' / 'index.html').read_text(encoding='utf-8')
     m = re.search(r"const REC = \{([^}]*)\}", src)
