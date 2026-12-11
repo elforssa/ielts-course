@@ -258,6 +258,14 @@ body.tts .nottsnote{display:none}
 .gt{list-style:none;margin:0;padding:0 14px 6px;display:grid;gap:2px;font-size:15px}
 .gt>li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:7px 8px;border-radius:8px}
 .gt>li.now{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+/* Focus: while the clock runs, only the current minute of the guide shows (the rest folds away). */
+#snow{display:none}
+body.focus #snow{display:grid}
+body.focus #sdo,body.focus #saskbox,body.focus #sguide,body.focus #szs,body.focus #sans,body.focus #sprev{display:none!important}
+.nowcard{gap:8px;border-radius:12px;padding:16px 18px;background:var(--soft);box-shadow:inset 4px 0 0 var(--acc);font-size:19px;line-height:1.45}
+.nowcard p{margin:0}
+.nowcard .nnext{font-size:15px;color:var(--muted)}
+.nowcard .linkbtn{justify-self:start;font-size:14px}
 .gm{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gel{display:grid;gap:6px;margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
 .gel p{margin:0}
@@ -270,6 +278,8 @@ body.tts .nottsnote{display:none}
 .filler p{margin:0}
 .filler .zlabel{color:var(--acc)}
 .before .bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.before .once{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+.before .once>summary{cursor:pointer;color:var(--muted);font-weight:600;min-height:44px;display:flex;align-items:center}
 .before h3{font-size:17px;margin:4px 0 6px}
 .before ol{font-size:15px}
 .before{margin-top:16px}
@@ -369,23 +379,28 @@ body:not(.clockoff) .tbar{display:none}
 .plancard{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 clamp(16px,3vw,40px)}
 .plancard h3{font-size:13px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 10px 8px}
 .sec>h2{font-size:30px}
+/* Under 1280 px (a laptop with Zoom beside it): the step list folds into one line on top, and Error notes stays
+   beside the step, so he can type her mistakes without scrolling away from the guide. Under 600 px: one column. */
 @media(max-width:1279px){
-  .teach{grid-template-columns:280px minmax(0,1fr)}
-  .errcol{grid-column:2;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:24px clamp(24px,4vw,56px) 48px}
+  .teach{grid-template-columns:minmax(0,1fr) 260px;min-height:0}
+  .planc{grid-column:1 / -1;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:8px 0}
+  .planfold>summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;cursor:pointer;list-style:none;font-weight:600}
+  .planfold>summary::-webkit-details-marker{display:none}
+  .planfold>summary::after{content:"\25BE";color:var(--acc)}
+  .planfold[open]>summary::after{content:"\25B4"}
+  .pane{padding:20px 20px 40px 0}
+  .errcol{grid-column:2;position:sticky;top:64px;max-height:calc(100vh - 64px);border-left:1px solid var(--line);padding:20px 0 24px 14px}
+  .errcol h2{font-size:20px}
+  .errcol .code{padding:2px 7px}
+  .errcol .code span{display:none}
+  .erow2{grid-template-columns:74px minmax(0,1fr) 36px}
 }
 @media(max-width:899px){
   .bar .wrap{flex-wrap:wrap;gap:0 16px;min-height:56px}
   .chips{flex:1 1 100%;justify-content:flex-start;gap:18px;overflow-x:auto}
   .brand{padding-top:10px}
   .lpop{position:fixed;left:12px;right:12px;top:110px;width:auto}
-  .teach{grid-template-columns:1fr;min-height:0}
-  .planc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:12px 0}
-  .planfold>summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px;cursor:pointer;list-style:none;font-weight:600}
-  .planfold>summary::-webkit-details-marker{display:none}
-  .planfold>summary::after{content:"\25BE";color:var(--acc)}
-  .planfold[open]>summary::after{content:"\25B4"}
-  .pane{padding:20px 0 40px}
-  .errcol{grid-column:1;padding:24px 0 40px}
+  .errcol{top:110px;max-height:calc(100vh - 110px)}
   .navrow .btn{min-width:0;flex:1}
   .tbar .tel{display:none}
   .tbar .wrap{flex-wrap:nowrap;gap:8px}
@@ -393,6 +408,14 @@ body:not(.clockoff) .tbar{display:none}
   .hero{padding-top:28px}
   .plancard{border-left:0;padding:0;border-top:1px solid var(--line);padding-top:16px}
 }
+@media(max-width:599px){
+  .teach{grid-template-columns:1fr}
+  .pane{padding:20px 0 40px}
+  .errcol{grid-column:1;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:24px 0 40px}
+  .errcol .code span{display:inline}
+}
+.erow.on{border-color:var(--acc)}
+.bplan li{grid-template-columns:6.5em minmax(0,1fr) auto!important}
 </style>
 <script>
 {
@@ -476,20 +499,23 @@ const BEFORE = [
     'Send her the workbook link on WhatsApp 10 minutes before, so the page is already loaded when the lesson starts (in Lesson 1 it took 2.5 minutes to open).',
     'Lesson 1 only: Window 3, the official IELTS familiarisation test (link in step 2’s guide), open at the first Listening question.'
   ]],
-  ['Once, in zoom.us → Settings → In Meeting', [
-    'Annotation: on (so you can point, and she can write on your shared window).',
-    'Screen sharing → Who can share: All participants (for the homework check at the end).',
-    'Auto saving chats: on (the error clinic is in the chat).',
-    'Meeting summary with AI Companion: on. Cloud recording: only if her mother agreed.'
-  ]],
   ['Your four rules (from the Lesson 1 transcript)', [
     'She guesses before you explain. Ask, then count to 5 in your head. In Lesson 1 you said 84% of the words; aim for under 60%.',
     'On the second play of a recording, she says “stop” at each trap, not you.',
     'Your model answers are 3 sentences (Answer, Reason, Example), never 2 minutes. They are in the answer key.',
     'Keep the error clinic, even when you are late. Cut a filler or a second round instead.',
     'The rest (one-sentence answers, French, how to correct, scores): “How to teach her” under After and reference. Each step’s guide ends with “Words to use”.'
+  ]]
+];
+/* Set up once (done before Lesson 1): kept out of the per-lesson list. Shown folded under it, and on the Guide page. */
+const ONCE = [
+  ['In zoom.us → Settings → In Meeting', [
+    'Annotation: on (so you can point, and she can write on your shared window).',
+    'Screen sharing → Who can share: All participants (for the homework check at the end).',
+    'Auto saving chats: on (the error clinic is in the chat).',
+    'Meeting summary with AI Companion: on. Cloud recording: her mother agreed (10 December).'
   ]],
-  ['Her side (tell her before Lesson 1)', [
+  ['Her side (told her before Lesson 1)', [
     'A computer if possible: the real test is on a computer. Phone only if there is no computer.',
     'Headphones, paper and a pen, a quiet room.',
     'Her workbook (ielts.english-hills.com) in one window and Zoom in another, side by side.',
@@ -497,6 +523,7 @@ const BEFORE = [
     'Her phone on silent, away from the desk.'
   ]]
 ];
+const onceHTML = () => `<div class="bgrid">${ONCE.map(b => `<div><h3>${esc(b[0])}</h3><ol>${b[1].map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div>`;
 const CODES = [['T','tense'],['Ag','agreement (he play)'],['WF','word form'],['WW','wrong word'],['A','a / an / the'],['^','missing word'],['WO','word order'],['Sp','spelling'],['P','punctuation'],['Pr','pronunciation'],['?','meaning unclear']];
 const RHYTHM = [
   ['Goal', 'She says today’s goal in her own words.', 'Small, clear goals keep her motivated.'],
@@ -651,7 +678,7 @@ const S = [
   goal:'An English lesson, no exam questions: she plans and talks about a school day, reads a short text for meaning, learns the words and present tenses she was missing, and tells it again better.',
   stages:[
     {m:5, name:'Goal', do:'Hello and sound check. Warm-up on paper: you say 6 times, numbers and words from Lessons 1–2; she writes them. Then say today’s goal; she says it back.', ask:['Write what you hear: quarter to nine.','In your own words: what are we doing today?'], zoom:Z.rec, l:3, show:'Today’s goal · Warm-up: times and numbers'},
-    {m:12, name:'Real task: my perfect school day', do:'She plans her perfect school day in the table (5 minutes). Then she tells you about it for 1 minute. You listen, ask “Why?” twice, and note the words she reaches for and doesn’t have.', ask:['What time does your perfect day start? Why?','Which subjects are in it? Which did you leave out?'], errs:true, l:3, show:'Task: my perfect school day'},
+    {m:12, name:'Real task: my perfect school day', say:['Say: “Plan your perfect school day in the table. You have 5 minutes. Words are fine, not full sentences.” Then do the first line together.', 'Check the task: “How many minutes do you plan?” (5) “Then how long do you talk?” (1 minute)', 'While she plans: say nothing, but keep your microphone on so she can ask “How do you say…?” Note each word she asks for.'], do:'She plans her perfect school day in the table (5 minutes). Then she tells you about it for 1 minute. You listen, ask “Why?” twice, and note the words she reaches for and doesn’t have.', ask:['What time does your perfect day start? Why?','Which subjects are in it? Which did you leave out?'], errs:true, l:3, show:'Task: my perfect school day'},
     {m:15, name:'Read: a school day in Finland', do:'Lead-in: she guesses two differences between her school and a school in Finland. She reads once for the main idea (3 minutes) and chooses the title. Then the 6 questions; for each answer she shows you the sentence. Last, she says what she thinks.', ask:['What do you think is different in Finland?','Which title is best? Why?','Would you like a school day like this? Why?'], zs:{ share:'none', you:'The console with the answer key.', her:'Her workbook at “Read: a school day in Finland”.', sees:'Your face. Nothing shared.', tips:['She reads on her own screen. Stay quiet while she reads.', 'For each answer ask: “Show me the sentence.” She reads it aloud.'] }, l:3, show:'Read: a school day in Finland'},
     {m:15, name:'Language: words and present tenses', do:'Five Education words: she guesses each from the example, then checks the French; the rest are homework. Then ask the two questions and type her answers in the Zoom chat; she finds the rule. Then the grammar exercise and the corrections, aloud.', ask:['What do you do every Monday?','What are you studying at school these days?','Why “I am studying” here, and not “I study”?'], l:3, show:'Vocabulary: Education · Grammar: present simple or continuous? · Correct the mistake'},
     BREAK,
@@ -794,7 +821,7 @@ const S = [
     Object.assign(CHECK(7, 'Then the homework under today’s lesson: the Technology words quiz, the irregular verbs quiz, 5 sentences about last weekend, and English for fun.'), { m:11 })
   ],
   notes:['English lesson. The talk is for meaning today; on Sunday she makes her own Part 2 talk about technology, so she can borrow its phrases.','The ranking task works when you disagree: she has to compare and explain (“more important than”, “I couldn’t live without”).','Past simple = finished actions. Past continuous = an action in progress at a time in the past, often with “while” or “when”.','Common errors: present instead of past (“Last year I go”), “buyed”, “I was go”.'],
-  audio:[{id:'a8', title:'Model answer, Card 1 (technology you use every day)', solo:true, lines:[
+  audio:[{id:'a8', title:'Listen: my laptop (a short talk)', solo:true, lines:[
     ['Model','I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well.'],
     ['Model','I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France.'],
     ['Model','The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it.']
@@ -815,7 +842,7 @@ const S = [
     {m:13, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, play:['a7', 'a7m'], l:8, show:'Exercise 2: Riverside Digital Library · Extra: label the map'},
     BREAK,
     {m:10, name:'The task: Part 2 notes', do:'Ask how long she prepares and talks. Make notes for Card 1 yourself in 1 minute, thinking aloud, in the note grid. Then she talks on Card 1 from your notes for 1 minute, borrowing phrases from Wednesday’s talk.', ask:['How long do you prepare? How long do you talk?','Which bullet comes first?'], l:8, show:'Part 2: your note grid'},
-    {m:20, name:'Speaking: Part 2 and Part 3', do:'Card 2: 1 minute of notes, then she talks; time her. Say one good thing, nothing else. Card 2 again, aiming 30 seconds longer. Card 3 the same way. Then the Part 3 questions. Type her mistakes word for word in Error notes.', errs:true, l:8, show:'Cue cards 2 and 3'},
+    {m:20, name:'Speaking: Part 2 and Part 3', do:'Card 2: 1 minute of notes, then she talks for up to 2 minutes; time her. Then the same story twice more, faster: in 1.5 minutes, then in 1 minute, with no new notes (the 4/3/2 technique, shortened for her level). Card 3 once, up to 2 minutes. Then the Part 3 questions. Type her mistakes word for word in Error notes.', errs:true, l:8, show:'Cue cards 2 and 3'},
     Object.assign(CLINIC(8), { m:10 }),
     CHECK(8, 'Then the homework: Cambridge Test 1 Listening Part 2, Card 4 recorded, the Task 1 chart, the vocabulary review and the “after” recording. Tell her Week 5 starts next lesson.')
   ],
@@ -1203,13 +1230,14 @@ Object.assign(GUIDE, {
     early:'She makes her own notes for Card 1 in 1 minute and talks again.',
     late:'Skip her talk on Card 1.' },
   { t:[[0,1,'Say: “Card 2 now. 1 minute of notes. I’ll time you.” Mute while you type.'],
-    [1,5,'Card 2: 1 minute of notes, then she talks (up to 2 minutes). Time her. Say one good thing, nothing else.'],
-    [5,8,'Card 2 again: aim 30 seconds longer. Tell her both times.'],
-    [8,12,'Card 3: 1 minute of notes, then she talks. Time her.'],
-    [12,18,'Part 3: the 3 questions. After each answer, “Why?” once.'],
+    [1,5,'Round 1. Card 2: 1 minute of notes, then she talks (up to 2 minutes). Time her. Say one good thing, nothing else.'],
+    [5,7,'Round 2. Give back one better phrase from round 1. Say: “The same story again, the same notes, but now in 1 minute 30. Say it faster, not shorter.” Time her.'],
+    [7,9,'Round 3. Say: “Once more, in 1 minute.” Time her. Then: “Which time was the easiest?” The third time is usually the smoothest: tell her so.'],
+    [9,13,'Card 3: 1 minute of notes, then she talks once, up to 2 minutes. Time her and compare with her first Card 2 time.'],
+    [13,18,'Part 3: the 3 questions. After each answer, “Why?” once.'],
     [18,20,'Choose 4–6 clear mistakes (past tense first) and give each one a code.']],
     early:'Swap: she asks you one Part 1 question about technology; answer in 3 sentences (model answers in the key).',
-    late:'Skip Card 2 again.' },
+    late:'Skip round 2 (1.5 minutes); keep round 3. Never cut Card 3.' },
   gClinic(10, 'Start with the past tense mistakes.'),
   gCheck(10, 'Go through it: Cambridge Test 1 Listening Part 2, Card 4 recorded on WhatsApp, the Task 1 chart, the vocabulary review and the “after” recording (the same card as her Week 1 “before” recording). Tell her Week 5 starts next lesson.', 'Wednesday at 13:30')
 ]
@@ -1400,8 +1428,8 @@ const HER = {
       4: 'Model (Card 1): “I’d like to talk about my phone. I got it two years ago, as a present from my parents. I use it for school, for music and to talk to my family. It’s important to me because I can study and stay in contact anywhere.”',
       7: 'First: what it is. Last: why it is important. The same order as the bullets on the card.' },
     6: { 1: 'Model (Card 2): “I’d like to talk about a time a translator app helped me. It happened last summer, on holiday with my family. We were in a restaurant and couldn’t read the menu, so I used the app with my phone camera. I felt really happy, because I could order for everyone.”',
-      8: 'Model (Card 3): “I’d like to talk about the time I learned to make a cake online. I found a video on YouTube. It took me about an hour to watch it and make the cake. I wanted to learn because it was my mother’s birthday, and I wanted to surprise her.”',
-      12: ['Better lives: “Yes, mostly. We can talk to family far away for free. For example, many people video-call their relatives every week.”',
+      9: 'Model (Card 3): “I’d like to talk about the time I learned to make a cake online. I found a video on YouTube. It took me about an hour to watch it and make the cake. I wanted to learn because it was my mother’s birthday, and I wanted to surprise her.”',
+      13: ['Better lives: “Yes, mostly. We can talk to family far away for free. For example, many people video-call their relatives every week.”',
         'Under 12: “No, I don’t think so. Young children need to play outside and sleep well. A simple phone for calls is enough.”',
         'In 20 years: “I think we will use artificial intelligence everywhere. It will help doctors and teachers. For example, maybe cars will drive alone.”'] }
   }
@@ -1580,6 +1608,7 @@ const renderHome = () => {
         <a class="btn ghost" href="${wbLink(nx.n)}" ${EXT}>Open Lesson ${nx.n} in her workbook</a>
       </div>
       ${asofHTML(nx)}
+      ${(b => b ? `<p class="small" style="margin-top:18px;padding:10px 14px;border-radius:10px;background:var(--soft)"><b>${esc(b.label)}: ${esc(dayShort(b.date))}.</b> ${esc(b.how)} <a href="#student">Student page</a></p>` : '')(bandDue())}
       <div id="homeprev" style="margin-top:18px"></div>
       <div class="links small" style="margin-top:18px">
         <a href="${WB}" ${EXT}>Her workbook (what she sees)</a><a href="${WB}?preview" ${EXT}>Her workbook (all lessons)</a><a href="${JOURNAL}" ${EXT}>Her Writing journal</a><a href="${PLAN}" ${EXT}>Study plan</a>
@@ -1637,6 +1666,9 @@ const renderStudent = () => {
     <h2>Her progress</h2>
     <p class="muted small">Her starting level, then every band check you add (mock tests, full practice tests). The dashed line is her target, 6.0. Use it to show her, and her mother, real progress.</p>
     <div id="bandchart"></div>
+    <h3 style="margin-top:18px">Band checks every 4 weeks</h3>
+    <p class="muted small">The same short check each time, so the numbers compare. Listening and Reading: the free British Council practice tests, as homework, timed (<a href="${FREE_TESTS.listening}" ${EXT}>Listening</a> · <a href="${FREE_TESTS.reading}" ${EXT}>Reading</a>); she sends her raw score and you turn it into a band with the table in the test. Writing: one Task 2 essay, 40 minutes, marked with the Scoring guide. Speaking: a short Part 1–3 test in class, scored with the Scoring guide. Then add it below.</p>
+    <ol class="sched bplan" id="bandplan"></ol>
     <form class="logform" id="bandform">
       <div class="grid">
         <div class="field"><label for="b-label">What</label><input id="b-label" placeholder="Mock test 1"></div>
@@ -1645,6 +1677,11 @@ const renderStudent = () => {
       </div>
       <div><button class="btn" type="submit" id="b-save">Add band check</button> <span class="saved" id="b-msg" role="status"></span></div>
     </form>
+    <h3 style="margin-top:18px">Message to her mother</h3>
+    <p class="muted small">A draft from her starting level and the latest band check, in French. Read it and change anything before you send it on WhatsApp. It never promises a band.</p>
+    <p><button type="button" class="btn ghost" id="momdraft">Write the draft</button></p>
+    <div id="mombox" hidden><textarea id="momtext" rows="9" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:10px;font:inherit"></textarea>
+      <p><button type="button" class="btn" id="momcopy">Copy</button> <span class="saved" id="mommsg" role="status"></span></p></div>
   </section>
   <section class="sec">
     <h2>Lesson log</h2>
@@ -1657,9 +1694,51 @@ const renderStudent = () => {
   $('#b-date').value = today();
   $('#bandform').addEventListener('submit', e => { e.preventDefault(); addBand(); });
   $('#bandchart').addEventListener('click', e => { const b = e.target.closest('[data-bdel]'); if (b) delBand(+b.dataset.bdel); });
+  $('#momdraft').addEventListener('click', () => { $('#momtext').value = momDraft(); $('#mombox').hidden = false; $('#mommsg').textContent = ''; });
+  $('#momcopy').addEventListener('click', async () => { $('#mommsg').textContent = (await copyText($('#momtext').value)) ? 'Copied. Paste it in WhatsApp.' : 'Copy didn’t work: select the text and press Ctrl+C.'; });
   renderBands();
 };
 const SKILLS = ['Listening', 'Reading', 'Writing', 'Speaking'];
+/* Band checks: her starting level after Lesson 2, then every 4 weeks, then the mock test at the end of the 3-month package.
+   A check counts as done when a band check (or the starting level) is saved within 10 days of its date. */
+const FREE_TESTS = {
+  listening: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening',
+  reading: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading',
+  familiar: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test'
+};
+const BANDPLAN = [
+  { label: 'Starting level', date: '2026-12-13', how: 'From Lessons 1–2: fill in “Her starting level” above.' },
+  { label: 'Band check 1', date: '2027-01-10', how: 'Put the four parts in the Week 5 homework and lesson.' },
+  { label: 'Band check 2', date: '2027-02-07', how: 'The same four parts.' },
+  { label: 'Mock test', date: '2027-03-07', how: 'A full mock test, end of the 3-month package. Then decide with her mother: one more lesson a week, or a later exam date.' }
+];
+const bandDone = b => { const t = Date.parse(b.date); const near = d => d && Math.abs(Date.parse(String(d).slice(0, 10)) - t) <= 10 * 864e5; return b.label === 'Starting level' ? !!(LOGS.diag && overallOf(LOGS.diag) !== null) : bandChecks().some(c => near(c.date)); };
+const bandDue = () => BANDPLAN.find(b => !bandDone(b) && Date.parse(b.date) - Date.now() < 7 * 864e5);
+const renderBandPlan = () => {
+  const ol = $('#bandplan'); if (!ol) return;
+  ol.innerHTML = BANDPLAN.map(b => { const done = bandDone(b), late = !done && Date.parse(b.date) + 864e5 < Date.now();
+    return `<li><span class="t">${esc(dayShort(b.date))}</span><span class="n"><b>${esc(b.label)}</b><br><span class="small muted">${esc(b.how)}</span></span><span class="m">${done ? '✓ Done' : late ? '<b style="color:var(--warn)">Due</b>' : 'Planned'}</span></li>`; }).join('');
+};
+/* A short French update for her mother (vous, signed Maroine). Never a promised band; the pace is compared with the plan. */
+const momDraft = () => {
+  const pts = bandPoints(), f = x => (+x).toFixed(1).replace('.', ',');
+  if (!pts.length) return 'Bonjour Madame,\n\nJe vous enverrai un premier point sur son niveau après le premier bilan.\n\nBien cordialement,\nMaroine';
+  const st = pts[0], last = pts[pts.length - 1], o0 = overallOf(st), o1 = overallOf(last);
+  const detail = p => SKILLS.map(k => k + ' ' + (p[k] ? f(p[k]) : '–')).join(' · ');
+  const lines = ['Bonjour Madame,', '', 'Voici un point sur les progrès de votre fille en anglais.', '', `Niveau de départ (${dayShort(st.date)}) : ${f(o0)} (${detail(st)}).`];
+  if (pts.length > 1) {
+    lines.push(`${last.label} (${dayShort(last.date)}) : ${f(o1)} (${detail(last)}).`);
+    const months = Math.max(0.5, (Date.parse(last.date) - Date.parse(st.date)) / (30.4 * 864e5)), left = Math.max(1, (Date.parse('2027-07-15') - Date.parse(last.date)) / (30.4 * 864e5));
+    const pace = (o1 - o0) / months, need = (6 - o1) / left;
+    const best = SKILLS.map(k => [k, (+last[k] || 0) - (+st[k] || 0)]).sort((a, b) => b[1] - a[1])[0];
+    lines.push('');
+    if (o1 >= 6) lines.push('Elle a atteint le niveau visé lors de ce bilan. Nous continuons pour le consolider le jour de l’examen.');
+    else if (pace >= need) lines.push(`Elle progresse au rythme prévu.${best[1] > 0 ? ' Le plus grand progrès est en ' + best[0] + '.' : ''}`);
+    else lines.push(`Elle progresse${o1 > o0 ? '' : ' doucement'}, mais un peu moins vite que le rythme nécessaire pour viser 6,0 en juillet.${best[1] > 0 ? ' Le plus grand progrès est en ' + best[0] + '.' : ''} Le travail personnel (environ 45 minutes par jour) fait une grande différence.`);
+  }
+  lines.push('', 'Ce sont des tests d’entraînement : le test blanc de mars donnera une mesure plus complète. Je reste disponible si vous avez des questions.', '', 'Bien cordialement,', 'Maroine');
+  return lines.join('\n');
+};
 const overallOf = c => { const v = SKILLS.map(k => parseFloat(c[k])).filter(x => x > 0); return v.length === 4 ? Math.round(v.reduce((a, b) => a + b, 0) / 4 * 2) / 2 : null; };
 const bandChecks = () => ((LOGS.bands && Array.isArray(LOGS.bands.checks)) ? LOGS.bands.checks : []);
 const bandPoints = () => {
@@ -1686,6 +1765,7 @@ const renderBands = () => {
     <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Date</th>${SKILLS.map(k => `<th>${k}</th>`).join('')}<th>Overall</th><th></th></tr></thead><tbody>${pts.map(p => `<tr><td><b>${esc(p.label || '')}</b></td><td>${esc(p.date || '')}</td>${SKILLS.map(k => `<td>${p[k] ? (+p[k]).toFixed(1) : '–'}</td>`).join('')}<td><b>${overallOf(p).toFixed(1)}</b></td><td>${p.start ? '' : `<button type="button" class="linkbtn" data-bdel="${p.i}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>`;
   }
   if ($('#b-save')) $('#b-save').disabled = !canSave();
+  renderBandPlan();
 };
 const addBand = async () => {
   if (!canSave()) return;
@@ -1715,6 +1795,11 @@ const renderGuide = () => {
     <h2>How every lesson runs</h2>
     <p class="muted small" style="margin-top:-6px">Lessons 1–8 all follow this rhythm. Your job is to ask, wait and listen; long silent work goes home as homework.</p>
     <ol class="sched rhythm">${RHYTHM.map((r, i) => `<li><span class="t">${hm(startTimes(S[1])[i])}</span><span class="n"><b>${esc(r[0])}</b><br><span class="small">${esc(r[1])}</span></span><span class="why">${esc(r[2])}</span></li>`).join('')}</ol>
+  </section>
+  <section class="sec before">
+    <h2>Set up once</h2>
+    <p class="muted small" style="margin-top:-6px">Done before Lesson 1. Check again only if you change computer or Zoom account.</p>
+    ${onceHTML()}
   </section>
   <section class="sec">
     <h2>Teaching on Zoom</h2>
@@ -1769,15 +1854,20 @@ const renderWeek = () => {
 };
 
 const label = s => s.n ? 'Lesson ' + s.n : 'First call';
+/* “Wed 9 Dec” from 2026-12-09 */
+const dayShort = iso => { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : DAYS[d.getUTCDay()].slice(0, 3) + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()].slice(0, 3); };
+const statusOf = (s, lg) => lg ? 'Done · ' + esc(dayShort(lg.date || isoDate(s)))
+  : lessonEnd(s) !== null && Date.now() >= lessonEnd(s) ? `Done · ${esc(dayShort(isoDate(s)))} <span class="muted">(no notes saved)</span>`
+  : '<span class="muted">Not yet</span>';
 const fillHome = () => {
   document.querySelectorAll('[data-wherebox]').forEach(x => { const d = document.createElement('div'); d.innerHTML = whereHTML(); x.replaceWith(d.firstElementChild); });
   const hp = $('#homeprev'); if (hp) { const nx = nextSession(); hp.innerHTML = prevHTML(nx); }
   const rows = $('#allrows');
-  if (rows) rows.innerHTML = S.map(s => { const lg = LOGS['s' + s.n]; return `<tr><td><b>${label(s)}</b></td><td>${shortOf(s) || '–'}</td><td>${s.week || '–'}</td><td>${esc(s.title)}</td><td>${lg ? 'Taught ' + esc(lg.date || '') : '<span class="muted">Not yet</span>'}</td><td><a href="#s${s.n}">Open</a></td></tr>`; }).join('');
+  if (rows) rows.innerHTML = S.map(s => { const lg = LOGS['s' + s.n]; return `<tr><td><b>${label(s)}</b></td><td>${esc(dayShort(isoDate(s))) || '–'}</td><td>${s.week || '–'}</td><td>${esc(s.title)}</td><td>${statusOf(s, lg)}</td><td><a href="#s${s.n}">Open</a></td></tr>`; }).join('');
   const lr = $('#logrows');
   if (lr) {
     const done = S.filter(s => LOGS['s' + s.n]);
-    lr.innerHTML = done.length ? done.map(s => { const lg = LOGS['s' + s.n]; const f = lg.fields && typeof lg.fields === 'object' ? Object.entries(lg.fields).filter(e => String(e[1]).trim()).map(e => esc(e[0]) + ': <b>' + esc(e[1]) + '</b>').join('<br>') : ''; const ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0; return `<tr><td>${label(s)}</td><td>${esc(lg.date || '')}</td><td>${f || '<span class="muted">–</span>'}</td><td>${esc(lg.notes || '')}${lg.hw ? '<br><span class="muted">Homework: ' + esc(lg.hw) + '</span>' : ''}${ne ? '<br><span class="muted">Mistakes noted: ' + ne + '</span>' : ''}</td></tr>`; }).join('') : '<tr><td colspan="4" class="muted">Nothing logged yet. After each lesson, open Finish lesson and save it.</td></tr>';
+    lr.innerHTML = done.length ? done.map(s => { const lg = LOGS['s' + s.n]; const f = lg.fields && typeof lg.fields === 'object' ? Object.entries(lg.fields).filter(e => String(e[1]).trim()).map(e => esc(e[0]) + ': <b>' + esc(e[1]) + '</b>').join('<br>') : ''; const ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0; return `<tr><td>${label(s)}</td><td>${esc(dayShort(lg.date || isoDate(s)))}</td><td>${f || '<span class="muted">–</span>'}</td><td>${esc(lg.notes || '')}${lg.hw ? '<br><span class="muted">Homework: ' + esc(lg.hw) + '</span>' : ''}${ne ? '<br><span class="muted">Mistakes noted: ' + ne + '</span>' : ''}</td></tr>`; }).join('') : '<tr><td colspan="4" class="muted">Nothing logged yet. After each lesson, open Finish lesson and save it.</td></tr>';
   }
   const d = LOGS.diag;
   if (d && !dirty && $('#diagform')) {
@@ -1936,10 +2026,12 @@ const CCQ = {
   'Language: change signals': ['Play or say: “It’s on Monday… actually, no, Tuesday.” Ask: “Is Monday the answer?” (no) “Which word told you?” (actually)', 'Ask: “After ‘but’ or ‘sorry, I mean’, does the answer change?” (often yes)']
 };
 const sayFor = x => {
+  if (Array.isArray(x.say)) return x.say;
   const n = x.name || '';
   if (CCQ[n]) return ['Elicit first: “How do you say … in English?” before you give a word.'].concat(CCQ[n]);
   if (/^Goal|Today’s plan|Welcome/.test(n)) return ['Say: “Today you will …” (one sentence, from the lesson goal). Then: “Last lesson, we learned … Tell me one thing you remember.”', 'Ask, don’t tell: “What do you think we practise today?” if she can guess from the title.'];
-  if (/^(Real task|The task)/.test(n)) return ['Say: “Look at the task. You have 2 minutes to plan. Only words, no sentences.” Then do the first line together.', 'Check the task: “How many minutes?” “Words or sentences?” Not “Do you understand?”', 'While she plans: say nothing. Camera on, microphone muted.'];
+  if (/^Real task/.test(n)) return ['Say what she does and for how long, in one sentence (the minutes are in the step above). Then do the first line together.', 'Check the task: “How many minutes?” “Words or sentences?” Not “Do you understand?”', 'While she plans: say nothing, but stay ready to give a word when she asks “How do you say…?”'];
+  if (/^The task/.test(n)) return ['Think aloud for the first one: say what you look at and why. Then she does the next one and says why.', 'Check the task: “How many words?” “How many times do you hear it?” Not “Do you understand?”', 'She guesses first. Explain only what she couldn’t find herself.'];
   if (/^Task again/.test(n)) return ['Say: “Same task again. This time, use 3 new words from today. They’re on your screen.”', 'Afterwards: “What was better the second time?” She answers first, then you add one specific thing.'];
   if (/^(Read|Listen|Set up the reading|Reading test)|practice/i.test(n)) return ['Gist first: “Is it positive or negative?” “What is it mostly about?” Before any detail question.', 'When she answers: “Which word told you? Show me the line.” Right answers need a reason too.', 'Marking: say the exact number: “5 out of 9.” Then: “Which one are you not sure about?” Replay or reread only that part.'];
   if (/^(Speaking|Chat about|A place)/.test(n)) return ['One-sentence answer: one finger up and ask “Why?”, then “For example?”.', '“I don’t know”: “Guess. There’s no wrong answer.” Or two choices: “Is it the people or the place?”', 'French: let her finish, give the English word once, then “Say the whole sentence again.”', 'No corrections while she talks. Type her sentences in Error notes. Praise one specific thing at the end.'];
@@ -1966,7 +2058,8 @@ const setView = v => {
   window.scrollTo(0, 0);
 };
 const beforeHTML = s => `<details class="box before" id="beforebox" open><summary>Before the lesson: Zoom setup</summary><div class="in">
-  <div class="bgrid">${BEFORE.map(b => `<div><h3>${esc(b[0])}</h3><ol>${b[1].map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div>
+  <div class="bgrid">${BEFORE.map(b => `<div><h3>${esc(b[0])}</h3><ol>${b[1].filter(t => s.n === 1 || !/^Lesson 1 only/.test(t)).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div>
+  ${s.n > 1 ? `<details class="once"><summary>Set up once (done before Lesson 1)</summary>${onceHTML()}</details>` : onceHTML()}
   <p class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" data-view="stage">Go to step 1</button>${s.deck ? `<button type="button" class="btn ghost" data-win="${DECK}">Open the slides in a new window</button>` : `<button type="button" class="btn ghost" data-win="${wbHref(s.n, '', false)}">Open her workbook in a new window (to share)</button>`}</p>
 </div></details>`;
 const canPause = () => RECORDED || (tts ? typeof tts.pause === 'function' : !!WS);
@@ -1989,6 +2082,7 @@ const renderSession = () => {
         <p class="lmeta">${s.kick ? esc(s.kick) : (isTimed(s) ? longOf(s) + ' · ' + spanOf(s) : 'Week ' + s.week + ' · ' + esc(s.theme))}</p>
         <h1 id="shead">${s.n ? 'Lesson ' + s.n + ': ' : ''}${esc(s.title)}</h1>
         <p class="lgoal">${esc(s.goal)}</p>
+        ${/^Level check/.test(s.title) ? `<p class="lgoal"><b>On purpose:</b> her workbook calls it “${esc(s.title.replace(/^Level check/, 'First try'))}”. Don’t say “level check” or “test” to her: she gets nervous.</p>` : ''}
       </div>
       <p class="lab"><span>Before</span></p>
       <ul class="sched side"><li><button type="button" data-open="beforebox"><span class="dot">0</span><span class="n">Zoom setup</span></button></li></ul>
@@ -2016,9 +2110,10 @@ const renderSession = () => {
       <h2 id="sname"></h2>
       <div class="clockrow">
         <div class="clock" id="clock">00:00</div>
-        <div class="ctrls"><button type="button" class="btn" id="startbtn">Start</button><button type="button" class="btn quiet" id="plusbtn">+1 min</button></div>
+        <div class="ctrls"><button type="button" class="btn" id="startbtn">Start</button><button type="button" class="btn quiet" id="plusbtn">+1 min</button><button type="button" class="btn quiet" id="focusbtn" aria-pressed="true" title="While the clock runs, show only what to do this minute">Only now</button></div>
       </div>
       <div class="prog" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
+      <div class="nowcard" id="snow" aria-live="polite"></div>
       <div id="sprev"></div>
       <ol class="steps" id="sdo"></ol>
       <div class="askbox" id="saskbox"><b>Ask her</b><ul class="ask" id="sask"></ul></div>
@@ -2058,8 +2153,8 @@ const renderSession = () => {
     </div>
     <aside class="errcol" id="errbox" aria-label="Error notes">
       <h2>Error notes</h2>
-      <p class="small muted" style="margin:0">Her sentence word for word, then a code. The correction is optional and never goes in the chat.</p>
-      <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> ${esc(c[1])}</button>`).join('')}</div>
+      <p class="small muted" style="margin:0">Type her sentence word for word. <b>Enter</b> starts a new row. Tap a code to put it on the row with the blue border. The correction is optional and never goes in the chat.</p>
+      <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> <span>${esc(c[1])}</span></button>`).join('')}</div>
       <div id="erows"></div>
       <div><button type="button" class="linkbtn" id="addrow">+ Add a mistake</button></div>
       <div class="ctrls" style="align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button><button type="button" class="btn ghost" id="copywb">Copy for her workbook</button></div>
@@ -2067,16 +2162,17 @@ const renderSession = () => {
     </aside>
   </section>`;
 
-  $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { goStage(+b.dataset.go); if (innerWidth < 900) { $('#planfold').open = false; $('.stage').scrollIntoView({ block: 'start' }); } } });
-  main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { setView(b.dataset.open); if (innerWidth < 900) $('#planfold').open = false; }));
+  $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { goStage(+b.dataset.go); if (innerWidth < 1280) { $('#planfold').open = false; $('.stage').scrollIntoView({ block: 'start' }); } } });
+  main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { setView(b.dataset.open); if (innerWidth < 1280) $('#planfold').open = false; }));
   main.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { if (b.dataset.view === 'stage' && VIEW === 'beforebox') goStage(0); setView('stage'); }));
   $('#backstep').addEventListener('click', () => setView('stage'));
   setView(T.el > 0 || T.i > 0 ? 'stage' : 'beforebox');
-  if (innerWidth < 900) $('#planfold').open = false;
+  if (innerWidth < 1280) $('#planfold').open = false;
   new IntersectionObserver(es => document.body.classList.toggle('clockoff', !es[0].isIntersecting)).observe($('#clock'));
   $('#startbtn').addEventListener('click', startStop);
   $('#nextbtn').addEventListener('click', () => goStage(T.i + 1));
   $('#prevbtn').addEventListener('click', () => goStage(T.i - 1));
+  $('#focusbtn').addEventListener('click', () => { FOCUS = !FOCUS; lset('ielts-console-focus', FOCUS); NOWK = ''; paintTimer(); });
   $('#plusbtn').addEventListener('click', () => { sync(); T.rem += 60; if (T.run) rebase(); saveTimer(); paintTimer(); });
   $('#resetbtn').addEventListener('click', () => { $('#resetask').hidden = false; $('#resetbtn').hidden = true; });
   $('#resetno').addEventListener('click', () => { $('#resetask').hidden = true; $('#resetbtn').hidden = false; $('.menu').open = false; });
@@ -2116,7 +2212,9 @@ const paintRows = focus => {
   if (!ERR.length) ERR.push({ wrong: '', code: '', right: '' });
   box.innerHTML = ERR.map(rowHTML).join('');
   if (focus !== undefined) { const el = box.querySelector(`[data-r="${focus}"] .ew`); if (el) el.focus(); }
+  markRow();
 };
+const markRow = () => document.querySelectorAll('#erows .erow').forEach(r => r.classList.toggle('on', +r.dataset.r === Math.min(lastRow, ERR.length - 1)));
 const addRow = after => { const i = after === undefined ? ERR.length : after + 1; ERR.splice(i, 0, { wrong: '', code: '', right: '' }); saveErr(); paintRows(i); };
 const initErrors = () => {
   const saved = lget(ekey()), old = lget(oldkey()), lg = LOGS['s' + cur.n];
@@ -2125,7 +2223,7 @@ const initErrors = () => {
   const box = $('#erows');
   box.addEventListener('input', e => { const r = e.target.closest('[data-r]'); if (!r) return; const i = +r.dataset.r; ERR[i][e.target.dataset.k] = e.target.value; lastRow = i; r.classList.toggle('nocode', !!ERR[i].wrong.trim() && !ERR[i].code); saveErr(); });
   box.addEventListener('change', e => { if (e.target.matches('.ec')) { const r = e.target.closest('[data-r]'); r.classList.toggle('nocode', !!ERR[+r.dataset.r].wrong.trim() && !ERR[+r.dataset.r].code); } });
-  box.addEventListener('focusin', e => { const r = e.target.closest('[data-r]'); if (r) lastRow = +r.dataset.r; });
+  box.addEventListener('focusin', e => { const r = e.target.closest('[data-r]'); if (r) { lastRow = +r.dataset.r; markRow(); } });
   box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.ew,.er')) { e.preventDefault(); addRow(+e.target.closest('[data-r]').dataset.r); } });
   box.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { ERR.splice(+b.dataset.rm, 1); saveErr(); paintRows(); } });
   $('#addrow').addEventListener('click', () => addRow());
@@ -2133,7 +2231,8 @@ const initErrors = () => {
     const b = e.target.closest('[data-code]'); if (!b) return;
     let i = Math.min(lastRow, ERR.length - 1);
     if (!ERR[i] || !ERR[i].wrong.trim()) { const j = ERR.map(x => !!x.wrong.trim()).lastIndexOf(true); if (j >= 0) i = j; }
-    ERR[i].code = b.dataset.code; saveErr(); paintRows(); lastRow = i;
+    ERR[i].code = b.dataset.code; saveErr(); paintRows(); lastRow = i; markRow();
+    $('#errmsg').textContent = 'Code ' + b.dataset.code + ' set on mistake ' + (i + 1) + '.';
   });
   $('#copyerr').addEventListener('click', copyErrors);
   $('#copywb').addEventListener('click', () => copyForWorkbook());
@@ -2338,12 +2437,28 @@ const chime = () => {
   } catch (e) {}
 };
 const TITLE = document.title;
+/* “Only now”: while the clock runs, the step shows just the current guide row (and the next one, small). */
+let FOCUS = lget('ielts-console-focus') !== false, NOWK = '';
+const paintNow = (x, gmin) => {
+  const on = !!(FOCUS && T.run && x.g);
+  document.body.classList.toggle('focus', on);
+  const fb = $('#focusbtn'); if (fb) { fb.hidden = !x.g; fb.setAttribute('aria-pressed', String(FOCUS)); fb.textContent = FOCUS ? 'Only now: on' : 'Only now: off'; }
+  const box = $('#snow'); if (!box || !x.g) return;
+  const t = x.g.t; let k = t.findIndex(r => gmin >= r[0] && gmin < r[1]); if (k < 0) k = gmin >= t[t.length - 1][1] ? t.length - 1 : 0;
+  const key = T.i + ':' + k + ':' + on; if (key === NOWK) return; NOWK = key;
+  const r = t[k], nx = t[k + 1];
+  box.innerHTML = `<span class="zlabel">Now · minute ${r[0]}–${r[1]} of ${x.m}</span><p>${gfmt(r[2])}</p>${r[3] ? `<details class="gher"><summary>Her answer</summary><div>${ansParts(cur, r[3])}</div></details>` : ''}
+    ${nx ? `<p class="nnext"><b>Next, at ${nx[0]}:</b> ${gfmt(nx[2].length > 140 ? nx[2].slice(0, 140) + '…' : nx[2])}</p>` : ''}
+    <button type="button" class="linkbtn" data-allstep>Show the whole step</button>`;
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-allstep]')) { FOCUS = false; lset('ielts-console-focus', false); NOWK = ''; paintTimer(); } });
 const paintTimer = () => {
   if (!cur) return;
   const x = cur.stages[T.i], full = x.m * 60, rem = Math.ceil(T.rem), el = Math.floor(T.el);
   if (T.run && rem <= 0 && T.ch !== T.i) { T.ch = T.i; saveTimer(); chime(); }
   const gmin = (full - T.rem) / 60;
   document.querySelectorAll('#sguide .gt > li').forEach((li, k, all) => li.classList.toggle('now', T.el > 0 && (gmin >= +li.dataset.a && gmin < +li.dataset.b || (k === all.length - 1 && gmin >= +li.dataset.b))));
+  paintNow(x, gmin);
   const c = $('#clock');
   if (c) {
     c.textContent = fmt(rem);
@@ -2376,7 +2491,7 @@ const renderStage = () => {
   $('#sdo').innerHTML = steps(x.do).map(t => `<li>${esc(t)}</li>`).join('');
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
   $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
-  $('#sguide').innerHTML = guideHTML(x);
+  $('#sguide').innerHTML = guideHTML(x); NOWK = '';
   $('#sans').innerHTML = x.ans ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
   const fk = $('#fullkey'); if (fk) fk.addEventListener('click', () => setView('keybox'));
   const gb = $('#sguidebox'); if (gb) gb.addEventListener('toggle', () => lset('ielts-console-guide', gb.open));
@@ -2433,6 +2548,7 @@ const route = () => {
   const h = location.hash.slice(1), m = /^s([0-8])$/.exec(h);
   dirty = false;
   document.body.classList.toggle('lesson', !!m);
+  document.body.classList.remove('focus'); NOWK = '';
   if (m) { cur = S.find(x => x.n === +m[1]); page = 'lesson'; loadTimer(); renderSession(); $('#tbar').hidden = false; }
   else {
     cur = null; $('#tbar').hidden = true; document.title = TITLE;

@@ -379,8 +379,8 @@
  },
  {
   "id": "a8",
-  "lesson": 8,
-  "title": "Model answer, Card 1 (technology you use every day)",
+  "lesson": 7,
+  "title": "Listen: my laptop (a short talk)",
   "voices": {
    "*": "Alice"
   },
@@ -401,7 +401,7 @@
  },
  {
   "id": "a7m",
-  "lesson": 7,
+  "lesson": 8,
   "title": "Extra: Library map (play once)",
   "voices": {
    "*": "Lily"
