@@ -82,6 +82,7 @@ def main():
             made += 1
             print(f"{t['id']} {k:02d} {vname}: {len(audio) // 1024} KB")
     print(f'Done: {made} new file(s) in {os.path.abspath(a.out)}')
+    print('Next: python3 tools/workbook_audio.py (copies the recordings into her workbook), then update REC in the console.')
 
 
 if __name__ == '__main__':

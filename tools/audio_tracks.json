@@ -132,7 +132,7 @@
  },
  {
   "id": "a3d",
-  "lesson": 3,
+  "lesson": 4,
   "title": "Exercise 1: Dictation (each item plays twice)",
   "voices": {
    "*": "Alice"
@@ -152,7 +152,7 @@
  },
  {
   "id": "a3",
-  "lesson": 3,
+  "lesson": 4,
   "title": "Exercise 2: Greenfield College (play once)",
   "voices": {
    "Narrator": "Daniel",
@@ -287,7 +287,7 @@
  },
  {
   "id": "a7d",
-  "lesson": 7,
+  "lesson": 8,
   "title": "Exercise 1: Mini-dialogues (one at a time)",
   "voices": {
    "*": "Lily"
@@ -301,7 +301,7 @@
  },
  {
   "id": "a7",
-  "lesson": 7,
+  "lesson": 8,
   "title": "Exercise 2: Riverside Digital Library (play once)",
   "voices": {
    "Narrator": "Daniel",

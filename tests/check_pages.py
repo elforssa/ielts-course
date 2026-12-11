@@ -143,7 +143,7 @@ with sync_playwright() as p:
     pg.check('[data-tick="w1-log"]')
     if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
         problems.append('workbook: a ticked task is not shown as done in the checklist')
-    pg.evaluate("location.hash='task/w1-log'"); pg.wait_for_timeout(150)
+    pg.evaluate("location.hash='task/w1-essay'"); pg.wait_for_timeout(150)
     if pg.get_attribute('.item [href*="docs.google.com"]', 'target') != '_blank' or pg.get_attribute('#journal', 'target') != '_blank':
         problems.append('workbook: Writing journal does not open in a new tab')
     # timer survives a change of tab
@@ -190,6 +190,42 @@ with sync_playwright() as p:
     d.screenshot(path=str(SHOTS / 'workbook_computer.png'))
     d.close()
     m.screenshot(path=str(SHOTS / 'workbook_mobile.png'))
+
+    # ---------- workbook: audit additions (listen again, routine, own mistakes, writing, preview list) ----------
+    pg = b.new_page(viewport={'width': 390, 'height': 844})
+    js_errors(pg, errs, 'workbook audit')
+    at(pg, '2026-12-12T12:00')  # after Lesson 1, before Lesson 2
+    pg.goto(WB); pg.wait_for_timeout(300)
+    if 'My mistakes (8)' in pg.text_content('#tabs'):
+        problems.append('workbook: Lesson 1 mistakes (after: 2) show before the Lesson 2 clinic')
+    if pg.locator('#nav .routine [data-daily]').count() != 4:
+        problems.append('workbook: the 45-minute routine card is missing on the phone list')
+    pg.goto(WB + '#listen/a1'); pg.wait_for_timeout(200)
+    if pg.locator('#player').count() != 1 or pg.locator('#scriptbox .sline').count():
+        problems.append('workbook: Listen again for Lesson 1 should open, with the script hidden until she has listened')
+    pg.goto(WB + '#listen/a3'); pg.wait_for_timeout(200)
+    if pg.evaluate('location.hash') != '#listen':
+        problems.append('workbook: a recording from a future lesson opened')
+    pg.goto(WB + '#mistakes'); pg.wait_for_timeout(200)
+    pg.fill('#ownform [name=wrong]', 'I am agree.'); pg.fill('#ownform [name=right]', 'I agree.'); pg.click('#ownform button[type=submit]'); pg.wait_for_timeout(200)
+    if 'I am agree.' not in pg.text_content('#own') or not pg.evaluate("JSON.parse(localStorage.getItem('ielts-workbook-v1')).own.length === 1"):
+        problems.append('workbook: adding her own mistake did not save it')
+    pg.goto(WB + '#writing'); pg.wait_for_timeout(200)
+    if pg.locator('.crit > li').count() != 4:
+        problems.append('workbook: How your writing is marked should list the four criteria')
+    if pg.evaluate('document.documentElement.scrollWidth') > 390:
+        problems.append('workbook: the writing page is wider than a 390 px phone')
+    pg.close()
+    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    js_errors(pg, errs, 'workbook audit')
+    at(pg, '2026-12-14T12:00')
+    pg.goto(WB); pg.wait_for_timeout(300)
+    if 'My mistakes (8)' not in pg.text_content('#tabs'):
+        problems.append('workbook: Lesson 1 mistakes should show after Lesson 2')
+    pg.goto(WB + '?preview#earlier'); pg.wait_for_timeout(300)
+    if pg.locator('.plist a[href^="#lesson"]').count() != 8 or 'Opens Wed 16 Dec' not in pg.text_content('#main'):
+        problems.append('workbook preview: Earlier should list all 8 lessons, marking the ones not open yet')
+    pg.close()
 
     # ---------- console (outside claude.ai: signed in, saving to the database) ----------
     # ---------- console: Supabase is faked in the browser ----------

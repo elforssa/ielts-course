@@ -257,6 +257,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .plist small{color:var(--muted);font-size:14px}
 .swipe{display:none;font-size:14px;color:var(--muted);margin:-2px 0 8px}
 @media(min-width:900px){.phone{display:none!important}}
+@media(max-width:899px){.desk{display:none!important}}
 @media(min-width:1100px){.item.split .splitbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.item.split .splitbody>*{max-height:76vh;overflow:auto;margin:0}}
 @media(max-width:899px){
   .app{display:block}
@@ -276,6 +277,47 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
   .vgrid .vcard{flex:0 0 74%;scroll-snap-align:start}
   .swipe{display:block}
 }
+.linkbtn{background:none;border:0;padding:0;min-height:36px;color:var(--acc);font-weight:600;cursor:pointer;text-decoration:underline}
+.plist .ln .ptag{display:block;font-size:12px;color:var(--acc)}
+/* your 45 minutes today */
+.routine{margin:8px 0 24px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;display:grid;gap:8px}
+.routine h3{font-size:24px}
+.routine ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.routine li{display:flex;gap:12px;align-items:center;min-height:48px}
+.routine .rtick{flex:none;display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+.routine .rtick input{width:24px;height:24px;margin:0;accent-color:var(--ok)}
+.routine a{text-decoration:none;font-weight:500;line-height:1.35}
+.routine .rmin{flex:none;width:52px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* listen again */
+.player{display:grid;gap:10px;margin:14px 0;padding:16px;border-radius:14px;background:var(--soft)}
+.player .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.player .apos{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.player .amsg{font-size:15px;font-weight:600;color:var(--acc)}
+.player .slow{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.script{display:grid;gap:4px}
+.sline{text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;line-height:1.5;font-size:17px}
+.sline:hover,.sline.on{background:var(--soft)}
+.sline.on{box-shadow:inset 3px 0 0 var(--acc)}
+.listenagain{margin:16px 0 0}
+/* writing */
+.crit{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.crit>li{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.crit h3{font-size:22px}
+.crit .cq{margin:4px 0 8px;font-weight:600}
+.crit ul{margin:0;padding-left:20px;font-size:16px}
+.fb{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;display:grid;gap:6px}
+.fb p{margin:0}
+.rw{display:grid;gap:12px;padding-left:22px}
+.rw .said{margin:0 0 6px;font-size:18px}
+.rw .qinput{width:100%}
+/* own mistakes */
+.ownadd{margin-top:8px}
+.ownadd>summary{list-style:none;display:inline-flex}
+.ownadd>summary::-webkit-details-marker{display:none}
+.ownform{display:grid;gap:12px;margin-top:12px;max-width:560px}
+.ownform label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.ownform select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:inherit}
+.ownform .btn{justify-self:start}
 </style>
 <div class="app" id="app"><aside class="nav" id="nav" aria-label="This lesson"></aside><main id="main" aria-live="polite"><p style="color:var(--muted)">Loading your workbook&hellip;</p></main></div>
 <footer><div class="wrap">Your ticks, scores and answers are saved on this phone or computer only, so please use the same one for your workbook every time. After your homework, press <b>Send my homework to my teacher</b>.</div></footer>
@@ -495,10 +537,15 @@ ${vtable('exam')}
 <li>What kind of music or films do you like? Why?</li>
 <li>What do you find easy in English? What do you find difficult?</li>
 </ol>
-<h4>Your error log <span class="where">In your journal</span></h4>
-<p>Keep it at the top of your Writing journal, with four columns:</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>My sentence</th><th>Code</th><th>Correct sentence</th></tr></thead><tbody>
-<tr><td>9 Dec</td><td>I am agree with you.</td><td>Ag</td><td>I agree with you.</td></tr>
+<h4>Your error log <span class="where here">In this workbook</span></h4>
+<p>Your error log is the <a href="#mistakes">My mistakes</a> page. You keep it in one place only:</p>
+<ul>
+<li>After each lesson, your teacher adds the sentences you fixed in the error clinic.</li>
+<li>When you find a mistake in your homework, add it yourself: press <b>Add my own mistake</b> on that page.</li>
+<li>Before each lesson, read them and say the correct sentences out loud.</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>You said</th><th>Code</th><th>Correct</th></tr></thead><tbody>
+<tr><td>I am agree with you.</td><td>Ag</td><td>I agree with you.</td></tr>
 </tbody></table></div>
 <p><b>Vocabulary notebook:</b> one line per word: word &middot; meaning in French or Arabic &middot; your own example sentence.</p>
 <h4>Quick check</h4>
@@ -899,6 +946,7 @@ ${[['A', 62, 48], ['B', 165, 48], ['C', 268, 48], ['D', 62, 120], ['E', 268, 120
 <p class="inst">Keywords only, 2&ndash;3 words per bullet. Follow the bullets in order.</p>
 <div class="card"><b>Card 1.</b> Describe a piece of technology you use every day.<p>You should say: what it is &middot; when you got it &middot; how you use it<br>and explain why it is important to you.</p></div>
 <h4>Cue cards 2 and 3 <span class="where">Out loud</span></h4>
+<p class="inst">Card 2 three times: first up to 2 minutes, then the same story in 1 minute 30, then in 1 minute. The same notes each time: say it faster, not shorter.</p>
 <div class="card"><b>Card 2.</b> Describe a time when a piece of technology helped you.<p>You should say: what it was &middot; when it happened &middot; what you used it for<br>and explain how you felt about it.</p></div>
 <div class="card"><b>Card 3.</b> Describe a time when you learned something new online.<p>You should say: what you learned &middot; where you found it &middot; how long it took<br>and explain why you wanted to learn it.</p></div>
 <p><b>Part 3</b></p>
@@ -993,21 +1041,27 @@ ${BARS.map((b, i) => `<rect x="${46 + i * 57}" y="${190 - b[1] * 21}" width="38"
 <figcaption>Average hours of screen time per day, by age group</figcaption></figure>
 <p><b>Useful words:</b> the highest &middot; the lowest &middot; rise / increase &middot; fall / decrease &middot; about &middot; compared with &middot; Overall, &hellip;</p>`;
 
+/* Free official practice tests (British Council). She has no Cambridge book. */
+const FREE = {
+  listening: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening',
+  reading: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading',
+  familiar: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test'
+};
 const HW = {
   1: [
     { id: 'w1-read', after: 2, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
-    { id: 'w1-log', after: 2, type: 'tick', link: true, label: 'Start your error log at the top of your Writing journal', help: 'Four columns: Date · My sentence · Code · Correct sentence. Add the sentences from the Lesson 2 error clinic.' },
+    { id: 'w1-log', after: 2, type: 'tick', page: 'mistakes', label: 'Your error log: read My mistakes and say each sentence correctly', help: 'Your error log is the My mistakes page in this workbook. Your teacher adds the sentences from the error clinic after each lesson. Read each one, say it correctly out loud, then tap to check.' },
     { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Use the Part 2 card from Lesson 2: a place in your city where you like to spend time. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
-    { id: 'w1-essay', after: 2, type: 'tick', link: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Write for 40 minutes, then stop. Any length is fine: 250 words is the goal for later. Turn spell-check off.' },
+    { id: 'w1-essay', after: 2, type: 'tick', link: true, writing: true, mins: 40, label: 'Writing Task 2: the full essay, 40 minutes (after Lesson 2)', help: 'Continue from the introduction you wrote in class. Write for 40 minutes, then stop. Any length is fine: 250 words is the goal for later. Turn spell-check off.' },
     { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
-    { id: 'w1-typing', after: 1, type: 'tick', label: 'Typing practice: 10 minutes a week on the typing website from your teacher', help: 'The real test is on a computer, so fast typing matters. Your teacher will tell you which keyboard to practise on.' }
+    { id: 'w1-typing', after: 1, type: 'tick', url: 'https://www.keybr.com/', go: 'Open keybr.com', label: 'Typing practice: 10 minutes a week on keybr.com', help: 'The real test is on a computer, so typing matters. Use your own keyboard for now: your teacher will tell you if the test uses a different one. Type slowly with no mistakes first. Speed comes later.' }
   ],
   2: [
     { id: 'w2-vedu', after: 3, type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
     { id: 'w2-spell', after: 4, type: 'quiz', quiz: 'sp-double', label: 'Spelling: 10 words people often get wrong in Listening (5 minutes)', help: 'Type each word correctly. Look for letters that are double, like the m in swimming. Spelling counts in the test; capital letters don’t.' },
-    { id: 'w2-cam-l1', after: 4, type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 1', help: 'Listen once only. Check your answers and write each mistake in your error log.' },
-    { id: 'w2-journal', after: 4, type: 'tick', link: true, label: 'Writing journal: answer the 5 Education questions from Lesson 4 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
-    { id: 'w2-record', after: 3, type: 'tick', label: 'Voice note: talk about your school week for 1 minute and send it on WhatsApp', help: 'Do the “Task again” from Lesson 3 one more time. Listen back first and write 2 mistakes in your error log.' },
+    { id: 'w2-cam-l1', after: 4, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 1 (questions 1–10)', help: 'Open the free British Council Listening test and do Part 1 only. Read the questions first and guess the kind of answer. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
+    { id: 'w2-journal', after: 4, type: 'tick', link: true, writing: true, label: 'Writing journal: answer the 5 Education questions from Lesson 4 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
+    { id: 'w2-record', after: 3, type: 'tick', label: 'Voice note: talk about your school week for 1 minute and send it on WhatsApp', help: 'Do the “Task again” from Lesson 3 one more time. Listen back first and add 2 mistakes to My mistakes.' },
     { id: 'w2-present', after: 3, type: 'quiz', quiz: 'g-present', label: 'Grammar quiz: present simple or continuous' },
     { id: 'w2-fun', after: 3, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy (a series with English subtitles, YouTube, a song). Write 5 new words.', help: 'Choose something you like. Easy is fine. Type the 5 words here, separated by commas.' }
   ],
@@ -1015,16 +1069,17 @@ const HW = {
     { id: 'w3-vfree', after: 5, type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
     { id: 'w3-slow', after: 6, type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
     { id: 'w3-para', after: 5, type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
-    { id: 'w3-cam-r1', after: 6, type: 'score', max: 13, mins: 20, label: 'Cambridge IELTS book, Test 1, Reading Passage 1 (20 minutes)', help: 'Use the timer. Write each mistake in your error log, with the question type.' },
-    { id: 'w3-journal', after: 6, type: 'tick', link: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' },
+    { id: 'w3-cam-r1', after: 6, type: 'score', max: 13, mins: 20, url: FREE.reading, go: 'Open the free Reading test', label: 'Free practice test: Reading Passage 1 (20 minutes)', help: 'Open the free British Council Reading test and do Passage 1 only. Start the timer. Stop when the time is up, even if you haven’t finished. Check your answers and type your score here. Add each mistake to My mistakes, with the question type.' },
+    { id: 'w3-cbt', after: 6, type: 'tick', url: FREE.familiar, go: 'Open the real test screen', label: 'The computer test: try the real test screen (15 minutes)', help: 'Your IELTS is on a computer, so practise the screen. Open the free familiarisation test and choose Reading. Select a word, then right-click it and choose Highlight. Right-click again and add a note. Move between questions with the numbers at the bottom. No score today: you are learning the screen.' },
+    { id: 'w3-journal', after: 6, type: 'tick', link: true, writing: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' },
     { id: 'w3-fun', after: 5, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy. Write 5 new words.', help: 'A series with English subtitles, a YouTube channel, a song with the lyrics. Type the 5 words here, separated by commas.' }
   ],
   4: [
     { id: 'w4-vtech', after: 7, type: 'quiz', quiz: 'v-tech', label: 'Learn the Technology words, then do the quiz' },
-    { id: 'w4-cam-l2', after: 8, type: 'score', max: 10, label: 'Cambridge IELTS book, Test 1, Listening Part 2', help: 'Underline keywords first. Listen once only. Write each mistake in your error log.' },
+    { id: 'w4-cam-l2', after: 8, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 2 (questions 11–20)', help: 'Open the free British Council Listening test and do Part 2 only. Underline the keywords in the questions first. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
     { id: 'w4-irreg', after: 7, type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
-    { id: 'w4-card4', after: 8, type: 'tick', label: 'Cue card 4: 1 minute of notes, then record yourself (aim for 1.5 minutes). Send it on WhatsApp.', help: 'Card 4 is at the end of Lesson 8.' },
-    { id: 'w4-journal', after: 7, type: 'tick', link: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
+    { id: 'w4-card4', after: 8, type: 'tick', label: 'Cue card 4: 1 minute of notes, then tell it 3 times and record the first and the last. Send them on WhatsApp.', help: 'Card 4 is at the end of Lesson 8. Tell the story for up to 2 minutes and record it. Then tell the same story in 1 minute 30, with the same notes. Then once more in 1 minute, and record it. Listen to both: which one sounds smoother?' },
+    { id: 'w4-journal', after: 7, type: 'tick', link: true, writing: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
     { id: 'w4-review', after: 8, type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' },
     { id: 'w4-task1', after: 8, type: 'quiz', quiz: 'w-chart1', text: CHART1, label: 'Writing Task 1, first look: read a bar chart', help: 'Look at the chart for 1 minute first: which bar is the biggest, and which is the smallest? Then answer the questions.' },
     { id: 'w4-after', after: 8, type: 'tick', label: 'Record the same card again: your “after” recording', help: 'The same card as in Week 1: a place in your city where you like to spend time. 1 minute of notes, up to 2 minutes. Listen to your “before” recording, then to this one. Send it on WhatsApp with one thing that is better now.' },
@@ -1046,13 +1101,18 @@ const ASOF = (() => { const m = location.search.match(/[?&]date=(\d{4}-\d{2}-\d{
 const NOW = () => ASOF === null ? Date.now() : ASOF;
 
 /* ---------- state ---------- */
-const MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).filter(m => m && m.wrong && m.right && Number.isInteger(m.lesson));
+/* An entry with after: N appears once Lesson N has ended (for example Lesson 1 sentences fixed in the Lesson 2 clinic). */
+const lessonEnded = n => !!LESSON_AT[n] && NOW() >= atUTC(LESSON_AT[n]) + 90 * 60000;
+let MISTAKES = [];
+const loadMistakes = () => { MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).concat(PUB.mistakes || []).filter(m => m && m.wrong && m.right && Number.isInteger(m.lesson) && (!m.after || PREVIEW || lessonEnded(m.after))); };
+let PUB = { mistakes: [], feedback: [] };
 const CODEMEAN = Object.fromEntries(CODES.map(c => [c[0], c[1]]));
 
 const KEY = 'ielts-workbook-v1';
-let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: {}, sprint: {} };
+let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: {}, sprint: {}, heard: {}, daily: {}, own: [], rewrites: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint', 'heard', 'daily', 'rewrites'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; });
+if (!Array.isArray(S.own)) S.own = [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1063,6 +1123,7 @@ const ALLHW = Object.values(HW).flat();
 const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const atUTC = str => { const [d, t = '00:00'] = str.split(' '); const [y, mo, dd] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number); return Date.UTC(y, mo - 1, dd, h, mi); };
+loadMistakes();
 const isOpen = n => !!LESSON_AT[n] && NOW() >= atUTC(LESSON_AT[n].split(' ')[0]);
 const canSee = n => PREVIEW || isOpen(n);
 const timeOf = n => { const d = new Date(atUTC(LESSON_AT[n])); return d.getUTCHours() + ':' + two(d.getUTCMinutes()); };
@@ -1097,7 +1158,10 @@ const taskBody = it => {
   const text = `<details class="text"${wide ? ' open' : ''}><summary>The text <span class="tap">tap to open</span></summary><div class="ws">${it.text}</div></details>`;
   let body = '';
   if (it.help) body += howTo(it.help);
+  if (it.url) body += `<p class="ihelp"><a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.go || 'Open it')} &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
+  if (it.page) body += `<p class="ihelp"><a href="#${it.page}">Open My mistakes &rsaquo;</a></p>`;
   if (it.link) body += `<p class="ihelp"><a href="${JOURNAL}" target="_blank" rel="noopener">Open my Writing journal &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
+  if (it.writing) body += `<p class="ihelp"><a href="#writing">How your writing is marked: the checklist &rsaquo;</a></p>`;
   if (it.mins) body += `<div class="timer"><button type="button" class="btn" data-timer="${it.id}" data-mins="${it.mins}">Start ${it.mins}-minute timer</button><span class="tleft" id="t-${it.id}" role="timer" aria-live="off"></span></div>`;
   if (split) body += `<p class="phonenote">This one is easier on a computer, with the text and the questions side by side.</p><div class="splitbody">${text}${quizHTML(it.quiz)}</div>`;
   else {
@@ -1200,7 +1264,8 @@ const nav = document.getElementById('nav');
 const tabs = document.getElementById('tabs');
 let view = null;
 
-const earlierList = () => { const cur = current(); return LESSONS.filter(l => canSee(l.n) && (!cur || l.n !== cur.n)); };
+/* Her view: the open lessons before today's. Teacher preview: every lesson, marked “Today” or “Opens …”. */
+const earlierList = () => { const cur = current(); return PREVIEW ? LESSONS.slice() : LESSONS.filter(l => canSee(l.n) && (!cur || l.n !== cur.n)); };
 const weekOf = it => +Object.keys(HW).find(w => HW[w].includes(it));
 const lessonOf = v => {
   if (v.startsWith('lesson:') || v.startsWith('step:')) return +v.split(':')[1];
@@ -1213,7 +1278,7 @@ const nextStep = n => { const d = doneSteps(n), t = stepCount(LESSONS.find(l => 
 const shortWhen = n => { if (!LESSON_AT[n]) return ''; const d = new Date(atUTC(LESSON_AT[n])); return `${DAYN[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
 
 const renderTabs = () => {
-  const on = view === 'earlier' ? 'earlier' : view === 'm' ? 'm' : (lessonOf(view) && current() && lessonOf(view) !== current().n) ? 'earlier' : 'today';
+  const on = view === 'earlier' || view === 'listen' || (view || '').startsWith('listen:') ? 'earlier' : view === 'm' ? 'm' : (lessonOf(view) && current() && lessonOf(view) !== current().n) ? 'earlier' : 'today';
   const t = [['today', 'Today'], ...(earlierList().length ? [['earlier', 'Earlier lessons']] : []), ['mistakes', 'My mistakes' + (MISTAKES.length ? ' (' + MISTAKES.length + ')' : '')]];
   tabs.innerHTML = t.map(([k, lab]) => `<a href="#${k}"${(k === on || (k === 'mistakes' && on === 'm')) ? ' aria-current="page"' : ''}>${lab}</a>`).join('')
     + `<a id="journal" href="${JOURNAL}" target="_blank" rel="noopener">Writing journal &#8599;</a>`;
@@ -1234,7 +1299,8 @@ const renderNav = n => {
     ${items.length ? `<p class="nsec">Homework <span data-mlabel="${w}"></span></p>
     <ol class="nlist">${items.map(it => `<li><a class="nrow" href="#task/${it.id}" data-row="${it.id}"><i class="dot"></i><span>${esc(splitLabel(it)[0].split(/\.\s/)[0].replace(/\s*\([^)]*\)/g, ''))}</span></a></li>`).join('')}</ol>
     <a class="nsend" data-wa="${w}" href="#" target="_blank" rel="noopener">Send my homework to my teacher &#8599;</a>` : ''}
-    ${isCur && nl ? `<p class="nnext">Next lesson: ${esc(when(nl.n))}</p>` : ''}`;
+    ${isCur && nl ? `<p class="nnext">Next lesson: ${esc(when(nl.n))}</p>` : ''}
+    ${isCur ? `<div class="phone">${routineHTML(n)}</div>` : ''}`;
 };
 
 const renderHome = n => {
@@ -1249,7 +1315,7 @@ const renderHome = n => {
     <div class="stats"><div><b data-scount="${n}"></b><span>lesson steps done</span></div>${items.length ? `<div><b data-hcount="${l.week}"></b><span>homework done</span></div>` : ''}</div>
     ${go}
     <p><a class="plink" href="#progress">My progress and the 60-second word sprint &rsaquo;</a></p>
-  </section>`;
+  </section>${isCur ? `<div class="desk">${routineHTML(n)}</div>` : ''}`;
 };
 
 const renderWelcome = () => {
@@ -1266,6 +1332,7 @@ const renderStep = (n, i) => {
     <p class="kick">Lesson ${n} &middot; Step ${i + 1} of ${steps.length}</p>
     <h2 class="ptitle" id="${st.h.id}">${st.h.innerHTML}</h2>
     <div class="ws">${st.body.innerHTML}</div>
+    ${openTracks().filter(t => t.lesson === n && slug(t.step) === slug(h4text(st.h))).map(t => `<p class="listenagain"><a class="btn ghost" href="#listen/${t.id}">&#9654; Listen again at home: ${esc(t.title)}</a></p>`).join('')}
     <div class="pnav">${i ? `<a class="btn ghost" href="${stepHref(n, steps[i - 1])}">&lsaquo; Back</a>` : '<span></span>'}<button type="button" class="btn" data-next="${n}:${i}">${i < last ? 'Next &rsaquo;' : 'Finish the lesson'}</button></div>`;
 };
 
@@ -1281,12 +1348,14 @@ const renderTask = id => {
 };
 
 const renderEarlier = () => {
-  const cur = current(), list = earlierList().slice().reverse();
+  const cur = current(), list = PREVIEW ? earlierList() : earlierList().slice().reverse();
   const weeks = [...new Set(list.map(l => l.week))];
-  pane.innerHTML = `${previewNote()}<a class="pback" href="#today">&lsaquo; Today</a><section class="hello" style="padding-top:0"><h2>Earlier lessons</h2><p class="sub">Your past lessons and their homework, for revision.</p></section>`
+  const tag = l => !PREVIEW ? '' : cur && cur.n === l.n ? ' <b class="ptag">Today</b>' : !isOpen(l.n) ? ` <b class="ptag">Opens ${esc(shortWhen(l.n))}</b>` : '';
+  pane.innerHTML = `${previewNote()}<a class="pback" href="#today">&lsaquo; Today</a><section class="hello" style="padding-top:0"><h2>${PREVIEW ? 'All lessons' : 'Earlier lessons'}</h2><p class="sub">${PREVIEW ? 'Teacher preview: every lesson, oldest first. She sees only the lessons up to today.' : 'Your past lessons and their homework, for revision.'}</p>
+      ${openTracks().length ? '<p><a class="plink" href="#listen">Listen again: the recordings from your lessons &rsaquo;</a></p>' : ''}</section>`
     + weeks.map(w => `<section id="week${w}"><p class="nsec">Week ${w} &middot; ${esc(WEEKS[w].theme)}</p>
-      <ul class="plist">${list.filter(l => l.week === w).map(l => `<li><a href="#lesson${l.n}"><span class="ln">Lesson ${l.n}</span><span class="lt">${esc(l.title)}</span><small data-lbadge="${l.n}"></small></a></li>`).join('')}
-      ${(!cur || w !== cur.week) && visHW(w).length ? `<li id="hw${w}"><a href="#task/${visHW(w)[0].id}"><span class="ln">Homework</span><span class="lt">Week ${w} homework</span><small data-mlabel="${w}"></small></a></li>` : ''}</ul>
+      <ul class="plist">${list.filter(l => l.week === w).map(l => `<li><a href="#lesson${l.n}"><span class="ln">Lesson ${l.n}${tag(l)}</span><span class="lt">${esc(l.title)}</span><small data-lbadge="${l.n}"></small></a></li>`).join('')}
+      ${(PREVIEW || !cur || w !== cur.week) && visHW(w).length ? `<li id="hw${w}"><a href="#task/${visHW(w)[0].id}"><span class="ln">Homework</span><span class="lt">Week ${w} homework</span><small data-mlabel="${w}"></small></a></li>` : ''}</ul>
     </section>`).join('');
 };
 
@@ -1305,6 +1374,19 @@ const renderMistakes = () => {
   </section>
   <section class="part">
     ${MISTAKES.length ? lessons.map(n => { const ms = MISTAKES.filter(m => m.lesson === n); const d = ms[0].date; return `<h3>Lesson ${n}${d ? ' &middot; ' + esc(d) : ''}</h3><ul class="mlist">${ms.map(card).join('')}</ul>`; }).join('') : '<p class="empty">Nothing here yet. After each lesson, your teacher adds the sentences you fixed in the error clinic.</p>'}
+  </section>
+  <section class="part" id="own">
+    <h3>From my homework</h3>
+    <p class="ihelp">Found a mistake in your homework? Write what you wrote and the correct sentence. They stay here with the others.</p>
+    ${S.own.length ? `<ul class="mlist">${S.own.slice().reverse().map((m, k) => `<li class="mk"><p class="said"><span class="lbl">I wrote</span>${esc(m.wrong)}</p>${m.code ? `<span class="cbadge"><b>${esc(m.code)}</b> ${esc(CODEMEAN[m.code] || '')}</span>` : ''}<details class="fix"><summary>Say it correctly, then tap to check</summary><p class="right"><span class="lbl">Correct</span>${esc(m.right)}</p></details><button type="button" class="linkbtn" data-ownrm="${S.own.length - 1 - k}">Remove</button></li>`).join('')}</ul>` : ''}
+    <details class="ownadd"${S.own.length ? '' : ' open'}><summary class="btn ghost">Add my own mistake</summary>
+      <form id="ownform" class="ownform">
+        <label>What I wrote<input class="qinput" name="wrong" autocomplete="off" required></label>
+        <label>The correct sentence<input class="qinput" name="right" autocomplete="off" required></label>
+        <label>Code (if you know it)<select name="code"><option value="">–</option>${CODES.map(c => `<option value="${esc(c[0])}">${esc(c[0])} · ${esc(c[1])}</option>`).join('')}</select></label>
+        <button type="submit" class="btn">Add it</button>
+      </form>
+    </details>
   </section>`;
 };
 
@@ -1358,6 +1440,105 @@ const sprintInit = words => {
   $s('sp-skip').onclick = () => { if (SPT) next(false); };
 };
 
+
+/* ---------- listen again: the lesson recordings, for replay and shadowing at home ----------
+   A recording opens once its lesson has ended. The script stays hidden until she has listened to the whole
+   recording once. “Line by line” plays one line and stops, so she can say it after the speaker (shadowing). */
+/* LISTEN:BEGIN (made by tools/workbook_audio.py; do not edit by hand) */
+const LISTEN = [{"id":"a1","lesson":1,"step":"Listening: Riverside Sports Centre","title":"Riverside Sports Centre (a phone call)","segs":[[0,"Narrator","Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 5."],[2,"Narrator","Now listen carefully and answer questions 1 to 5."],[3,"Receptionist","Good morning, Riverside Sports Centre. How can I help you?"],[4,"Caller","Hi, I’d like to join the adult swimming classes, please."],[5,"Receptionist","Of course. Can I take your name?"],[6,"Caller","Yes, it’s Sarah Collins. That’s C, O, double L, I, N, S."],[7,"Receptionist","Thank you. And your date of birth?"],[8,"Caller","The fourteenth of March, nineteen ninety-five."],[9,"Receptionist","And a phone number we can reach you on?"],[10,"Caller","It’s oh seven six one, four four eight, nine two oh. Oh, sorry, the last part is nine oh two, not nine two oh."],[11,"Receptionist","No problem. Oh seven six one, four four eight, nine oh two. Now, we have three levels: beginners, improvers and advanced."],[12,"Caller","Well, I can swim a little, but not very well. I don’t think I’m a complete beginner, so improvers, I suppose."],[13,"Receptionist","Improvers classes run on Tuesday and Thursday evenings. Tuesday is full at the moment, I’m afraid, so it would be Thursday."],[14,"Narrator","Before you hear the rest of the conversation, you have some time to look at questions 6 to 9."],[16,"Narrator","Now listen and answer questions 6 to 9."],[17,"Caller","That’s fine. What time does it start?"],[18,"Receptionist","At a quarter past seven, and it finishes at eight fifteen."],[19,"Caller","And how much does the course cost?"],[20,"Receptionist","It’s ten weeks, normally ninety-five pounds, but there’s a discount this month, so you’d pay eighty-five."],[21,"Caller","Great. Do I need to bring anything?"],[22,"Receptionist","We provide towels, but you must bring a swimming cap. Goggles are optional."],[23,"Caller","OK."],[24,"Receptionist","And just for our records, how did you hear about us?"],[25,"Caller","A friend mentioned it, but actually I first saw your advert in the local newspaper."],[26,"Receptionist","Lovely. You’re all booked in, Sarah."],[27,"Narrator","That is the end of Part 1. You now have half a minute to check your answers."]]},{"id":"a3d","lesson":4,"step":"Exercise 1: Dictation","title":"Dictation: names, numbers and times","segs":[[0,"","My surname is Okafor. O, K, A, F, O, R."],[1,"","The postcode is B, H, seven, four, Q, T."],[2,"","My number is oh seven seven two three, five nine oh, one eight four."],[3,"","The meeting is on the twenty-third of September."],[4,"","It costs fourteen pounds fifty."],[5,"","Go to room three one five."],[6,"","There are thirty students in the class."],[7,"","I live at Flat six, nineteen Wellington Road."],[8,"","Her name is Jessica Bennett. B, E, double N, E, double T."],[9,"","The course starts in twenty twenty-seven and lasts thirteen weeks."]]},{"id":"a3","lesson":4,"step":"Exercise 2: Greenfield College","title":"Greenfield College (a phone call)","segs":[[0,"Narrator","Part 1. You will hear a man phoning a college about an evening course. First, you have some time to look at questions 1 to 4."],[2,"Narrator","Now listen carefully and answer questions 1 to 4."],[3,"Woman","Good afternoon, Greenfield College, student services. How can I help?"],[4,"Man","Hi, I’m calling about the evening courses. I’d like to sign up for the photography course."],[5,"Woman","Certainly. Let me take some details. What’s your full name?"],[6,"Man","Daniel Whitmore. Whitmore is W, H, I, T, M, O, R, E."],[7,"Woman","Thank you. And your address?"],[8,"Man","It’s forty-two Station Road. No, sorry, twenty-four Station Road, Hillford."],[9,"Woman","Twenty-four Station Road. And a contact number?"],[10,"Man","Oh seven nine four five, three three oh, two one six."],[11,"Woman","Lovely. The photography course runs on Monday or Wednesday evenings. Which would you prefer?"],[12,"Man","Monday’s difficult for me because of work, so Wednesday, please."],[13,"Narrator","Before you hear the rest of the conversation, you have some time to look at questions 5 to 10."],[15,"Narrator","Now listen and answer questions 5 to 10."],[16,"Woman","Wednesday it is. Classes start on the fifteenth of January and run for twelve weeks."],[17,"Man","And how much is it?"],[18,"Woman","The full price is a hundred and eighty pounds, but students and people over sixty pay a hundred and forty."],[19,"Man","I’m not a student, so the full price, then."],[20,"Woman","Fine. Do you have your own camera?"],[21,"Man","Yes, I do."],[22,"Woman","Good. You’ll also need a memory card. We don’t provide those."],[23,"Man","OK. And where are the classes?"],[24,"Woman","In the Arts Building, room nine."],[25,"Man","Great."],[26,"Woman","Finally, how did you find out about the course?"],[27,"Man","From your website."],[28,"Narrator","That is the end of Part 1. You now have half a minute to check your answers."]]},{"id":"a8","lesson":7,"step":"Listen: my laptop","title":"My laptop (a short talk)","segs":[[0,"","I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well."],[1,"","I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France."],[2,"","The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it."]]},{"id":"a7d","lesson":8,"step":"Exercise 1: Spot the distractor","title":"Spot the distractor (4 short dialogues)","segs":[[0,"","We were going to meet at six, but the film starts at seven, so let’s say half past six."],[1,"","I thought about buying a tablet, and my brother suggested a laptop, but in the end I chose a desktop computer."],[2,"","The meeting is usually in room twelve, but this week it’s in room twenty, because room twelve is being painted."],[3,"","Most students come by bus. Some cycle. Only a few walk, although the school is very close."]]},{"id":"a7","lesson":8,"step":"Exercise 2: Riverside Digital Library","title":"Riverside Digital Library (a guide)","segs":[[0,"Narrator","Part 2. You will hear a guide talking to a group of new members at a library. First, you have some time to look at questions 1 to 4."],[2,"Narrator","Now listen carefully and answer questions 1 to 4."],[3,"Helen","Good morning, everyone, and welcome to the Riverside Digital Library. My name is Helen, and I’m going to tell you a bit about the library before you start using it."],[4,"Helen","The building opened just over two years ago. Many people think it was built as a library, but in fact it used to be a bus station. The city council bought it and spent three years changing it into what you see today."],[5,"Helen","The library is open from nine in the morning until eight in the evening, Monday to Saturday. We used to open on Sunday afternoons too, but it was very expensive, so now we’re closed on Sundays."],[6,"Helen","Let me tell you about the different floors. On the ground floor you’ll find the café and the information desk. The first floor is for quiet study, so no phones, please. The computer room is on the second floor, and that’s also where you can borrow laptops."],[7,"Helen","Borrowing a laptop is free for members, and you can keep it for up to four hours. A lot of people ask if they can take the laptops home. I’m afraid that isn’t possible; they must stay in the building."],[8,"Narrator","Now look at questions 5 to 8."],[10,"Narrator","Now listen and answer questions 5 to 8."],[11,"Helen","We also run free classes. The most popular is our coding class for teenagers, which takes place on Thursday afternoons. We used to offer a photography class too, but the teacher left, so that has stopped for now. There’s also a class on staying safe online, which is aimed at older people and runs every Tuesday morning."],[12,"Helen","To become a member, you need to fill in a form at the information desk and show a document with your address on it, such as an electricity bill. Membership is free for people under eighteen. For adults, it’s ten pounds a year."],[13,"Helen","Right, if you’d like to follow me, we’ll start with the computer room."],[14,"Narrator","That is the end of Part 2. You now have half a minute to check your answers."]]}];
+/* LISTEN:END */
+const openTracks = () => LISTEN.filter(t => PREVIEW || lessonEnded(t.lesson));
+const AP = { id: null, k: 0, el: null, line: false, rate: 1 };
+const apUrl = (id, k) => 'audio/' + id + '-' + two(k) + '.mp3';
+const apStop = () => { if (AP.el) { AP.el.onended = null; AP.el.pause(); } AP.el = null; AP.id = null; paintPlayer(); };
+const apPlay = (id, k, line) => {
+  const t = LISTEN.find(x => x.id === id); if (!t) return;
+  if (AP.el) { AP.el.onended = null; AP.el.pause(); }
+  AP.id = id; AP.k = k; AP.line = !!line;
+  const seg = t.segs[k], el = new Audio(apUrl(id, seg[0]));
+  el.playbackRate = AP.rate; AP.el = el;
+  el.onended = () => {
+    if (k + 1 >= t.segs.length) { S.heard[id] = true; save(); AP.el = null; AP.id = null; paintPlayer(); const sb = document.getElementById('scriptbox'); if (sb && view === 'listen:' + id) render(view); return; }
+    if (AP.line) { AP.k = k + 1; AP.el = null; paintPlayer('Say it after the speaker. Then press Next line.'); return; }
+    apPlay(id, k + 1, false);
+  };
+  el.onerror = () => { paintPlayer('This recording didn’t load. Check your internet and try again.'); };
+  el.play().then(() => paintPlayer()).catch(() => paintPlayer('Press Play again.'));
+  paintPlayer();
+};
+const paintPlayer = msg => {
+  const box = document.getElementById('player'); if (!box) return;
+  const id = box.dataset.track, t = LISTEN.find(x => x.id === id), playing = AP.id === id && AP.el && !AP.el.paused;
+  box.querySelector('[data-ap="play"]').textContent = playing ? 'Pause' : AP.id === id && AP.el ? 'Resume' : 'Play from the start';
+  box.querySelector('[data-ap="line"]').textContent = AP.id === id && AP.line && !AP.el ? 'Next line' : 'Line by line';
+  box.querySelector('.apos').textContent = AP.id === id ? `Line ${Math.min(AP.k + 1, t.segs.length)} of ${t.segs.length}` : `${t.segs.length} lines`;
+  box.querySelector('.amsg').textContent = msg || '';
+  document.querySelectorAll('#scriptbox [data-seg]').forEach(b => b.classList.toggle('on', AP.id === id && +b.dataset.seg === AP.k));
+};
+const renderListen = id => {
+  const tracks = openTracks();
+  if (!id) {
+    pane.innerHTML = `${previewNote()}<a class="pback" href="#earlier">&lsaquo; Earlier lessons</a>
+    <section class="hello" style="padding-top:0"><h2>Listen again</h2><p class="sub">The recordings from your lessons. Listen again, then say the lines with the speaker. 10 minutes a day makes a big difference.</p></section>
+    <section class="part">${tracks.length ? `<ul class="plist">${tracks.map(t => `<li><a href="#listen/${t.id}"><span class="ln">Lesson ${t.lesson}</span><span class="lt">${esc(t.title)}</span><small>${S.heard[t.id] ? 'Heard' : ''}</small></a></li>`).join('')}</ul>` : '<p class="empty">After your lessons, the recordings appear here.</p>'}</section>`;
+    return;
+  }
+  const t = LISTEN.find(x => x.id === id), heard = !!S.heard[id];
+  pane.innerHTML = `${previewNote()}<a class="pback" href="#listen">&lsaquo; All recordings</a>
+    <p class="kick">Lesson ${t.lesson} &middot; Listen again</p>
+    <h2 class="ptitle">${esc(t.title)}</h2>
+    <ol class="how"><li>Listen once without the script. What is it about?</li><li>Listen again with the script. Find the words you missed.</li><li>Line by line: say each line with the speaker, at the same speed.</li><li>Choose one line and write it from memory. Check it with the script.</li></ol>
+    <div class="player" id="player" data-track="${t.id}">
+      <div class="row"><button type="button" class="btn" data-ap="play">Play from the start</button><button type="button" class="btn ghost" data-ap="line">Line by line</button><button type="button" class="btn ghost" data-ap="stop">Stop</button></div>
+      <div class="row"><label class="slow"><input type="checkbox" data-ap="slow"${AP.rate < 1 ? ' checked' : ''}> Slower</label><span class="apos"></span><span class="amsg" role="status"></span></div>
+    </div>
+    <section class="part" id="scriptbox"><h3>The script</h3>
+    ${heard || PREVIEW ? `<p class="ihelp">Tap a line to play from there.</p><div class="script">${t.segs.map((g, k) => `<button type="button" class="sline" data-seg="${k}">${g[1] ? `<b>${esc(g[1])}:</b> ` : ''}${esc(g[2])}</button>`).join('')}</div>`
+      : '<p class="empty">Listen to the whole recording once first. Then the script appears here.</p>'}</section>
+    <p><a class="plink" href="#lesson${t.lesson}/${slug(t.step)}">Back to the exercise in Lesson ${t.lesson} &rsaquo;</a></p>`;
+  paintPlayer();
+};
+
+/* ---------- your 45 minutes today ----------
+   The family was told about 45 minutes of personal work a day. The card turns it into the same four blocks every day. */
+const dayKey = () => new Date(NOW()).toISOString().slice(0, 10);
+const routineHTML = n => {
+  const l = LESSONS.find(x => x.n === n), day = dayKey(), done = S.daily[day] || {};
+  const lessonDay = Object.values(LESSON_AT).some(v => v.slice(0, 10) === day);
+  const tr = openTracks(), t = tr.find(x => !S.heard[x.id]) || tr[(new Date(NOW()).getUTCDate()) % (tr.length || 1)];
+  const hw = visHW(l.week).find(it => !isDone(it));
+  const rows = lessonDay ? [['m', 5, 'My mistakes: say your sentences correctly, out loud', '#mistakes']] : [
+    ['l', 10, t ? `Listen: “${t.title}”, then say it line by line` : 'Listen: 10 minutes of English you enjoy (a video, a song, a series)', t ? '#listen/' + t.id : ''],
+    ['w', 10, 'Words: the 60-second word sprint, twice. Beat your score.', '#sprint'],
+    ['h', 20, hw ? 'Homework: ' + splitLabel(hw)[0].split(/\.\s/)[0].replace(/\s*\([^)]*\)/g, '') : 'Write: 5 sentences about your day in your Writing journal', hw ? '#task/' + hw.id : JOURNAL],
+    ['m', 5, 'My mistakes: say 3 sentences correctly, out loud', '#mistakes']];
+  return `<section class="routine" aria-label="Your practice today"><h3>${lessonDay ? 'Lesson day' : 'Your 45 minutes today'}</h3>
+    ${lessonDay ? '<p class="ihelp">The lesson is your practice today. After it, just 5 minutes:</p>' : ''}
+    <ul>${rows.map(r => `<li><label class="rtick"><input type="checkbox" data-daily="${r[0]}"${done[r[0]] ? ' checked' : ''} aria-label="Done: ${esc(r[2])}"></label><span class="rmin">${r[1]} min</span>${r[3] ? `<a href="${esc(r[3])}"${r[3].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(r[2])}</a>` : `<span>${esc(r[2])}</span>`}</li>`).join('')}</ul></section>`;
+};
+
+/* ---------- how your writing is marked ----------
+   The four criteria in plain words, a checklist before she stops, and the feedback her teacher publishes (one or two points per essay). */
+const CRITERIA = [
+  ['Task', 'Did you answer the question?', ['Answer every part of the question.', 'Say your opinion in the introduction, and keep the same opinion to the end.', 'Explain each idea with a reason and an example.']],
+  ['Organisation', 'Is it easy to follow?', ['One idea in each paragraph.', 'Use linking words: First, However, For example, As a result.', 'An introduction, two body paragraphs and a conclusion.']],
+  ['Words', 'Do you use the right words?', ['Use the words from your lessons.', 'Don’t repeat the same word: find another way to say it.', 'Check your spelling.']],
+  ['Grammar', 'Are your sentences correct?', ['Use short and longer sentences (with because, when, which).', 'Check every verb: the tense, and he / she + s.', 'End each sentence with a full stop.']]
+];
+const renderWriting = () => {
+  const fb = (PUB.feedback || []).slice().reverse();
+  pane.innerHTML = `${previewNote()}<a class="pback" href="#today">&lsaquo; Today</a>
+  <section class="hello" style="padding-top:0"><h2>How your writing is marked</h2><p class="sub">Four things, each worth a quarter of your Writing score. Read them before you write, and check them before you stop.</p></section>
+  <section class="part"><ol class="crit">${CRITERIA.map(c => `<li><h3>${esc(c[0])}</h3><p class="cq">${esc(c[1])}</p><ul>${c[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol></section>
+  <section class="part"><h3>Feedback from your teacher</h3>
+    ${fb.length ? fb.map((f, i) => `<div class="fb"><p class="kick">${esc(f.task || 'Writing')}${f.date ? ' &middot; ' + esc(f.date) : ''}</p>
+      ${f.good ? `<p><b>Good:</b> ${esc(f.good)}</p>` : ''}${f.focus ? `<p><b>Work on:</b> ${esc(f.focus)}</p>` : ''}
+      ${(f.rewrite || []).length ? `<p class="ihelp">Rewrite these sentences. Fix only what your teacher marked.</p><ol class="rw">${f.rewrite.map((r, k) => { const key = (f.id || 'f' + i) + '-' + k; return `<li><p class="said">${esc(r)}</p><input class="qinput" type="text" data-rewrite="${esc(key)}" value="${esc(S.rewrites[key] || '')}" placeholder="Your new sentence" aria-label="Your new sentence ${k + 1}" autocomplete="off"></li>`; }).join('')}</ol>` : ''}</div>`).join('')
+      : '<p class="empty">When your teacher marks your writing, the feedback appears here: one or two things to work on, and sentences to rewrite.</p>'}
+  </section>
+  <p><a class="plink" href="${JOURNAL}" target="_blank" rel="noopener">Open my Writing journal &#8599;</a></p>`;
+};
+
 const render = v => {
   view = v;
   const n = lessonOf(v), isHome = (v === 'today' || v.startsWith('lesson:')) && !!n;
@@ -1365,6 +1546,8 @@ const render = v => {
   renderTabs();
   renderNav(n);
   if (v === 'm') renderMistakes(); else if (v === 'p') renderProgress(); else if (v === 'earlier') renderEarlier();
+  else if (v === 'listen' || v.startsWith('listen:')) renderListen(v.slice(7));
+  else if (v === 'writing') renderWriting();
   else if (v.startsWith('step:')) renderStep(n, +v.split(':')[2]);
   else if (v.startsWith('task:')) renderTask(v.slice(5));
   else if (n) renderHome(n); else renderWelcome();
@@ -1443,6 +1626,16 @@ root.addEventListener('click', e => {
     return;
   }
   const tb = e.target.closest('[data-timer]'); if (tb) { toggleTimer(tb); return; }
+  const ap = e.target.closest('button[data-ap]');
+  if (ap) {
+    const id = document.getElementById('player').dataset.track, mine = AP.id === id;
+    if (ap.dataset.ap === 'stop') apStop();
+    else if (ap.dataset.ap === 'play') { if (mine && AP.el) { if (AP.el.paused) AP.el.play(); else AP.el.pause(); AP.line = false; paintPlayer(); } else apPlay(id, 0, false); }
+    else apPlay(id, mine ? AP.k : 0, true);
+    return;
+  }
+  const sg = e.target.closest('[data-seg]'); if (sg) { apPlay(document.getElementById('player').dataset.track, +sg.dataset.seg, false); return; }
+  const orm = e.target.closest('[data-ownrm]'); if (orm) { S.own.splice(+orm.dataset.ownrm, 1); save(); render(view); return; }
   const c = e.target.closest('[data-check]'); if (c) { check(c.dataset.check); return; }
   const r = e.target.closest('[data-reset]'); if (r) { resetQuiz(r.dataset.reset); return; }
   const nx = e.target.closest('[data-next]');
@@ -1456,6 +1649,8 @@ root.addEventListener('click', e => {
 
 root.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.daily) { const d = dayKey(); S.daily[d] = Object.assign({}, S.daily[d], { [t.dataset.daily]: t.checked }); Object.keys(S.daily).sort().slice(0, -14).forEach(k => delete S.daily[k]); save(); }
+  if (t.dataset.ap === 'slow') { AP.rate = t.checked ? 0.85 : 1; if (AP.el) AP.el.playbackRate = AP.rate; }
   if (t.dataset.tick) { S.ticks[t.dataset.tick] = t.checked; save(); refresh(); }
   if (t.dataset.score) { const v = t.value === '' ? undefined : Math.max(0, Math.min(+t.max, Math.round(+t.value))); if (v === undefined) delete S.scores[t.dataset.score]; else { S.scores[t.dataset.score] = v; t.value = v; } save(); refresh(); }
 });
@@ -1463,17 +1658,29 @@ root.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.words) { S.words[t.dataset.words] = t.value; save(); refresh(); }
   if (t.dataset.gap) { S.gaps[t.dataset.gap] = t.value; save(); }
+  if (t.dataset.rewrite) { S.rewrites[t.dataset.rewrite] = t.value; save(); }
   if (t.classList.contains('qinput')) { const id = t.dataset.quiz; S.ans[id] = S.ans[id] || {}; S.ans[id][+t.dataset.q] = t.value; PENDING[id] = false; save(); }
 });
 
+root.addEventListener('submit', e => {
+  const f = e.target.closest('#ownform'); if (!f) return;
+  e.preventDefault();
+  const wrong = f.wrong.value.trim(), right = f.right.value.trim(); if (!wrong || !right) return;
+  S.own.push({ wrong, right, code: f.code.value, date: dayKey() }); save(); render(view);
+});
+
 /* ---------- routing ----------
-   #today · #earlier · #mistakes · #codes · #progress · #sprint · #homework · #weekN · #lessonN · #lessonN/section-name (one step) · #task/homework-id
+   #today · #earlier · #mistakes · #codes · #own · #progress · #sprint · #listen · #listen/track-id · #writing · #homework · #weekN · #lessonN · #lessonN/section-name (one step) · #task/homework-id
    A lesson or task that is not open yet sends her back to Today (unless ?preview). */
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   const cur = current();
   let v = 'today', target = null, m;
-  if (h === 'mistakes' || h === 'codes') { v = 'm'; if (h === 'codes') target = 'codes'; }
+  if (AP.el && !h.startsWith('listen')) apStop();
+  if (h === 'mistakes' || h === 'codes' || h === 'own') { v = 'm'; if (h !== 'mistakes') target = h; }
+  else if (h === 'writing') v = 'writing';
+  else if (h === 'listen') v = 'listen';
+  else if ((m = /^listen\/([\w-]+)$/.exec(h))) { v = openTracks().some(t => t.id === m[1]) ? 'listen:' + m[1] : 'listen'; if (v === 'listen') history.replaceState(null, '', '#listen'); }
   else if (h === 'progress' || h === 'sprint') { v = current() || PREVIEW ? 'p' : 'today'; if (h === 'sprint') target = 'sprint'; }
   else if (h === 'earlier') v = earlierList().length ? 'earlier' : 'today';
   else if ((m = /^lesson(\d+)(?:\/([\w-]+))?$/.exec(h))) {

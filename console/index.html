@@ -455,7 +455,7 @@ const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drin
     [1,4,'Get the next step ready: open the right section, read the questions. If Error notes already has her mistakes, give each one a code and star the 4–6 clearest ones for the clinic.'],
     [4,5,'Camera on 30 seconds early. Press Start when she is back. Say: “Ready? Let’s talk.”']],
     late:'More than 5 minutes behind? Make the break 3 minutes, not 0. A tired, nervous student loses more than 2 minutes.' } };
-const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. She copies the corrected sentences into her error log.' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (in My mistakes)' });
+const CLINIC = (n, extra) => ({ m:10, name:'Error clinic', do:'Paste 4–6 of her sentences in the Zoom chat, each with a code. She reads each one aloud and fixes it. Give a hint before you give the answer. After the lesson, the sentences appear in My mistakes in her workbook (her error log).' + (extra ? ' ' + extra : ''), errs:true, zoom:Z.clinic, l:n, show:'My correction codes (in My mistakes)' });
 const CHECK = (n, hw) => ({ m:10, name:'Quick check and homework', do:`She does the Quick check at the end of Lesson ${n} and tells you her score. ${hw}`, zoom:Z.end, l:n, show:'Quick check' });
 /* ---------- Zoom setup for every stage ----------
    share: none · you (you share one window) · audio (computer audio only) · her (she shares her screen).
@@ -653,9 +653,9 @@ const S = [
     BREAK,
     {m:20, name:'Speaking: a full test', do:'First she names the three parts, and you teach A-R-E and the two phrases for a missing word (4 minutes). Then run it like the real test: Part 1, Part 2 (1 minute of notes, then up to 2 minutes; time her), 2 Part 3 questions. No help, no corrections. Then she does Part 2 again on the same card, aiming to talk 30 seconds longer. ' + SPEAK, errs:true, l:2, show:'Speaking, Parts 1–3'},
     CLINIC(2, 'First clinic: show her the codes and do one example together. Use 4 of her Lesson 1 sentences (in the answer key) and 1–2 from today.'),
-    CHECK(2, 'Homework: the essay, 40 minutes with the timer, any length, continuing from her introduction. The Reading practice, before Lesson 3. Her error log, with today’s clinic sentences.')
+    CHECK(2, 'Homework: the essay, 40 minutes with the timer, any length, continuing from her introduction. The Reading practice, before Lesson 3. Her error log is My mistakes in her workbook: today’s clinic sentences appear there after the lesson.')
   ],
-  notes:['Speaking is the one skill you can only test live, so it gets the 20 minutes today. Writing 40 minutes in class would be 40 minutes of silence.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember.','When her essay is in the journal, paste it into a chat with Claude for a band estimate, then fill in her starting level on the Student page.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.','From Lesson 1: she gives one-sentence answers and says “I don’t know why”. A-R-E gives her a way to say more. When she lacks a word she switches to French: point to the two phrases on the card.','From Lesson 1: she panics about writing. Say before the introduction: “Write anything. We fix it together later.” The essay at home has no minimum today.','Ask the test centre which keyboard the computer test uses. She types on AZERTY; if the test uses QWERTY, send her a QWERTY typing site.'],
+  notes:['Speaking is the one skill you can only test live, so it gets the 20 minutes today. Writing 40 minutes in class would be 40 minutes of silence.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember.','When her essay is in the journal, paste it into a chat with Claude for a band estimate, then fill in her starting level on the Student page.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.','From Lesson 1: she gives one-sentence answers and says “I don’t know why”. A-R-E gives her a way to say more. When she lacks a word she switches to French: point to the two phrases on the card.','From Lesson 1: she panics about writing. Say before the introduction: “Write anything. We fix it together later.” The essay at home has no minimum today.','Ask the test centre which keyboard the computer test uses. She types on AZERTY. Until you know, she practises on keybr.com (her homework) on her own keyboard; if the test uses QWERTY, tell Claude to update her homework.'],
   audio:[],
   key:`<p><b>Giving your opinion:</b> 1 I agree that… · 2 In my opinion, … · 3 correct · 4 busy enough · 5 correct · 6 should help</p>
 <p><b>Model introduction:</b> “Some people think that teenagers should do unpaid work in their local area as part of school. I partly agree with this idea, because volunteering teaches useful skills, but it should not take time away from studying.”</p>
@@ -705,7 +705,7 @@ const S = [
     BREAK,
     {m:23, name:'Speaking: Education', do:SPEAK + ' First a short A-R-E refresh with the model. Part 1: the 5 Education questions. Part 2: “Describe a teacher who helped you”, then the same card again, aiming 30 seconds longer. Then Part 3.', errs:true, l:4, show:'How to answer Part 1: A-R-E · Speaking: Education'},
     Object.assign(CLINIC(4, 'Include 2 sentences from Wednesday’s tasks.'), { m:12 }),
-    CHECK(4, 'Then the homework: Cambridge Test 1 Listening Part 1, the spelling quiz, and the Education answers in her Writing journal.')
+    CHECK(4, 'Then the homework: the free practice test, Listening Part 1, the spelling quiz, and the Education answers in her Writing journal.')
   ],
   notes:['Sunday is the exam lesson, on Wednesday’s topic. She already has the words, so the exam work goes faster: point that out to her.','At this level, prediction is the skill: if she knows she needs a number, she hears the number.','Part 1 = a conversation about an everyday situation; she fills in a form. Answers are names, numbers, dates, addresses, prices.','Spelling counts; capital letters don’t. Played once only. Answers come in question order.','Traps: the speaker corrects himself, one of two options is rejected, or a price changes (full price vs discount).','“ONE WORD AND/OR A NUMBER”: “Wednesday”, not “on Wednesday”. Articles count as words.','Moroccan learners often mix up E / I, G / J and A / R when spelled, and 13 / 30, 14 / 40, 15 / 50.'],
   audio:[
@@ -788,7 +788,7 @@ const S = [
 { n:6, week:3, title:'Exam practice: Reading and a paragraph', theme:'Free time', kind:'Exam',
   goal:'The exam lesson on Wednesday’s topic: she scans for sentence-completion answers and copies them exactly, writes one P-E-E-L paragraph, and answers Part 1 and Part 3 questions.',
   stages:[
-    {m:5, name:'Goal', do:'Ask her Cambridge Reading score if she did it, and the paraphrase quiz. Recycle: three Free time words in sentences. Then say today’s goal; she says it back.', ask:['Which homework was the hardest?','Make a sentence with “take up”… now “give up”.','In your own words: what are we doing today?'], zoom:Z.start, l:6, show:'Today’s goal'},
+    {m:5, name:'Goal', do:'Ask her Reading score from the free practice test if she did it, and the paraphrase quiz. Recycle: three Free time words in sentences. Then say today’s goal; she says it back.', ask:['Which homework was the hardest?','Make a sentence with “take up”… now “give up”.','In your own words: what are we doing today?'], zoom:Z.start, l:6, show:'Today’s goal'},
     {m:8, name:'The task: skim and scan', do:'Ask how she finds a phone number in a long message. Then think aloud for Question 1: scan for “customers”, find the paraphrase, copy the words. She does Question 2 the same way, aloud.', ask:['When you look for a phone number in a long message, do you read every word?','Which words in the text mean the same as the question?'], l:6, show:'Skim and scan · Exercise 1: Questions 1–6'},
     {m:12, name:'Short practice', do:'8 minutes: Questions 3–6 alone, underlining the words that give each answer. Then for each answer she shows you the sentence and names the paraphrase.', zoom:Z.silent, l:6, show:'Exercise 1: Questions 1–6'},
     {m:8, name:'Language: linking words', do:'Ask the first question. Then the 8 sentences aloud: she gives each linking word and says why.', ask:['“I was tired, so I went to bed.” Which part is the reason? Which is the result?','What’s the difference between “because” and “so”?'], l:6, show:'Exercise 2: Linking words'},
@@ -796,7 +796,7 @@ const S = [
     BREAK,
     {m:15, name:'Speaking: Free time', do:SPEAK + ' Part 1: the 4 questions with A-R-E. Part 3: the 3 questions, each like a spoken paragraph: opinion, reason, example. Then she gives her weakest answer again, better.', errs:true, l:6, show:'Speaking: Free time'},
     Object.assign(CLINIC(6, 'Mix sentences from her paragraph and from speaking.'), { m:10 }),
-    CHECK(6, 'Then the homework: Questions 7–10, Cambridge Test 1 Reading Passage 1 (20 minutes), and the two paragraphs about studying online.')
+    CHECK(6, 'Then the homework: Questions 7–10, the free practice test, Reading Passage 1 (20 minutes), the computer test screen (15 minutes), and the two paragraphs about studying online.')
   ],
   notes:['Exam lesson. She read the text on Wednesday for meaning, so today is pure technique: find the answer fast, copy it exactly.','Skimming = fast, for the general idea. Scanning = searching for one name, number or keyword.','Questions use paraphrases: “stop doing” in the question, “give up” in the text.','Completion answers are copied exactly from the text, fit the sentence, and respect the word limit. They usually come in text order.','Every Task 2 body paragraph follows P-E-E-L. One paragraph = one idea.','Typical writing errors: long sentences joined with commas; missing subjects (“Is important to…”); “In the other hand”.'],
   audio:[],
@@ -844,7 +844,7 @@ const S = [
     {m:10, name:'The task: Part 2 notes', do:'Ask how long she prepares and talks. Make notes for Card 1 yourself in 1 minute, thinking aloud, in the note grid. Then she talks on Card 1 from your notes for 1 minute, borrowing phrases from Wednesday’s talk.', ask:['How long do you prepare? How long do you talk?','Which bullet comes first?'], l:8, show:'Part 2: your note grid'},
     {m:20, name:'Speaking: Part 2 and Part 3', do:'Card 2: 1 minute of notes, then she talks for up to 2 minutes; time her. Then the same story twice more, faster: in 1.5 minutes, then in 1 minute, with no new notes (the 4/3/2 technique, shortened for her level). Card 3 once, up to 2 minutes. Then the Part 3 questions. Type her mistakes word for word in Error notes.', errs:true, l:8, show:'Cue cards 2 and 3'},
     Object.assign(CLINIC(8), { m:10 }),
-    CHECK(8, 'Then the homework: Cambridge Test 1 Listening Part 2, Card 4 recorded, the Task 1 chart, the vocabulary review and the “after” recording. Tell her Week 5 starts next lesson.')
+    CHECK(8, 'Then the homework: the free practice test, Listening Part 2, Card 4 told 3 times (2 minutes, 1.5, 1), the Task 1 chart, the vocabulary review and the “after” recording. Tell her Week 5 starts next lesson.')
   ],
   notes:['Exam lesson on Wednesday’s topic. Her Wednesday story and the laptop talk are her material for Part 2: remind her she already has things to say.','Part 2 multiple choice: the wrong options are usually mentioned, then rejected or changed.','Part 2 speaking: a card, 1 minute of notes, 1–2 minutes of talk. Notes = keywords, 2–3 per bullet, in the order of the bullets.','Band 4 speakers stop after 30–40 seconds. If she stops, point to the next bullet; don’t ask a question. Time each talk.','After the lesson she sends her “after” recording of the Week 1 card. Listen to “before” and “after” one after the other, time both, and reply with two specific things that got better.'],
   audio:[
@@ -945,12 +945,12 @@ const GUIDE = {
   { t:[[0,3,'Share your workbook window at My mistakes → correction codes. Say: “When you make a mistake, I give you a code, not the answer. You fix it.” Show only 5 codes: T, Ag, WW, A, ^. Do the example together: “I am agree with you.” (Ag). Stop Share.'],
     [3,4,'In Error notes, press “Copy for Zoom chat” and paste her 4 sentences in the chat.'],
     [4,10,'One sentence at a time, about 90 seconds each. She reads it aloud, looks at the code and types the fixed sentence in the chat. Give a hint first (“Look at the verb.”); give the answer only after two tries.'],
-    [10,12,'Ask: “Which mistake do you think you make most?” Tell her these 4 sentences start her error log (it’s in her homework). Type the corrections in Error notes now, if you have them.']],
+    [10,12,'Ask: “Which mistake do you think you make most?” Tell her these sentences go into My mistakes in her workbook after the lesson: that is her error log. Type the corrections in Error notes now, if you have them.']],
     early:'Add a 5th sentence, or one correct sentence: “Right or wrong?” Spotting correct sentences matters too.',
-    late:'Do 3 sentences. She fixes the 4th in her error log at home.' },
+    late:'Do 3 sentences. She fixes the 4th at home, in My mistakes.' },
   { t:[[0,1,'Say: “Last thing: 5 quick questions about today. No stress.” Press “Copy link for her” and paste it in the chat.'],
     [1,4,'She does the Quick check, presses Check my answers and tells you her score. For a wrong one, ask: “Why did you choose that?” Explain in one sentence.'],
-    [4,9,'Homework. Share your workbook window at the homework under Lesson 1. Go through the 4 items: Reading practice (20 minutes with the timer, before Sunday), start her error log, one English video with 5 new words, typing 10 minutes a day. Ask: “When will you do the reading? Which day?”'],
+    [4,9,'Homework. Share your workbook window at the homework under Lesson 1. Go through the 4 items: Reading practice (20 minutes with the timer, before Sunday), her error log (My mistakes), one English video with 5 new words, typing 10 minutes a week. Ask: “When will you do the reading? Which day?”'],
     [9,11,'Stop Share. Ask: “Is this the computer you will use every time?” Say: “Your ticks and scores are saved on this computer, so always use the same one.” Remind her to send her results on WhatsApp from her workbook.'],
     [11,12,'Say: “Thank you, you did really well today. See you on Sunday at 9.” Stop recording, copy anything you need from the chat, End meeting. Then open Finish lesson.']],
     early:'Confidence check (2 min, before the Quick check): she rates Listening, Reading, Writing and Speaking from 1 to 5, and says why for the lowest. Note it in Finish lesson. Reading preview (3 min, at the end): she opens the Reading homework, reads only the title and first paragraph and says what it’s about; she presses Start timer, then stops it, so the timer won’t surprise her at home.',
@@ -971,9 +971,9 @@ const gListen = (m, title, n, traps) => ({ t:[[0,1,'Say: “You’ll hear it onc
   late:'Second play: click the script line before the first trap and stop after the second one.' });
 const gClinic = (m, note) => ({ t:[[0,1,'In Error notes, press “Copy for Zoom chat” and paste 4–6 sentences in the chat. Say: “Read each one, look at the code, and fix it.”'],
     [1,m-2,'One sentence at a time, about 90 seconds each. She reads it aloud and types the fixed sentence in the chat. Hint first (“Look at the verb.”); give the answer only after two tries. Praise each fix.' + (note ? ' ' + note : '')],
-    [m-2,m,'Ask: “Which mistake do you make most often?” She adds the fixed sentences to her error log (at home if time is short). Type the corrections in Error notes.', 'For example: “I think tenses. I often use the present when I talk about the past.” Any honest answer is fine; check it against her error log.']],
+    [m-2,m,'Ask: “Which mistake do you make most often?” The fixed sentences go into My mistakes in her workbook after the lesson. Type the corrections in Error notes.', 'For example: “I think tenses. I often use the present when I talk about the past.” Any honest answer is fine; check it against her error log.']],
   early:'She says each fixed sentence again without looking, or makes a new sentence with the same grammar.',
-  late:'Do 3 sentences. She fixes the rest in her error log at home.' });
+  late:'Do 3 sentences. She fixes the rest at home, in My mistakes.' });
 const gCheck = (m, hw, next) => ({ t:[[0,1,'Say: “5 quick questions about today.” Press “Copy link for her” and paste it in the chat.'],
     [1,4,'She does the Quick check, presses Check my answers and tells you her score. For a wrong one, ask: “Why did you choose that?” Explain in one sentence.', ['#Quick check']],
     [4,m-1,'Homework: share your workbook window at the homework under today’s lesson. ' + hw + ' Ask: “Which day will you do it?”', 'For example: “I will do the quizzes on Thursday after school, and the rest on Saturday morning.” A real day for each part, not “later”.'],
@@ -1023,9 +1023,9 @@ Object.assign(GUIDE, {
   { t:[[0,3,'First clinic. Share your workbook window at My mistakes → correction codes. Say: “When you make a mistake, I give you a code, not the answer. You fix it.” Show 5 codes only: T, A, WW, ^, WO. Do one example together: “Last weekend I was to a concert.” (T). Stop Share.'],
     [3,4,'In Error notes, add 4 of her Lesson 1 sentences (answer key) and 1–2 from today. Press “Copy for Zoom chat” and paste them in the chat.'],
     [4,10,'One sentence at a time, about 90 seconds each. She reads it aloud, looks at the code and types the fixed sentence in the chat. Hint first (“Look at the verb.”); the answer only after two tries. Praise each fix.'],
-    [10,12,'Ask: “Which mistake do you think you make most?” Say: “These sentences start your error log. It’s in your homework.” Type the corrections in Error notes now.']],
+    [10,12,'Ask: “Which mistake do you think you make most?” Say: “After the lesson, these sentences appear in My mistakes in your workbook. That is your error log.” Type the corrections in Error notes now.']],
     early:'Add one correct sentence: “Right or wrong?” Spotting correct sentences matters too.',
-    late:'Do 3 sentences. She fixes the rest in her error log at home.' },
+    late:'Do 3 sentences. She fixes the rest at home, in My mistakes.' },
   gCheck(10, 'The essay: “40 minutes with the timer, then stop. Any length is fine. Continue from your introduction in your journal. Spell-check off.” The Reading practice (20 minutes with the timer, before Wednesday). Her error log with today’s clinic sentences. The “before” recording: today’s Part 2 card, sent on WhatsApp; keep it for Week 4. Typing: 10 minutes a week.', 'Wednesday at 13:30')
 ],
 3: [
@@ -1095,7 +1095,7 @@ Object.assign(GUIDE, {
     early:'More Part 3: “Should university be free?” “Is it better to study in your country or abroad?”',
     late:'Skip the second Part 2.' },
   gClinic(12, 'Include 2 sentences from Wednesday’s tasks.'),
-  gCheck(10, 'Go through it: Cambridge Test 1 Listening Part 1 (she types her score), the spelling quiz and the Education answers in her Writing journal.', 'Wednesday at 13:30')
+  gCheck(10, 'Go through it: the free practice test, Listening Part 1 (she types her score), the spelling quiz and the Education answers in her Writing journal.', 'Wednesday at 13:30')
 ],
 5: [
   { t:[[0,1,'Say hello and check the sound. Start the meeting summary.'],
@@ -1167,7 +1167,7 @@ Object.assign(GUIDE, {
     early:'One more Part 3: “Do young people have less free time than their parents had?”',
     late:'Part 3: 2 questions, not 3.' },
   gClinic(10, 'Written mistakes take longer: let her see the whole sentence.'),
-  gCheck(10, 'Go through it: Questions 7–10, Cambridge Test 1 Reading Passage 1 (20 minutes with the timer) and the two paragraphs about studying online. Say: “Do Passage 1 when you have 20 quiet minutes.”', 'Wednesday at 13:30')
+  gCheck(10, 'Go through it: Questions 7–10, the free practice test, Reading Passage 1 (20 minutes with the timer), the computer test screen (highlight and notes) and the two paragraphs about studying online. Say: “Do Passage 1 when you have 20 quiet minutes.”', 'Wednesday at 13:30')
 ],
 7: [
   { t:[[0,1,'Say hello and check the sound. Start the meeting summary.'],
@@ -1239,7 +1239,7 @@ Object.assign(GUIDE, {
     early:'Swap: she asks you one Part 1 question about technology; answer in 3 sentences (model answers in the key).',
     late:'Skip round 2 (1.5 minutes); keep round 3. Never cut Card 3.' },
   gClinic(10, 'Start with the past tense mistakes.'),
-  gCheck(10, 'Go through it: Cambridge Test 1 Listening Part 2, Card 4 recorded on WhatsApp, the Task 1 chart, the vocabulary review and the “after” recording (the same card as her Week 1 “before” recording). Tell her Week 5 starts next lesson.', 'Wednesday at 13:30')
+  gCheck(10, 'Go through it: the free practice test, Listening Part 2, Card 4 told 3 times (2 minutes, 1.5, 1) with the first and last sent on WhatsApp, the Task 1 chart, the vocabulary review and the “after” recording (the same card as her Week 1 “before” recording). Tell her Week 5 starts next lesson.', 'Wednesday at 13:30')
 ]
 
 });
