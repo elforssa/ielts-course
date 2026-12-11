@@ -447,7 +447,7 @@ const Z = {
   silent: 'Turn your camera and microphone off. She unmutes and says “done” when she finishes.',
   brk: 'Both cameras off. Press Start again when you’re back.',
   clinic: 'In Error notes (right), press “Copy for Zoom chat”, then paste it in the Zoom chat.',
-  end: 'Before you end the meeting, copy anything you need from the Zoom chat. Afterwards, open Finish lesson below and press “Save and copy for her workbook”.'
+  end: 'Before you end the meeting, copy anything you need from the Zoom chat. Afterwards, open Finish lesson below and press “Save and publish to her workbook”.'
 };
 const SPEAK = 'Ask, then count to 5 in your head before you help. Don’t correct while she’s talking. If she stops for 5 seconds, say “Tell me more” or point to the next bullet. Type her mistakes word for word in Error notes, plus one thing she did well.';
 const BREAK = { m:5, name:'Break', do:'Say: “Five-minute break. Stand up, drink some water.” Use the time to choose errors from her practice for the error clinic.', zoom:Z.brk,
@@ -655,7 +655,7 @@ const S = [
     CLINIC(2, 'First clinic: show her the codes and do one example together. Use 4 of her Lesson 1 sentences (in the answer key) and 1–2 from today.'),
     CHECK(2, 'Homework: the essay, 40 minutes with the timer, any length, continuing from her introduction. The Reading practice, before Lesson 3. Her error log is My mistakes in her workbook: today’s clinic sentences appear there after the lesson.')
   ],
-  notes:['Speaking is the one skill you can only test live, so it gets the 20 minutes today. Writing 40 minutes in class would be 40 minutes of silence.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember.','When her essay is in the journal, paste it into a chat with Claude for a band estimate, then fill in her starting level on the Student page.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.','From Lesson 1: she gives one-sentence answers and says “I don’t know why”. A-R-E gives her a way to say more. When she lacks a word she switches to French: point to the two phrases on the card.','From Lesson 1: she panics about writing. Say before the introduction: “Write anything. We fix it together later.” The essay at home has no minimum today.','Ask the test centre which keyboard the computer test uses. She types on AZERTY. Until you know, she practises on keybr.com (her homework) on her own keyboard; if the test uses QWERTY, tell Claude to update her homework.'],
+  notes:['Speaking is the one skill you can only test live, so it gets the 20 minutes today. Writing 40 minutes in class would be 40 minutes of silence.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember.','When her essay is in the journal, score it with the Scoring guide (a chat with Claude can give a second opinion), fill in her starting level on the Student page, and publish Writing feedback there: one good thing, one or two things to work on, 2–4 sentences to rewrite.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.','From Lesson 1: she gives one-sentence answers and says “I don’t know why”. A-R-E gives her a way to say more. When she lacks a word she switches to French: point to the two phrases on the card.','From Lesson 1: she panics about writing. Say before the introduction: “Write anything. We fix it together later.” The essay at home has no minimum today.','Ask the test centre which keyboard the computer test uses. She types on AZERTY. Until you know, she practises on keybr.com (her homework) on her own keyboard; if the test uses QWERTY, tell Claude to update her homework.'],
   audio:[],
   key:`<p><b>Giving your opinion:</b> 1 I agree that… · 2 In my opinion, … · 3 correct · 4 busy enough · 5 correct · 6 should help</p>
 <p><b>Model introduction:</b> “Some people think that teenagers should do unpaid work in their local area as part of school. I partly agree with this idea, because volunteering teaches useful skills, but it should not take time away from studying.”</p>
@@ -1646,6 +1646,32 @@ const renderWeekPage = () => {
 
 const renderStudent = () => {
   main.innerHTML = `
+  <section class="sec" id="herwork">
+    <h2>Her workbook</h2>
+    <p class="muted small">With her private link, her workbook saves her work online (English Hills database, no name, only a random key), so it follows her to any phone or computer, and you see it here. Her mother agreed (11 December).</p>
+    <div id="hwork"><p class="muted">${sb ? 'Loading…' : 'Open the console at teach.english-hills.com to see her work and make her link.'}</p></div>
+    ${sb ? `<details class="once" style="margin-top:12px"><summary>Her private link</summary>
+      <p class="small">Send it to her once on WhatsApp. She opens it on each phone or computer she uses; the workbook remembers it. Making a new link stops the old one (her work stays). Don’t open it yourself: your clicks would save as hers. To check her view, use ?preview or Her view on.</p>
+      <p><button type="button" class="btn ghost" id="mklink">Make her private link</button> <span class="saved" id="mkmsg" role="status"></span></p>
+      <p id="mkout" hidden><input id="mkurl" readonly style="width:100%;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font:inherit"><button type="button" class="btn" id="mkcopy" style="margin-top:8px">Copy the link</button></p>
+    </details>` : ''}
+  </section>
+  <section class="sec" id="wfb">
+    <h2>Writing feedback</h2>
+    <p class="muted small">For each essay or paragraph in her journal: one thing she did well, one or two things to work on (never every mistake), and 2–4 of her sentences to rewrite. It appears in her workbook under “How your writing is marked”. Research favours focused feedback plus a rewrite over marking everything.</p>
+    <form class="logform" id="fbform">
+      <div class="grid">
+        <div class="field"><label for="fb-task">Which writing</label><input id="fb-task" list="fb-tasks" placeholder="Task 2 essay, Week 1"><datalist id="fb-tasks">${WRITING_TASKS.map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>
+        <div class="field"><label for="fb-date">Date</label><input id="fb-date" type="date"></div>
+      </div>
+      <div class="field"><label for="fb-good">Good (one specific thing)</label><input id="fb-good" placeholder="Your opinion is clear in the introduction."></div>
+      <div class="field"><label for="fb-focus">Work on (one or two things, in her words)</label><input id="fb-focus" list="fb-foci" placeholder="Check every verb: the past simple for finished actions."><datalist id="fb-foci">${FB_FOCUS.map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>
+      <div class="field"><label for="fb-rw">Sentences to rewrite (one per line, copied from her journal, with the mistake still in)</label><textarea id="fb-rw" rows="4"></textarea></div>
+      <p class="small muted" style="margin:0">Before you publish: no names, schools or places that say who she is.</p>
+      <div><button class="btn" type="submit" id="fb-save">Publish to her workbook</button> <span class="saved" id="fb-msg" role="status"></span></div>
+    </form>
+    <div id="fblist"></div>
+  </section>
   <section class="sec">
     <h2>All lessons</h2>
     <div class="scroll"><table class="stack"><thead><tr><th>Lesson</th><th>Date</th><th>Week</th><th>Title</th><th>Status</th><th></th></tr></thead><tbody id="allrows"></tbody></table></div>
@@ -1694,11 +1720,61 @@ const renderStudent = () => {
   $('#b-date').value = today();
   $('#bandform').addEventListener('submit', e => { e.preventDefault(); addBand(); });
   $('#bandchart').addEventListener('click', e => { const b = e.target.closest('[data-bdel]'); if (b) delBand(+b.dataset.bdel); });
+  $('#fb-date').value = today();
+  $('#fbform').addEventListener('submit', e => { e.preventDefault(); publishFeedback(); });
+  $('#fblist').addEventListener('click', e => { const b = e.target.closest('[data-fbhide]'); if (b) hideFeedback(b.dataset.fbhide); });
+  if ($('#mklink')) { $('#mklink').addEventListener('click', makeLink); $('#mkcopy').addEventListener('click', async () => { $('#mkmsg').textContent = (await copyText($('#mkurl').value)) ? 'Copied. Send it to her on WhatsApp.' : 'Select the link and copy it.'; }); }
+  loadHerWork(); loadFeedback();
   $('#momdraft').addEventListener('click', () => { $('#momtext').value = momDraft(); $('#mombox').hidden = false; $('#mommsg').textContent = ''; });
   $('#momcopy').addEventListener('click', async () => { $('#mommsg').textContent = (await copyText($('#momtext').value)) ? 'Copied. Paste it in WhatsApp.' : 'Copy didn’t work: select the text and press Ctrl+C.'; });
   renderBands();
 };
 const SKILLS = ['Listening', 'Reading', 'Writing', 'Speaking'];
+/* ---------- her workbook, saved online (see db/20261211_ielts_student_sync.sql) ----------
+   ielts_student_link makes her private link; ielts_student_list returns her saved progress; mistakes and writing
+   feedback are published with ielts_put into the collections 'mistakes' (one doc per lesson: sN) and 'feedback'. */
+const STUDENT = 'Student 1';
+const WRITING_TASKS = ['Task 2 essay, Week 1', 'Education answers, Week 2', 'Two paragraphs about studying online, Week 3', 'Five sentences about last weekend, Week 4'];
+const FB_FOCUS = ['Check every verb: the right tense.', 'He / she / it + s: she works, it costs.', 'One idea in each paragraph.', 'Give a reason and an example for each idea.', 'Say your opinion in the introduction and keep it to the end.', 'Use linking words: However, For example, As a result.', 'a / an / the before nouns.', 'Full stops: end each sentence, then start a new one.'];
+const HWNAME = { 'r-roof': 'Reading practice: Rooftop farming', 'w2-cam-l1': 'Free test: Listening Part 1', 'w3-cam-r1': 'Free test: Reading Passage 1', 'w4-cam-l2': 'Free test: Listening Part 2', 'v-edu': 'Education words', 'v-free': 'Free time words', 'v-tech': 'Technology words', 'g-present': 'Present simple or continuous', 'r-para': 'Paraphrases', 'sp-double': 'Spelling', 'g-irregular': 'Irregular verbs', 'w-chart1': 'Task 1 chart', 'v-review': 'Vocabulary review', 'r-slow': 'Slow hobbies 7–10' };
+const hwName = id => /^q-l(\d+)$/.test(id) ? 'Quick check, Lesson ' + id.slice(3) : HWNAME[id] || id;
+const whenTxt = iso => { const d = new Date(iso); return isNaN(d) ? '' : dayShort(d.toISOString()) + ', ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); };
+const loadHerWork = async () => {
+  const box = $('#hwork'); if (!box || !sb) return;
+  try {
+    const all = (await sbRpc('ielts_student_list', {})) || {}, st = all[STUDENT];
+    if (!st) { box.innerHTML = '<p class="muted">No link yet. Make her private link below and send it to her once.</p>'; return; }
+    const p = st.progress || {}, quiz = p.quiz || {}, sc = p.scores || {}, own = Array.isArray(p.own) ? p.own : [], rw = p.rewrites || {};
+    const rows = Object.entries(quiz).map(([k, v]) => [hwName(k), v.s + '/' + v.t]).concat(Object.entries(sc).map(([k, v]) => [hwName(k), String(v)]));
+    const ticks = Object.values(p.ticks || {}).filter(Boolean).length, days = Object.keys(p.daily || {}).filter(d => Object.values(p.daily[d]).some(Boolean)).length;
+    box.innerHTML = `<p class="small">${st.at ? 'Last saved: <b>' + esc(whenTxt(st.at)) + '</b> (Morocco time)' : 'Link made, nothing saved yet: she hasn’t opened it.'} · Tasks ticked: <b>${ticks}</b> · Days with the 45-minute routine (last 2 weeks): <b>${days}</b> · Recordings heard: <b>${Object.keys(p.heard || {}).length}</b> · Best word sprint: <b>${(p.sprint && p.sprint.best) || 0}</b></p>
+      ${rows.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Quiz or test</th><th>Her best</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</tbody></table></div>` : ''}
+      ${own.length ? `<p class="small"><b>Mistakes she added herself:</b></p><ul class="small">${own.map(m => `<li>${esc(m.wrong)} → ${esc(m.right)}${m.code ? ' (' + esc(m.code) + ')' : ''}</li>`).join('')}</ul>` : ''}
+      ${Object.keys(rw).length ? `<p class="small"><b>Her rewrites:</b></p><ul class="small">${Object.values(rw).filter(x => String(x).trim()).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+  } catch (e) { box.innerHTML = '<p class="muted">Her work can’t be loaded right now.</p>'; }
+};
+const makeLink = async () => {
+  const m = $('#mkmsg'); m.textContent = 'Making…';
+  try { const k = await sbRpc('ielts_student_link', { p_label: STUDENT }); $('#mkurl').value = WB + '?k=' + k; $('#mkout').hidden = false; m.textContent = 'New link made. The old one no longer works.'; loadHerWork(); }
+  catch (e) { m.textContent = 'Could not make the link. Try again.'; }
+};
+let FEEDBACK = {};
+const renderFeedback = () => {
+  const box = $('#fblist'); if (!box) return;
+  const list = Object.entries(FEEDBACK).filter(e => e[1] && !e[1].hidden).sort((a, b) => String(b[1].date).localeCompare(String(a[1].date)));
+  box.innerHTML = list.length ? `<h3 style="margin-top:18px">Published</h3><ul class="tips">${list.map(([id, f]) => `<li><b>${esc(f.task || 'Writing')}</b>, ${esc(f.date || '')}: ${esc(f.focus || '')} <button type="button" class="linkbtn" data-fbhide="${esc(id)}">Remove from her workbook</button></li>`).join('')}</ul>` : '';
+};
+const loadFeedback = async () => { if (!sb) return; try { FEEDBACK = (await sbRpc('ielts_list', { p_coll: 'feedback' })) || {}; renderFeedback(); } catch (e) {} };
+const publishFeedback = async () => {
+  const m = $('#fb-msg');
+  if (!sb) { m.textContent = 'Publishing works on teach.english-hills.com (signed in).'; return; }
+  const f = { task: $('#fb-task').value.trim() || 'Writing', date: dayShort($('#fb-date').value || today()), good: $('#fb-good').value.trim(), focus: $('#fb-focus').value.trim(), rewrite: $('#fb-rw').value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 6) };
+  if (!f.focus) { m.textContent = 'Add one thing to work on.'; return; }
+  const id = 'f' + Date.now(); f.id = id;
+  try { await sbRpc('ielts_put', { p_coll: 'feedback', p_id: id, p_data: f }); FEEDBACK[id] = f; renderFeedback(); m.textContent = 'Published. She sees it when she opens her workbook.'; ['fb-good', 'fb-focus', 'fb-rw'].forEach(k => { $('#' + k).value = ''; }); }
+  catch (e) { m.textContent = 'Could not publish. Try again.'; }
+};
+const hideFeedback = async id => { const f = Object.assign({}, FEEDBACK[id], { hidden: true }); try { await sbRpc('ielts_put', { p_coll: 'feedback', p_id: id, p_data: f }); FEEDBACK[id] = f; renderFeedback(); } catch (e) {} };
 /* Band checks: her starting level after Lesson 2, then every 4 weeks, then the mock test at the end of the 3-month package.
    A check counts as done when a band check (or the starting level) is saved within 10 days of its date. */
 const FREE_TESTS = {
@@ -1811,8 +1887,8 @@ const renderGuide = () => {
       <li>Silent practice: turn your camera and microphone off. She unmutes and says “done”.</li>
       <li>To play a recording: Share Screen → Advanced → Computer audio, so she hears it without seeing your screen. The Play buttons are on the stage that needs them.</li>
       <li>Error clinic: add her mistakes in Error notes while she speaks, pick a code, then copy them into the Zoom chat.</li>
-      <li>After each lesson, open Finish lesson and press “Save and copy for her workbook”, then paste into Claude Code.</li>
-      <li>Her homework results arrive on WhatsApp from her workbook. Essays are in her Writing journal.</li>
+      <li>After each lesson, open Finish lesson and press “Save and publish to her workbook”: her corrected mistakes appear in My mistakes. (In the claude.ai copy: “Save and copy”, then paste into Claude Code.)</li>
+      <li>Her homework, scores and own mistakes save online with her private link: see them on the Student page. Essays are in her Writing journal; mark them with Writing feedback on the Student page.</li>
     </ul>
   </section>`;
 };
@@ -2133,8 +2209,8 @@ const renderSession = () => {
       </div>
       <div class="field"><label for="l-hw">Last homework: what she did</label><input type="text" id="l-hw" placeholder="e.g. quiz 8/10, journal done, voice notes not sent"></div>
       <div class="field"><label for="l-notes">Notes for next time</label><textarea id="l-notes" placeholder="What went well, what to repeat, mistakes to watch"></textarea></div>
-      <p class="small muted" style="margin:0">Your Error notes are saved with the lesson. “Save and copy” also copies her mistakes for her workbook: paste them into Claude Code.</p>
-      <div class="ctrls" style="align-items:center"><button class="btn" type="button" id="l-savecopy">Save and copy for her workbook</button><button class="btn quiet" type="submit" id="l-save">Save only</button> <span class="saved" id="l-msg" role="status"></span></div>
+      <p class="small muted" style="margin:0">${sb ? 'Your Error notes are saved with the lesson. “Save and publish” also sends her corrected mistakes to My mistakes in her workbook (rows with a code and a correct version).' : 'Your Error notes are saved with the lesson. “Save and copy” also copies her mistakes for her workbook: paste them into Claude Code.'}</p>
+      <div class="ctrls" style="align-items:center"><button class="btn" type="button" id="l-savecopy">${sb ? 'Save and publish to her workbook' : 'Save and copy for her workbook'}</button><button class="btn quiet" type="submit" id="l-save">Save only</button> <span class="saved" id="l-msg" role="status"></span></div>
     </form>
   </div></details>
 
@@ -2157,7 +2233,8 @@ const renderSession = () => {
       <div class="codes" id="codes">${CODES.map(c => `<button type="button" class="code" data-code="${esc(c[0])}" title="${esc(c[1])}"><b>${esc(c[0])}</b> <span>${esc(c[1])}</span></button>`).join('')}</div>
       <div id="erows"></div>
       <div><button type="button" class="linkbtn" id="addrow">+ Add a mistake</button></div>
-      <div class="ctrls" style="align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button><button type="button" class="btn ghost" id="copywb">Copy for her workbook</button></div>
+      <div class="ctrls" style="align-items:center"><button type="button" class="btn" id="copyerr">Copy for Zoom chat</button>${sb ? '<button type="button" class="btn ghost" id="pubwb">Publish to her workbook</button>' : '<button type="button" class="btn ghost" id="copywb">Copy for her workbook</button>'}</div>
+      ${sb ? '<p class="small muted" style="margin:0">Publishing sends the rows that have a code and a correct version to My mistakes in her workbook. Remove names and places first.</p>' : ''}
       <span class="saved" id="errmsg" role="status"></span>
     </aside>
   </section>`;
@@ -2235,7 +2312,8 @@ const initErrors = () => {
     $('#errmsg').textContent = 'Code ' + b.dataset.code + ' set on mistake ' + (i + 1) + '.';
   });
   $('#copyerr').addEventListener('click', copyErrors);
-  $('#copywb').addEventListener('click', () => copyForWorkbook());
+  if ($('#copywb')) $('#copywb').addEventListener('click', () => copyForWorkbook());
+  if ($('#pubwb')) $('#pubwb').addEventListener('click', () => publishMistakes());
 };
 /* Rows without a code: warn once, copy on the second press. */
 const codeCheck = kind => {
@@ -2262,6 +2340,19 @@ const copyForWorkbook = async (force) => {
   const ok = await copyText(workbookLines());
   m.textContent = ok ? 'Copied. In Claude Code, paste it and say “add these to her mistakes”.' : 'Copy didn’t work here: select the text and press Ctrl+C.';
   return ok;
+};
+/* Publish: the rows with a code and a correct version go to her workbook (My mistakes), replacing this lesson's earlier publish. */
+const publishMistakes = async (force) => {
+  const m = $('#errmsg'), all = errItems(), ok = all.filter(e => e.code && e.right);
+  if (!sb) { m.textContent = 'Publishing works on teach.english-hills.com. Here, use Copy for her workbook.'; return false; }
+  if (!ok.length) { m.textContent = all.length ? 'Add a code and a correct version to the rows first.' : 'Nothing to publish yet.'; return false; }
+  const date = shortDate($('#l-date') ? $('#l-date').value : isoDate(cur));
+  try {
+    await sbRpc('ielts_put', { p_coll: 'mistakes', p_id: 's' + cur.n, p_data: ok.map(e => ({ lesson: cur.n, date, wrong: e.wrong, code: e.code, right: e.right })) });
+    const skip = all.length - ok.length;
+    m.textContent = `Published ${ok.length} sentence${ok.length === 1 ? '' : 's'} to her My mistakes.` + (skip ? ` ${skip} without a code or correct version ${skip === 1 ? 'was' : 'were'} left out.` : '');
+    return true;
+  } catch (e) { m.textContent = 'Could not publish. Try again.'; return false; }
 };
 const copyErrors = async () => {
   const m = $('#errmsg'), items = errItems();
@@ -2534,7 +2625,8 @@ const saveLog = async copy => {
   b.disabled = true; m.textContent = 'Saving…';
   try {
     await saveDoc('s' + cur.n, data); dirty = false;
-    if (copy && errItems().length) { const ok = await copyForWorkbook(true); m.textContent = ok ? 'Saved and copied. Paste it into Claude Code and say “add these to her mistakes”.' : 'Saved. The copy didn’t work: use “Copy for her workbook” in Error notes.'; }
+    if (copy && errItems().length && sb) { const ok = await publishMistakes(); m.textContent = ok ? 'Saved and published to her workbook.' : 'Saved. Publishing didn’t work: see Error notes.'; }
+    else if (copy && errItems().length) { const ok = await copyForWorkbook(true); m.textContent = ok ? 'Saved and copied. Paste it into Claude Code and say “add these to her mistakes”.' : 'Saved. The copy didn’t work: use “Copy for her workbook” in Error notes.'; }
     else m.textContent = copy ? 'Saved. No mistakes to copy.' : 'Saved';
   }
   catch (e) { m.textContent = e && e.code === 'quota_exceeded' ? 'Storage is full.' : 'Could not save. Try again.'; }

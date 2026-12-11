@@ -320,7 +320,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .ownform .btn{justify-self:start}
 </style>
 <div class="app" id="app"><aside class="nav" id="nav" aria-label="This lesson"></aside><main id="main" aria-live="polite"><p style="color:var(--muted)">Loading your workbook&hellip;</p></main></div>
-<footer><div class="wrap">Your ticks, scores and answers are saved on this phone or computer only, so please use the same one for your workbook every time. After your homework, press <b>Send my homework to my teacher</b>.</div></footer>
+<footer><div class="wrap" id="savenote">Your ticks, scores and answers are saved on this phone or computer only, so please use the same one for your workbook every time. After your homework, press <b>Send my homework to my teacher</b>.</div></footer>
 
 <script src="mistakes.js"></script>
 <script>
@@ -1104,7 +1104,7 @@ const NOW = () => ASOF === null ? Date.now() : ASOF;
 /* An entry with after: N appears once Lesson N has ended (for example Lesson 1 sentences fixed in the Lesson 2 clinic). */
 const lessonEnded = n => !!LESSON_AT[n] && NOW() >= atUTC(LESSON_AT[n]) + 90 * 60000;
 let MISTAKES = [];
-const loadMistakes = () => { MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).concat(PUB.mistakes || []).filter(m => m && m.wrong && m.right && Number.isInteger(m.lesson) && (!m.after || PREVIEW || lessonEnded(m.after))); };
+const loadMistakes = () => { const seen = new Set(); MISTAKES = (Array.isArray(window.MISTAKES) ? window.MISTAKES : []).concat(PUB.mistakes || []).filter(m => m && m.wrong && m.right && Number.isInteger(m.lesson) && (!m.after || PREVIEW || lessonEnded(m.after))).filter(m => { const k = m.wrong.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); };
 let PUB = { mistakes: [], feedback: [] };
 const CODEMEAN = Object.fromEntries(CODES.map(c => [c[0], c[1]]));
 
@@ -1113,7 +1113,70 @@ let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: 
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 ['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint', 'heard', 'daily', 'rewrites'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; });
 if (!Array.isArray(S.own)) S.own = [];
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { S._t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudSoon(); };
+
+/* ---------- saved online too (decided 11 Dec 2026, with her mother's consent) ----------
+   Her teacher sends her a private link once: ielts.english-hills.com/?k=<random key>. The key is kept in this browser
+   and removed from the address. With it, her progress also saves to the English Hills database, so it follows her to
+   any phone or computer, and her teacher sees it. No name or email: only the key, and the database keeps just its hash.
+   The same call brings what her teacher published for her: corrected mistakes and writing feedback.
+   Without a key (or in the teacher's ?preview / ?date views) everything stays in this browser, as before. */
+const SB_URL = 'https://qfdektgfjivrqsouteuh.supabase.co';
+const SB_KEY = 'sb_publishable_Fq_Afj5XqTFqC9z1HbLrDA_DXoHF-jm';
+const SKEY = 'ielts-workbook-key';
+let CKEY = null, CLOUD = 'off', cloudT = null, cloudBusy = false;
+try {
+  const u = new URL(location.href), k = u.searchParams.get('k');
+  if (k && /^[0-9a-f]{32}$/.test(k)) { localStorage.setItem(SKEY, k); u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }
+  CKEY = /(^|[?&])(preview|date=)/.test(location.search) ? null : localStorage.getItem(SKEY);
+} catch (e) {}
+const sbSync = async data => {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/ielts_student_sync', { method: 'POST', keepalive: !!data, headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(data ? { p_key: CKEY, p_data: data } : { p_key: CKEY }) });
+  if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+  return r.json();
+};
+/* Merge two copies of her progress: every answer from both, and where both have one, the newer copy wins. */
+const mergeS = (a, b) => {
+  const [nw, od] = (a._t || 0) >= (b._t || 0) ? [a, b] : [b, a], out = Object.assign({}, od, nw);
+  for (const k of Object.keys(out)) {
+    const x = od[k], y = nw[k];
+    if (k === 'own') { const seen = new Set(), all = [].concat(Array.isArray(x) ? x : [], Array.isArray(y) ? y : []); out.own = all.filter(m => { const id = m.wrong + '|' + m.right; if (seen.has(id)) return false; seen.add(id); return true; }); }
+    else if (k === 'steps' && x && y) { out.steps = Object.assign({}, x, y); Object.keys(x).forEach(l => { if (Array.isArray(x[l]) && Array.isArray(y[l])) out.steps[l] = [...new Set([...x[l], ...y[l]])].sort((p, q) => p - q); }); }
+    else if (k === 'quiz' && x && y) { out.quiz = Object.assign({}, x, y); Object.keys(x).forEach(q => { if (y[q] && x[q] && x[q].s > y[q].s) out.quiz[q] = x[q]; }); }
+    else if (k === 'sprint' && x && y) out.sprint = Object.assign({}, x, y, { best: Math.max(x.best || 0, y.best || 0) });
+    else if (x && y && typeof x === 'object' && typeof y === 'object' && !Array.isArray(x)) out[k] = Object.assign({}, x, y);
+  }
+  return out;
+};
+const pubFrom = j => ({ mistakes: (j.mistakes || []).flat().filter(Boolean), feedback: (j.feedback || []).filter(f => f && !f.hidden) });
+const cloudPush = async () => {
+  if (!CKEY || cloudBusy) return; clearTimeout(cloudT); cloudBusy = true;
+  try { const j = await sbSync(S); PUB = pubFrom(j); CLOUD = 'on'; } catch (e) { CLOUD = e.status === 403 || e.status === 401 ? 'bad' : 'offline'; }
+  cloudBusy = false; paintCloud();
+};
+function cloudSoon() { if (CKEY) { clearTimeout(cloudT); cloudT = setTimeout(cloudPush, 2500); } }
+const cloudStart = async () => {
+  if (!CKEY) { paintCloud(); return; }
+  try {
+    const j = await sbSync(null), srv = j.progress && typeof j.progress === 'object' ? j.progress : {};
+    PUB = pubFrom(j); CLOUD = 'on';
+    const before = JSON.stringify(S), merged = mergeS(S, srv);
+    S = Object.assign(S, merged); ['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint', 'heard', 'daily', 'rewrites'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; }); if (!Array.isArray(S.own)) S.own = [];
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (JSON.stringify(srv) !== JSON.stringify(S) && Object.keys(S).length > 1) await cloudPush();
+    loadMistakes();
+    if (JSON.stringify(S) !== before || PUB.mistakes.length || PUB.feedback.length) render(view || 'today');
+  } catch (e) { CLOUD = e.status === 403 || e.status === 401 ? 'bad' : 'offline'; }
+  paintCloud();
+};
+const paintCloud = () => {
+  const f = document.getElementById('savenote'); if (!f) return;
+  f.innerHTML = CLOUD === 'on' ? 'Your work is saved on this device and online, so it is there on any phone or computer where you open the link from your teacher.'
+    : CLOUD === 'offline' ? 'Saved on this device. It goes online again when your internet is back.'
+    : CLOUD === 'bad' ? 'This link no longer works. Ask your teacher for a new one. Your work is still saved on this device.'
+    : 'Your ticks, scores and answers are saved on this phone or computer only. On a new phone, open the link your teacher sent you on WhatsApp. After your homework, press <b>Send my homework to my teacher</b>.';
+};
+document.addEventListener('visibilitychange', () => { if (document.hidden && CKEY && cloudT) cloudPush(); });
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const two = n => String(n).padStart(2, '0');
@@ -1300,6 +1363,7 @@ const renderNav = n => {
     <ol class="nlist">${items.map(it => `<li><a class="nrow" href="#task/${it.id}" data-row="${it.id}"><i class="dot"></i><span>${esc(splitLabel(it)[0].split(/\.\s/)[0].replace(/\s*\([^)]*\)/g, ''))}</span></a></li>`).join('')}</ol>
     <a class="nsend" data-wa="${w}" href="#" target="_blank" rel="noopener">Send my homework to my teacher &#8599;</a>` : ''}
     ${isCur && nl ? `<p class="nnext">Next lesson: ${esc(when(nl.n))}</p>` : ''}
+    ${isCur && PUB.feedback.length > (S.fbseen || 0) ? '<p class="phone"><a class="plink" href="#writing">New feedback on your writing &rsaquo;</a></p>' : ''}
     ${isCur ? `<div class="phone">${routineHTML(n)}</div>` : ''}`;
 };
 
@@ -1315,6 +1379,7 @@ const renderHome = n => {
     <div class="stats"><div><b data-scount="${n}"></b><span>lesson steps done</span></div>${items.length ? `<div><b data-hcount="${l.week}"></b><span>homework done</span></div>` : ''}</div>
     ${go}
     <p><a class="plink" href="#progress">My progress and the 60-second word sprint &rsaquo;</a></p>
+    ${PUB.feedback.length > (S.fbseen || 0) ? '<p><a class="plink" href="#writing">New feedback on your writing &rsaquo;</a></p>' : ''}
   </section>${isCur ? `<div class="desk">${routineHTML(n)}</div>` : ''}`;
 };
 
@@ -1527,6 +1592,7 @@ const CRITERIA = [
 ];
 const renderWriting = () => {
   const fb = (PUB.feedback || []).slice().reverse();
+  if (fb.length > (S.fbseen || 0)) { S.fbseen = fb.length; save(); }
   pane.innerHTML = `${previewNote()}<a class="pback" href="#today">&lsaquo; Today</a>
   <section class="hello" style="padding-top:0"><h2>How your writing is marked</h2><p class="sub">Four things, each worth a quarter of your Writing score. Read them before you write, and check them before you stop.</p></section>
   <section class="part"><ol class="crit">${CRITERIA.map(c => `<li><h3>${esc(c[0])}</h3><p class="cq">${esc(c[1])}</p><ul>${c[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol></section>
@@ -1703,6 +1769,7 @@ const route = () => {
 };
 window.addEventListener('hashchange', route);
 route();
+cloudStart();
 }
 </script>
 </body>
