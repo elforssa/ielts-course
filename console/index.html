@@ -2398,7 +2398,7 @@ const webSpeak = lines => {
    script line or item: audio/<id>-<NN>.mp3 (pause lines have no file). REC lists the recorded tracks with a version
    number (raise it after re-recording, so browsers fetch the new files). A track not in REC, or a file that won't
    load, uses the speech voices instead. */
-const REC = { a1:2, a3d:2, a3:2, a7d:2, a7:2, a8:2 };
+const REC = { a1:2, a3d:2, a3:2, a7d:2, a7:2, a7m:2, a8:2 };
 const RECORDED = Object.keys(REC).length > 0;
 const recUrl = (id, k) => 'audio/' + id + '-' + pad(+k) + '.mp3?v=' + REC[id];
 let RP = null;
