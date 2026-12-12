@@ -517,7 +517,7 @@ const LQUIZ = {
    Saved under S.can: 'lN:pick', 'lN:own', 'lN:r0'…, 'lN:ro' (her own goal), 'lN:learned', 'lN:example', 'ok:id:i'. */
 const CANDO = {
   1: ['I can say the four parts of IELTS and how long each one takes.', 'I can write the names and numbers I hear, like “oh” for zero.', 'I can answer questions about me in 2 sentences or more.'],
-  2: ['I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can talk for 1 minute: my opinion, a reason and an example.', 'I can answer a speaking question with A-R-E: Answer, Reason, Example.'],
+  2: ['I can answer a question in 3 sentences: an answer, a reason and an example.', 'I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can keep going in English when I don’t know a word: “It’s a kind of…”.'],
   3: ['I can talk about my school day for 1 minute.', 'I can use the present simple for habits (“I usually walk”) and the present continuous for now (“I’m studying for an exam”).', 'I can use 3 new Education words.'],
   4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
   5: ['I can agree on a plan with a friend: “How about…?”, “I’d rather…”.', 'I can say what I used to do as a child, and what I enjoy doing now.', 'I can talk about a hobby for 1 minute.'],
@@ -527,8 +527,8 @@ const CANDO = {
 };
 const SUCCESS = {
   'l1-speak': ['I answer with 2 sentences or more.', 'I say why: “because…”.', 'When I don’t know a word, I keep going in English.'],
-  'l2-minute': ['I talk for the whole minute.', 'I use a phrase from the box: “In my opinion…”, “I partly agree…”.', 'I give a reason (“because…”) and an example (“For example,…”).'],
-  'l2-chat': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'Part 2: I talk for more than 1 minute.', 'When I don’t know a word, I say “It’s a kind of…”, not French.'],
+  'l2-minute': ['I start with a phrase: “I agree”, “I partly agree” or “I disagree”.', 'I give a reason: “This is because…”.', 'I give an example: “For example,…”.'],
+  'l2-chat': ['I answer each question in 2–3 sentences.', 'I give a reason and an example.', 'When I don’t know a word, I keep going in English: “It’s a kind of…”.'],
   'l3-again': ['I use 3 Education words.', 'I use the present simple for habits: “I usually…”, “every day…”.', 'I use the present continuous for now: “This year I’m…”.', 'The third time, I talk for the whole minute.'],
   'l4-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'I use 2 Education words from Wednesday.', 'Part 2: I talk for more than 1 minute.'],
   'l5-again': ['I use “used to” for my childhood.', 'I use “enjoy + -ing” for now.', 'I use 3 Free time words.', 'The third time, I talk for the whole minute.'],
@@ -607,60 +607,60 @@ ${vtable('exam')}
 <h4>What I learned today <span class="where">Out loud</span></h4>
 <div class="learned" data-learned="1"></div>
 `},
-{ n:2, week:1, title:'Opinions: a game and a speaking chat', html:`
+{ n:2, week:1, title:'Speaking: answer in 3 sentences', html:`
 <h4>Today’s goal</h4>
-<p class="goal">I give my opinion in English, with a reason and an example.</p>
-<p class="inst">No writing today. Just talk, have fun, and make mistakes: that’s how you learn.</p>
+<p class="goal">I answer a question in 3 sentences: an answer, a reason and an example.</p>
+<p class="inst">No writing today. First you listen and read, then you talk. Mistakes are fine: that’s how you learn.</p>
 <div class="cando" data-cando="2"></div>
-<div class="card"><p><b>Words for our lessons</b></p><p><b>part</b>: IELTS has four parts (Listening, Reading, Writing, Speaking) &middot; <b>Next / Back</b>: the buttons under each step &middot; <b>share your screen</b>: show me your screen in Zoom &middot; <b>the chat</b>: where we type in Zoom &middot; <b>unmute</b>: turn your microphone on &middot; <b>fee</b>: the price you pay &middot; <b>quick check</b>: 5 questions about the lesson, in your homework</p></div>
-<h4>Opinion game: agree or disagree? <span class="where">Out loud</span></h4>
-<div class="card"><p><b>Useful phrases</b></p><p>I agree. &middot; I partly agree. &middot; I disagree. &middot; In my opinion, &hellip; &middot; I believe that &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
-<p class="inst">Your teacher reads a sentence. Choose: agree, partly agree or disagree. Then say why. There are no wrong answers.</p>
-<ol>
-<li>Phones should be banned at school.</li>
-<li>There should be no homework at the weekend.</li>
-<li>Video games are good for teenagers.</li>
-<li>Summer holidays are too long.</li>
-<li>Everyone should learn to cook at school.</li>
-<li>It’s better to live in a big city than in a small town.</li>
-</ol>
-<p class="inst">Your turn: read sentences 5 and 6 to your teacher. Does he agree?</p>
-<h4>Two truths and a lie <span class="where">Out loud</span></h4>
-<p class="inst">Say three sentences about last weekend or last summer. Two are true. One is a lie. Your teacher asks questions and guesses the lie.</p>
-<div class="card"><p><b>Talk about the past</b></p><p>I <b>went</b> to&hellip; &middot; I <b>saw</b>&hellip; &middot; I <b>ate</b>&hellip; &middot; I <b>played</b>&hellip; &middot; I <b>was</b> at home.</p><p><b>Ask questions:</b> Where <b>did</b> you go? &middot; Who <b>did</b> you go with? &middot; <b>Did</b> you like it?</p></div>
+<h4>Listen and read: two students <span class="where">Out loud</span></h4>
+<p class="inst">Your teacher reads this first. Listen before you read: who gives better answers, Omar or Yasmine? Why?</p>
+<div class="card">
+<p><b>Examiner:</b> Do you like the area where you live?<br><b>Omar:</b> Yes.<br><b>Yasmine:</b> Yes, I really like it. It’s quiet, because there aren’t many cars. For example, I can walk to school in ten minutes.</p>
+<p><b>Examiner:</b> How do you usually spend your weekends?<br><b>Omar:</b> I stay at home.<br><b>Yasmine:</b> I usually stay at home on Saturday and go out on Sunday. I need to rest, because my week is very busy. For example, last Sunday I went to the beach with my cousins.</p>
+<p><b>Examiner:</b> Do you prefer reading books or watching films?<br><b>Omar:</b> Films.<br><b>Yasmine:</b> I prefer films. I think they are more relaxing than books. For example, I watch a film with my family every Friday night.</p>
+</div>
+<p class="inst">Now read it. How many sentences does Omar say? And Yasmine? In each of Yasmine’s answers, find the answer, the reason and the example.</p>
+<div class="card"><p><b>Answer in 3 sentences: A-R-E</b></p><p><b>A</b>nswer &middot; <b>R</b>eason (because&hellip;) &middot; <b>E</b>xample (For example, &hellip;)</p></div>
+<h4>Useful language <span class="where">Out loud</span></h4>
+<p class="inst">Look at Yasmine’s answers again. Which words start a reason? Which words start an example? Then read the box.</p>
+<div class="card"><p><b>Give a reason:</b> because&hellip; &middot; This is because&hellip; &middot; I think&hellip;</p><p><b>Give an example:</b> For example, &hellip; &middot; Last week, &hellip;</p><p><b>When you don’t know a word</b>, don’t stop and don’t use French. Say: “I’m not sure how to say it, but it’s like&hellip;” or “It’s a kind of&hellip;”</p></div>
 <h4>Spot the mistake <span class="where">Out loud</span></h4>
 <p class="inst">Right or wrong? Fix the wrong sentences.</p>
 <ol>
 <li>I am agree that phones are useful.</li>
 <li>According to me, it is a good idea.</li>
-<li>I believe that young people learn a lot from games.</li>
 <li>In my opinion, school is enough busy.</li>
 <li>I partly agree with this idea.</li>
 <li>Teenagers should to help at home.</li>
 </ol>
-<h4>One-minute challenge <span class="where">Out loud</span></h4>
-<p class="inst">Choose a sentence from the opinion game. Think for 30 seconds. Then talk for 1 minute: your opinion, a reason, an example. Then try again with a phrase you didn’t use.</p>
+<h4>Build an answer <span class="where">Out loud</span></h4>
+<p class="inst">Answer the same three questions, about you. Use the frame. Your teacher answers first.</p>
+<div class="card"><p><b>Frame</b></p><p>I &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
+<ol>
+<li>Do you like the area where you live?</li>
+<li>How do you usually spend your weekends?</li>
+<li>Do you prefer reading books or watching films?</li>
+</ol>
+<p class="inst">Then ask your teacher two of the questions. Which sentence is the reason? Which is the example? Last, say your best answer again without looking at the frame.</p>
+<h4>Opinion game: agree or disagree? <span class="where">Out loud</span></h4>
+<div class="card"><p><b>Useful phrases</b></p><p>I agree. &middot; I partly agree. &middot; I disagree. &middot; In my opinion, &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
+<p class="inst">Your teacher reads a sentence and answers first. Then you choose: agree, partly agree or disagree. Say why, and give an example. There are no wrong answers.</p>
+<ol>
+<li>Phones should be banned at school.</li>
+<li>There should be no homework at the weekend.</li>
+<li>Video games are good for teenagers.</li>
+<li>Everyone should learn to cook at school.</li>
+</ol>
 <div class="success" data-success="l2-minute"></div>
-<h4>Speaking chat <span class="where">Out loud</span></h4>
-<div class="card"><p><b>Answer in 3 sentences: A-R-E</b></p><p><b>A</b>nswer &middot; <b>R</b>eason (because&hellip;) &middot; <b>E</b>xample (For example, &hellip;)</p><p><b>When you don’t know a word</b>, don’t stop and don’t use French. Say: “I’m not sure how to say it, but it’s like&hellip;” or “It’s a kind of&hellip;”</p></div>
-<p class="inst">First you ask your teacher two questions from the list. Then he asks you.</p>
-<p><b>Part 1</b></p>
+<h4>Speaking chat: Part 1 <span class="where">Out loud</span></h4>
+<p class="inst">Like Part 1 of the speaking test: your teacher asks about you. Try 3 sentences, without the frame.</p>
 <ol>
 <li>Do you work or are you a student? What are you studying?</li>
-<li>What do you like most about the area where you live?</li>
-<li>How do you usually spend your weekends?</li>
-<li>How much time do you spend on your phone each day? Would you like to change that?</li>
-<li>Do you prefer reading books or watching films? Why?</li>
+<li>How much time do you spend on your phone each day?</li>
 <li>Did you enjoy learning English at school?</li>
+<li>What is your favourite day of the week? Why?</li>
 </ol>
-<p><b>Part 2</b> <span class="inst">1 minute to make notes, then talk for up to 2 minutes.</span></p>
-<div class="card"><b>Describe a place in your city where you like to spend time.</b>
-<p>You should say:</p><ul><li>where it is</li><li>when you usually go there</li><li>what you do there</li></ul><p>and explain why you like spending time there.</p></div>
-<p><b>Part 3</b></p>
-<ol>
-<li>Should cities spend more money on parks and public spaces? Why or why not?</li>
-<li>Some people say technology makes people spend less time outdoors. Do you agree?</li>
-</ol>
+<p class="inst">Then choose your best answer and say it again, better.</p>
 <div class="success" data-success="l2-chat"></div>
 <h4>What I learned today <span class="where">Out loud</span></h4>
 <div class="learned" data-learned="2"></div>
@@ -1124,7 +1124,7 @@ const HW = {
     { id: 'w1-qc2', after: 2, type: 'quiz', quiz: 'q-l2', label: 'Quick check: Lesson 2 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w1-read', after: 2, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
     { id: 'w1-log', after: 2, type: 'tick', page: 'mistakes', label: 'Your error log: read My mistakes and say each sentence correctly', help: 'Your error log is the My mistakes page in this workbook. Your teacher adds the sentences from the error clinic after each lesson. Read each one, say it correctly out loud, then tap to check.' },
-    { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Use the Part 2 card from Lesson 2: a place in your city where you like to spend time. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
+    { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your answers to the 3 questions from Lesson 2', help: 'Answer the three questions from Build an answer: the area where you live, your weekends, books or films. Use 3 sentences for each: an answer, a reason, an example. Send it on WhatsApp and keep it.' },
     { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
     { id: 'w1-typing', after: 1, type: 'tick', url: 'https://www.keybr.com/', go: 'Open keybr.com', label: 'Typing practice: 10 minutes a week on keybr.com', help: 'The real test is on a computer, so typing matters. Use your own keyboard for now: your teacher will tell you if the test uses a different one. Type slowly with no mistakes first. Speed comes later.' }
   ],
@@ -1135,6 +1135,7 @@ const HW = {
     { id: 'w2-spell', after: 4, type: 'quiz', quiz: 'sp-double', label: 'Spelling: 10 words people often get wrong in Listening (5 minutes)', help: 'Type each word correctly. Look for letters that are double, like the m in swimming. Spelling counts in the test; capital letters don’t.' },
     { id: 'w2-cam-l1', after: 4, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 1 (questions 1–10)', help: 'Open the free British Council Listening test and do Part 1 only. Read the questions first and guess the kind of answer. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
     { id: 'w2-journal', after: 4, type: 'tick', link: true, writing: true, label: 'Writing journal: answer the 5 Education questions from Lesson 4 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
+    { id: 'w2-before', after: 4, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Card: describe a place in your city where you like to spend time. Say where it is, when you go there, what you do there, and why you like it. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
     { id: 'w2-record', after: 3, type: 'tick', label: 'Voice note: talk about your school week for 1 minute and send it on WhatsApp', help: 'Do the “Task again” from Lesson 3 one more time. Listen back first and add 2 mistakes to My mistakes.' },
     { id: 'w2-present', after: 3, type: 'quiz', quiz: 'g-present', label: 'Grammar quiz: present simple or continuous' },
     { id: 'w2-fun', after: 3, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy (a series with English subtitles, YouTube, a song). Write 5 new words.', help: 'Choose something you like. Easy is fine. Type the 5 words here, separated by commas.' }
@@ -1160,7 +1161,7 @@ const HW = {
     { id: 'w4-journal', after: 7, type: 'tick', link: true, writing: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
     { id: 'w4-review', after: 8, type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' },
     { id: 'w4-task1', after: 8, type: 'quiz', quiz: 'w-chart1', text: CHART1, label: 'Writing Task 1, first look: read a bar chart', help: 'Look at the chart for 1 minute first: which bar is the biggest, and which is the smallest? Then answer the questions.' },
-    { id: 'w4-after', after: 8, type: 'tick', label: 'Record the same card again: your “after” recording', help: 'The same card as in Week 1: a place in your city where you like to spend time. 1 minute of notes, up to 2 minutes. Listen to your “before” recording, then to this one. Send it on WhatsApp with one thing that is better now.' },
+    { id: 'w4-after', after: 8, type: 'tick', label: 'Record the same card again: your “after” recording', help: 'The same card as in Week 2: a place in your city where you like to spend time. 1 minute of notes, up to 2 minutes. Listen to your “before” recording, then to this one. Send it on WhatsApp with one thing that is better now.' },
     { id: 'w4-fun', after: 7, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy. Write 5 new words.', help: 'Try something new this week: a podcast, a short video about technology, or an easy English book. Type the 5 words here, separated by commas.' }
   ]
 };

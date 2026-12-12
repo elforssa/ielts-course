@@ -467,12 +467,12 @@ const SCORING = `<p><b>Writing</b>: give a band for each criterion, then average
 <tr><td>Lexical Resource</td><td>Limited, repetitive; spelling sometimes blocks meaning</td><td>Enough words for the topic; some errors</td></tr>
 <tr><td>Grammar</td><td>Mostly simple sentences; errors block meaning</td><td>Simple + complex sentences; errors, meaning clear</td></tr>
 </tbody></table></div>
-<p><b>Speaking</b></p>
-<div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Band 5 signs</th><th>Band 6 signs</th></tr></thead><tbody>
-<tr><td>Fluency</td><td>Long pauses; Part 2 stops well before 2 min</td><td>Talks at length, some hesitation; uses linkers</td></tr>
-<tr><td>Vocabulary</td><td>Familiar topics only</td><td>Most topics; paraphrases when stuck</td></tr>
-<tr><td>Grammar</td><td>Short, simple sentences; frequent errors</td><td>Some complex sentences; basic tenses mostly right</td></tr>
-<tr><td>Pronunciation</td><td>Sometimes hard to understand</td><td>Generally easy to understand</td></tr>
+<p><b>Speaking</b> (her starting level is around Band 4)</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Band 4 signs</th><th>Band 5 signs</th><th>Band 6 signs</th></tr></thead><tbody>
+<tr><td>Fluency</td><td>Noticeable pauses, slow, repeats herself; links only with and, but, because</td><td>Long pauses; Part 2 stops well before 2 min</td><td>Talks at length, some hesitation; uses linkers</td></tr>
+<tr><td>Vocabulary</td><td>Familiar topics only, with frequent wrong words; rarely paraphrases, switches to French</td><td>Familiar topics only</td><td>Most topics; paraphrases when stuck</td></tr>
+<tr><td>Grammar</td><td>Basic sentences, few longer ones; frequent errors, some cause misunderstanding</td><td>Short, simple sentences; frequent errors</td><td>Some complex sentences; basic tenses mostly right</td></tr>
+<tr><td>Pronunciation</td><td>Frequent mispronunciations; sometimes you ask her to repeat</td><td>Sometimes hard to understand</td><td>Generally easy to understand</td></tr>
 </tbody></table></div>`;
 
 const Z = {
@@ -677,23 +677,29 @@ const S = [
 <p><b>Quick check:</b> 1 four · 2 once · 3 6.0 · 4 zero · 5 an essay of at least 250 words</p>`,
   log:['Listening (out of 9)','Quick check (out of 5)','Your talk time % (Meeting coach)'] },
 
-{ n:2, week:1, title:'Opinions: a game and a speaking chat', theme:'Getting started',
-  goal:'A speaking lesson that feels like play: she gives her opinion in a game, uses the past in “two truths and a lie”, talks for one minute, then has a relaxed speaking chat (Parts 1–3) where you hear her level. No writing today.',
+{ n:2, week:1, title:'Speaking: answer in 3 sentences', theme:'Getting started',
+  goal:'A speaking lesson with input first: she listens to and reads two students answering the same questions, finds how the better one answers in 3 sentences (Answer, Reason, Example), collects the phrases, builds her own answers with a frame, then uses them in an opinion game and a short Part 1 chat. No writing, and nothing called a test.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up in the Zoom chat: you say times and numbers, she types them. Then say today’s goal (“No writing today”); she picks the “I can” line that matters most to her and says why.', ask:['Type what you hear: quarter past six.','Which “I can” line matters most to you? Why?'], l:2, show:'Today’s goal'},
-    {m:12, name:'Opinion game', do:'You read a fun sentence; she chooses agree, partly agree or disagree and gives a reason with a phrase from the box. Disagree with her sometimes, so she defends her idea. Then she reads two sentences to you.', ask:['Phones should be banned at school. Agree or disagree? Why?','Do you really think so? Why?'], l:2, show:'Opinion game: agree or disagree?'},
-    {m:12, name:'Two truths and a lie', do:'You go first: three sentences about last weekend, one is a lie. She asks two questions and guesses. Then her turn, twice. Listen for the past simple and note her mistakes in Error notes.', ask:['Where did you go?','Who did you go with?','Which one is the lie?'], errs:true, l:2, show:'Two truths and a lie'},
-    {m:14, name:'Spot the mistake, then a one-minute challenge', do:'She says which of the 6 sentences are wrong and fixes them herself. Then she picks a sentence from the opinion game, thinks for 30 seconds and talks for 1 minute. Then again with a new phrase.', ask:['Right or wrong? Why?','Can you say it again with a phrase you didn’t use?'], errs:true, l:2, show:'Spot the mistake · One-minute challenge'},
+    {m:5, name:'Goal', do:'Hello and sound check. A short warm-up in the Zoom chat: you say 3 times and numbers, she types them. Then say today’s goal (“Today you learn to answer in 3 sentences. No writing.”); she picks the “I can” line that matters most to her and says why.', ask:['How was your week?','Type what you hear: quarter past six.','Which “I can” line matters most to you? Why?'], l:2, show:'Today’s goal'},
+    {m:12, name:'Listen and read: two students', do:'You read the model aloud, both students, before she reads it. She says who answers better and why. Then she reads it, counts each student’s sentences, and finds Yasmine’s answer, reason and example.', ask:['Who gives better answers, Omar or Yasmine? Why?','How many sentences does Omar say? And Yasmine?','Which sentence is the reason? And the example?'], zs:{ share:'none', you:'The console, with the model in the answer key to read aloud.', her:'Her workbook at Today’s goal while she listens; then “Listen and read: two students”.', sees:'Your face. Nothing shared.', tips:['Read slowly, with a short pause between the two students. Change your voice a little for each one.', 'The second time she reads on her own screen. Stay quiet while she looks for the answer, the reason and the example.'] }, l:2, show:'Listen and read: two students'},
+    {m:10, name:'Useful language', do:'She collects the words that start a reason and an example from the model, and learns two phrases for a missing word. Then Spot the mistake: 5 sentences, she says right or wrong and fixes them herself.', ask:['Which words start a reason? And an example?','You don’t know a word in English. What can you say?','Right or wrong? Why?'], l:2, show:'Useful language · Spot the mistake'},
+    {m:13, name:'Build an answer', do:'The model’s 3 questions, now about her, with the frame on screen: “I… This is because… For example,…”. You answer first each time, in 3 short sentences. Then she asks you 2 questions and says which sentence was your reason and which was your example. Last, her best answer again without the frame.', ask:['Do you like the area where you live?','How do you usually spend your weekends?','Do you prefer reading books or watching films?'], errs:true, l:2, show:'Build an answer'},
     BREAK,
-    {m:20, name:'Speaking chat', do:'She asks you two Part 1 questions first. Then A-R-E and the two phrases for a missing word. Then Parts 1, 2 and 3, run like the real test but called a chat: no help, no corrections. Then Part 2 again, aiming 30 seconds longer. ' + SPEAK, errs:true, l:2, show:'Speaking chat'},
+    {m:12, name:'Opinion game', do:'Four sentences, one at a time. You give your opinion on the first one in 3 sentences. Then she chooses agree, partly agree or disagree and answers with a phrase and A-R-E, frames on screen. After each answer, one “Why?”, and no pushback today.', ask:['Phones should be banned at school. Agree or disagree? Why?','Why?'], errs:true, l:2, show:'Opinion game: agree or disagree?'},
+    {m:11, name:'Speaking chat: Part 1', do:'Four new questions about her, one at a time, with no frame. Then she picks her best answer and says it again, better. ' + SPEAK, errs:true, l:2, show:'Speaking chat: Part 1'},
     CLINIC(2, 'First clinic: show her the codes and do one example together. Use 4 of her Lesson 1 sentences (in the answer key) and 1–2 from today.'),
-    CHECK(2, 'Homework: the Reading practice, before Lesson 3. Her error log is My mistakes in her workbook: today’s clinic sentences appear there after the lesson. No writing this week.')
+    CHECK(2, 'Homework: the Reading practice, before Lesson 3, and the “before” recording: her answers to today’s 3 questions, sent on WhatsApp. Her error log is My mistakes in her workbook: today’s clinic sentences appear there after the lesson. No writing this week.')
   ],
-  notes:['She is 15, nervous about tests, and writing is her weak spot. Lesson 2 has no writing at all, and on her side nothing is called a test or a level check. You still hear her speaking level in the chat: score it from the first Part 2.','Writing starts in Week 2 with short answers in her journal (after Lesson 4), and the P-E-E-L paragraph in Lesson 6. Her first Writing band comes from Band check 1 (10 Jan).','Games work when you play too: give your own opinions and your own two truths and a lie, in 3 short sentences. Then stop talking and let her talk.','Part 2: if she stops early, wait 5 seconds, then point to the next bullet. Note how long she talked.','Score her speaking with the Scoring guide right after the lesson, while you remember. Fill in Listening, Reading and Speaking in her starting level on the Student page once the Reading practice is in.','“According to me” comes from French (selon moi). Teach “In my opinion” instead.','From Lesson 1: she gives one-sentence answers and says “I don’t know why”. A-R-E gives her a way to say more. When she lacks a word she switches to French: point to the two phrases on the card.','Ask the test centre which keyboard the computer test uses. She types on AZERTY. Until you know, she practises on keybr.com (her homework) on her own keyboard; if the test uses QWERTY, tell Claude to update her homework.'],
+  notes:['She is 15, nervous about tests, and writing is her weak spot. Lesson 2 has no writing, and on her side nothing is called a test. It is input first: she hears and reads good answers before she speaks, then speaks with a frame, then without.','Her speaking level: estimate it right after the lesson from the Part 1 chat, together with Lesson 1 and the first call, using the Scoring guide (it has a Band 4 column). It is an estimate; her full speaking check is Band check 1 (10 Jan).','Keep today small: 3 sentences, not 1 minute. The one-minute challenge comes in Lesson 3 or 4, Part 2 in Lesson 4, Part 3 in Lesson 6.','You model first every time: your own answer in 3 short sentences. Then stop talking and let her talk.','Writing starts in Week 2 with short answers in her journal (after Lesson 4), and the P-E-E-L paragraph in Lesson 6. Her first Writing band comes from Band check 1 (10 Jan).','“According to me” comes from French (selon moi). Teach “In my opinion” instead.','From Lesson 1: she gives one-sentence answers and says “I don’t know why”. A-R-E gives her a way to say more. When she lacks a word she switches to French: point to the two phrases in Useful language.','Ask the test centre which keyboard the computer test uses. She types on AZERTY. Until you know, she practises on keybr.com (her homework) on her own keyboard; if the test uses QWERTY, tell Claude to update her homework.'],
   audio:[],
-  key:`<p><b>Spot the mistake:</b> 1 I agree that… · 2 In my opinion, … · 3 correct · 4 busy enough · 5 correct · 6 should help</p>
-<p><b>Opinion game:</b> any opinion is fine. What counts: a phrase from the box, then a reason with “This is because…”. Your model for 5 and 6: “I partly agree. This is because cooking is a useful skill for life. But school is already very busy.” · “I disagree. In my opinion, a small town is quieter and safer. For example, children can play outside.”</p>
-<p><b>Two truths and a lie:</b> listen for the past simple. Typical mistakes from Lesson 1: “I was to a concert” → I went to a concert · “When I came back home, I eat” → … I ate. Questions: “Where did you go?” (not “Where you went?”).</p>
+  key:`<p><b>Two students (the model):</b> read it aloud, both voices, before she reads it.</p>
+<ul><li><b>Examiner:</b> Do you like the area where you live? <b>Omar:</b> Yes. <b>Yasmine:</b> Yes, I really like it. It’s quiet, because there aren’t many cars. For example, I can walk to school in ten minutes.</li>
+<li><b>Examiner:</b> How do you usually spend your weekends? <b>Omar:</b> I stay at home. <b>Yasmine:</b> I usually stay at home on Saturday and go out on Sunday. I need to rest, because my week is very busy. For example, last Sunday I went to the beach with my cousins.</li>
+<li><b>Examiner:</b> Do you prefer reading books or watching films? <b>Omar:</b> Films. <b>Yasmine:</b> I prefer films. I think they are more relaxing than books. For example, I watch a film with my family every Friday night.</li></ul>
+<p><b>Two students, the answers:</b> Yasmine is better: she answers, says why and gives an example. Omar says one word or one short sentence; Yasmine says 3 sentences each time. Her reasons start with “because” (1, 2) and “I think” (3). Her examples start with “For example”. In answer 3 there is no “because”: “I think they are more relaxing” is the reason.</p>
+<p><b>Spot the mistake:</b> 1 I agree that… · 2 In my opinion, … · 3 busy enough · 4 correct · 5 should help</p>
+<p><b>Opinion game:</b> any opinion is fine. What counts: a phrase from the box, a reason (“This is because…”) and an example. Your model for sentence 1: “I partly agree. This is because phones are useful for school work. But in class, students look at them too much.”</p>
+<p><b>Part 1 models</b> (3 sentences at her level): Student: “I’m a student. I’m studying science, because I want to go to university. For example, this year I have a lot of physics.” · Phone: “About three hours a day. I think it’s too much, because I go to bed late. For example, I watch videos before I sleep.” · English at school: “Yes, I did. Our teacher made it fun, because we played games. For example, we had a quiz every week.” · Favourite day: “Friday. This is because the weekend starts. For example, I often watch a film with my family.”</p>
 <p><b>Quick check:</b> 1 I agree. · 2 In my opinion, · 3 went · 4 a reason (because…) · 5 “It’s a kind of…”</p>
 <p><b>Her Lesson 1 sentences for the clinic</b> (paste 4 into Error notes; she fixes them herself):</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Her sentence</th><th>Code</th><th>Correct</th></tr></thead><tbody>
@@ -707,7 +713,7 @@ const S = [
 <tr><td>I never ask the question why to myself.</td><td>WO</td><td>I never asked myself why.</td></tr>
 </tbody></table></div>
 <p class="muted">Best 4 for a first clinic: the two T sentences, the A one and “You can see it?”. One mistake, one code: easy wins first.</p>` + SCORING,
-  log:['Speaking band (estimate)','Part 2: talk length (seconds)','One-minute challenge: how long she talked (seconds)','Quick check (out of 5)','Your talk time % (transcript)'] },
+  log:['Speaking band (estimate, from the Part 1 chat)','Part 1: sentences per answer (about)','Quick check (out of 5)','Your talk time % (transcript)'] },
 
 { n:3, week:2, title:'English: school life', theme:'Education', kind:'English',
   goal:'An English lesson, no exam questions: she plans and talks about a school day, reads a short text for meaning, learns the words and present tenses she was missing, and tells it again better.',
@@ -740,7 +746,7 @@ const S = [
     BREAK,
     {m:23, name:'Speaking: Education', do:SPEAK + ' First a short A-R-E refresh with the model. Part 1: the 5 Education questions. Part 2: “Describe a teacher who helped you”, then the same card again, aiming 30 seconds longer. Then Part 3.', errs:true, l:4, show:'How to answer Part 1: A-R-E · Speaking: Education'},
     Object.assign(CLINIC(4, 'Include 2 sentences from Wednesday’s tasks.'), { m:12 }),
-    CHECK(4, 'Then the homework: the free practice test, Listening Part 1, the spelling quiz, and the Education answers in her Writing journal.')
+    CHECK(4, 'Then the homework: the free practice test, Listening Part 1, the spelling quiz, the Education answers in her Writing journal, and her “before” Part 2 recording (a place in her city).')
   ],
   notes:['Sunday is the exam lesson, on Wednesday’s topic. She already has the words, so the exam work goes faster: point that out to her.','At this level, prediction is the skill: if she knows she needs a number, she hears the number.','Part 1 = a conversation about an everyday situation; she fills in a form. Answers are names, numbers, dates, addresses, prices.','Spelling counts; capital letters don’t. Played once only. Answers come in question order.','Traps: the speaker corrects himself, one of two options is rejected, or a price changes (full price vs discount).','“ONE WORD AND/OR A NUMBER”: “Wednesday”, not “on Wednesday”. Articles count as words.','Moroccan learners often mix up E / I, G / J and A / R when spelled, and 13 / 30, 14 / 40, 15 / 50.'],
   audio:[
@@ -1018,52 +1024,54 @@ const gCheck = (m, hw, next, said) => ({ t:[[0,1,'Say: “Let’s go back to tod
   early:'She tells you the homework back in her own words, and when she will do each part.',
   late:'Keep her sentence; cut the homework walk-through. Say: “Everything is under today’s lesson in your workbook, the Quick check first.” End on time.' });
 const MINS = {
-  2: [5, 12, 12, 14, 5, 20, 12, 10]
+  2: [5, 12, 10, 13, 5, 12, 11, 12, 10]
 };
 Object.assign(GUIDE, {
 2: [
-  { t:[[0,1,'Say hello and check the sound: “Can you hear me well? Headphones on?”'],
-    [1,4,'Warm-up in the Zoom chat, her weak spots from Wednesday. Say: “Type what you hear.” Say each one twice: quarter past six (6.15) · half past nine (9.30) · quarter to eight (7.45) · fifteen, then fifty · oh-seven-double-six, four-oh-two (0766 402). Check each one together. Then one correction: “On Wednesday I said capital letters cost a point. I was wrong: in Listening, capitals don’t matter. Spelling does.”'],
-    [4,5,'Say the goal: “Today we play two speaking games and have a chat. No writing today.” Press “Copy link for her” and paste it in the Zoom chat. She opens Today’s goal and reads the “I can” lines aloud. Ask: “Which one matters most to you? Why?” She taps it, or types her own. Say: “At the end, you tell me if you can do it.”']],
+  { t:[[0,1,'Say hello and check the sound: “Can you hear me well? Headphones on?” Then: “How was your week?” One follow-up question.'],
+    [1,3,'Warm-up in the Zoom chat, her weak spots from Wednesday. Say: “Type what you hear.” Say each one twice: quarter past six (6.15) · quarter to eight (7.45) · oh-seven-double-six, four-oh-two (0766 402). Check them together. Then one correction: “On Wednesday I said capital letters cost a point. I was wrong: in Listening, capitals don’t matter. Spelling does.”'],
+    [3,5,'Say the goal: “Today you learn to answer in 3 sentences, not 1. First you listen, then you talk. No writing today.” Press “Copy link for her” and paste it in the Zoom chat. She opens Today’s goal and reads the “I can” lines aloud. Ask: “Which one matters most to you? Why?” She taps it, or types her own. Say: “At the end, you tell me if you can do it.”']],
   early:'One more round: she says the times aloud from the chat (“quarter past six”), so she can say them too, not only hear them.',
-  late:'Do 3 items, not 5. Keep the capitals correction: it takes 10 seconds.' },
-  { t:[[0,1,'She opens “Opinion game”. Say: “I read a sentence. You choose: agree, partly agree or disagree. Then tell me why. There are no wrong answers.” Point to the phrases in the box.'],
-    [1,7,'Sentences 1–4, one at a time. She answers with a phrase and “This is because…”. After each answer, push back once, with a smile: “Really? I think the opposite.” She defends her idea. Note 1–2 mistakes in Error notes; don’t correct now.', 'For example: “I disagree. This is because phones are useful for school work. For example, we use them to check words.”'],
-    [7,10,'Swap: she reads sentences 5 and 6 to you. You answer in 3 short sentences with a phrase from the box (model in the key). Ask her: “Do you agree with me?”'],
-    [10,12,'Ask: “Which phrase did you use most? Which one is new for you?” She says one sentence with the new phrase.', 'For example: “I used ‘I agree’ most. ‘I partly agree’ is new: I partly agree that summer holidays are too long.”']],
-    early:'Make up a seventh sentence together, about her school or her city, and both give an opinion.',
-    late:'Skip the swap; you read sentence 5 and she answers.' },
-  { t:[[0,1,'She opens “Two truths and a lie”. Say: “I say three sentences about last weekend. One is a lie. Ask me two questions, then guess.”'],
-    [1,4,'Your turn: three short sentences in the past, one false (for example: I went to the beach. I ate a huge pizza. I saw a film at the cinema). She asks two questions with “did” (the card helps) and guesses. Tell her if she’s right.'],
-    [4,9,'Her turn: 1 minute to think, then three sentences about last weekend or last summer. You ask two questions and guess. Type her past-tense mistakes word for word in Error notes. Don’t correct now.', 'For example: “Last weekend I went to my grandmother’s house. I watched a football match. I cooked dinner for my family.”'],
-    [9,12,'One more round each, faster. Then ask: “Was it easy to talk about the past? Which verbs were difficult?”']],
-    early:'She tells the true story behind one of her sentences: 3 more sentences, in the past.',
-    late:'One round each.' },
-  { t:[[0,1,'She opens “Spot the mistake”. Say: “Some are right, some are wrong. Tell me which, and fix them.”'],
-    [1,5,'Sentence by sentence, about 30 seconds each: she says right or wrong, then fixes it. Ask: “Why?” For “According to me”: it comes from French (selon moi); English says “In my opinion”.', ['#Spot the mistake']],
-    [5,9,'One-minute challenge. She picks a sentence from the opinion game, thinks for 30 seconds, then talks for 1 minute: opinion, reason, example. Time her and tell her how long she talked. Don’t interrupt.'],
-    [9,13,'Again, the same sentence or a new one, with a phrase she didn’t use. Say: “Try to talk a bit longer.” Tell her both times.'],
-    [13,14,'She ticks her success list herself. Say one good thing, specific: “You gave an example this time.” Note how long she talked for the lesson log.']],
-    early:'A third round, on a new sentence, without 30 seconds to think.',
-    late:'One round of the challenge.' },
+  late:'Skip the warm-up; keep the capitals correction: it takes 10 seconds.' },
+  { t:[[0,1,'Say: “Stay on Today’s goal and just listen. Two students answer the same three questions in a speaking test. Who gives better answers?”'],
+    [1,4,'Read the model aloud, both voices (it is in the answer key): you are the examiner, Omar and Yasmine. Then ask: “Who is better, Omar or Yasmine? Why?”', 'Yasmine. Her answers are longer: she says why, and she gives an example. Omar says one word.'],
+    [4,6,'Say: “Now open Listen and read: two students.” She reads it aloud with you: you are the examiner and Omar, she reads Yasmine. Ask: “How many sentences does Omar say? And Yasmine?”', 'Omar: one word or one short sentence each time. Yasmine: three sentences each time.'],
+    [6,10,'In each of Yasmine’s answers she finds the answer, the reason and the example, and reads each one aloud. Then she reads the A-R-E card. Ask: “Which words start the reason? And the example?”', ['#Two students, the answers']],
+    [10,12,'Ask: “Look at the third answer. There’s no ‘because’. How does she give a reason?” Then: “Which of Yasmine’s answers do you like most? Why?”', '“I think they are more relaxing”: “I think” gives a reason too. Any answer is fine for the second question.']],
+    early:'She reads Omar’s part and makes it better herself: three sentences, out loud.',
+    late:'She finds A, R and E in two of Yasmine’s answers, not three.' },
+  { t:[[0,3,'She opens Useful language. Ask first: “In Yasmine’s answers, which words start a reason? Which start an example?” Then she reads the box aloud.', 'Reason: because, I think, This is because. Example: For example, last Sunday…'],
+    [3,5,'The two phrases for a missing word: “I’m not sure how to say it, but it’s like…” and “It’s a kind of…”. Say a French word she may need (une trottinette); she explains it in English with a phrase. Say: “Use these instead of French.”', 'For example: “It’s a kind of small bike. You stand on it.” (a scooter)'],
+    [5,9,'Spot the mistake: 5 sentences, under a minute each. She says right or wrong, then fixes it. Ask: “Why?” For “According to me”: it comes from French (selon moi); English says “In my opinion”.', ['#Spot the mistake']],
+    [9,10,'She chooses one phrase she wants to use today and says it in a sentence.', 'For example: “This is because I like the sea.”']],
+    early:'She writes one wrong sentence in the Zoom chat for you to fix.',
+    late:'Spot the mistake: sentences 1, 2 and 3 only.' },
+  { t:[[0,1,'Say: “Now the same three questions, about you. Use the frame.” She opens Build an answer and reads the frame aloud.'],
+    [1,8,'Each question: you answer first in 3 sentences (models in the key), then she answers with the frame. If she stops after one sentence, point to the next part of the frame: “Why?”, then “For example?” Note 1–2 mistakes in Error notes; don’t correct now.', 'For example: “Yes, I like it. This is because it’s near the sea. For example, I walk on the beach after school.”'],
+    [8,11,'Swap: she asks you 2 of the questions. After each answer, ask her: “Which sentence was my reason? And my example?”', 'She names your reason (because…, I think…) and your example (For example…). If she isn’t sure, say your answer again, more slowly.'],
+    [11,13,'Say: “Now your best answer again, without looking at the frame.” Then one good thing, specific: “You gave a reason with ‘because’.”', 'Three sentences without the frame. A short reason or a short example is fine.']],
+    early:'One new question with the frame: “What do you usually do after school?”',
+    late:'Two questions, not three; skip the swap.' },
   null,
-  { t:[[0,2,'Say: “Now a chat, like the speaking part of IELTS. First you ask me two questions from the list.” She chooses 2 Part 1 questions and asks you. Answer in 3 short sentences (Answer, Reason, Example).', ['#Model answers for the swap']],
-    [2,4,'A-R-E. She reads the card. Ask: “In my answer, which sentence was the reason? And the example?” Then the two phrases: “I’m not sure how to say it, but it’s like…” and “It’s a kind of…”. Say: “Use these instead of French.”'],
-    [4,7,'Part 1: 4 of the 6 questions, one at a time. Ask, then count to 5 before any help. Type her mistakes word for word in Error notes.'],
-    [7,11,'Part 2: she reads the card. Say: “You have 1 minute to make notes.” Time it. Then: “Please talk for up to 2 minutes.” Note how many seconds she talks. If she stops, wait 5 seconds, then point to the next bullet.'],
-    [11,14,'Part 3: the 2 questions. After each answer, “Why?” once. These are harder: let the silence happen.'],
-    [14,15,'Say: “Well done, that was a real IELTS speaking chat.” One good thing, specific: “You gave a reason in Part 1.” Score her from this first Part 2, not the second.'],
-    [15,19,'Part 2 again, the same card. Say: “Now try to talk 30 seconds longer.” No new notes. Time her and tell her both times. Most students talk longer the second time, and it builds confidence.'],
-    [19,20,'She ticks her success list herself; step in only if she is far off. Choose 4–6 clear mistakes in Error notes for the clinic and give each one a code.']],
-    early:'One more Part 3 question: “Is it better to live in a city or a village? Why?”',
-    late:'Skip the second Part 2. Keep Parts 1–3: they are how you hear her level.' },
+  { t:[[0,1,'She opens the Opinion game. Say: “I read a sentence. You choose: agree, partly agree or disagree. Then tell me why, with an example. There are no wrong answers.”'],
+    [1,3,'Sentence 1, you first: “I partly agree. This is because phones are useful for school work. But in class, students look at them too much.” Ask: “Which phrase did I use? What was my reason?”', 'You used “I partly agree”. Your reason: phones are useful for school work.'],
+    [3,10,'Her turn: sentences 1 to 4, one at a time. She answers with a phrase and A-R-E. After each answer, ask “Why?” once, kindly, then move on: no pushback today. Note 1–2 mistakes in Error notes.', 'For example: “I disagree. This is because we need a break at the weekend. For example, on Saturday I see my friends.”'],
+    [10,12,'She ticks her success list herself. Ask: “Which phrase is new for you?” She says one sentence with it.', 'For example: “‘I partly agree’ is new. I partly agree that video games are good for teenagers.”']],
+    early:'One more sentence: she makes one up about her school or her city, and you both give an opinion.',
+    late:'Sentences 1, 2 and 3.' },
+  { t:[[0,1,'Say: “Now a short chat, like Part 1 of the speaking test. Four questions about you. Try 3 sentences, with no frame.”'],
+    [1,7,'The 4 questions, one at a time (the list in her workbook). Ask, then count to 5 before any help. Type her mistakes word for word in Error notes, and note how many sentences she gives.', ['#Part 1 models']],
+    [7,9,'Ask: “Which answer was your best? Say it again, better: add a reason or an example.”', 'For example: “My favourite day is Friday. This is because school finishes early. For example, last Friday I went to a café with my cousin.”'],
+    [9,11,'She ticks her success list herself; step in only if she is far off. Choose 4–6 clear mistakes in Error notes for the clinic and give each one a code. After the lesson, estimate her speaking with the Scoring guide.']],
+    early:'One more question: “What do you usually do after school?”',
+    late:'Three questions, not four. Keep the second try of her best answer.' },
   { t:[[0,3,'First clinic. Share your workbook window at My mistakes → correction codes. Say: “When you make a mistake, I give you a code, not the answer. You fix it.” Show 5 codes only: T, A, WW, ^, WO. Do one example together: “Last weekend I was to a concert.” (T). Stop Share.'],
     [3,4,'In Error notes, add 4 of her Lesson 1 sentences (answer key) and 1–2 from today. Press “Copy for Zoom chat” and paste them in the chat.'],
     [4,10,'One sentence at a time, about 90 seconds each. She reads it aloud, looks at the code and types the fixed sentence in the chat. Hint first (“Look at the verb.”); the answer only after two tries. Praise each fix.'],
     [10,12,'Ask: “Which mistake do you think you make most?” Say: “After the lesson, these sentences appear in My mistakes in your workbook. That is your error log.” Type the corrections in Error notes now.']],
     early:'Add one correct sentence: “Right or wrong?” Spotting correct sentences matters too.',
     late:'Do 3 sentences. She fixes the rest at home, in My mistakes.' },
-  gCheck(10, 'The Reading practice (20 minutes with the timer, before Wednesday). Her error log with today’s clinic sentences. The “before” recording: today’s Part 2 card, sent on WhatsApp; keep it for Week 4. Typing: 10 minutes a week. Say: “No writing this week.”', 'Wednesday at 13:30', 'For example: “Today I learned to give my opinion with a reason. For example, I can say: ‘I partly agree, because phones are useful, but they waste our time.’”')
+  gCheck(10, 'The Reading practice (20 minutes with the timer, before Wednesday). Her error log with today’s clinic sentences. The “before” recording: her answers to today’s 3 questions, sent on WhatsApp. Typing: 10 minutes a week. Say: “No writing this week.”', 'Wednesday at 13:30', 'For example: “Today I learned to answer in 3 sentences. For example, I can say: ‘I prefer films. I think they are relaxing. For example, I watch one every Friday.’”')
 ],
 3: [
   { t:[[0,1,'Say hello and check the sound: “Can you hear me well? Headphones on?”'],
@@ -1132,7 +1140,7 @@ Object.assign(GUIDE, {
     early:'More Part 3: “Should university be free?” “Is it better to study in your country or abroad?”',
     late:'Skip the second Part 2.' },
   gClinic(12, 'Include 2 sentences from Wednesday’s tasks.'),
-  gCheck(10, 'Go through it: the free practice test, Listening Part 1 (she types her score), the spelling quiz and the Education answers in her Writing journal.', 'Wednesday at 13:30', 'For example: “Today I learned to guess the answer before I listen. For example, I can say: ‘Gap 3 is a phone number, so I listen for numbers.’”')
+  gCheck(10, 'Go through it: the free practice test, Listening Part 1 (she types her score), the spelling quiz, the Education answers in her Writing journal, and her “before” Part 2 recording (a place in her city, sent on WhatsApp; keep it for Week 4).', 'Wednesday at 13:30', 'For example: “Today I learned to guess the answer before I listen. For example, I can say: ‘Gap 3 is a phone number, so I listen for numbers.’”')
 ],
 5: [
   { t:[[0,1,'Say hello and check the sound.'],
@@ -1276,18 +1284,15 @@ Object.assign(GUIDE, {
     early:'Swap: she asks you one Part 1 question about technology; answer in 3 sentences (model answers in the key).',
     late:'Skip round 2 (1.5 minutes); keep round 3. Never cut Card 3.' },
   gClinic(10, 'Start with the past tense mistakes.'),
-  gCheck(10, 'Go through it: the free practice test, Listening Part 2, Card 4 told 3 times (2 minutes, 1.5, 1) with the first and last sent on WhatsApp, the Task 1 chart, the vocabulary review and the “after” recording (the same card as her Week 1 “before” recording). Tell her Week 5 starts next lesson.', 'Wednesday at 13:30', 'For example: “Today I learned to make notes in 1 minute and talk for 2 minutes. For example, I can say: ‘I’d like to talk about my phone. I got it two years ago, as a present.’”')
+  gCheck(10, 'Go through it: the free practice test, Listening Part 2, Card 4 told 3 times (2 minutes, 1.5, 1) with the first and last sent on WhatsApp, the Task 1 chart, the vocabulary review and the “after” recording (the same card as her Week 2 “before” recording). Tell her Week 5 starts next lesson.', 'Wednesday at 13:30', 'For example: “Today I learned to make notes in 1 minute and talk for 2 minutes. For example, I can say: ‘I’d like to talk about my phone. I got it two years ago, as a present.’”')
 ]
 
 });
 /* Model answers for the swap (she asks, you answer): 3 sentences, Answer · Reason · Example. Shown in the answer key. */
 const MODELS = {
-  2: [['Do you work or are you a student?','I’m a student at secondary school. I’m studying science, because I want to go to university. For example, this year I have a lot of physics and maths.'],
-    ['What do you like most about the area where you live?','What I like most is that everything is close. I don’t need a car, because the shops are a short walk away. For example, I can buy bread in two minutes.'],
-    ['How do you usually spend your weekends?','I usually relax on Saturday and go out on Sunday. I need a quiet day, because my week is very busy. For example, last Sunday I went to the beach with my family.'],
-    ['How much time do you spend on your phone each day?','About three hours, and yes, I’d like to change that. It takes time away from sleep and study. For example, I could read before bed instead.'],
-    ['Do you prefer reading books or watching films?','I prefer films. They are more relaxing after a long day, because I don’t need to concentrate so much. For example, I watch a film every Friday night.'],
-    ['Did you enjoy learning English at school?','Yes, I did, especially speaking. Our teacher made it fun, because we played games. For example, we had a team quiz every week.']],
+  2: [['Do you like the area where you live?','Yes, I like it a lot. This is because everything is close. For example, I can buy bread in two minutes.'],
+    ['How do you usually spend your weekends?','I usually relax on Saturday and go out on Sunday. This is because my week is very busy. For example, last Sunday I had lunch with my family.'],
+    ['Do you prefer reading books or watching films?','I prefer books. I think they help me sleep better than a screen. For example, I read ten pages every night.']],
   4: [['Which subject do you enjoy most at school?','I enjoy biology most. It explains how the body works, and I find that fascinating. For example, last month we studied the heart.'],
     ['Is there a subject you find difficult?','Yes, I find maths quite difficult. There are a lot of rules, so I make mistakes when I hurry. For example, I often forget a minus sign.'],
     ['What would you like to study in the future?','I’d like to study business. Every company needs managers, so there are many jobs. For example, I could work in marketing.'],
@@ -1316,8 +1321,8 @@ const STEPANS = {
   1: { 1: ['IELTS has four parts (papers): Listening 30 min, Reading 60 min, Writing 60 min, Speaking 11–14 min. Each recording is played once only. Each paper has a band from 0 to 9; the overall band is the average. Her target: 6.0.', 'Exam words: band = niveau, note · paper = épreuve · keyword = mot-clé · paraphrase = reformulation · word limit = nombre de mots maximum · distractor = piège.'],
     2: ['Answer types: 1 a surname, spelled · 2 a date · 3 a phone number · 4 a level (a word) · 5 a day · 6 a time · 7 a number (the £ is printed) · 8 a thing (“a” is printed) · 9 a thing or place (“the local” is printed).'],
     3: ['#Listening'], 7: ['#Quick check', '#Reading practice'] },
-  2: { 0: ['Warm-up: 6.15 · 9.30 · 7.45 · 15, then 50 · 0766 402'], 1: ['#Opinion game'], 2: ['#Two truths and a lie'],
-    3: ['#Spot the mistake'], 5: ['#Model answers for the swap'], 6: ['#Her Lesson 1 sentences'], 7: ['#Quick check'] },
+  2: { 0: ['Warm-up: 6.15 · 7.45 · 0766 402'], 1: ['#Two students (the model)', '#Two students, the answers'], 2: ['#Spot the mistake'],
+    3: ['#Model answers for the swap'], 5: ['#Opinion game'], 6: ['#Part 1 models'], 7: ['#Her Lesson 1 sentences'], 8: ['#Quick check'] },
   3: { 0: ['#Warm-up'], 2: ['#Read'], 3: ['#Grammar', '#Correct the mistake'], 7: ['#Quick check'] },
   4: { 1: ['Dictation: 1 Okafor · 2 BH7 4QT · 3 07723 590 184 · 4 23rd September · 5 £14.50 · 6 room 315 · 7 30 (thirty) · 8 Flat 6, 19 Wellington Road · 9 Bennett · 10 2027, 13 weeks', 'Your times and number: 7.15 · 4.30 · 8.45 · 5.50 · 022 55 401'],
     2: ['Answer types: 1 a surname, spelled · 2 a number (the street is printed) · 3 a phone number · 4 a day · 5 a number (a date: “January” is printed) · 6 a number of weeks · 7 a price · 8 a thing (“a” is printed) · 9 a number · 10 a thing (“the college” is printed).', '#Exercise 3'],
@@ -1356,14 +1361,11 @@ const HER = {
       5: 'For example: “I will do the Quick check tonight and the reading on Friday after school, because I have more time.”' }
   },
   2: {
-    0: { 1: 'She types: 6.15 · 9.30 · 7.45 · 15, then 50 · 0766 402',
-      4: 'For example: “I can talk for 1 minute. Because I always stop after one sentence.” Any line is fine; the reason matters.' },
-    5: { 7: 'Model (Part 2): “I’d like to talk about a park near the sea in my city. I usually go there on Saturday afternoons with my friends. We walk, talk and sometimes eat ice cream. I like it because it’s quiet and green, and it helps me relax after a busy week.”',
-      11: ['Parks: “Yes, I think cities should spend more on parks. People need green places to relax, because cities are noisy. For example, families can have a picnic there for free.”',
-        'Technology: “I partly agree. Many young people stay at home on their phones. But some apps, like maps, help people go out and discover new places.”'] },
-    6: { 0: '“Last weekend I was to a concert.” (T) → “Last weekend I went to a concert.”',
+    0: { 1: 'She types: 6.15 · 7.45 · 0766 402',
+      3: 'For example: “I can answer in 3 sentences. Because I always stop after one sentence.” Any line is fine; the reason matters.' },
+    7: { 0: '“Last weekend I was to a concert.” (T) → “Last weekend I went to a concert.”',
       4: ['#Her Lesson 1 sentences'],
-      10: 'For example: “Tenses. I use the present when I talk about the past, like ‘When I came back home, I eat’.”' }
+      10: 'For example: “Tenses. I use the present when I talk about the past, like ‘Last weekend I was to a concert’.”' }
   },
   3: {
     0: { 1: ['#Warm-up'], 3: 'For example: “The present simple and the present continuous. Because I mix them up.” Any line is fine; the reason matters.' },
@@ -1467,7 +1469,7 @@ const HER = {
    CANDO is the same list as in her workbook (the checks compare them). */
 const CANDO = {
   1: ['I can say the four parts of IELTS and how long each one takes.', 'I can write the names and numbers I hear, like “oh” for zero.', 'I can answer questions about me in 2 sentences or more.'],
-  2: ['I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can talk for 1 minute: my opinion, a reason and an example.', 'I can answer a speaking question with A-R-E: Answer, Reason, Example.'],
+  2: ['I can answer a question in 3 sentences: an answer, a reason and an example.', 'I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can keep going in English when I don’t know a word: “It’s a kind of…”.'],
   3: ['I can talk about my school day for 1 minute.', 'I can use the present simple for habits (“I usually walk”) and the present continuous for now (“I’m studying for an exam”).', 'I can use 3 new Education words.'],
   4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
   5: ['I can agree on a plan with a friend: “How about…?”, “I’d rather…”.', 'I can say what I used to do as a child, and what I enjoy doing now.', 'I can talk about a hobby for 1 minute.'],
@@ -1489,11 +1491,11 @@ const PLANS = {
     assume: ['She knows basic present and past tenses but answers in one sentence.', 'She is nervous about tests: say “first try”, never “level check”.', 'Sharing Zoom audio is new to both of you.'],
     probs: [['The workbook link or the audio fails.', 'Sound test in step 1 (Computer audio). Send the link on WhatsApp before the lesson.'], ['One-word answers, or French.', 'Wait 5 seconds, then “Why?” or “For example?”. Give the English word once; she says the whole sentence again.'], ['A low listening score upsets her.', 'Second play: “beat your score”, then say the new total. Praise one specific thing.'], ['You talk too much while explaining IELTS.', 'She guesses first; the table stays closed until she has guessed.']],
     st: ['G', ['To activate what she knows about IELTS (she guesses, then checks) and pre-teach 6 exam words.', 'T–S, then S'], ['To prepare for Listening Part 1: predict the type of answer in each gap, and understand the word limit.', 'T models, then S–T'], ['To practise listening for specific information in test conditions, then find the traps on a second play.', 'S, then S–T'], 'B', ['To give her fluency practice about herself and hear her speaking level; a second round in 2–3 sentences.', 'S→T'], 'C', 'Q'] },
-  2: { aim: 'To build her confidence in speaking: she gives and defends opinions with a reason and an example, and has a first IELTS-style speaking chat.',
-    sub: ['Functional language: giving opinions (I agree, I partly agree, I disagree, In my opinion, This is because…).', 'Grammar: the past simple in questions and answers (two truths and a lie).', 'Speaking: A-R-E, and phrases for a missing word instead of French.'],
-    assume: ['She has opinions but stops after one sentence.', '“According to me” and “I am agree” come from French.', 'Games lower her stress; no writing today.'],
-    probs: [['She says “I don’t know”.', '“Guess. There’s no wrong answer.” Or give two choices: “Is it good or bad for teenagers?”'], ['Past tense mistakes in two truths and a lie.', 'Don’t correct now: type them in Error notes for the clinic.'], ['She runs out of words in the one-minute challenge.', 'Point to the phrase box and the A-R-E card. The second round always goes better.'], ['Her Part 2 lasts 30 seconds.', 'Wait 5 seconds, point to the next bullet. The second Part 2 aims for 30 seconds more.']],
-    st: ['G', ['To practise giving and defending opinions with the phrases, in a game with no wrong answers.', 'T–S'], ['To practise the past simple in a personal, fun exchange: she asks questions with “did” and tells three sentences.', 'T–S, then S–T'], ['To notice common opinion mistakes, then speak for 1 minute: opinion, reason, example (fluency).', 'S–T, then S→T'], 'B', ['To give her a first IELTS-style speaking chat (Parts 1–3) with A-R-E, then a second, longer Part 2.', 'S–T, then S→T'], 'C', 'Q'] },
+  2: { aim: 'To help her answer speaking questions in 3 sentences (answer, reason, example): she hears and reads a model first, collects the language, builds answers with a frame, then uses them in an opinion game and a short Part 1 chat.',
+    sub: ['Listening and reading for gist and detail: two students answer the same questions (the model).', 'Functional language: a reason and an example (because, I think, This is because, For example), opinions (I agree, I partly agree, I disagree, In my opinion), and two phrases for a missing word.', 'Speaking fluency: Part 1 answers in 3 sentences, first with a frame, then without.'],
+    assume: ['She has opinions but stops after one sentence; she has not yet heard what a longer answer sounds like.', '“According to me” and “I am agree” come from French.', 'A model and a frame lower her stress; no writing today.'],
+    probs: [['She still answers in one sentence.', 'Point to the next part of the frame: “Why?”, then “For example?”. Wait 5 seconds.'], ['She says “I don’t know”.', '“Guess. There’s no wrong answer.” Or give two choices: “Is it good or bad for teenagers?”'], ['She copies Yasmine’s answers word for word.', 'Fine at first. Then ask: “And for you? What’s different?”'], ['She switches to French for a word.', 'Point to the two phrases (“It’s a kind of…”). Give the word once; she says the whole sentence again.']],
+    st: ['G', ['To give her a model of good answers: she listens for who answers better (gist), then reads to find the answer, reason and example (noticing).', 'T models, then S'], ['To collect the language for a reason, an example and a missing word, and notice common opinion mistakes.', 'S–T'], ['To practise 3-sentence answers with a frame: you model, she answers, then she asks you (controlled practice).', 'T models, then S–T'], 'B', ['To use A-R-E for opinions in a game with no wrong answers (freer practice, frames on screen).', 'T models, then T–S'], ['To use A-R-E in a short Part 1 chat without the frame, then improve her best answer.', 'S→T'], 'C', 'Q'] },
   3: { aim: 'To help her talk about her school life fluently and accurately, with the present simple and the present continuous.',
     sub: ['Vocabulary: Education words (tuition fees, assignment, deadline, attendance, lecture).', 'Grammar: present simple for habits and facts; present continuous for now and these days.', 'Reading for gist and detail (a school day in Finland).', 'Fluency: the same talk three times, faster (2 minutes, 1.5, 1).'],
     assume: ['She knows both tenses but mixes them up (“I am knowing”).', 'Many English school words are new to her.', 'Task first: the first task shows what she is missing; you teach it; she does the task again.'],
