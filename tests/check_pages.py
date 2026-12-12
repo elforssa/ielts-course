@@ -143,7 +143,7 @@ with sync_playwright() as p:
     pg.check('[data-tick="w1-log"]')
     if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
         problems.append('workbook: a ticked task is not shown as done in the checklist')
-    pg.evaluate("location.hash='task/w1-log'"); pg.wait_for_timeout(150)
+    pg.evaluate("location.hash='task/w1-essay'"); pg.wait_for_timeout(150)
     if pg.get_attribute('.item [href*="docs.google.com"]', 'target') != '_blank' or pg.get_attribute('#journal', 'target') != '_blank':
         problems.append('workbook: Writing journal does not open in a new tab')
     # timer survives a change of tab
@@ -191,10 +191,87 @@ with sync_playwright() as p:
     d.close()
     m.screenshot(path=str(SHOTS / 'workbook_mobile.png'))
 
+    # ---------- workbook: audit additions (listen again, routine, own mistakes, writing, preview list) ----------
+    pg = b.new_page(viewport={'width': 390, 'height': 844})
+    js_errors(pg, errs, 'workbook audit')
+    at(pg, '2026-12-12T12:00')  # after Lesson 1, before Lesson 2
+    pg.goto(WB); pg.wait_for_timeout(300)
+    if 'My mistakes (8)' in pg.text_content('#tabs'):
+        problems.append('workbook: Lesson 1 mistakes (after: 2) show before the Lesson 2 clinic')
+    if pg.locator('#nav .routine [data-daily]').count() != 4:
+        problems.append('workbook: the 45-minute routine card is missing on the phone list')
+    pg.goto(WB + '#listen/a1'); pg.wait_for_timeout(200)
+    if pg.locator('#player').count() != 1 or pg.locator('#scriptbox .sline').count():
+        problems.append('workbook: Listen again for Lesson 1 should open, with the script hidden until she has listened')
+    pg.goto(WB + '#listen/a3'); pg.wait_for_timeout(200)
+    if pg.evaluate('location.hash') != '#listen':
+        problems.append('workbook: a recording from a future lesson opened')
+    pg.goto(WB + '#mistakes'); pg.wait_for_timeout(200)
+    pg.fill('#ownform [name=wrong]', 'I am agree.'); pg.fill('#ownform [name=right]', 'I agree.'); pg.click('#ownform button[type=submit]'); pg.wait_for_timeout(200)
+    if 'I am agree.' not in pg.text_content('#own') or not pg.evaluate("JSON.parse(localStorage.getItem('ielts-workbook-v1')).own.length === 1"):
+        problems.append('workbook: adding her own mistake did not save it')
+    pg.goto(WB + '#writing'); pg.wait_for_timeout(200)
+    if pg.locator('.crit > li').count() != 4:
+        problems.append('workbook: How your writing is marked should list the four criteria')
+    if pg.evaluate('document.documentElement.scrollWidth') > 390:
+        problems.append('workbook: the writing page is wider than a 390 px phone')
+    pg.close()
+    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    js_errors(pg, errs, 'workbook audit')
+    at(pg, '2026-12-14T12:00')
+    pg.goto(WB); pg.wait_for_timeout(300)
+    if 'My mistakes (8)' not in pg.text_content('#tabs'):
+        problems.append('workbook: Lesson 1 mistakes should show after Lesson 2')
+    pg.goto(WB + '?preview#earlier'); pg.wait_for_timeout(300)
+    if pg.locator('.plist a[href^="#lesson"]').count() != 8 or 'Opens Wed 16 Dec' not in pg.text_content('#main'):
+        problems.append('workbook preview: Earlier should list all 8 lessons, marking the ones not open yet')
+    pg.close()
+
+    # ---------- workbook: saved online with her private link (Supabase faked) ----------
+    import json as _j
+    pushed = []
+    def wfake(route):
+        body = _j.loads(route.request.post_data or '{}')
+        if not route.request.url.endswith('/rpc/ielts_student_sync') or body.get('p_key') != '0123456789abcdef0123456789abcdef':
+            return route.fulfill(status=403, content_type='application/json', body='{"message":"not allowed"}')
+        if body.get('p_data') is not None: pushed.append(body['p_data'])
+        return route.fulfill(status=200, content_type='application/json', body=_j.dumps({
+            'progress': {'ticks': {'w1-log': True}, '_t': 1}, 'at': None,
+            'mistakes': [[{'lesson': 2, 'date': '13 Dec', 'wrong': 'He have a car.', 'code': 'Ag', 'right': 'He has a car.'}]],
+            'feedback': [{'id': 'f1', 'task': 'Task 2 essay, Week 1', 'date': 'Mon 14 Dec', 'focus': 'Check every verb.', 'rewrite': ['I am agree.']}]}))
+    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    js_errors(pg, errs, 'workbook online')
+    pg.route('https://qfdektgfjivrqsouteuh.supabase.co/**', wfake)
+    at(pg, '2026-12-14T12:00')
+    pg.goto(WB + '?k=0123456789abcdef0123456789abcdef#today'); pg.wait_for_timeout(600)
+    if 'k=' in pg.evaluate('location.href') or pg.evaluate("localStorage.getItem('ielts-workbook-key')") != '0123456789abcdef0123456789abcdef':
+        problems.append('workbook online: the key should be kept in the browser and removed from the address')
+    if 'My mistakes (9)' not in pg.text_content('#tabs') or 'saved on this device and online' not in pg.text_content('#savenote'):
+        problems.append('workbook online: published mistakes or the online note are missing: ' + pg.text_content('#tabs'))
+    pg.goto(WB + '#task/w1-essay'); pg.wait_for_timeout(600)
+    if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
+        problems.append('workbook online: progress from the database did not show')
+    pg.goto(WB + '#writing'); pg.wait_for_timeout(600)
+    if pg.locator('.fb [data-rewrite]').count() != 1:
+        problems.append('workbook online: writing feedback did not show')
+    pg.fill('.fb [data-rewrite]', 'I agree.'); pg.wait_for_timeout(3500)
+    if not pushed or (pushed[-1].get('rewrites') or {}).get('f1-0') != 'I agree.':
+        problems.append('workbook online: her work was not saved to the database')
+    pg.close()
+    pg = b.new_page(viewport={'width': 1280, 'height': 900})
+    pg.route('https://qfdektgfjivrqsouteuh.supabase.co/**', wfake)
+    at(pg, '2026-12-14T12:00')
+    n0 = len(pushed)
+    pg.goto(WB + '?k=ffffffffffffffffffffffffffffffff'); pg.wait_for_timeout(600)
+    if 'no longer works' not in pg.text_content('#savenote'):
+        problems.append('workbook online: a wrong key should say the link no longer works')
+    pg.close()
+
     # ---------- console (outside claude.ai: signed in, saving to the database) ----------
     # ---------- console: Supabase is faked in the browser ----------
     import json as _json
     DBS = {'s1': {'date': '2026-12-09', 'notes': 'from the database', 'saved': '2026-12-09T15:00'}}
+    PUBS = {}  # other collections (mistakes, feedback): 'coll/id' -> data
     calls = []
     def fake(route):
         u = route.request.url
@@ -209,10 +286,18 @@ with sync_playwright() as p:
         if u.endswith('/rpc/ielts_whoami'):
             return route.fulfill(status=200, content_type='application/json', body='true')
         if u.endswith('/rpc/ielts_list'):
-            return route.fulfill(status=200, content_type='application/json', body=_json.dumps(DBS))
+            coll = _json.loads(body).get('p_coll', 'log')
+            out = DBS if coll == 'log' else {k.split('/', 1)[1]: v for k, v in PUBS.items() if k.startswith(coll + '/')}
+            return route.fulfill(status=200, content_type='application/json', body=_json.dumps(out))
         if u.endswith('/rpc/ielts_put'):
-            a = _json.loads(body); DBS[a['p_id']] = a['p_data']
+            a = _json.loads(body)
+            if a['p_coll'] == 'log': DBS[a['p_id']] = a['p_data']
+            else: PUBS[a['p_coll'] + '/' + a['p_id']] = a['p_data']
             return route.fulfill(status=204, body='')
+        if u.endswith('/rpc/ielts_student_list'):
+            return route.fulfill(status=200, content_type='application/json', body=_json.dumps({'Student 1': {'at': '2026-12-15T18:20:00Z', 'progress': {'quiz': {'q-l2': {'s': 4, 't': 5}}, 'ticks': {'w1-log': True}, 'own': [{'wrong': 'I am agree.', 'right': 'I agree.'}]}}}))
+        if u.endswith('/rpc/ielts_student_link'):
+            return route.fulfill(status=200, content_type='application/json', body='"0123456789abcdef0123456789abcdef"')
         return route.fulfill(status=404, body='')
     SESSION = "if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); localStorage.setItem('ielts-console-sb', JSON.stringify({access_token: 'A', refresh_token: 'R', expires_at: 4102444800, email: 'teacher@example.com'})); }"
 
@@ -327,10 +412,10 @@ with sync_playwright() as p:
     chat = c.evaluate('window.__c') or ''
     if 'I agree with you.' in chat.split('\n', 1)[-1] or "2. She don't like maths. Ag" not in chat:
         problems.append('console: Zoom chat text looks wrong:\n' + chat)
-    c.click('#copywb'); c.wait_for_timeout(100)
-    wb = c.evaluate('window.__c') or ''
-    if "lesson: 3" not in wb or "date: '16 Dec'" not in wb or "right: 'I agree with you.'" not in wb or "wrong: 'She don\\'t like maths.'" not in wb:
-        problems.append('console: workbook export looks wrong:\n' + wb)
+    c.click('#pubwb'); c.wait_for_timeout(200)
+    pub = PUBS.get('mistakes/s3') or []
+    if len(pub) != 1 or pub[0] != {'lesson': 3, 'date': '16 Dec', 'wrong': 'I am agree with you.', 'code': 'Ag', 'right': 'I agree with you.'} or 'left out' not in c.text_content('#errmsg'):
+        problems.append('console: Publish to her workbook should send only rows with a code and a correction: ' + str(pub))
     c.click('[data-open="logbox"]')
     c.fill('#l-notes', 'test note'); c.click('#l-savecopy'); c.wait_for_timeout(200)
     if 's3' not in DBS or 'Ag' not in DBS['s3'].get('errors', ''):
@@ -342,6 +427,23 @@ with sync_playwright() as p:
     if c.locator('a[href^="http"]:not([target="_blank"])').count():
         problems.append('console: some outside links open in the same tab')
     c.screenshot(path=str(SHOTS / 'console_lesson.png'), full_page=False)
+    # Student page: her workbook online, private link, writing feedback, band plan, message to her mother
+    c.evaluate("location.hash='student'"); c.wait_for_timeout(400)
+    if 'Last saved' not in (c.text_content('#hwork') or '') or 'Quick check, Lesson 2' not in (c.text_content('#hwork') or ''):
+        problems.append('console: Student page does not show her saved workbook progress')
+    c.click('#herwork summary'); c.click('#mklink'); c.wait_for_timeout(200)
+    if c.input_value('#mkurl') != 'https://ielts.english-hills.com/?k=0123456789abcdef0123456789abcdef':
+        problems.append('console: Make her private link gave ' + c.input_value('#mkurl'))
+    c.fill('#fb-task', 'Task 2 essay, Week 1'); c.fill('#fb-focus', 'Check every verb.'); c.fill('#fb-rw', 'I am agree.\nShe go to school.')
+    c.click('#fb-save'); c.wait_for_timeout(200)
+    fb = [v for k, v in PUBS.items() if k.startswith('feedback/')]
+    if len(fb) != 1 or fb[0].get('rewrite') != ['I am agree.', 'She go to school.'] or 'Published' not in c.text_content('#fb-msg'):
+        problems.append('console: writing feedback did not publish: ' + str(fb))
+    if c.locator('#bandplan li').count() != 4:
+        problems.append('console: the band check plan should list 4 checks')
+    c.click('#momdraft')
+    if 'Bonjour Madame' not in c.input_value('#momtext') or 'Maroine' not in c.input_value('#momtext'):
+        problems.append('console: the message to her mother is missing')
     c.evaluate("localStorage.clear()")
     c.evaluate("location.hash='home'"); c.wait_for_timeout(150)
     c.screenshot(path=str(SHOTS / 'console_home.png'), full_page=False)
