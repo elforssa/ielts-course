@@ -93,9 +93,14 @@ with sync_playwright() as p:
         pg.evaluate(f"location.hash='lesson{n}'"); pg.wait_for_timeout(100)
         if pg.locator(f'#nav [data-step^="{n}:"]').count() < 3:
             problems.append(f'workbook: lesson {n} does not open in preview, or has fewer than 3 steps')
+        pg.click('#nav [data-step] >> nth=0'); pg.wait_for_timeout(100)
+        if pg.locator('#main [data-canpick]').count() < 2:
+            problems.append(f'workbook: lesson {n} goal step has no “I can” lines to pick from')
         pg.click('#nav [data-step]:last-of-type >> nth=-1'); pg.wait_for_timeout(100)
-        if pg.eval_on_selector_all('#main .lquiz .opt, #main .lquiz .qinput', 'e => e.length') == 0:
-            problems.append(f'workbook: lesson {n} quick check missing (last step)')
+        if pg.locator('#main .rate li').count() < 2 or pg.locator('#main [data-cantxt$=":learned"]').count() != 1:
+            problems.append(f'workbook: lesson {n} does not end with “What I learned today” (ratings and her sentence)')
+        if not re.search(rf"id: 'w\d-qc{n}', after: {n}, type: 'quiz', quiz: 'q-l{n}'", (ROOT / 'workbook' / 'index.html').read_text()):
+            problems.append(f'workbook: lesson {n} Quick check is not in the homework')
     for w in range(1, 5):
         pg.evaluate(f"location.hash='week{w}'"); pg.wait_for_timeout(100)
         if pg.locator('#main [data-item]').count() != 1 or pg.locator('#nav [data-row]').count() == 0:
@@ -330,6 +335,11 @@ with sync_playwright() as p:
         want = '20:00' if n == 0 else '90:00'
         if want not in total:
             problems.append(f'console S{n}: lesson length is not {want} ({total})')
+        if n > 0:
+            c.evaluate("document.querySelector('[data-open=\"planbox\"]').click()"); c.wait_for_timeout(50)
+            if not c.is_visible('#planbox') or c.locator('#planbox .pstages tbody tr').count() != c.locator('#sched li').count() or 'Main aim' not in (c.text_content('#planbox') or '') or c.locator('#planbox .pproc li').count() < 10:
+                problems.append(f'console S{n}: the lesson plan is missing, or has not one row per stage with its procedure')
+            c.evaluate("document.querySelector('[data-go=\"0\"]').click()")
         for i in range(c.locator('#sched li').count()):
             c.evaluate(f"document.querySelector('[data-go=\"{i}\"]').click()")
             if not (c.text_content('#sdo') or '').strip():
@@ -496,6 +506,40 @@ with sync_playwright() as p:
         problems.append('console gate: signing out does not go back to the login page')
     c.screenshot(path=str(SHOTS / 'console_login.png'))
     c.close()
+    # goals she reaches: pick a goal, tick a success list, rate herself, say what she learned; My progress lists it
+    g = b.new_page(viewport={'width': 390, 'height': 844})
+    js_errors(g, errs, 'workbook goals')
+    g.clock.install(time=datetime.datetime.fromisoformat('2026-12-17T10:00+00:00'))
+    g.goto(WB + '#lesson3/todays-goal'); g.wait_for_timeout(200)
+    g.click('[data-canpick="3:1"]'); g.fill('[data-cantxt="l3:own"]', 'I can talk about my teachers.')
+    g.goto(WB + '#lesson3/task-again'); g.wait_for_timeout(200)
+    if g.locator('.okbox [data-ok]').count() != 4:
+        problems.append('workbook: the Lesson 3 task again has no success list to tick')
+    g.check('[data-ok="l3-again:0"]')
+    g.goto(WB + '#lesson3/what-i-learned-today'); g.wait_for_timeout(200)
+    if g.locator('.rate li').count() != 4 or 'my choice' not in g.text_content('.rate'):
+        problems.append('workbook: What I learned today should list the 3 goals, her own goal, and mark her choice')
+    g.click('[data-canrate="l3:r1"][data-v="nearly"]')
+    g.fill('[data-cantxt="l3:learned"]', 'use the present continuous for now')
+    g.fill('[data-cantxt="l3:example"]', 'This year I’m studying for the bac.')
+    g.reload(); g.wait_for_timeout(300)
+    can = g.evaluate("JSON.parse(localStorage.getItem('ielts-workbook-v1')).can")
+    if can.get('l3:pick') != 1 or can.get('ok:l3-again:0') is not True or can.get('l3:r1') != 'nearly' or g.input_value('[data-cantxt="l3:learned"]') != 'use the present continuous for now':
+        problems.append('workbook: her goal, ticks, ratings or sentence were not saved: ' + str(can))
+    g.goto(WB + '#cando'); g.wait_for_timeout(300)
+    txt = g.text_content('#main')
+    if 'Things I can do' not in txt or 'Today I learned to use the present continuous for now.' not in txt or 'Nearly' not in txt or 'Lesson 4' in txt:
+        problems.append('workbook: My progress should list what she can do, in her words, for open lessons only')
+    if g.evaluate('document.documentElement.scrollWidth') > 392:
+        problems.append('workbook: Things I can do is wider than a 390 px phone')
+    g.close()
+    # the console's lesson plans use the same “I can” lines as her workbook
+    canre = r"const CANDO = \{\n.*?\n\};"
+    wbc = re.search(canre, (ROOT / 'workbook' / 'index.html').read_text(), re.S)
+    coc = re.search(canre, (ROOT / 'console' / 'index.html').read_text(), re.S)
+    if not wbc or not coc or wbc.group(0) != coc.group(0):
+        problems.append('console: CANDO differs from the workbook (change both)')
+
     # workbook extras: progress page, 60-second sprint, Task 1 chart, map labelling
     w = b.new_page(viewport={'width': 390, 'height': 844})
     js_errors(w, errs, 'workbook extras')

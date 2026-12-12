@@ -162,6 +162,30 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .codesbox .ihelp{margin:6px 14px 12px}
 .fr>summary{cursor:pointer;color:var(--acc);font-size:15px;min-height:32px;display:inline-flex;align-items:center}
 .lquiz{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
+/* goals she can reach: pick a goal, tick a success list, rate herself, say what she learned */
+.ws .canlist,.ws .rate{padding-left:0;margin-left:0}
+.canlist{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:8px}
+.canpick,.rbtn{font:inherit;text-align:left;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.canpick{width:100%}
+.canpick[aria-pressed=true],.rbtn[aria-pressed=true]{border-color:var(--acc);background:var(--soft);color:var(--acc);font-weight:600}
+.canpick[aria-pressed=true]::after{content:' \2605  my choice';white-space:nowrap}
+.canin{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.rate{list-style:none;padding:0;margin:8px 0 18px;display:grid;gap:14px}
+.rate .opts{margin-top:6px}
+.rate .mine{color:var(--acc);font-style:normal;font-weight:600;font-size:14px;white-space:nowrap}
+.saybox{display:grid;gap:10px;margin:6px 0 14px}
+.saybox label{display:grid;gap:4px;font-weight:600}
+.okbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;display:grid;gap:6px}
+.okbox .oktitle{margin:0;font-weight:600}
+.okbox .oktitle span{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+.okrow{display:flex;gap:10px;align-items:flex-start;min-height:36px;font-size:17px;cursor:pointer}
+.okrow input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--acc)}
+.canlog{list-style:none;padding:0;display:grid;gap:20px;margin:6px 0 28px}
+.canlog ul{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px;font-size:16px}
+.canlog ul li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;align-items:baseline}
+.canlog .m{display:inline-block;width:5.4em;font-size:13px;font-weight:600;color:var(--muted)}
+.canlog .m.yes{color:var(--ok)}.canlog .m.nearly{color:var(--try)}
+.canlog .said{font-family:Spectral,Georgia,serif;font-size:19px;margin:6px 0 0;padding-left:12px;border-left:3px solid var(--acc)}
 .quiz ol.nonum{list-style:none;padding-left:0}
 .timer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:6px 0}
 .tleft{font-variant-numeric:tabular-nums;font-weight:600;font-size:18px}
@@ -484,10 +508,41 @@ const LQUIZ = {
   ]}
 };
 
+/* ---------- goals she can reach (decided 12 Dec 2026) ----------
+   CANDO[n]: what she can do after Lesson n, in 2–3 “I can” lines. The goal step shows them and she taps the one that matters most
+   to her (or writes her own). The last step, “What I learned today”, asks her to rate each line (Yes / Nearly / Not yet) and to say,
+   then type, one “Today I learned…” sentence with an example. My progress lists them all under “Things I can do”, for her family.
+   The console has the same CANDO (its lesson plans use them): change both. The checks compare them.
+   SUCCESS[id]: the success list she ticks herself on a speaking or writing step (<div class="success" data-success="id">).
+   Saved under S.can: 'lN:pick', 'lN:own', 'lN:r0'…, 'lN:ro' (her own goal), 'lN:learned', 'lN:example', 'ok:id:i'. */
+const CANDO = {
+  1: ['I can say the four parts of IELTS and how long each one takes.', 'I can write the names and numbers I hear, like “oh” for zero.', 'I can answer questions about me in 2 sentences or more.'],
+  2: ['I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can talk for 1 minute: my opinion, a reason and an example.', 'I can answer a speaking question with A-R-E: Answer, Reason, Example.'],
+  3: ['I can talk about my school day for 1 minute.', 'I can use the present simple for habits (“I usually walk”) and the present continuous for now (“I’m studying for an exam”).', 'I can use 3 new Education words.'],
+  4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
+  5: ['I can agree on a plan with a friend: “How about…?”, “I’d rather…”.', 'I can say what I used to do as a child, and what I enjoy doing now.', 'I can talk about a hobby for 1 minute.'],
+  6: ['I can scan a text for an answer and copy the words exactly.', 'I can write a paragraph with a point, an explanation, an example and a link.', 'I can answer a Part 3 question with my opinion, a reason and an example.'],
+  7: ['I can say which technology I couldn’t live without, and why.', 'I can tell a short story in the past: “I was doing… when… happened.”', 'I can use 3 new Technology words.'],
+  8: ['I can underline the keywords before I listen, and spot the wrong options (distractors).', 'I can make Part 2 notes in 1 minute.', 'I can talk for 1.5 to 2 minutes from my notes.']
+};
+const SUCCESS = {
+  'l1-speak': ['I answer with 2 sentences or more.', 'I say why: “because…”.', 'When I don’t know a word, I keep going in English.'],
+  'l2-minute': ['I talk for the whole minute.', 'I use a phrase from the box: “In my opinion…”, “I partly agree…”.', 'I give a reason (“because…”) and an example (“For example,…”).'],
+  'l2-chat': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'Part 2: I talk for more than 1 minute.', 'When I don’t know a word, I say “It’s a kind of…”, not French.'],
+  'l3-again': ['I use 3 Education words.', 'I use the present simple for habits: “I usually…”, “every day…”.', 'I use the present continuous for now: “This year I’m…”.', 'The third time, I talk for the whole minute.'],
+  'l4-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'I use 2 Education words from Wednesday.', 'Part 2: I talk for more than 1 minute.'],
+  'l5-again': ['I use “used to” for my childhood.', 'I use “enjoy + -ing” for now.', 'I use 3 Free time words.', 'The third time, I talk for the whole minute.'],
+  'l6-para': ['My first sentence answers the question (one clear idea).', 'I explain why or how.', 'I give a specific example.', 'I use at least two linking words.', 'Every sentence has a subject and a verb, and ends with a full stop.'],
+  'l6-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'Part 3: I give my opinion, a reason and an example.', 'I use 2 linking words: because, so, however, for example.'],
+  'l7-again': ['I use the past simple: “I went”, “I bought”.', 'I use the past continuous once: “I was… when…”.', 'I use 3 Technology words.', 'The third time, I tell the whole story in 1 minute.'],
+  'l8-cards': ['I make notes in 1 minute, keywords only.', 'I follow the bullets in order.', 'The first time, I talk for 1.5 minutes or more.', 'Each time, I tell the same story faster, not shorter.']
+};
+
 const LESSONS = [
 { n:1, week:1, title:'First try: Listening, and how IELTS works', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I know how IELTS works and how our lessons run. I try my first Listening task.</p>
+<div class="cando" data-cando="1"></div>
 <h4>How our lessons work</h4>
 <ol class="steps">
 <li><b>Goal:</b> you say what we’re doing today.</li>
@@ -497,7 +552,7 @@ const LESSONS = [
 <li><b>Break:</b> 5 minutes.</li>
 <li><b>Speaking:</b> you talk, I listen and take notes. I won’t interrupt you.</li>
 <li><b>Error clinic:</b> I send some of your sentences in the Zoom chat with a code. You fix them.</li>
-<li><b>Quick check:</b> 5 questions at the end of the lesson, then your homework.</li>
+<li><b>What I learned:</b> you look back at the goal and say what you learned today. Then your homework (the 5-question Quick check is the first part).</li>
 </ol>
 <h4>IELTS at a glance</h4>
 <p class="inst">First guess: how many parts? How long is each one? Then open the table and check.</p>
@@ -537,6 +592,7 @@ ${vtable('exam')}
 <li>What kind of music or films do you like? Why?</li>
 <li>What do you find easy in English? What do you find difficult?</li>
 </ol>
+<div class="success" data-success="l1-speak"></div>
 <h4>Your error log <span class="where here">In this workbook</span></h4>
 <p>Your error log is the <a href="#mistakes">My mistakes</a> page. You keep it in one place only:</p>
 <ul>
@@ -548,14 +604,15 @@ ${vtable('exam')}
 <tr><td>I am agree with you.</td><td>Ag</td><td>I agree with you.</td></tr>
 </tbody></table></div>
 <p><b>Vocabulary notebook:</b> one line per word: word &middot; meaning in French or Arabic &middot; your own example sentence.</p>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l1"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="1"></div>
 `},
 { n:2, week:1, title:'Opinions: a game and a speaking chat', html:`
 <h4>Today’s goal</h4>
-<p class="goal">I give my opinion in English. I play two speaking games, and I have a speaking chat with my teacher.</p>
+<p class="goal">I give my opinion in English, with a reason and an example.</p>
 <p class="inst">No writing today. Just talk, have fun, and make mistakes: that’s how you learn.</p>
-<div class="card"><p><b>Words for our lessons</b></p><p><b>part</b>: IELTS has four parts (Listening, Reading, Writing, Speaking) &middot; <b>Next / Back</b>: the buttons under each step &middot; <b>share your screen</b>: show me your screen in Zoom &middot; <b>the chat</b>: where we type in Zoom &middot; <b>unmute</b>: turn your microphone on &middot; <b>fee</b>: the price you pay &middot; <b>quick check</b>: 5 questions at the end</p></div>
+<div class="cando" data-cando="2"></div>
+<div class="card"><p><b>Words for our lessons</b></p><p><b>part</b>: IELTS has four parts (Listening, Reading, Writing, Speaking) &middot; <b>Next / Back</b>: the buttons under each step &middot; <b>share your screen</b>: show me your screen in Zoom &middot; <b>the chat</b>: where we type in Zoom &middot; <b>unmute</b>: turn your microphone on &middot; <b>fee</b>: the price you pay &middot; <b>quick check</b>: 5 questions about the lesson, in your homework</p></div>
 <h4>Opinion game: agree or disagree? <span class="where">Out loud</span></h4>
 <div class="card"><p><b>Useful phrases</b></p><p>I agree. &middot; I partly agree. &middot; I disagree. &middot; In my opinion, &hellip; &middot; I believe that &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
 <p class="inst">Your teacher reads a sentence. Choose: agree, partly agree or disagree. Then say why. There are no wrong answers.</p>
@@ -583,6 +640,7 @@ ${vtable('exam')}
 </ol>
 <h4>One-minute challenge <span class="where">Out loud</span></h4>
 <p class="inst">Choose a sentence from the opinion game. Think for 30 seconds. Then talk for 1 minute: your opinion, a reason, an example. Then try again with a phrase you didn’t use.</p>
+<div class="success" data-success="l2-minute"></div>
 <h4>Speaking chat <span class="where">Out loud</span></h4>
 <div class="card"><p><b>Answer in 3 sentences: A-R-E</b></p><p><b>A</b>nswer &middot; <b>R</b>eason (because&hellip;) &middot; <b>E</b>xample (For example, &hellip;)</p><p><b>When you don’t know a word</b>, don’t stop and don’t use French. Say: “I’m not sure how to say it, but it’s like&hellip;” or “It’s a kind of&hellip;”</p></div>
 <p class="inst">First you ask your teacher two questions from the list. Then he asks you.</p>
@@ -603,13 +661,15 @@ ${vtable('exam')}
 <li>Should cities spend more money on parks and public spaces? Why or why not?</li>
 <li>Some people say technology makes people spend less time outdoors. Do you agree?</li>
 </ol>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l2"></div>
+<div class="success" data-success="l2-chat"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="2"></div>
 `},
 { n:3, week:2, title:'English: school life', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I talk about school life in English. I use the present simple and the present continuous.</p>
 <p class="inst">Wednesday is our English lesson: no exam questions today. On Sunday we use the same topic for the exam.</p>
+<div class="cando" data-cando="3"></div>
 <h4>Warm-up: times and numbers <span class="where">On paper</span></h4>
 <p class="inst">Your teacher says 6 times, numbers and words from Lessons 1 and 2. Write them on paper.</p>
 <h4>Task: my perfect school day <span class="where here">Type here</span></h4>
@@ -672,13 +732,15 @@ ${vtable('edu')}
 <li>Third time: the same, in 1 minute.</li>
 </ol>
 <p class="inst">It gets easier each time. That is the point.</p>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l3"></div>
+<div class="success" data-success="l3-again"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="3"></div>
 `},
 { n:4, week:2, title:'Exam practice: Listening Part 1 and Speaking Part 1', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I predict the answers in Listening Part 1 and write names and numbers correctly. I answer Speaking Part 1 questions in 2&ndash;3 sentences.</p>
 <p class="inst">Same topic as Wednesday: school. Today we use it for the exam.</p>
+<div class="cando" data-cando="4"></div>
 <h4>Exercise 1: Dictation <span class="where">On paper</span></h4>
 <p class="inst">Your teacher plays 10 names, numbers and dates. Write exactly what you hear, on paper.</p>
 <h4>Exercise 2: Greenfield College <span class="where here">Type here</span></h4>
@@ -727,13 +789,15 @@ ${vtable('edu')}
 <li>What makes a good teacher?</li>
 <li>Is it better to study in a big class or a small class? Why?</li>
 </ol>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l4"></div>
+<div class="success" data-success="l4-speak"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="4"></div>
 `},
 { n:5, week:3, title:'English: free time and hobbies', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I talk about free time and hobbies. I use “used to” and “enjoy + -ing”.</p>
 <p class="inst">Wednesday is our English lesson. On Sunday we use the same topic for the exam.</p>
+<div class="cando" data-cando="5"></div>
 <h4>Warm-up: last week’s words <span class="where">Out loud</span></h4>
 <p class="inst">Your teacher says 6 words in French. Say the English word, then use it in a sentence about you.</p>
 <h4>Task: a weekend plan <span class="where">Out loud</span></h4>
@@ -781,13 +845,15 @@ ${vtable('free')}
 <li>Second time: the same, in 1 minute 30.</li>
 <li>Third time: the same, in 1 minute.</li>
 </ol>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l5"></div>
+<div class="success" data-success="l5-again"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="5"></div>
 `},
 { n:6, week:3, title:'Exam practice: Reading and a paragraph', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I scan for answers and copy them exactly. I write one clear paragraph: a point, an explanation, an example and a link.</p>
 <p class="inst">Same topic as Wednesday: free time. Today we use it for the exam.</p>
+<div class="cando" data-cando="6"></div>
 <h4>Skim and scan</h4>
 <p><b>Skim</b>: read fast for the main idea (first sentences only). <b>Scan</b>: look for one word, name or number, like looking for a phone number in a long message.</p>
 <p class="inst">In the exam, the question uses different words from the text. Look for the same meaning, not the same words.</p>
@@ -823,14 +889,7 @@ ${SLOW}
 <p class="opts-inline">a) Cities are big. &nbsp; b) Traffic in big cities causes serious problems. &nbsp; c) I don’t like cars.</p>
 <h4>Exercise 3: Write a paragraph <span class="where">In your journal</span></h4>
 <div class="card"><p><i>Many young people spend several hours a day on their phones.</i></p><p>Write one paragraph (80&ndash;100 words) in your Writing journal explaining <b>one</b> problem this causes. Use P-E-E-L. You have 10 minutes.</p></div>
-<p><b>Checklist</b></p>
-<ul>
-<li>My first sentence answers the question (one clear idea).</li>
-<li>I explain why or how.</li>
-<li>I give a specific example.</li>
-<li>I use at least two linking words.</li>
-<li>Every sentence has a subject and a verb, and ends with a full stop.</li>
-</ul>
+<div class="success" data-success="l6-para"></div>
 <h4>Speaking: Free time <span class="where">Out loud</span></h4>
 <p><b>Part 1</b></p>
 <ol>
@@ -845,13 +904,15 @@ ${SLOW}
 <li>Is it better to have one hobby or many?</li>
 <li>Should schools teach hobbies like cooking or music?</li>
 </ol>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l6"></div>
+<div class="success" data-success="l6-speak"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="6"></div>
 `},
 { n:7, week:4, title:'English: technology in my life', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I talk about technology in my life. I tell a short story in the past.</p>
 <p class="inst">Wednesday is our English lesson. On Sunday we use the same topic for the exam.</p>
+<div class="cando" data-cando="7"></div>
 <h4>Warm-up: last week’s words <span class="where">Out loud</span></h4>
 <p class="inst">Your teacher says 6 words in French. Say the English word, then use it in a sentence about you.</p>
 <h4>Task: things I couldn’t live without <span class="where">Out loud</span></h4>
@@ -891,13 +952,15 @@ ${vtable('tech')}
 <li>Second time: the same, in 1 minute 30.</li>
 <li>Third time: the same, in 1 minute.</li>
 </ol>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l7"></div>
+<div class="success" data-success="l7-again"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="7"></div>
 `},
 { n:8, week:4, title:'Exam practice: Listening Part 2 and Speaking Part 2', html:`
 <h4>Today’s goal</h4>
 <p class="goal">I underline keywords before I listen, and I don’t fall for distractors. I make notes in 1 minute and talk for 1.5&ndash;2 minutes.</p>
 <p class="inst">Same topic as Wednesday: technology. Today we use it for the exam.</p>
+<div class="cando" data-cando="8"></div>
 <h4>Change signals <span class="where">Out loud</span></h4>
 <p class="inst">These words often mean the first idea is wrong: used to &hellip; but now &middot; actually &middot; in the end &middot; instead &middot; no, sorry &middot; however. What is true now?</p>
 <ol>
@@ -962,10 +1025,11 @@ ${[['A', 62, 48], ['B', 165, 48], ['C', 268, 48], ['D', 62, 120], ['E', 268, 120
 <li>Should children under 12 have a smartphone?</li>
 <li>What technology do you think we will use in 20 years?</li>
 </ol>
+<div class="success" data-success="l8-cards"></div>
 <h4>Card 4 (homework)</h4>
 <div class="card"><b>Card 4.</b> Describe a day when you didn’t use your phone for many hours.<p>You should say: when it was &middot; why you didn’t use your phone &middot; what you did instead<br>and explain how you felt.</p></div>
-<h4>Quick check</h4>
-<div class="lquiz" data-lquiz="q-l8"></div>
+<h4>What I learned today <span class="where">Out loud</span></h4>
+<div class="learned" data-learned="8"></div>
 `}
 ];
 
@@ -1056,6 +1120,8 @@ const FREE = {
 };
 const HW = {
   1: [
+    { id: 'w1-qc1', after: 1, type: 'quiz', quiz: 'q-l1', label: 'Quick check: Lesson 1 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w1-qc2', after: 2, type: 'quiz', quiz: 'q-l2', label: 'Quick check: Lesson 2 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w1-read', after: 2, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
     { id: 'w1-log', after: 2, type: 'tick', page: 'mistakes', label: 'Your error log: read My mistakes and say each sentence correctly', help: 'Your error log is the My mistakes page in this workbook. Your teacher adds the sentences from the error clinic after each lesson. Read each one, say it correctly out loud, then tap to check.' },
     { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Use the Part 2 card from Lesson 2: a place in your city where you like to spend time. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
@@ -1063,6 +1129,8 @@ const HW = {
     { id: 'w1-typing', after: 1, type: 'tick', url: 'https://www.keybr.com/', go: 'Open keybr.com', label: 'Typing practice: 10 minutes a week on keybr.com', help: 'The real test is on a computer, so typing matters. Use your own keyboard for now: your teacher will tell you if the test uses a different one. Type slowly with no mistakes first. Speed comes later.' }
   ],
   2: [
+    { id: 'w2-qc3', after: 3, type: 'quiz', quiz: 'q-l3', label: 'Quick check: Lesson 3 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w2-qc4', after: 4, type: 'quiz', quiz: 'q-l4', label: 'Quick check: Lesson 4 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w2-vedu', after: 3, type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
     { id: 'w2-spell', after: 4, type: 'quiz', quiz: 'sp-double', label: 'Spelling: 10 words people often get wrong in Listening (5 minutes)', help: 'Type each word correctly. Look for letters that are double, like the m in swimming. Spelling counts in the test; capital letters don’t.' },
     { id: 'w2-cam-l1', after: 4, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 1 (questions 1–10)', help: 'Open the free British Council Listening test and do Part 1 only. Read the questions first and guess the kind of answer. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
@@ -1072,6 +1140,8 @@ const HW = {
     { id: 'w2-fun', after: 3, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy (a series with English subtitles, YouTube, a song). Write 5 new words.', help: 'Choose something you like. Easy is fine. Type the 5 words here, separated by commas.' }
   ],
   3: [
+    { id: 'w3-qc5', after: 5, type: 'quiz', quiz: 'q-l5', label: 'Quick check: Lesson 5 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w3-qc6', after: 6, type: 'quiz', quiz: 'q-l6', label: 'Quick check: Lesson 6 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w3-vfree', after: 5, type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
     { id: 'w3-slow', after: 6, type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
     { id: 'w3-para', after: 5, type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
@@ -1081,6 +1151,8 @@ const HW = {
     { id: 'w3-fun', after: 5, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy. Write 5 new words.', help: 'A series with English subtitles, a YouTube channel, a song with the lyrics. Type the 5 words here, separated by commas.' }
   ],
   4: [
+    { id: 'w4-qc7', after: 7, type: 'quiz', quiz: 'q-l7', label: 'Quick check: Lesson 7 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w4-qc8', after: 8, type: 'quiz', quiz: 'q-l8', label: 'Quick check: Lesson 8 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w4-vtech', after: 7, type: 'quiz', quiz: 'v-tech', label: 'Learn the Technology words, then do the quiz' },
     { id: 'w4-cam-l2', after: 8, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 2 (questions 11–20)', help: 'Open the free British Council Listening test and do Part 2 only. Underline the keywords in the questions first. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
     { id: 'w4-irreg', after: 7, type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
@@ -1115,9 +1187,9 @@ let PUB = { mistakes: [], feedback: [] };
 const CODEMEAN = Object.fromEntries(CODES.map(c => [c[0], c[1]]));
 
 const KEY = 'ielts-workbook-v1';
-let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: {}, sprint: {}, heard: {}, daily: {}, own: [], rewrites: {} };
+let S = { ticks: {}, scores: {}, quiz: {}, words: {}, ans: {}, gaps: {}, steps: {}, sprint: {}, heard: {}, daily: {}, own: [], rewrites: {}, can: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint', 'heard', 'daily', 'rewrites'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; });
+['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint', 'heard', 'daily', 'rewrites', 'can'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; });
 if (!Array.isArray(S.own)) S.own = [];
 const save = () => { S._t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} cloudSoon(); };
 
@@ -1167,7 +1239,7 @@ const cloudStart = async () => {
     const j = await sbSync(null), srv = j.progress && typeof j.progress === 'object' ? j.progress : {};
     PUB = pubFrom(j); CLOUD = 'on';
     const before = JSON.stringify(S), merged = mergeS(S, srv);
-    S = Object.assign(S, merged); ['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint', 'heard', 'daily', 'rewrites'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; }); if (!Array.isArray(S.own)) S.own = [];
+    S = Object.assign(S, merged); ['ticks', 'scores', 'quiz', 'words', 'ans', 'gaps', 'steps', 'sprint', 'heard', 'daily', 'rewrites', 'can'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; }); if (!Array.isArray(S.own)) S.own = [];
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
     if (JSON.stringify(srv) !== JSON.stringify(S) && Object.keys(S).length > 1) await cloudPush();
     loadMistakes();
@@ -1245,9 +1317,8 @@ const taskBody = it => {
 const summary = w => {
   const items = visHW(w), done = items.filter(isDone), todo = items.filter(it => !isDone(it));
   const line = it => { let s = '- ' + it.label; if (it.type === 'quiz' || it.type === 'score') s += ': ' + status(it); if (it.type === 'words') s += ': ' + S.words[it.id].trim(); return s; };
-  const qc = LESSONS.filter(l => l.week === w && S.quiz['q-l' + l.n]).map(l => `- Quick check, Lesson ${l.n}: ${S.quiz['q-l' + l.n].s}/${S.quiz['q-l' + l.n].t}`);
   const lines = [`IELTS homework, Week ${w}`];
-  const dl = [...done.map(line), ...qc];
+  const dl = done.map(line);
   if (dl.length) lines.push('', 'Done:', ...dl);
   if (todo.length) lines.push('', 'Still to do:', ...todo.map(it => '- ' + it.label));
   lines.push('', `${done.length} of ${items.length} done.`);
@@ -1396,6 +1467,27 @@ const renderWelcome = () => {
     <p class="sub">There is nothing to do before then. See you soon!</p></section>`;
 };
 
+/* Goals she can reach: the picker on the goal step, the success lists, and “What I learned today”. */
+const RATES = [['yes', 'Yes'], ['nearly', 'Nearly'], ['not', 'Not yet']];
+const canHTML = n => {
+  const pick = S.can['l' + n + ':pick'];
+  return `<p class="ihelp">After today, you can say:</p>
+  <ul class="canlist">${CANDO[n].map((c, i) => `<li><button type="button" class="canpick" data-canpick="${n}:${i}" aria-pressed="${pick === i}">${esc(c)}</button></li>`).join('')}</ul>
+  <p class="ihelp">Which one matters most to you? Tap it, and tell your teacher why. You can also add your own goal:</p>
+  <input class="canin" type="text" data-cantxt="l${n}:own" aria-label="My own goal" placeholder="I can…" autocomplete="off">`;
+};
+const okHTML = id => `<div class="okbox"><p class="oktitle">My success list <span>tick what you did</span></p>${SUCCESS[id].map((t, i) => `<label class="okrow"><input type="checkbox" data-ok="${id}:${i}"> <span>${esc(t)}</span></label>`).join('')}</div>`;
+const rateRow = (n, key, text, mine) => `<li><span>${esc(text)}${mine ? ' <i class="mine">&#9733; my choice</i>' : ''}</span><div class="opts">${RATES.map(r => `<button type="button" class="rbtn" data-canrate="l${n}:${key}" data-v="${r[0]}" aria-pressed="${S.can['l' + n + ':' + key] === r[0]}">${r[1]}</button>`).join('')}</div></li>`;
+const learnedHTML = n => {
+  const pick = S.can['l' + n + ':pick'], own = String(S.can['l' + n + ':own'] || '').trim();
+  return `<p class="inst">Look back at today’s goal. Can you do it now? Be honest: “Nearly” is a good answer.</p>
+  <ol class="rate">${CANDO[n].map((c, i) => rateRow(n, 'r' + i, c, pick === i)).join('')}${own ? rateRow(n, 'ro', own, true) : ''}</ol>
+  <p class="inst">Now say it out loud to your teacher, with an example. Then type it. This is what you can tell your family tonight.</p>
+  <div class="saybox"><label>Today I learned to… <input class="canin" type="text" data-cantxt="l${n}:learned" autocomplete="off" placeholder="…"></label>
+  <label>For example, I can say: <input class="canin" type="text" data-cantxt="l${n}:example" autocomplete="off" placeholder="“…”"></label></div>
+  <p class="ihelp">Your Quick check (5 questions) is the first part of your homework. <a href="#cando">Everything I can do &rsaquo;</a></p>`;
+};
+
 const renderStep = (n, i) => {
   const l = LESSONS.find(x => x.n === n), steps = stepsOf(l), st = steps[i], last = steps.length - 1;
   st.h.id = 'l' + n + '-' + slug(h4text(st.h));
@@ -1470,13 +1562,23 @@ const barRow = (label, s, t) => `<li><span>${esc(label)}</span><span class="mete
 const renderProgress = () => {
   const open = LESSONS.filter(l => canSee(l.n));
   const qc = open.filter(l => S.quiz['q-l' + l.n]).map(l => barRow('Lesson ' + l.n, S.quiz['q-l' + l.n].s, S.quiz['q-l' + l.n].t));
-  const hw = ALLHW.filter(it => canSee(it.after) && ((it.type === 'quiz' && S.quiz[it.quiz]) || (it.type === 'score' && S.scores[it.id] !== undefined && S.scores[it.id] !== '')))
+  const hw = ALLHW.filter(it => canSee(it.after) && ((it.type === 'quiz' && S.quiz[it.quiz] && !/^q-l/.test(it.quiz)) || (it.type === 'score' && S.scores[it.id] !== undefined && S.scores[it.id] !== '')))
     .map(it => { const [t] = splitLabel(it); return it.type === 'quiz' ? barRow(t, S.quiz[it.quiz].s, S.quiz[it.quiz].t) : barRow(t, Math.min(+S.scores[it.id] || 0, it.max), it.max); });
   const words = sprintWords(), sp = S.sprint;
+  const stop = t => /[.!?…”]$/.test(t) ? t : t + '.';
+  const MARK = { yes: '&#10003; Yes', nearly: '~ Nearly', not: '&#9675; Not yet' };
+  const canRow = (n, key, text) => { const v = S.can['l' + n + ':' + key]; return `<li><span class="m ${v || ''}">${v ? MARK[v] : '&ndash;'}</span>${esc(text)}</li>`; };
+  const cans = open.slice().reverse().map(l => {
+    const own = String(S.can['l' + l.n + ':own'] || '').trim(), said = String(S.can['l' + l.n + ':learned'] || '').trim(), ex = String(S.can['l' + l.n + ':example'] || '').trim();
+    return `<li><p class="kick">Lesson ${l.n} &middot; ${esc(l.title)}</p><ul>${CANDO[l.n].map((c, i) => canRow(l.n, 'r' + i, c)).join('')}${own ? canRow(l.n, 'ro', own) : ''}</ul>${said || ex ? `<p class="said">${said ? 'Today I learned to ' + esc(stop(said.replace(/^today i learned to\s*/i, ''))) : ''}${said && ex ? ' ' : ''}${ex ? 'For example: ' + esc(ex) : ''}</p>` : ''}</li>`;
+  });
   pane.innerHTML = `${previewNote()}<a class="pback" href="#today">&lsaquo; Today</a>
   <section class="hello" style="padding-top:0"><h2>My progress</h2><p class="sub">Your scores in this workbook. Try to beat your own score each week.</p></section>
   <section class="part">
-    <h3>Quick checks</h3>${qc.length ? `<ul class="bars">${qc.join('')}</ul>` : '<p class="empty">Do the Quick check at the end of each lesson, and your scores appear here.</p>'}
+    <h3 id="cando">Things I can do</h3>
+    <p class="ihelp">What you learned in each lesson, in your own words. Show it to your family.</p>
+    ${cans.length ? `<ol class="canlog">${cans.join('')}</ol>` : '<p class="empty">After each lesson, the things you can do appear here.</p>'}
+    <h3>Quick checks</h3>${qc.length ? `<ul class="bars">${qc.join('')}</ul>` : '<p class="empty">Do the Quick check in your homework after each lesson, and your scores appear here.</p>'}
     <h3>Homework scores</h3>${hw.length ? `<ul class="bars">${hw.join('')}</ul>` : '<p class="empty">Your quiz and practice test scores appear here.</p>'}
     <h3 id="sprint">60-second word sprint</h3>
     ${words.length ? `<div class="sprint" id="sprintbox">
@@ -1627,6 +1729,11 @@ const render = v => {
   root.classList.toggle('solo', !n);
   nav.querySelectorAll('.nrow').forEach(a => a.classList.toggle('on', a.dataset.step === v.slice(5) || (v.startsWith('task:') && a.dataset.row === v.slice(5))));
   pane.querySelectorAll('[data-lquiz]').forEach(el => { if (QUIZ[el.dataset.lquiz]) el.innerHTML = quizHTML(el.dataset.lquiz); });
+  pane.querySelectorAll('[data-cando]').forEach(el => { el.innerHTML = canHTML(+el.dataset.cando); });
+  pane.querySelectorAll('[data-success]').forEach(el => { if (SUCCESS[el.dataset.success]) el.innerHTML = okHTML(el.dataset.success); });
+  pane.querySelectorAll('[data-learned]').forEach(el => { el.innerHTML = learnedHTML(+el.dataset.learned); });
+  pane.querySelectorAll('[data-cantxt]').forEach(c => { c.value = S.can[c.dataset.cantxt] || ''; });
+  pane.querySelectorAll('[data-ok]').forEach(c => { c.checked = !!S.can['ok:' + c.dataset.ok]; });
   pane.querySelectorAll('[data-tick]').forEach(c => { c.checked = !!S.ticks[c.dataset.tick]; });
   pane.querySelectorAll('[data-score]').forEach(c => { if (S.scores[c.dataset.score] !== undefined) c.value = S.scores[c.dataset.score]; });
   pane.querySelectorAll('[data-words]').forEach(c => { c.value = S.words[c.dataset.words] || ''; });
@@ -1697,6 +1804,10 @@ root.addEventListener('click', e => {
     o.parentElement.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === o ? 'true' : 'false'));
     return;
   }
+  const cp = e.target.closest('[data-canpick]');
+  if (cp) { const [n, i] = cp.dataset.canpick.split(':').map(Number), k = 'l' + n + ':pick'; if (S.can[k] === i) delete S.can[k]; else S.can[k] = i; save(); cp.closest('ul').querySelectorAll('[data-canpick]').forEach(b => b.setAttribute('aria-pressed', String(S.can[k] === +b.dataset.canpick.split(':')[1]))); return; }
+  const cr = e.target.closest('[data-canrate]');
+  if (cr) { const k = cr.dataset.canrate; if (S.can[k] === cr.dataset.v) delete S.can[k]; else S.can[k] = cr.dataset.v; save(); cr.parentElement.querySelectorAll('.rbtn').forEach(b => b.setAttribute('aria-pressed', String(S.can[k] === b.dataset.v))); return; }
   const tb = e.target.closest('[data-timer]'); if (tb) { toggleTimer(tb); return; }
   const ap = e.target.closest('button[data-ap]');
   if (ap) {
@@ -1724,6 +1835,7 @@ root.addEventListener('change', e => {
   if (t.dataset.daily) { const d = dayKey(); S.daily[d] = Object.assign({}, S.daily[d], { [t.dataset.daily]: t.checked }); Object.keys(S.daily).sort().slice(0, -14).forEach(k => delete S.daily[k]); save(); }
   if (t.dataset.ap === 'slow') { AP.rate = t.checked ? 0.85 : 1; if (AP.el) AP.el.playbackRate = AP.rate; }
   if (t.dataset.tick) { S.ticks[t.dataset.tick] = t.checked; save(); refresh(); }
+  if (t.dataset.ok) { S.can['ok:' + t.dataset.ok] = t.checked; save(); }
   if (t.dataset.score) { const v = t.value === '' ? undefined : Math.max(0, Math.min(+t.max, Math.round(+t.value))); if (v === undefined) delete S.scores[t.dataset.score]; else { S.scores[t.dataset.score] = v; t.value = v; } save(); refresh(); }
 });
 root.addEventListener('input', e => {
@@ -1731,6 +1843,7 @@ root.addEventListener('input', e => {
   if (t.dataset.words) { S.words[t.dataset.words] = t.value; save(); refresh(); }
   if (t.dataset.gap) { S.gaps[t.dataset.gap] = t.value; save(); }
   if (t.dataset.rewrite) { S.rewrites[t.dataset.rewrite] = t.value; save(); }
+  if (t.dataset.cantxt) { S.can[t.dataset.cantxt] = t.value; save(); }
   if (t.classList.contains('qinput')) { const id = t.dataset.quiz; S.ans[id] = S.ans[id] || {}; S.ans[id][+t.dataset.q] = t.value; PENDING[id] = false; save(); }
 });
 
@@ -1742,7 +1855,7 @@ root.addEventListener('submit', e => {
 });
 
 /* ---------- routing ----------
-   #today · #earlier · #mistakes · #codes · #own · #progress · #sprint · #listen · #listen/track-id · #writing · #homework · #weekN · #lessonN · #lessonN/section-name (one step) · #task/homework-id
+   #today · #earlier · #mistakes · #codes · #own · #progress · #sprint · #cando · #listen · #listen/track-id · #writing · #homework · #weekN · #lessonN · #lessonN/section-name (one step) · #task/homework-id
    A lesson or task that is not open yet sends her back to Today (unless ?preview). */
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -1753,7 +1866,7 @@ const route = () => {
   else if (h === 'writing') v = 'writing';
   else if (h === 'listen') v = 'listen';
   else if ((m = /^listen\/([\w-]+)$/.exec(h))) { v = openTracks().some(t => t.id === m[1]) ? 'listen:' + m[1] : 'listen'; if (v === 'listen') history.replaceState(null, '', '#listen'); }
-  else if (h === 'progress' || h === 'sprint') { v = current() || PREVIEW ? 'p' : 'today'; if (h === 'sprint') target = 'sprint'; }
+  else if (h === 'progress' || h === 'sprint' || h === 'cando') { v = current() || PREVIEW ? 'p' : 'today'; if (h !== 'progress') target = h; }
   else if (h === 'earlier') v = earlierList().length ? 'earlier' : 'today';
   else if ((m = /^lesson(\d+)(?:\/([\w-]+))?$/.exec(h))) {
     const n = +m[1];
