@@ -109,20 +109,34 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .plan h3{margin:22px 0 6px}
 .plan .ptop th{width:9.5em;font-size:14px;color:var(--muted)}
 .plan ul{margin:0;padding-left:1.1em}
-.plan .pstages td{font-size:14px}
 #planbox{max-width:none}
-.plan .pstages td:first-child{width:11em}.plan .pstages td:nth-child(2){width:13em}
-.plan .pstages .ia{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:600}
-.plan .pstages .nw{white-space:nowrap}
-.plan .pproc{margin:0;padding-left:0;list-style:none;display:grid;gap:6px;min-width:18em}
+.plan .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 22px}
+.plan .pgrid h3{margin:10px 0 4px;font-size:15px}
+.plan .pgrid p{margin:0}
+.plan .pgrid > div:last-child{grid-column:1/-1}
+.plan .pprob li{margin:0 0 6px}
+.plan .pst{border-top:1px solid var(--line)}
+.plan .pst:last-child{border-bottom:1px solid var(--line)}
+.plan .pst > summary{display:grid;grid-template-columns:4.2em 1fr;gap:12px;padding:9px 0;cursor:pointer;list-style:none}
+.plan .pst > summary::-webkit-details-marker{display:none}
+.plan .pst > summary:hover .pn b{color:var(--acc)}
+.plan .pst[open] > summary .pn b{color:var(--acc)}
+.plan .pst .pt{font-weight:600;font-variant-numeric:tabular-nums}
+.plan .pst .pa{font-size:14px;color:var(--muted)}
+.plan .pst .pbody{padding:0 0 12px calc(4.2em + 12px);font-size:14px}
+.plan .ia{display:inline-block;padding:0 8px;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:600}
+.plan .pmore{margin-top:16px}
+.plan .pmore > summary{cursor:pointer;color:var(--acc);font-size:14px}
+.plan .pproc{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
 .plan .pproc .gm{font-weight:600;color:var(--acc);margin-right:4px;white-space:nowrap}
+@media (max-width:600px){.plan .pst .pbody{padding-left:0}}
 @media print{
   body.printplan header.bar,body.printplan .planc,body.printplan .errcol,body.printplan #pane > :not(#planbox),body.printplan .tbar,body.printplan footer{display:none!important}
   body.printplan #planbox{display:block!important;border:0}
   body.printplan #planbox > summary,body.printplan [data-printplan]{display:none}
   body.printplan .teach{display:block}
   body.printplan .pane .box{max-width:none}
-  body.printplan .plan .pproc{min-width:0}
+  body.printplan .plan .pst .pbody{display:block}
 }
 .field{display:grid;gap:4px}
 .field label{font-size:14px;font-weight:600}
@@ -155,6 +169,8 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .prevbox{border-left:3px solid var(--ok);padding:4px 0 4px 14px;font-size:15px}
 .prevbox b{font-size:14px;color:var(--muted)}
 .prevbox p{margin:2px 0}
+.prevbox ul{margin:4px 0;padding-left:1.1em}.prevbox li{margin:2px 0}
+.prevbox .prevmore summary{cursor:pointer;font-size:14px;color:var(--acc)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tools .ttl{font-size:14px;color:var(--muted);width:100%}
 .sans{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -613,7 +629,7 @@ const S = [
 { n:1, week:1, title:'Level check: Listening, and how IELTS works', theme:'Getting started',
   goal:'She understands how IELTS works and how your lessons run, and you get a Listening score. The Reading test goes home, timed.',
   stages:[
-    {zs:{ share:'none', you:'The console here. Her workbook in its own window, ready to share in stage 3.', her:'Zoom, and her workbook beside it (it opens on Lesson 1).', sees:'Your face, big. Nothing shared.', tips:['First check: “Can you hear me well? Do you have headphones, paper and a pen?”', 'Tell her: “Zoom writes notes of our lesson. That’s the notice you see.”', 'Press “Copy link for her” below and paste it in the Zoom chat.'] }, m:7, name:'Goal', play:['a1'], do:'Test the sound with 5 seconds of the recording, so step 4 works. Chat for two minutes about her week. Then say today’s goal and ask her to say it back in her own words.', ask:['How was your week?','In your own words: what are we doing today?'], l:1, show:'Today’s goal · How our lessons work'},
+    {zs:{ share:'none', you:'The console here. Her workbook in its own window, ready to share in stage 3.', her:'Zoom, and her workbook beside it (it opens on Lesson 1).', sees:'Your face, big. Nothing shared.', tips:['First check: “Can you hear me well? Do you have headphones, paper and a pen?”', 'Tell her: “Zoom writes notes of our lesson. That’s the notice you see.”', 'Press “Copy link for her” below and paste it in the Zoom chat.'] }, m:7, name:'Goal', play:['a1'], do:'Test the sound with 5 seconds of the recording, so step 4 works. Chat for two minutes about her week. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['How was your week?','Which “I can” line matters most to you? Why?'], l:1, show:'Today’s goal · How our lessons work'},
     {zs:{ share:'none', you:'The console here. Her workbook window ready, not shared.', her:'Her workbook at Lesson 1, scrolled to the top (the table not open yet).', sees:'Your face. Nothing shared while she guesses, so she can’t see the answers.', tips:['When she has guessed, she opens “IELTS at a glance” in her own workbook and checks.', 'Exam words: she taps each card on her side to see the French.', 'If she gets lost, share your workbook window for a moment and point with Annotate → Spotlight, then Stop Share.'] }, m:12, name:'Language: how IELTS works', do:'Don’t explain the test. She guesses first, then opens the table in her workbook and checks. Then the 6 exam words: she reads each example and guesses the meaning before she looks at the French.', ask:['How many parts do you think IELTS has?','How many times do you think you hear each recording?','Which part do you think will be hardest for you? Why?','Your target is 6.0. What do you think that means?'], l:1, show:'IELTS at a glance · Exam words'},
     {zs:{ share:'you', what:'her workbook window, at the Riverside form', you:'The console here. Her workbook window at “Listening: Riverside Sports Centre”.', her:'Your shared window, big. Her own workbook stays open behind Zoom.', sees:'The form, with your underlining and her notes on it.', tips:[ZT.window, 'Think aloud for Question 1 and underline with Annotate → Draw.', 'Then let her write: in the share bar, More → Enable annotation for others (if it says Disable, it’s already on). She writes “number”, “date”, “day” next to each gap with Annotate → Text.', 'Clear the drawings and Stop Share before the recording.'] }, m:10, name:'The task: Listening Part 1', do:'Show the Riverside Sports Centre form. Think aloud for Question 1: “Surname: a family name. It will probably be spelled letter by letter.” She predicts the kind of answer for each other gap: a number, a date, a day, a price?', ask:['What kind of answer goes in gap 2? And gap 7?','What does NO MORE THAN THREE WORDS AND/OR A NUMBER mean?'], l:1, show:'Listening: Riverside Sports Centre'},
     {zs:{ share:'audio', you:'The console at this stage, with the Play button. Microphone muted while it plays.', her:'Her workbook at the Riverside form. Paper and pen. Headphones on.', sees:'Your video. She hears the recording through Zoom.', tips:[ZT.audio, ZT.mutePlay, ZT.stopAudio, 'Second play: share Computer audio again the same way.'] }, m:12, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
@@ -664,7 +680,7 @@ const S = [
 { n:2, week:1, title:'Opinions: a game and a speaking chat', theme:'Getting started',
   goal:'A speaking lesson that feels like play: she gives her opinion in a game, uses the past in “two truths and a lie”, talks for one minute, then has a relaxed speaking chat (Parts 1–3) where you hear her level. No writing today.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up in the Zoom chat: you say times and numbers, she types them. Then say today’s goal (“No writing today”); she says it back.', ask:['Type what you hear: quarter past six.','In your own words: what are we doing today?'], l:2, show:'Today’s goal'},
+    {m:5, name:'Goal', do:'Hello and sound check. Warm-up in the Zoom chat: you say times and numbers, she types them. Then say today’s goal (“No writing today”); she picks the “I can” line that matters most to her and says why.', ask:['Type what you hear: quarter past six.','Which “I can” line matters most to you? Why?'], l:2, show:'Today’s goal'},
     {m:12, name:'Opinion game', do:'You read a fun sentence; she chooses agree, partly agree or disagree and gives a reason with a phrase from the box. Disagree with her sometimes, so she defends her idea. Then she reads two sentences to you.', ask:['Phones should be banned at school. Agree or disagree? Why?','Do you really think so? Why?'], l:2, show:'Opinion game: agree or disagree?'},
     {m:12, name:'Two truths and a lie', do:'You go first: three sentences about last weekend, one is a lie. She asks two questions and guesses. Then her turn, twice. Listen for the past simple and note her mistakes in Error notes.', ask:['Where did you go?','Who did you go with?','Which one is the lie?'], errs:true, l:2, show:'Two truths and a lie'},
     {m:14, name:'Spot the mistake, then a one-minute challenge', do:'She says which of the 6 sentences are wrong and fixes them herself. Then she picks a sentence from the opinion game, thinks for 30 seconds and talks for 1 minute. Then again with a new phrase.', ask:['Right or wrong? Why?','Can you say it again with a phrase you didn’t use?'], errs:true, l:2, show:'Spot the mistake · One-minute challenge'},
@@ -696,7 +712,7 @@ const S = [
 { n:3, week:2, title:'English: school life', theme:'Education', kind:'English',
   goal:'An English lesson, no exam questions: she plans and talks about a school day, reads a short text for meaning, learns the words and present tenses she was missing, and tells it again better.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up on paper: you say 6 times, numbers and words from Lessons 1–2; she writes them. Then say today’s goal; she says it back.', ask:['Write what you hear: quarter to nine.','In your own words: what are we doing today?'], l:3, show:'Today’s goal · Warm-up: times and numbers'},
+    {m:5, name:'Goal', do:'Hello and sound check. Warm-up on paper: you say 6 times, numbers and words from Lessons 1–2; she writes them. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['Write what you hear: quarter to nine.','Which “I can” line matters most to you? Why?'], l:3, show:'Today’s goal · Warm-up: times and numbers'},
     {m:12, name:'Real task: my perfect school day', say:['Say: “Plan your perfect school day in the table. You have 5 minutes. Words are fine, not full sentences.” Then do the first line together.', 'Check the task: “How many minutes do you plan?” (5) “Then how long do you talk?” (1 minute)', 'While she plans: say nothing, but keep your microphone on so she can ask “How do you say…?” Note each word she asks for.'], do:'She plans her perfect school day in the table (5 minutes). Then she tells you about it for 1 minute. You listen, ask “Why?” twice, and note the words she reaches for and doesn’t have.', ask:['What time does your perfect day start? Why?','Which subjects are in it? Which did you leave out?'], errs:true, l:3, show:'Task: my perfect school day'},
     {m:15, name:'Read: a school day in Finland', do:'Lead-in: she guesses two differences between her school and a school in Finland. She reads once for the main idea (3 minutes) and chooses the title. Then the 6 questions; for each answer she shows you the sentence. Last, she says what she thinks.', ask:['What do you think is different in Finland?','Which title is best? Why?','Would you like a school day like this? Why?'], zs:{ share:'none', you:'The console with the answer key.', her:'Her workbook at “Read: a school day in Finland”.', sees:'Your face. Nothing shared.', tips:['She reads on her own screen. Stay quiet while she reads.', 'For each answer ask: “Show me the sentence.” She reads it aloud.'] }, l:3, show:'Read: a school day in Finland'},
     {m:15, name:'Language: words and present tenses', do:'Five Education words: she guesses each from the example, then checks the French; the rest are homework. Then ask the two questions and type her answers in the Zoom chat; she finds the rule. Then the grammar exercise and the corrections, aloud.', ask:['What do you do every Monday?','What are you studying at school these days?','Why “I am studying” here, and not “I study”?'], l:3, show:'Vocabulary: Education · Grammar: present simple or continuous? · Correct the mistake'},
@@ -717,7 +733,7 @@ const S = [
 { n:4, week:2, title:'Exam practice: Listening Part 1 and Speaking Part 1', theme:'Education', kind:'Exam',
   goal:'The exam lesson on Wednesday’s topic: she predicts the answers in Listening Part 1, catches names, numbers and dates within the word limit, and answers Speaking Part 1 with A-R-E.',
   stages:[
-    {m:5, name:'Goal', do:'Ask about the homework. Recycle: she makes a sentence about her school with three Education words from Wednesday. Then say today’s goal; she says it back.', ask:['Which homework was the easiest? Which was the hardest?','Make a sentence with “deadline”… now “assignment”.','In your own words: what are we doing today?'], l:4, show:'Today’s goal'},
+    {m:5, name:'Goal', do:'Ask about the homework. Recycle: she makes a sentence about her school with three Education words from Wednesday. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['Which homework was the easiest? Which was the hardest?','Make a sentence with “deadline”… now “assignment”.','Which “I can” line matters most to you? Why?'], l:4, show:'Today’s goal'},
     {m:12, name:'Language: dictation and spelling', do:'Dictation: start Exercise 1 below; she writes on paper. Then say 4 times and a phone number yourself. Check together.', play:['a3d'], ask:['Which letters or numbers were hard?'], l:4, show:'Exercise 1: Dictation'},
     {m:10, name:'The task: predict and count words', do:'Look at the Greenfield College form. Think aloud for gaps 1–3: “A surname: spelled. An address: a number and a street. A phone number: long.” She predicts 4–10. Then Exercise 3: is each answer within the word limit?', ask:['What kind of answer goes in gap 5? And gap 7?','Why is “on Wednesday evening” wrong here?'], l:4, show:'Exercise 2: Greenfield College · Exercise 3: Word limits'},
     {m:13, name:'Short practice', do:'Play “Greenfield College” once. She writes. Then she reads her answers and you mark them. Play it again; she says “stop” at each of the three traps.', zoom:Z.audio, play:['a3'], l:4, show:'Exercise 2: Greenfield College'},
@@ -786,7 +802,7 @@ const S = [
 { n:5, week:3, title:'English: free time and hobbies', theme:'Free time', kind:'English',
   goal:'An English lesson, no exam questions: she agrees on a weekend plan with you, reads about “slow” hobbies for meaning, learns the words, “used to” and “enjoy + -ing”, and talks about a hobby three times.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up: you say 6 Week 2 words in French; she says the English word and a sentence about her. Then say today’s goal; she says it back.', ask:['How do you say “date limite” in English? Make a sentence.','In your own words: what are we doing today?'], l:5, show:'Today’s goal · Warm-up: last week’s words'},
+    {m:5, name:'Goal', do:'Hello and sound check. Warm-up: you say 6 Week 2 words in French; she says the English word and a sentence about her. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['How do you say “date limite” in English? Make a sentence.','Which “I can” line matters most to you? Why?'], l:5, show:'Today’s goal · Warm-up: last week’s words'},
     {m:12, name:'Real task: a weekend plan', do:'You are her friend. With 200 dirhams, you agree on 3 things to do on Saturday. Disagree with her at least twice, so she has to explain. Note the words and phrases she is missing.', ask:['How about the escape room?','Why do you prefer that?','So what’s our plan?'], errs:true, l:5, show:'Task: a weekend plan'},
     {m:15, name:'Read: the rise of “slow” hobbies', do:'Lead-in: she guesses what a “slow” hobby is. She reads once fast (3 minutes) and says in one sentence what the text is about. Then the 4 questions, and what she thinks.', ask:['What do you think a “slow” hobby is?','What is the text about, in one sentence?','Would you try one of these hobbies? Which one?'], zs:{ share:'none', you:'The console with the answer key.', her:'Her workbook at “Read: the rise of “slow” hobbies”.', sees:'Your face. Nothing shared.', tips:['She reads on her own screen. Stay quiet while she reads.', 'For the last question, let her talk. Reformulate once at the end.'] }, l:5, show:'Read: the rise of “slow” hobbies'},
     {m:15, name:'Language: words, paraphrases and used to', do:'Five Free time words from the example sentences; the rest are homework. The matching exercise aloud: same meaning, different words. Then ask the two questions; she finds the rules for used to and enjoy + -ing, and does the 6 sentences.', ask:['What did you use to do when you were ten that you don’t do now?','What do you enjoy doing at weekends?','Why “enjoy going”, and not “enjoy to go”?'], l:5, show:'Vocabulary: Free time · Same meaning, different words · Grammar: used to, enjoy + -ing'},
@@ -807,7 +823,7 @@ const S = [
 { n:6, week:3, title:'Exam practice: Reading and a paragraph', theme:'Free time', kind:'Exam',
   goal:'The exam lesson on Wednesday’s topic: she scans for sentence-completion answers and copies them exactly, writes one P-E-E-L paragraph, and answers Part 1 and Part 3 questions.',
   stages:[
-    {m:5, name:'Goal', do:'Ask her Reading score from the free practice test if she did it, and the paraphrase quiz. Recycle: three Free time words in sentences. Then say today’s goal; she says it back.', ask:['Which homework was the hardest?','Make a sentence with “take up”… now “give up”.','In your own words: what are we doing today?'], l:6, show:'Today’s goal'},
+    {m:5, name:'Goal', do:'Ask her Reading score from the free practice test if she did it, and the paraphrase quiz. Recycle: three Free time words in sentences. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['Which homework was the hardest?','Make a sentence with “take up”… now “give up”.','Which “I can” line matters most to you? Why?'], l:6, show:'Today’s goal'},
     {m:8, name:'The task: skim and scan', do:'Ask how she finds a phone number in a long message. Then think aloud for Question 1: scan for “customers”, find the paraphrase, copy the words. She does Question 2 the same way, aloud.', ask:['When you look for a phone number in a long message, do you read every word?','Which words in the text mean the same as the question?'], l:6, show:'Skim and scan · Exercise 1: Questions 1–6'},
     {m:12, name:'Short practice', do:'8 minutes: Questions 3–6 alone, underlining the words that give each answer. Then for each answer she shows you the sentence and names the paraphrase.', zoom:Z.silent, l:6, show:'Exercise 1: Questions 1–6'},
     {m:8, name:'Language: linking words', do:'Ask the first question. Then the 8 sentences aloud: she gives each linking word and says why.', ask:['“I was tired, so I went to bed.” Which part is the reason? Which is the result?','What’s the difference between “because” and “so”?'], l:6, show:'Exercise 2: Linking words'},
@@ -830,7 +846,7 @@ const S = [
 { n:7, week:4, title:'English: technology in my life', theme:'Technology', kind:'English',
   goal:'An English lesson, no exam questions: she ranks and defends the technology she couldn’t live without, listens to a short talk for meaning, learns the words and the past tenses, and tells a story three times.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up: you say 6 Week 3 words in French; she says the English word and a sentence about her. Then say today’s goal; she says it back.', ask:['How do you say “abandonner” in English? Make a sentence.','In your own words: what are we doing today?'], l:7, show:'Today’s goal · Warm-up: last week’s words'},
+    {m:5, name:'Goal', do:'Hello and sound check. Warm-up: you say 6 Week 3 words in French; she says the English word and a sentence about her. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['How do you say “abandonner” in English? Make a sentence.','Which “I can” line matters most to you? Why?'], l:7, show:'Today’s goal · Warm-up: last week’s words'},
     {m:12, name:'Real task: things I couldn’t live without', do:'She chooses her top 3 from the list and explains the order. Then give your own top 3, different from hers, and discuss one difference. Note the words she is missing.', ask:['Why is that number one?','Could you live a week without it?','I chose the fridge. Do you agree?'], errs:true, l:7, show:'Task: things I couldn’t live without'},
     {m:15, name:'Listen: my laptop', do:'Lead-in: she guesses what someone might say about their laptop. Play the talk once: what is it about? Play it again for the 4 questions and the past verbs. Check together; then ask what she thinks.', play:['a8'], zoom:Z.audio, ask:['What is the talk about, in one sentence?','Which past verbs did you hear?','Is your phone as important to you as this laptop is to the speaker?'], l:7, show:'Listen: my laptop'},
     {m:15, name:'Language: words and past tenses', do:'Five Technology words from the example sentences; the rest are homework. Ask the two questions and type her answers in the Zoom chat; she finds the rule. Then the grammar exercise aloud, and the irregular verbs fast.', ask:['What did you do last weekend?','What were you doing at 9 o’clock last night?','Why “I was watching” there, and not “I watched”?'], l:7, show:'Vocabulary: Technology · Grammar: past simple or past continuous? · Irregular verbs'},
@@ -855,7 +871,7 @@ const S = [
 { n:8, week:4, title:'Exam practice: Listening Part 2 and Speaking Part 2', theme:'Technology', kind:'Exam',
   goal:'The exam lesson on Wednesday’s topic: she underlines keywords, avoids distractors in Listening Part 2, and makes 1-minute notes to talk for 1.5–2 minutes in Speaking Part 2.',
   stages:[
-    {m:5, name:'Goal', do:'Ask about the week’s homework scores. Recycle: three Technology words in sentences, in the past. Then say today’s goal; she says it back.', ask:['Which homework was the hardest this week?','Make a sentence in the past with “download”.','In your own words: what are we doing today?'], l:8, show:'Today’s goal'},
+    {m:5, name:'Goal', do:'Ask about the week’s homework scores. Recycle: three Technology words in sentences, in the past. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['Which homework was the hardest this week?','Make a sentence in the past with “download”.','Which “I can” line matters most to you? Why?'], l:8, show:'Today’s goal'},
     {m:7, name:'Language: change signals', do:'She reads each sentence and says what is true now. Ask which words changed the meaning.', ask:['Which words tell you the first idea is wrong?'], l:8, show:'Change signals'},
     {m:10, name:'The task: spot the distractor', do:'Think aloud on Question 1 of Exercise 2: underline the keywords. Then the mini-dialogues one at a time: she chooses A, B or C and says why the other two are wrong.', play:['a7d'], ask:['Option A was mentioned too. Why is it wrong?'], l:8, show:'Exercise 1: Spot the distractor · Exercise 2: Riverside Digital Library'},
     {m:13, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, play:['a7', 'a7m'], l:8, show:'Exercise 2: Riverside Digital Library · Extra: label the map'},
@@ -1513,28 +1529,33 @@ const planHTML = s => {
   const P = PLANS[s.n]; if (!P) return '';
   const st = startTimes(s), rest = s.stages[s.stages.length - 1].do.replace(/^.*?\(the first item\)\.\s*(Then )?/, ''), hw = 'The Quick check (5 questions) first. ' + rest.charAt(0).toUpperCase() + rest.slice(1);
   const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const prob = r => `<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`;
   const rows = s.stages.map((x, i) => { const a = typeof P.st[i] === 'string' ? PLAN_KIND[P.st[i]] : P.st[i] || ['', ''];
-    return `<tr><td><b>${i + 1}. ${esc(x.name)}</b><br><span class="nw">${hm(st[i])}–${hm(st[i] + x.m)} · ${x.m} min</span><br><span class="ia">${esc(a[1])}</span>${x.show && s.n ? `<br><span class="small muted">Workbook: ${esc(x.show.split(' · ')[0])}</span>` : ''}</td><td>${esc(a[0])}</td>
-      <td>${x.g ? `<ol class="pproc">${x.g.t.map(r => `<li><span class="gm">${r[0]}–${r[1]}</span> ${gfmt(r[2])}</li>`).join('')}</ol>${x.g.early ? `<p class="small"><b>If early:</b> ${gfmt(x.g.early)}</p>` : ''}${x.g.late ? `<p class="small"><b>If late:</b> ${gfmt(x.g.late)}</p>` : ''}` : esc(x.do)}</td></tr>`; }).join('');
+    return `<details class="pst"><summary><span class="pt">${hm(st[i])}<br><span class="small muted">${x.m} min</span></span><span class="pn"><b>${i + 1}. ${esc(x.name)}</b> <span class="ia">${esc(a[1])}</span><br><span class="pa">${esc(a[0])}</span></span></summary>
+      <div class="pbody">${x.show && s.n ? `<p class="small muted">Workbook: ${esc(x.show.split(' · ')[0])}</p>` : ''}${x.g ? `<ol class="pproc">${x.g.t.map(r => `<li><span class="gm">${r[0]}–${r[1]}</span> ${gfmt(r[2])}</li>`).join('')}</ol>${x.g.early ? `<p class="small"><b>If early:</b> ${gfmt(x.g.early)}</p>` : ''}${x.g.late ? `<p class="small"><b>If late:</b> ${gfmt(x.g.late)}</p>` : ''}` : `<p>${esc(x.do)}</p>`}</div></details>`; }).join('');
   return `<details class="box" id="planbox"><summary>Lesson plan</summary><div class="in plan">
-    <p class="acts"><button type="button" class="btn ghost" data-printplan>Print or save as PDF</button> <span class="small muted">Everything a teacher needs to teach this lesson without planning. The procedure is the same as each step’s teaching guide.</span></p>
     <h2 class="ptitle">Lesson ${s.n}: ${esc(s.title)}</h2>
-    <table class="ptop"><tbody>
-      <tr><th>When</th><td>${isTimed(s) ? esc(longOf(s)) + ' · ' + spanOf(s) + ' Morocco time · ' : ''}${total(s)} minutes on Zoom · Week ${s.week}: ${esc(s.theme)}</td></tr>
-      <tr><th>Student</th><td>One student, 15, IELTS Academic, about Band 4–4.5 (target 6.0). Nervous about tests: keep it low-pressure and never say “test” or “level”. Her workbook is open on her side; you share only its window.</td></tr>
-      <tr><th>Main aim</th><td>${esc(P.aim)}</td></tr>
-      <tr><th>Subsidiary aims</th><td>${li(P.sub)}</td></tr>
-      <tr><th>By the end she can</th><td>${li(CANDO[s.n])}<p class="small muted">The same lines are her goal in the workbook. She picks one at the start, rates them all at the end, and says “Today I learned…” with an example.</p></td></tr>
-      <tr><th>Your personal aim</th><td>${esc(PLAN_ME)}</td></tr>
-      <tr><th>Assumptions</th><td>${li(P.assume)}</td></tr>
-      <tr><th>Materials</th><td>${li([`Her workbook, Lesson ${s.n} (she sees it; you share its window when a step says so).`].concat(s.audio.map(a => 'Recording: ' + a.title + ' (Play buttons on its step).'), ['Error notes in this console; the Zoom chat for the clinic.']))}</td></tr>
-      <tr><th>Homework</th><td>${esc(hw)}</td></tr>
-    </tbody></table>
-    <h3>Anticipated problems and solutions</h3>
-    <table class="pprob"><thead><tr><th>Problem</th><th>Solution</th></tr></thead><tbody>${P.probs.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
-    <h3>Procedure</h3>
-    <p class="small muted">${esc(PLAN_IA)}</p>
-    <div class="scroll"><table class="pstages"><thead><tr><th>Stage, time, interaction</th><th>Stage aim</th><th>Procedure (minute by minute)</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small muted" style="margin-top:-6px">${isTimed(s) ? esc(longOf(s)) + ' · ' + spanOf(s) + ' Morocco time · ' : ''}${total(s)} minutes · Week ${s.week}: ${esc(s.theme)}</p>
+    <div class="pgrid">
+      <div><h3>Main aim</h3><p>${esc(P.aim)}</p></div>
+      <div><h3>By the end she can</h3>${li(CANDO[s.n])}</div>
+      <div><h3>Watch out for</h3><ul class="pprob">${P.probs.slice(0, 3).map(prob).join('')}</ul></div>
+    </div>
+    <h3>Stages <span class="small muted" style="font-weight:400">Click a stage for its minute-by-minute steps.</span></h3>
+    <div class="pstages">${rows}</div>
+    <details class="pmore"><summary>More: subsidiary aims, assumptions, materials, homework${P.probs.length > 3 ? ', all problems' : ''}</summary>
+      <table class="ptop"><tbody>
+        <tr><th>Student</th><td>One student, 15, IELTS Academic, about Band 4–4.5 (target 6.0). Nervous about tests: keep it low-pressure and never say “test” or “level”. Her workbook is open on her side; you share only its window.</td></tr>
+        <tr><th>Subsidiary aims</th><td>${li(P.sub)}</td></tr>
+        <tr><th>Your personal aim</th><td>${esc(PLAN_ME)}</td></tr>
+        <tr><th>Assumptions</th><td>${li(P.assume)}</td></tr>
+        <tr><th>Materials</th><td>${li([`Her workbook, Lesson ${s.n} (she sees it; you share its window when a step says so).`].concat(s.audio.map(a => 'Recording: ' + a.title + ' (Play buttons on its step).'), ['Error notes in this console; the Zoom chat for the clinic.']))}</td></tr>
+        <tr><th>Homework</th><td>${esc(hw)}</td></tr>
+        ${P.probs.length > 3 ? `<tr><th>All problems</th><td><ul class="pprob">${P.probs.map(prob).join('')}</ul></td></tr>` : ''}
+        <tr><th>Interaction</th><td class="small">${esc(PLAN_IA)}</td></tr>
+      </tbody></table>
+    </details>
+    <p class="acts"><button type="button" class="btn ghost" data-printplan>Print or save as PDF</button> <span class="small muted">Printing opens every stage. The steps are the same as each step’s teaching guide.</span></p>
   </div></details>`;
 };
 /* The answer-key paragraphs of a lesson, by their bold label. */
@@ -1682,12 +1703,19 @@ const renderChips = () => {
 /* The next lesson is the first one that has not ended yet, by date. */
 const nextSession = () => LESSONS.find(s => lessonEnd(s) !== null && Date.now() < lessonEnd(s)) || LESSONS.find(s => !LOGS['s' + s.n]) || LESSONS[LESSONS.length - 1];
 const prevOf = s => S.filter(x => x.n < s.n && LOGS['s' + x.n]).pop();
+/* Notes as short points: one per line, or one per sentence when they are a paragraph. */
+const notePoints = t => { t = String(t || '').trim(); if (!t) return [];
+  const lines = t.split(/\n+/).map(x => x.replace(/^\s*[-•*\d.)]+\s*/, '').trim()).filter(Boolean);
+  return lines.length > 1 ? lines : t.split(/(?<=[.!?])\s+(?=[A-Z“"(])/).map(x => x.trim()).filter(Boolean); };
 const prevHTML = s => {
   const p = prevOf(s); if (!p) return '';
-  const lg = LOGS['s' + p.n], ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0;
+  const lg = LOGS['s' + p.n], ne = lg.errors ? String(lg.errors).split('\n').filter(x => x.trim()).length : 0, name = p.n ? 'Lesson ' + p.n : 'the first call';
   const f = lg.fields && typeof lg.fields === 'object' ? Object.entries(lg.fields).filter(e => String(e[1]).trim()).map(e => esc(e[0]) + ': <b>' + esc(e[1]) + '</b>').join(' · ') : '';
-  return `<div class="prevbox"><b>From ${p.n ? 'Lesson ' + p.n : 'the first call'}${lg.date ? ', ' + esc(shortDate(lg.date)) : ''}</b>
-    ${lg.notes ? `<p>${esc(lg.notes)}</p>` : ''}${lg.hw ? `<p>Homework: ${esc(lg.hw)}</p>` : ''}${f ? `<p class="muted">${f}</p>` : ''}${ne ? `<p class="muted">Mistakes noted: ${ne}</p>` : ''}</div>`;
+  const pts = notePoints(lg.notes), top = pts.slice(0, 3), more = pts.slice(3);
+  const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  const extra = (more.length ? `<ul>${li(more)}</ul>` : '') + (f ? `<p class="muted">${f}</p>` : '');
+  return `<div class="prevbox"><b>From ${name}${lg.date ? ', ' + esc(shortDate(lg.date)) : ''}</b>
+    ${top.length ? `<ul>${li(top)}</ul>` : ''}${lg.hw ? `<p>Homework: ${esc(lg.hw)}</p>` : ''}${ne ? `<p class="muted">Mistakes noted: ${ne}</p>` : ''}${extra ? `<details class="prevmore"><summary>More from ${name}${more.length ? ' (' + more.length + ' more ' + (more.length > 1 ? 'points' : 'point') + ')' : ''}</summary>${extra}</details>` : ''}</div>`;
 };
 const whereText = () => db ? 'This is the claude.ai copy. It saves your lessons to claude.ai.'
   : sb ? `Signed in as ${sb.email}. Lessons save to the English Hills database, so they are there on any computer.`
@@ -2360,7 +2388,7 @@ const renderSession = () => {
   main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { setView(b.dataset.open); if (innerWidth < 1280) $('#planfold').open = false; }));
   main.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { if (b.dataset.view === 'stage' && VIEW === 'beforebox') goStage(0); setView('stage'); }));
   $('#backstep').addEventListener('click', () => setView('stage'));
-  main.querySelectorAll('[data-printplan]').forEach(b => b.addEventListener('click', () => { document.body.classList.add('printplan'); window.print(); }));
+  main.querySelectorAll('[data-printplan]').forEach(b => b.addEventListener('click', () => { const pb = $('#planbox'), shut = [...pb.querySelectorAll('details:not([open])')]; shut.forEach(d => d.open = true); document.body.classList.add('printplan'); window.print(); setTimeout(() => shut.forEach(d => d.open = false), 500); }));
   setView(T.el > 0 || T.i > 0 ? 'stage' : 'beforebox');
   if (innerWidth < 1280) $('#planfold').open = false;
   new IntersectionObserver(es => document.body.classList.toggle('clockoff', !es[0].isIntersecting)).observe($('#clock'));

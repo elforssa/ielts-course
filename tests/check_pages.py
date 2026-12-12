@@ -337,7 +337,7 @@ with sync_playwright() as p:
             problems.append(f'console S{n}: lesson length is not {want} ({total})')
         if n > 0:
             c.evaluate("document.querySelector('[data-open=\"planbox\"]').click()"); c.wait_for_timeout(50)
-            if not c.is_visible('#planbox') or c.locator('#planbox .pstages tbody tr').count() != c.locator('#sched li').count() or 'Main aim' not in (c.text_content('#planbox') or '') or c.locator('#planbox .pproc li').count() < 10:
+            if not c.is_visible('#planbox') or c.locator('#planbox .pst').count() != c.locator('#sched li').count() or 'Main aim' not in (c.text_content('#planbox') or '') or 'Watch out for' not in (c.text_content('#planbox') or '') or c.locator('#planbox .pproc li').count() < 10:
                 problems.append(f'console S{n}: the lesson plan is missing, or has not one row per stage with its procedure')
             c.evaluate("document.querySelector('[data-go=\"0\"]').click()")
         for i in range(c.locator('#sched li').count()):
