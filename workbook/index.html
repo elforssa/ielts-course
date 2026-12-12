@@ -435,10 +435,10 @@ const LQUIZ = {
   ]},
   'q-l2': { title: 'Quick check: Lesson 2', items: [
     { q: 'Which is correct?', opts: ['I am agree.', 'I agree.', 'I am agreeing.'], a: 1 },
-    { q: 'The best way to give your opinion in an essay:', opts: ['According to me,', 'In my opinion,', 'For me opinion,'], a: 1 },
-    { q: 'An essay introduction should…', opts: ['give your opinion clearly', 'tell a long story', 'list all your examples'], a: 0 },
-    { q: 'The minimum number of words in Task 2:', opts: ['150', '200', '250'], a: 2 },
-    { q: 'How many minutes should you spend on Task 2?', opts: ['20', '40', '60'], a: 1 }
+    { q: 'The best way to give your opinion:', opts: ['According to me,', 'In my opinion,', 'For me opinion,'], a: 1 },
+    { q: 'Last weekend I ___ to a concert.', opts: ['was', 'go', 'went'], a: 2 },
+    { q: 'In A-R-E, the R means…', opts: ['a reason (because…)', 'a question', 'a repeat'], a: 0 },
+    { q: 'You don’t know a word in English. You say:', opts: ['nothing, and stop', 'the word in French', '“It’s a kind of…”'], a: 2 }
   ]},
   'q-l3': { title: 'Quick check: Lesson 3', items: [
     { q: 'Right now I ___ for my exams.', opts: ['study', 'am studying'], a: 1 },
@@ -551,34 +551,41 @@ ${vtable('exam')}
 <h4>Quick check</h4>
 <div class="lquiz" data-lquiz="q-l1"></div>
 `},
-{ n:2, week:1, title:'First try: Speaking, and Writing Task 2 explained', html:`
+{ n:2, week:1, title:'Opinions: a game and a speaking chat', html:`
 <h4>Today’s goal</h4>
-<p class="goal">I try a full Speaking test, and I learn how to plan a Task 2 essay.</p>
+<p class="goal">I give my opinion in English. I play two speaking games, and I have a speaking chat with my teacher.</p>
+<p class="inst">No writing today. Just talk, have fun, and make mistakes: that’s how you learn.</p>
 <div class="card"><p><b>Words for our lessons</b></p><p><b>part</b>: IELTS has four parts (Listening, Reading, Writing, Speaking) &middot; <b>Next / Back</b>: the buttons under each step &middot; <b>share your screen</b>: show me your screen in Zoom &middot; <b>the chat</b>: where we type in Zoom &middot; <b>unmute</b>: turn your microphone on &middot; <b>fee</b>: the price you pay &middot; <b>quick check</b>: 5 questions at the end</p></div>
-<h4>Language: giving your opinion <span class="where">Out loud</span></h4>
-<div class="card"><p><b>Useful phrases</b></p><p>In my opinion, &hellip; &middot; I believe that &hellip; &middot; I (strongly) agree that &hellip; &middot; I partly agree that &hellip; &middot; I disagree that &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
+<h4>Opinion game: agree or disagree? <span class="where">Out loud</span></h4>
+<div class="card"><p><b>Useful phrases</b></p><p>I agree. &middot; I partly agree. &middot; I disagree. &middot; In my opinion, &hellip; &middot; I believe that &hellip; &middot; This is because &hellip; &middot; For example, &hellip;</p></div>
+<p class="inst">Your teacher reads a sentence. Choose: agree, partly agree or disagree. Then say why. There are no wrong answers.</p>
+<ol>
+<li>Phones should be banned at school.</li>
+<li>There should be no homework at the weekend.</li>
+<li>Video games are good for teenagers.</li>
+<li>Summer holidays are too long.</li>
+<li>Everyone should learn to cook at school.</li>
+<li>It’s better to live in a big city than in a small town.</li>
+</ol>
+<p class="inst">Your turn: read sentences 5 and 6 to your teacher. Does he agree?</p>
+<h4>Two truths and a lie <span class="where">Out loud</span></h4>
+<p class="inst">Say three sentences about last weekend or last summer. Two are true. One is a lie. Your teacher asks questions and guesses the lie.</p>
+<div class="card"><p><b>Talk about the past</b></p><p>I <b>went</b> to&hellip; &middot; I <b>saw</b>&hellip; &middot; I <b>ate</b>&hellip; &middot; I <b>played</b>&hellip; &middot; I <b>was</b> at home.</p><p><b>Ask questions:</b> Where <b>did</b> you go? &middot; Who <b>did</b> you go with? &middot; <b>Did</b> you like it?</p></div>
+<h4>Spot the mistake <span class="where">Out loud</span></h4>
 <p class="inst">Right or wrong? Fix the wrong sentences.</p>
 <ol>
-<li>I am agree that teenagers should help their community.</li>
+<li>I am agree that phones are useful.</li>
 <li>According to me, it is a good idea.</li>
-<li>I believe that young people learn a lot from volunteering.</li>
+<li>I believe that young people learn a lot from games.</li>
 <li>In my opinion, school is enough busy.</li>
 <li>I partly agree with this idea.</li>
-<li>Teenagers should to help old people.</li>
+<li>Teenagers should to help at home.</li>
 </ol>
-<h4>Writing Task 2: the question and the plan</h4>
-<div class="card"><p>Some people believe that teenagers should be required to do unpaid work in their local community as part of their education.</p><p><b>To what extent do you agree or disagree?</b></p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.</p></div>
-<div class="scroll"><table class="stack"><thead><tr><th>Paragraph</th><th>What goes in it</th></tr></thead><tbody>
-<tr><td><b>1. Introduction</b></td><td>The question in your own words, then your opinion (2&ndash;3 sentences).</td></tr>
-<tr><td><b>2. Body 1</b></td><td>Reason 1: explain it and give an example.</td></tr>
-<tr><td><b>3. Body 2</b></td><td>Reason 2: explain it and give an example.</td></tr>
-<tr><td><b>4. Conclusion</b></td><td>Your opinion again, in different words (1&ndash;2 sentences).</td></tr>
-</tbody></table></div>
-<p class="inst">Time: 5 minutes to plan, 30 to write, 5 to check. At least 250 words.</p>
-<h4>Practice: write your introduction <span class="where">In your journal</span></h4>
-<p class="inst">We write it together, in your Writing journal, under the title “Week 1: First essay”. 2 sentences: the question in your own words, then your opinion. This is practice, not a test.</p>
-<h4>Speaking, Parts 1&ndash;3 <span class="where">Out loud</span></h4>
+<h4>One-minute challenge <span class="where">Out loud</span></h4>
+<p class="inst">Choose a sentence from the opinion game. Think for 30 seconds. Then talk for 1 minute: your opinion, a reason, an example. Then try again with a phrase you didn’t use.</p>
+<h4>Speaking chat <span class="where">Out loud</span></h4>
 <div class="card"><p><b>Answer in 3 sentences: A-R-E</b></p><p><b>A</b>nswer &middot; <b>R</b>eason (because&hellip;) &middot; <b>E</b>xample (For example, &hellip;)</p><p><b>When you don’t know a word</b>, don’t stop and don’t use French. Say: “I’m not sure how to say it, but it’s like&hellip;” or “It’s a kind of&hellip;”</p></div>
+<p class="inst">First you ask your teacher two questions from the list. Then he asks you.</p>
 <p><b>Part 1</b></p>
 <ol>
 <li>Do you work or are you a student? What are you studying?</li>
@@ -1052,7 +1059,6 @@ const HW = {
     { id: 'w1-read', after: 2, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
     { id: 'w1-log', after: 2, type: 'tick', page: 'mistakes', label: 'Your error log: read My mistakes and say each sentence correctly', help: 'Your error log is the My mistakes page in this workbook. Your teacher adds the sentences from the error clinic after each lesson. Read each one, say it correctly out loud, then tap to check.' },
     { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Use the Part 2 card from Lesson 2: a place in your city where you like to spend time. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
-    { id: 'w1-essay', after: 2, type: 'tick', link: true, writing: true, mins: 20, label: 'Writing practice: one paragraph with your first reason (20 minutes, after Lesson 2)', help: 'Open your Writing journal. Under the introduction we wrote together, write one paragraph: your first reason, then an example. Short is fine. This is practice, not a test. Your teacher sends you one good point and one thing to work on.' },
     { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
     { id: 'w1-typing', after: 1, type: 'tick', url: 'https://www.keybr.com/', go: 'Open keybr.com', label: 'Typing practice: 10 minutes a week on keybr.com', help: 'The real test is on a computer, so typing matters. Use your own keyboard for now: your teacher will tell you if the test uses a different one. Type slowly with no mistakes first. Speed comes later.' }
   ],

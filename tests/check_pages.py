@@ -143,9 +143,10 @@ with sync_playwright() as p:
     pg.check('[data-tick="w1-log"]')
     if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
         problems.append('workbook: a ticked task is not shown as done in the checklist')
-    pg.evaluate("location.hash='task/w1-essay'"); pg.wait_for_timeout(150)
+    pg.goto(WB + '?preview#task/w2-journal'); pg.wait_for_timeout(300)
     if pg.get_attribute('.item [href*="docs.google.com"]', 'target') != '_blank' or pg.get_attribute('#journal', 'target') != '_blank':
         problems.append('workbook: Writing journal does not open in a new tab')
+    pg.goto(WB + '#homework'); pg.wait_for_timeout(300)
     # timer survives a change of tab
     pg.evaluate("location.hash='task/w1-read'"); pg.wait_for_timeout(150)
     pg.click('[data-timer="w1-read"]'); pg.evaluate("location.hash='mistakes'"); pg.wait_for_timeout(1200)
@@ -248,7 +249,7 @@ with sync_playwright() as p:
         problems.append('workbook online: the key should be kept in the browser and removed from the address')
     if 'My mistakes (9)' not in pg.text_content('#tabs') or 'saved on this device and online' not in pg.text_content('#savenote'):
         problems.append('workbook online: published mistakes or the online note are missing: ' + pg.text_content('#tabs'))
-    pg.goto(WB + '#task/w1-essay'); pg.wait_for_timeout(600)
+    pg.goto(WB + '#task/w1-log'); pg.wait_for_timeout(600)
     if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
         problems.append('workbook online: progress from the database did not show')
     pg.goto(WB + '#writing'); pg.wait_for_timeout(600)
