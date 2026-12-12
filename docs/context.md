@@ -5,7 +5,7 @@ Read this before working on the course. `CLAUDE.md` explains how the files are b
 ## Who's who
 
 - **Maroine (teacher).** Co-founder of English Hills, a language centre in Casablanca. Experienced teacher, but this is his first IELTS student and his first time teaching online. He runs two businesses and travels to China; he's in Morocco until about March 2027. He wants 9–12 teaching hours a week in fixed slots that still work from China (see "My teaching week" in the console).
-- **The student: Israa.** 17, preparing for **IELTS Academic** on the computer-delivered test. Level from the first call on 6 December 2026: **around Band 4–4.5** (speaking and reading only; Sessions 1–2 check listening and writing). Target: **6.0 in about 7 months** (around July 2027). Gets nervous about tests: the first call was framed as "a short chat", not "a test". Keep that tone.
+- **The student: Israa.** 15 (corrected 12 Dec 2026; earlier notes said 17), preparing for **IELTS Academic** on the computer-delivered test. Level from the first call on 6 December 2026: **around Band 4–4.5** (speaking and reading only; Sessions 1–2 check listening and writing). Target: **6.0 in about 7 months** (around July 2027). Gets nervous about tests: the first call was framed as "a short chat", not "a test". Keep that tone.
 - **Her mother, Madame Zemzami.** Pays and is the parent contact. Write to her in **French, formal (vous)**, short WhatsApp messages signed "Maroine". Write to the student in **simple, friendly English**.
 
 ## Schedule

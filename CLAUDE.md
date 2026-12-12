@@ -1,6 +1,6 @@
 # IELTS course: 1-to-1 IELTS Academic preparation on Zoom
 
-Maroine teaches one student (17, IELTS Academic, starting around Band 4–4.5, target 6.0, two 90-minute Zoom lessons a week). This repo holds her workbook and his teaching console. He works on it after each lesson.
+Maroine teaches one student (15, IELTS Academic, starting around Band 4–4.5, target 6.0, two 90-minute Zoom lessons a week). This repo holds her workbook and his teaching console. He works on it after each lesson.
 
 **Read `docs/context.md` first**: who the student and her parent are, the schedule, what the family has been told, and the decisions behind this setup. Update it when any of that changes.
 
