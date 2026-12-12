@@ -26,7 +26,7 @@ Read this before working on the course. `CLAUDE.md` explains how the files are b
 - **Separate from the English Hills admin platform** until there are more students. Then the course moves into the platform, where students have their own logins.
 - **Her link must not show "claude".** That's why the workbook lives on ielts.english-hills.com (Vercel) and the console stays private.
 - **She only sees lessons already taught** (decided 8 December 2026). Each lesson has a release date in the workbook and appears on its lesson day; earlier lessons stay for revision. It keeps her focused; it is not a lock (the page source still holds everything, which is fine because there are no answer keys). If a lesson moves, change its date in both files.
-- **Maroine teaches from the claude.ai copy of the console** (decided 8 December 2026). It is republished from `console/index.html` after each console change.
+- **Maroine teaches from teach.english-hills.com** (decided 12 December 2026). The claude.ai copy of the console (used from 8 December) is retired and no longer republished.
 - **8 December 2026:** the console is also online at https://teach.english-hills.com (Vercel login), saving lessons to a private `ielts` area of the English Hills website database (Supabase), so he can move to it from the claude.ai copy. The console's "Her view on" picker shows the workbook as she sees it on any date.
 - **10 December 2026 (after Lesson 1):** the Reading practice (her reading level check) moved to after Lesson 2, due before Lesson 3, because Maroine told her week 1 is an easy start. Typing practice is 10 minutes a week. Lesson 2 now starts with a numbers and time warm-up, teaches A-R-E before the Speaking test, has 2 Part 3 questions, and runs the first error clinic with her Lesson 1 sentences. Lesson 1 findings (from the Zoom transcript): Listening 4/9, Speaking about 4.0–4.5, teacher talk about 84%.
 - **10 December 2026: English first, then the exam.** Maroine told her mother the course focuses on English until she reaches a better level, then shifts to IELTS exam focus. From Lesson 3 each week has one topic: **Wednesday is an English lesson** (a real task, a text or talk for meaning, the language she was missing, the task again; no exam questions) and **Sunday is an exam lesson on the same topic** (short exam tasks with the language she already has). Homework adds 20 minutes of English she enjoys, 3 times a week. Roughly two-thirds English until the March mock test, then more exam work; full mock tests and timed exam papers become the focus only when her English is around Band 5.
@@ -51,7 +51,7 @@ Read this before working on the course. `CLAUDE.md` explains how the files are b
 
 ## Other materials (on claude.ai, not in this repo)
 
-- Teaching console (claude.ai copy): https://claude.ai/artifact/Df7rv7b4Bb2Dz18EN1D43S
+- Teaching console (claude.ai copy, retired 12 Dec 2026, last updated with the audit changes): https://claude.ai/artifact/Df7rv7b4Bb2Dz18EN1D43S
 - Study plan: https://claude.ai/artifact/4WnmJQ754Biwu11atwThfG
 - Teacher handbook: https://claude.ai/artifact/Kja8pDgvnyDS278FCWoEXa (still describes the older lesson structure)
 - First-call slides: https://claude.ai/artifact/83S1cAnFLLNEW9d2QoSTHU
