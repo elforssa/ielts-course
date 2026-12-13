@@ -635,7 +635,7 @@ const S = [
     {zs:{ share:'audio', you:'The console at this stage, with the Play button. Microphone muted while it plays.', her:'Her workbook at the Riverside form. Paper and pen. Headphones on.', sees:'Your video. She hears the recording through Zoom.', tips:[ZT.audio, ZT.mutePlay, ZT.stopAudio, 'Second play: share Computer audio again the same way.'] }, m:12, name:'Short practice', do:'Play “Riverside Sports Centre” once. She writes on paper. Then she reads her answers aloud and you mark them with the key. Play it again; she says “stop” each time she hears a trap.', zoom:Z.audio, play:['a1'], l:1, show:'Listening: Riverside Sports Centre'},
     BREAK,
     {m:20, name:'Speaking: about you', do:SPEAK + ' Ask the 8 questions in her workbook, one at a time.', errs:true, l:1, show:'Speaking: about you'},
-    Object.assign(CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'), { m:12, zs:{ share:'none', you:'Error notes in the console. The Zoom chat.', her:'The Zoom chat, and her workbook at My mistakes → correction codes.', sees:'Her sentences with codes in the Zoom chat.', tips:['First time: share your workbook window at the correction codes and do one example together, then Stop Share.', ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] } }),
+    Object.assign(CLINIC(1, 'First time: show her the correction codes and do one example together. Today 4 sentences are enough.'), { m:12, show:'Your error log', zs:{ share:'none', you:'Error notes in the console. The Zoom chat.', her:'The Zoom chat, and her workbook at My mistakes → correction codes.', sees:'Her sentences with codes in the Zoom chat.', tips:['First time: share your workbook window at the correction codes and do one example together, then Stop Share.', ZT.chat, 'She reads each sentence aloud, then types the fixed sentence in the chat.'] } }),
     Object.assign(CHECK(1, 'Then open her homework with her (under today’s lesson). The Reading practice (20 minutes, timed, it marks itself) is due before Lesson 2. Tell her to use the same phone or computer for her workbook every time: her ticks and scores are saved on that device only.'), { m:12, zs:{ share:'you', what:'her workbook window, at the homework', you:'The console at this stage. Her workbook window at the homework under Lesson 1.', her:'Her workbook: “What I learned today”, then the homework under Lesson 1.', sees:'What I learned: nothing shared. Homework: your workbook window.', tips:['What I learned: nobody shares. She rates her goals and says her sentence.', 'Homework: you share your workbook window. Today this is safer than asking her to share: the first time on a Mac, Zoom asks her for permission and must restart.', 'Ask her: “Is this the computer you will use every time?” Her ticks are saved on that device.', 'To end: stop recording, copy anything you need from the chat, then End meeting.'] } })
   ],
   notes:['This is a level check: no band today, and no lecture. Every new idea starts with a question to her.','For a Band 4 student, expect about 3–5 out of 9 in this listening.','The Reading test is homework now: 20 minutes of silent reading in class is 20 minutes of you waiting. Her score arrives on WhatsApp.','Ask one question, then wait 5 seconds before you help. Silence while she thinks is fine.','If you recorded the lesson, check Meeting coach afterwards. In 1-to-1, you talking about half the time is normal. If it’s much more, cut explanations, not questions.'],
@@ -1476,7 +1476,22 @@ const CANDO = {
   6: ['I can scan a text for an answer and copy the words exactly.', 'I can write a paragraph with a point, an explanation, an example and a link.', 'I can answer a Part 3 question with my opinion, a reason and an example.'],
   7: ['I can say which technology I couldn’t live without, and why.', 'I can tell a short story in the past: “I was doing… when… happened.”', 'I can use 3 new Technology words.'],
   8: ['I can underline the keywords before I listen, and spot the wrong options (distractors).', 'I can make Part 2 notes in 1 minute.', 'I can talk for 1.5 to 2 minutes from my notes.']
+};// Her workbook's steps for each lesson, in order (the <h4> headings without their label). The checks compare them with the workbook: change both.
+const WBSTEPS = {
+  1: ['Today’s goal', 'How our lessons work', 'IELTS at a glance', 'Exam words', 'Listening: Riverside Sports Centre', 'Speaking: about you', 'Your error log', 'What I learned today'],
+  2: ['Today’s goal', 'Listen and read: two students', 'Useful language', 'Spot the mistake', 'Build an answer', 'Opinion game: agree or disagree?', 'Speaking chat: Part 1', 'What I learned today'],
+  3: ['Today’s goal', 'Warm-up: times and numbers', 'Task: my perfect school day', 'Read: a school day in Finland', 'Vocabulary: Education', 'Grammar: present simple or continuous?', 'Correct the mistake', 'Task again: my school, my week', 'What I learned today'],
+  4: ['Today’s goal', 'Exercise 1: Dictation', 'Exercise 2: Greenfield College', 'Exercise 3: Word limits', 'How to answer Part 1: A-R-E', 'Speaking: Education', 'What I learned today'],
+  5: ['Today’s goal', 'Warm-up: last week’s words', 'Task: a weekend plan', 'Read: the rise of “slow” hobbies', 'Vocabulary: Free time', 'Same meaning, different words', 'Grammar: used to, enjoy + -ing', 'Task again: a hobby I would like to try', 'What I learned today'],
+  6: ['Today’s goal', 'Skim and scan', 'Exercise 1: Questions 1–6', 'Exercise 2: Linking words', 'A good paragraph: P-E-E-L', 'Exercise 3: Write a paragraph', 'Speaking: Free time', 'What I learned today'],
+  7: ['Today’s goal', 'Warm-up: last week’s words', 'Task: things I couldn’t live without', 'Listen: my laptop', 'Vocabulary: Technology', 'Grammar: past simple or past continuous?', 'Irregular verbs', 'Task again: a day technology helped me', 'What I learned today'],
+  8: ['Today’s goal', 'Change signals', 'Exercise 1: Spot the distractor', 'Exercise 2: Riverside Digital Library', 'Extra: label the map', 'Part 2: your note grid', 'Cue cards 2 and 3', 'Card 4 (homework)', 'What I learned today'],
 };
+
+// Her step numbers for a console stage: where its `show` sections sit in her workbook (WBSTEPS). [] for the Break and the clinic.
+const herSteps = x => { const l = WBSTEPS[x && x.l]; if (!l || !x.show) return []; return [...new Set(x.show.split(' · ').map(t => l.indexOf(t) + 1).filter(k => k > 0))].sort((a, b) => a - b); };
+const herLabel = k => !k.length ? '' : k.length === 1 ? String(k[0]) : k[0] + '–' + k[k.length - 1];
+
 const PLAN_KIND = {
   G: ['To settle her, recycle the last lesson, and agree today’s goal: she picks the “I can” line that matters most to her.', 'T–S'],
   B: ['To rest. You choose her sentences for the clinic.', '–'],
@@ -2309,7 +2324,7 @@ const renderSession = () => {
       <p class="lab"><span>Before</span></p>
       <ul class="sched side"><li><button type="button" data-open="beforebox"><span class="dot">0</span><span class="n">Zoom setup</span></button></li>${PLANS[s.n] ? '<li><button type="button" data-open="planbox"><span class="dot">P</span><span class="n">Lesson plan</span></button></li>' : ''}</ul>
       <p class="lab"><span>The lesson</span><span id="lclock"></span></p>
-      <ol class="sched side" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="dot">${i + 1}</span><span class="n">${esc(x.name)}</span><span class="m">${hm(st[i])}</span></button></li>`).join('')}</ol>
+      <ol class="sched side" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="dot" title="Her workbook step">${herLabel(herSteps(x)).split('–')[0] || (x.name === 'Break' ? '☕' : '·')}</span><span class="n">${esc(x.name)}${herSteps(x).length > 1 ? ` <span class="m">(her ${herLabel(herSteps(x))})</span>` : ''}</span><span class="m">${hm(st[i])}</span></button></li>`).join('')}</ol>
       <p class="lab"><span>After and reference</span></p>
       <ul class="sched side">
         <li><button type="button" data-open="logbox"><span class="dot">✓</span><span class="n">Finish lesson</span></button></li>
@@ -2706,7 +2721,7 @@ const paintTimer = () => {
     $('#sprog').style.width = Math.min(100, Math.max(0, (full - T.rem) / full * 100)) + '%';
     $('#startbtn').textContent = T.run ? 'Pause' : (T.el > 0 ? 'Resume' : 'Start');
     $('#lclock').textContent = fmt(el) + ' of ' + total(cur) + ':00' + (rem < 0 ? ' · over time' : '');
-    const pf = $('#planfoldn'); if (pf) pf.textContent = 'Step ' + (T.i + 1) + ' of ' + cur.stages.length + ' · ' + x.name;
+    const pf = $('#planfoldn'); if (pf) pf.textContent = (WBSTEPS[cur.n] ? (herSteps(x).length ? 'Her step ' + herLabel(herSteps(x)) + ' of ' + WBSTEPS[x.l].length : x.name === 'Break' ? 'Break' : 'Not in her lesson steps') : 'Step ' + (T.i + 1) + ' of ' + cur.stages.length) + ' · ' + x.name;
   }
   $('#tstage').textContent = (T.i + 1) + '/' + cur.stages.length + ' · ' + x.name;
   $('#tclock').textContent = fmt(rem);
@@ -2726,7 +2741,7 @@ const renderPrev = () => { const b = $('#sprev'); if (b) b.innerHTML = T.i === 0
 const renderStage = () => {
   const x = cur.stages[T.i];
   main.querySelectorAll('#sched li').forEach((li, i) => { li.classList.toggle('cur', VIEW === 'stage' && i === T.i); li.classList.toggle('past', i < T.i); });
-  $('#sn').textContent = (cur.n ? 'Lesson ' + cur.n + ' · ' : '') + 'Step ' + (T.i + 1) + ' of ' + cur.stages.length + ' · ' + x.m + ' minutes';
+  $('#sn').textContent = (cur.n ? 'Lesson ' + cur.n + ' · ' : '') + (WBSTEPS[cur.n] ? (herSteps(x).length ? 'Her step ' + herLabel(herSteps(x)) + ' of ' + WBSTEPS[x.l].length : x.name === 'Break' ? 'Break' : 'Not in her lesson steps') : 'Step ' + (T.i + 1) + ' of ' + cur.stages.length) + ' · ' + x.m + ' minutes';
   $('#sname').textContent = x.name;
   $('#sdo').innerHTML = steps(x.do).map(t => `<li>${esc(t)}</li>`).join('');
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
@@ -2741,7 +2756,7 @@ const renderStage = () => {
   if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}" ${EXT}>Open slide ${x.slide}</a>`; }
   else if (x.l) {
     sh.style.display = '';
-    sh.innerHTML = `<b>She looks at:</b><span>Lesson ${x.l} · ${esc(x.show || '')}</span><a class="btn ghost" href="${wbHref(x.l, x.show, true)}" ${EXT}>Open in her workbook</a><button type="button" class="linkbtn" id="copylink">Copy link for her</button>`;
+    sh.innerHTML = `<b>She looks at:</b><span>Lesson ${x.l} · ${herSteps(x).length ? 'Step ' + herLabel(herSteps(x)) + ' of ' + WBSTEPS[x.l].length + ' · ' : ''}${esc(x.show || '')}</span><a class="btn ghost" href="${wbHref(x.l, x.show, true)}" ${EXT}>Open in her workbook</a><button type="button" class="linkbtn" id="copylink">Copy link for her</button>`;
     $('#copylink').addEventListener('click', async () => { const ok = await copyText(wbHref(x.l, x.show, false)); $('#copylink').textContent = ok ? 'Copied: paste it in the Zoom chat' : 'Copy didn’t work'; });
   }
   else { sh.style.display = 'none'; sh.innerHTML = ''; }

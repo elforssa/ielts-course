@@ -19,6 +19,48 @@ CON = (ROOT / 'console' / 'index.html').as_uri()
 problems = []
 
 
+
+def step_sync_problems():
+    """Console and workbook must agree on her steps (Lesson 2, 13 Dec 2026: the numbers differed and the lesson went wrong)."""
+    import html as H
+    out = []
+    wb = (ROOT / 'workbook' / 'index.html').read_text(encoding='utf-8')
+    co = (ROOT / 'console' / 'index.html').read_text(encoding='utf-8')
+    def blocks(src):
+        st = [(int(m.group(1)), m.start()) for m in re.finditer(r"^\{ n:(\d+), week", src, re.M)]
+        return {n: src[a:(st[k + 1][1] if k + 1 < len(st) else a + 40000)] for k, (n, a) in enumerate(st)}
+    wsteps = {}
+    for n, blk in blocks(wb).items():
+        hs = re.findall(r'<h4>(.*?)</h4>', blk)
+        wsteps[n] = [re.sub('<[^>]+>', '', H.unescape(re.sub(r'<span class="where[^"]*">.*?</span>', '', h))).strip().replace("'", '’') for h in hs]
+    m = re.search(r"const WBSTEPS = \{\n(.*?)\n\};", co, re.S)
+    if not m:
+        return ['console: WBSTEPS (her workbook steps) is missing']
+    csteps = {int(k): re.findall(r"'([^']*)'", v) for k, v in re.findall(r"^\s*(\d+): \[(.*)\],?$", m.group(1), re.M)}
+    if csteps != wsteps:
+        bad = sorted(n for n in set(csteps) | set(wsteps) if csteps.get(n) != wsteps.get(n))
+        out.append(f'console: WBSTEPS differs from the workbook steps for Lesson(s) {bad} (change both)')
+    for n, blk in blocks(co).items():
+        if n == 0 or n not in wsteps:
+            continue
+        stages = blk[blk.find('stages:['):blk.find('notes:[')]
+        seen, last = set(), 0
+        for tok in re.finditer(r"show:'([^']*)'|CHECK\(", stages):
+            items = ['What I learned today'] if tok.group(0).startswith('CHECK') else tok.group(1).split(' · ')
+            idx = []
+            for t in items:
+                if t not in wsteps[n]:
+                    out.append(f'console S{n}: show “{t}” is not a step in her workbook'); continue
+                idx.append(wsteps[n].index(t) + 1)
+            if idx and idx[0] < last:
+                out.append(f'console S{n}: “{items[0]}” comes before an earlier stage’s step in her workbook (order differs)')
+            if idx:
+                last = max(last, idx[0]); seen.update(idx)
+        for k, t in enumerate(wsteps[n], 1):
+            if k not in seen and '(homework)' not in t:
+                out.append(f'console S{n}: her workbook step {k} “{t}” has no console stage')
+    return out
+
 def js_errors(page, bucket, label):
     page.on('pageerror', lambda e: bucket.append(f'{label}: {e}'))
 
@@ -539,6 +581,8 @@ with sync_playwright() as p:
     coc = re.search(canre, (ROOT / 'console' / 'index.html').read_text(), re.S)
     if not wbc or not coc or wbc.group(0) != coc.group(0):
         problems.append('console: CANDO differs from the workbook (change both)')
+    # her step numbers: the console's WBSTEPS is her workbook's step list, and every console stage points at her steps in order
+    problems += step_sync_problems()
 
     # workbook extras: progress page, 60-second sprint, Task 1 chart, map labelling
     w = b.new_page(viewport={'width': 390, 'height': 844})
