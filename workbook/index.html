@@ -1121,10 +1121,10 @@ const FREE = {
 const HW = {
   1: [
     { id: 'w1-qc1', after: 1, type: 'quiz', quiz: 'q-l1', label: 'Quick check: Lesson 1 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
-    { id: 'w1-qc2', after: 2, type: 'quiz', quiz: 'q-l2', label: 'Quick check: Lesson 2 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
-    { id: 'w1-read', after: 2, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
-    { id: 'w1-log', after: 2, type: 'tick', page: 'mistakes', label: 'Your error log: read My mistakes and say each sentence correctly', help: 'Your error log is the My mistakes page in this workbook. Your teacher adds the sentences from the error clinic after each lesson. Read each one, say it correctly out loud, then tap to check.' },
-    { id: 'w1-before', after: 2, type: 'tick', label: 'Record yourself: your answers to the 3 questions from Lesson 2', help: 'Answer the three questions from Build an answer: the area where you live, your weekends, books or films. Use 3 sentences for each: an answer, a reason, an example. Send it on WhatsApp and keep it.' },
+    { id: 'w1-qc2', after: 2, off: true, type: 'quiz', quiz: 'q-l2', label: 'Quick check: Lesson 2 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w1-read', after: 2, off: true, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
+    { id: 'w1-log', after: 2, off: true, type: 'tick', page: 'mistakes', label: 'Your error log: read My mistakes and say each sentence correctly', help: 'Your error log is the My mistakes page in this workbook. Your teacher adds the sentences from the error clinic after each lesson. Read each one, say it correctly out loud, then tap to check.' },
+    { id: 'w1-before', after: 2, off: true, type: 'tick', label: 'Record yourself: your answers to the 3 questions from Lesson 2', help: 'Answer the three questions from Build an answer: the area where you live, your weekends, books or films. Use 3 sentences for each: an answer, a reason, an example. Send it on WhatsApp and keep it.' },
     { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
     { id: 'w1-typing', after: 1, type: 'tick', url: 'https://www.keybr.com/', go: 'Open keybr.com', label: 'Typing practice: 10 minutes a week on keybr.com', help: 'The real test is on a computer, so typing matters. Use your own keyboard for now: your teacher will tell you if the test uses a different one. Type slowly with no mistakes first. Speed comes later.' }
   ],
@@ -1273,7 +1273,9 @@ const when = n => { if (!LESSON_AT[n]) return 'later'; const d = new Date(atUTC(
 const isToday = n => new Date(NOW()).toISOString().slice(0, 10) === LESSON_AT[n].slice(0, 10);
 const current = () => { const o = LESSONS.filter(l => isOpen(l.n)); return o.length ? o[o.length - 1] : null; };
 const nextLesson = () => LESSONS.find(l => LESSON_AT[l.n] && !isOpen(l.n));
-const visHW = w => (HW[w] || []).filter(it => canSee(it.after));
+// off: true hides a task from her (13 Dec 2026: he told her no homework until after Lesson 3); ?preview still shows it.
+const hwSee = it => it.off ? PREVIEW : canSee(it.after);
+const visHW = w => (HW[w] || []).filter(hwSee);
 
 /* ---------- homework ---------- */
 const isDone = it => it.type === 'tick' ? !!S.ticks[it.id] : it.type === 'score' ? S.scores[it.id] !== undefined && S.scores[it.id] !== '' : it.type === 'quiz' ? !!S.quiz[it.quiz] : !!(S.words[it.id] || '').trim();
@@ -1563,7 +1565,7 @@ const barRow = (label, s, t) => `<li><span>${esc(label)}</span><span class="mete
 const renderProgress = () => {
   const open = LESSONS.filter(l => canSee(l.n));
   const qc = open.filter(l => S.quiz['q-l' + l.n]).map(l => barRow('Lesson ' + l.n, S.quiz['q-l' + l.n].s, S.quiz['q-l' + l.n].t));
-  const hw = ALLHW.filter(it => canSee(it.after) && ((it.type === 'quiz' && S.quiz[it.quiz] && !/^q-l/.test(it.quiz)) || (it.type === 'score' && S.scores[it.id] !== undefined && S.scores[it.id] !== '')))
+  const hw = ALLHW.filter(it => hwSee(it) && ((it.type === 'quiz' && S.quiz[it.quiz] && !/^q-l/.test(it.quiz)) || (it.type === 'score' && S.scores[it.id] !== undefined && S.scores[it.id] !== '')))
     .map(it => { const [t] = splitLabel(it); return it.type === 'quiz' ? barRow(t, S.quiz[it.quiz].s, S.quiz[it.quiz].t) : barRow(t, Math.min(+S.scores[it.id] || 0, it.max), it.max); });
   const words = sprintWords(), sp = S.sprint;
   const stop = t => /[.!?…”]$/.test(t) ? t : t + '.';
@@ -1875,7 +1877,7 @@ const route = () => {
     else history.replaceState(null, '', '#today');
   } else if ((m = /^task\/([\w-]+)$/.exec(h))) {
     const it = ALLHW.find(x => x.id === m[1]);
-    if (it && canSee(it.after)) v = 'task:' + it.id;
+    if (it && hwSee(it)) v = 'task:' + it.id;
     else history.replaceState(null, '', '#today');
   } else if ((m = /^week(\d+)$/.exec(h))) {
     const w = +m[1], first = visHW(w)[0];
