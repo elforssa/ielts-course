@@ -302,6 +302,7 @@ body.focus #sdo,body.focus #saskbox,body.focus #sguide,body.focus #szs,body.focu
 .nowcard .nnext{font-size:15px;color:var(--muted)}
 .nowcard .linkbtn{justify-self:start;font-size:14px}
 .gm{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt>li:has(>.gm:empty){grid-template-columns:1fr}.gm:empty{display:none}
 .gel{display:grid;gap:6px;margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
 .gel p{margin:0}
 .gsay{margin:0 14px 14px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
@@ -716,25 +717,25 @@ const S = [
   log:['Speaking band (estimate, from the Part 1 chat)','Part 1: sentences per answer (about)','Quick check (out of 5)','Your talk time % (transcript)'] },
 
 { n:3, week:2, title:'English: school life', theme:'Education', kind:'English',
-  goal:'An English lesson, no exam questions: she plans and talks about a school day, reads a short text for meaning, learns the words and present tenses she was missing, and tells it again better.',
+  goal:'A school lesson built on games: two truths and a lie, steal or skip from a school in Finland, catch the teacher with her own mistakes, and story cards where she beats her own time. Few activities, her answers can be real or invented, and she talks more than you.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up on paper: you say 6 times, numbers and words from Lessons 1–2; she writes them. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['Write what you hear: quarter to nine.','Which “I can” line matters most to you? Why?'], l:3, show:'Today’s goal · Warm-up: times and numbers'},
-    {m:12, name:'Real task: my perfect school day', say:['Say: “Plan your perfect school day in the table. You have 5 minutes. Words are fine, not full sentences.” Then do the first line together.', 'Check the task: “How many minutes do you plan?” (5) “Then how long do you talk?” (1 minute)', 'While she plans: say nothing, but keep your microphone on so she can ask “How do you say…?” Note each word she asks for.'], do:'She plans her perfect school day in the table (5 minutes). Then she tells you about it for 1 minute. You listen, ask “Why?” twice, and note the words she reaches for and doesn’t have.', ask:['What time does your perfect day start? Why?','Which subjects are in it? Which did you leave out?'], errs:true, l:3, show:'Task: my perfect school day'},
-    {m:15, name:'Read: a school day in Finland', do:'Lead-in: she guesses two differences between her school and a school in Finland. She reads once for the main idea (3 minutes) and chooses the title. Then the 6 questions; for each answer she shows you the sentence. Last, she says what she thinks.', ask:['What do you think is different in Finland?','Which title is best? Why?','Would you like a school day like this? Why?'], zs:{ share:'none', you:'The console with the answer key.', her:'Her workbook at “Read: a school day in Finland”.', sees:'Your face. Nothing shared.', tips:['She reads on her own screen. Stay quiet while she reads.', 'For each answer ask: “Show me the sentence.” She reads it aloud.'] }, l:3, show:'Read: a school day in Finland'},
-    {m:15, name:'Language: words and present tenses', do:'Five Education words: she guesses each from the example, then checks the French; the rest are homework. Then ask the two questions and type her answers in the Zoom chat; she finds the rule. Then the grammar exercise and the corrections, aloud.', ask:['What do you do every Monday?','What are you studying at school these days?','Why “I am studying” here, and not “I study”?'], l:3, show:'Vocabulary: Education · Grammar: present simple or continuous? · Correct the mistake'},
+    {m:10, name:'Two truths and a lie: school', do:'She taps her “I can” line. You say 3 short sentences about your school days, one is a lie. She asks 3 questions and guesses. Then she does the same and you guess.', ask:['Did you…? Where did you…? Why did you…?','Which one is the lie?'], errs:true, l:3, show:'Two truths and a lie: school'},
+    {m:20, name:'Finland: steal or skip', do:'She guesses: a longer or shorter day than hers? She reads alone for 5 minutes and types 3 things to steal and 1 to skip. She presents; you play a strict parent who says no, and she defends.', ask:['Longer or shorter than your day?','What would you steal? Why?','And what would you never want?'], errs:true, zs:{ share:'none', you:'The console with the Finland facts in the answer key.', her:'Her workbook at “Finland: steal or skip”.', sees:'Your face. Nothing shared.', tips:['Press Start: 5 minutes of reading, cameras on, microphone on so she can ask a word.', 'Say no to everything, kindly. Lose on purpose when her argument is good.'] }, l:3, show:'Finland: steal or skip'},
     BREAK,
-    {m:15, name:'Task again: my school, my week', do:'She talks about her real school week and compares it with her perfect day: 2 minutes, then the same in 1.5 minutes, then in 1 minute. Before each new round, give back one or two better phrases from the last one. Type her mistakes in Error notes.', errs:true, l:3, show:'Task again: my school, my week'},
-    Object.assign(CLINIC(3, 'Use her sentences from today’s two tasks.'), { m:12 }),
-    Object.assign(CHECK(3, 'Then the homework under today’s lesson: the Education words quiz, the grammar quiz, a 1-minute voice note about her school week, and English for fun.'), { m:11 })
+    {m:10, name:'Catch the teacher', do:'You read your “school days” story with her Lesson 2 mistakes in it. She stops you at each mistake and fixes it. Last, she finds the rule: a finished time takes the past.', ask:['Stop me when you hear a mistake.','Why “had”, not “did”?'], errs:true, l:3, show:'Catch the teacher'},
+    {m:25, name:'Story cards: beat your time', do:'She picks a card, makes notes for 1 minute and talks as long as she can while you time her. Two follow-up questions. Round 2: a new card, and she tries to beat her time.', ask:['What happened next?','How did you feel?'], errs:true, l:3, show:'Story cards: beat your time'},
+    {m:10, name:'Spare: would you rather', do:'Only if you have time; otherwise go straight to the last step. Three school choices: she picks one side and says why, then asks you one.', ask:['Short days or long holidays?','No homework or no exams?','A uniform or no uniform?']},
+    {m:10, name:'She asks, then one line', do:'She asks you 3 questions about your school days. Then she rates her “I can” lines and says her “Today I can…” line. You tell her her longest turn today, against Lesson 2.', ask:['Your turn: 3 questions about my school days.','What can you do today that you couldn’t on Sunday?'], zoom:Z.end, l:3, show:'She asks, then one line'}
   ],
-  notes:['Wednesday is the English lesson: no exam questions, except that the reading questions are secretly an IELTS type (True / False / Not given). Sunday uses the same topic for the exam.','The shape is task, then language, then the task again. The second and third tries are where she improves: don’t cut them.','Catch the words she reaches for and doesn’t have. Give them back after she speaks, add them to Error notes (code WW or ^), and use them in Sunday’s warm-up.','Reformulate: after she speaks, say her idea back in better English, and she says it again. That is feedback after speaking, not an interruption.','Present simple = habits and facts. Present continuous = now, or these days. know, like, want, need, understand: no -ing.'],
+  notes:['Four activities only. Every step is a game with points, and her answers can be real or invented.','Cards, not scripts: each step has one thing to say, the rules, and one note.','Planning is 1 minute, cameras on. No silent blocks.','Grammar comes only from her own mistakes (Catch the teacher). Time her longest turn: Lesson 2 was 58 words, about 30 seconds.'],
   audio:[],
-  key:`<p><b>Warm-up (say each twice):</b> quarter to nine (8.45) · half past three (3.30) · fifteen, then fifty · oh-seven-six-one, four-four-eight · improvers · swimming</p>
-<p><b>Read:</b> title B · 1 FALSE (seven) · 2 TRUE · 3 FALSE (they go outside) · 4 FALSE (free) · 5 NOT GIVEN · 6 FALSE (some parents disagree)</p>
-<p><b>Grammar:</b> 1 walk / am taking · 2 is studying · 3 boils · 4 doesn’t like · 5 is raining · 6 do / go · 7 am preparing · 8 live · 9 are learning · 10 wants</p>
-<p><b>Correct the mistake:</b> 1 I agree with you. · 2 She doesn’t like coffee. · 3 I have studied English for three years. · 4 My father works in a bank. · 5 I know the answer. · 6 Does she play any sport?</p>
-<p><b>Quick check:</b> 1 am studying · 2 works · 3 I know the answer. · 4 money you pay for lessons · 5 half an hour a day</p>`,
-  log:['Read: Finland (out of 7)','Task again: first and last time (seconds)','Quick check (out of 5)','Your talk time % (transcript)'] },
+  key:`<p><b>Two truths and a lie:</b> your 3 sentences, for example: “I was the best at football in my class.” · “I failed a maths exam once.” · “I had a teacher from Japan.” Her questions should use “did”: “Did you…?”, not “You did…?”</p>
+<p><b>Finland facts</b> (for the strict parent): school starts at 7 · about 8.30 or 9 to 2 · a 15-minute break after every 45-minute lesson, outside even in winter · free lunch · about half an hour of homework a day · no national exams until about 18 · some parents want more homework.</p>
+<p><b>Catch the teacher (the story to read):</b> “Last summer I did an accident on my bike. At school I don’t enjoy English, because my teacher make me hate it. Students today are addicts. They do everything in their phone. I like my town because it’s peace. And my new phone is more little than my old one.”</p>
+<p><b>Catch the teacher (answers):</b> did → had · don’t enjoy → didn’t enjoy · make → made · addicts → addicted · in → on · peace → peaceful · more little → smaller. Rule: a finished time = the past (had, went, didn’t enjoy, made).</p>
+<p><b>Story cards:</b> A a teacher you remember · B your best day at school · C a day something went wrong at school. Model at her level: “In primary school I had a teacher called Mr Amine. He was funny and he never shouted. One day I forgot my homework, but he didn’t get angry. He said, ‘Bring it tomorrow.’ I felt happy, and I worked harder in his class.”</p>
+<p><b>Would you rather:</b> short days or long holidays · no homework or no exams · a uniform or no uniform.</p>`,
+  log:['Two truths and a lie: her points','Story cards: round 1 and round 2 (seconds)','Her longest turn (seconds)','Your talk time % (transcript)'] },
 
 { n:4, week:2, title:'Exam practice: Listening Part 1 and Speaking Part 1', theme:'Education', kind:'Exam',
   goal:'The exam lesson on Wednesday’s topic: she predicts the answers in Listening Part 1, catches names, numbers and dates within the word limit, and answers Speaking Part 1 with A-R-E.',
@@ -999,6 +1000,8 @@ const GUIDE = {
     late:'Say: “Everything is under today’s lesson in your workbook. Do the Reading first, before Sunday.” End on time.' }
 ]
 };
+// A step card (13 Dec 2026, from Lesson 3): three lines only, Say / Rules / Note, no minute-by-minute timings. her = her answer (optional).
+const card = (m, say, rules, note, her) => ({ card:true, t:[[0, m, 'Say: ' + say + '\nRules: ' + rules + '\nNote: ' + note].concat(her ? [her] : [])] });
 const gGoal = (hw, goal) => ({ t:[[0,1,'Say hello and check the sound: “Can you hear me well?”'],
     [1,3, hw],
     [3,5,'Say the goal: “' + goal + '” Press “Copy link for her” and paste it in the Zoom chat. She opens Today’s goal and reads the “I can” lines aloud. Ask: “Which one matters most to you? Why?” She taps it, or types her own. Say: “At the end, you tell me if you can do it.”']],
@@ -1074,44 +1077,13 @@ Object.assign(GUIDE, {
   gCheck(10, 'The Reading practice (20 minutes with the timer, before Wednesday). Her error log with today’s clinic sentences. The “before” recording: her answers to today’s 3 questions, sent on WhatsApp. Typing: 10 minutes a week. Say: “No writing this week.”', 'Wednesday at 13:30', 'For example: “Today I learned to answer in 3 sentences. For example, I can say: ‘I prefer films. I think they are relaxing. For example, I watch one every Friday.’”')
 ],
 3: [
-  { t:[[0,1,'Say hello and check the sound: “Can you hear me well? Headphones on?”'],
-    [1,3,'Warm-up on paper. Say each one twice: quarter to nine · half past three · fifteen, then fifty · oh-seven-six-one, four-four-eight · improvers · swimming. She reads them back; check spelling and numbers.'],
-    [3,5,'Say: “Wednesday is our English lesson: no exam questions today. On Sunday we use the same topic for the exam.” Then the goal: “Today you talk about school life, and you use two present tenses.” Press “Copy link for her” and paste it in the Zoom chat. She opens Today’s goal and reads the “I can” lines aloud. Ask: “Which one matters most to you? Why?” She taps it, or types her own. Say: “At the end, you tell me if you can do it.”']],
-    early:'Ask: “What was the best thing about your week?” One follow-up: “Why?”',
-    late:'Warm-up: 3 items, not 6.' },
-  { t:[[0,1,'Say: “Imagine your perfect school day. Plan it in the table: 5 minutes. Then you tell me about it.”'],
-    [1,6,'She types. Camera on, microphone on: she can ask “How do you say…?” Give the word, and note it in Error notes (code WW or ^): these are her missing words.'],
-    [6,8,'Say: “Tell me about your perfect day. One minute.” Listen. Don’t correct.'],
-    [8,11,'Ask “Why?” twice, about her most surprising choices. Then: “Which is better, your perfect day or your real day? Why?”'],
-    [11,12,'One good thing. Then give back 2 better phrases from what she said, for example “School starts at…”, “There are no exams on…”. She repeats them.']],
-    early:'She asks you about your perfect school day. Answer in 3 sentences.',
-    late:'Skip the “Why?” questions; keep the 1-minute talk.' },
-  { t:[[0,2,'Ask: “What do you think is different in a school in Finland?” She guesses two things. Don’t say if she is right.'],
-    [2,5,'Say: “Read quickly, 3 minutes. Then choose the best title.” Stay quiet. Ask: “Which title? Why?” (B.) “Were your guesses right?”'],
-    [5,10,'Say: “Now the 6 sentences: TRUE, FALSE or NOT GIVEN. Not given means the text doesn’t say.” She types. Stay quiet.'],
-    [10,13,'Check each one: “Show me the sentence.” She reads it aloud. For a NOT GIVEN, ask: “Does the text talk about teachers being men or women?”'],
-    [13,15,'Ask: “Would you like a school day like this? Why?” Let her talk. Then reformulate one of her sentences in better English; she says it again.']],
-    early:'Ask: “What is one thing you would change in your school? Why?”',
-    late:'Check 4 of the 6 sentences; the rest she checks herself with the key after the lesson.' },
-  { t:[[0,4,'Five Education words only: tuition fees, assignment, deadline, attendance, lecture. She reads each example aloud, guesses, then taps for the French. For “lecture”: “Careful, it’s not lecture in French.” Say: “The other 5 are in your homework quiz.”'],
-    [4,7,'Ask: “What do you do every Monday?” and “What are you studying at school these days?” Type both answers in the Zoom chat. Ask: “Why ‘I am studying’ in the second one?” She finds the rule: every week = present simple; now, these days = present continuous.'],
-    [7,12,'Grammar exercise, aloud: she gives each answer and says why (“usually”, “at the moment”). About 30 seconds each.'],
-    [12,15,'Correct the mistake: she reads each sentence, finds the mistake and says it correctly. Ask: “What’s the code?” (Ag, T, WF…)']],
-    early:'She makes 2 true sentences about herself: one present simple, one present continuous.',
-    late:'Grammar: odd numbers only. The grammar quiz at home covers the rest.' },
+  card(10, '“Same game as Sunday, about school. I go first.”', 'Your 3 school sentences, one a lie. She asks 3 questions, guesses. Swap. 1 point per right guess.', 'First she taps her “I can” line.', 'For example: “Did you really fail a maths exam? How old were you?”'),
+  card(20, '“Find 3 things you’d steal for your school, and 1 you’d never want.”', '1 min guess, 5 min reading alone (timer), then she presents. You: strict parent, say no. 1 point per argument you can’t answer.', 'Lose on purpose to good arguments.', 'For example: “I’d steal the free lunch, because some students don’t eat at school.”'),
   null,
-  { t:[[0,1,'Say: “Now tell me about your real school week, and compare it with your perfect day. 2 minutes. Then you do it again, faster.” Mute while you type.'],
-    [1,4,'Round 1, 2 minutes. Don’t interrupt. Type her mistakes word for word in Error notes, and the words she is missing.'],
-    [4,6,'Give back 2 better phrases (her idea, better English) and 1 missing word. She says each one. No grammar explanation now.'],
-    [6,8,'Round 2: “The same, in 1 minute 30. Use the new phrases.”'],
-    [8,9,'One more phrase or word, if she needs it.'],
-    [9,11,'Round 3: “The same, in 1 minute.”'],
-    [11,13,'She ticks her success list in her workbook herself. Ask: “Which one didn’t you tick? Why?” Step in only if she is far off. Then: “Which round was easiest? Why?” (Usually the last: she knows what to say.) Say one specific thing that improved.'],
-    [13,15,'Choose 4–6 clear mistakes in Error notes and give each one a code.']],
-    early:'Swap: she asks you about your school days; answer in 3 sentences. Then she asks one follow-up question.',
-    late:'Two rounds, not three.' },
-  gClinic(12, 'Start with the words she was missing in the tasks.'),
-  gCheck(11, 'Go through it: the Education words quiz, the grammar quiz, a 1-minute voice note about her school week, and English for fun (3 times this week, 20 minutes of English she enjoys). Ask: “What will you watch or listen to?”', 'Sunday at 9', 'For example: “Today I learned to use the present continuous for now. For example, I can say: ‘This year I’m studying for the bac, so I usually do homework every evening.’”')
+  card(10, '“I’ll tell you about my school days with your mistakes in it. Stop me and fix them.”', 'Read the story (key) slowly. 1 point per fix.', 'End: finished = past (had, went, made).', ['#Catch the teacher (answers)']),
+  card(25, '“Pick a card. One minute of notes, then talk as long as you can. I’ll time you.”', 'Two rounds, new card in round 2: beat round 1. Ask “What happened next?” “How did you feel?”', 'Real or invented. No corrections while she talks.', ['#Story cards']),
+  card(10, '“Would you rather…?”', 'She picks a side, says why, asks you one.', 'Only if there is time.', 'For example: “Long holidays, because I can travel and rest.”'),
+  card(10, '“Your turn: 3 questions about my school days.”', 'Then she says her “Today I can…” line.', 'Tell her her longest turn against Lesson 2 (about 30 seconds).', 'For example: “Today I can tell a school story in the past.”')
 ],
 4: [
   gGoal('Ask: “Which homework was the easiest? Which was the hardest?” Then recycle Wednesday: “Make a sentence about your school with ‘deadline’… now ‘assignment’… now ‘attendance’.”', 'Today is the exam lesson: Listening Part 1 and Speaking Part 1, on Wednesday’s topic, school.'),
@@ -1323,7 +1295,7 @@ const STEPANS = {
     3: ['#Listening'], 7: ['#Quick check', '#Reading practice'] },
   2: { 0: ['Warm-up: 6.15 · 7.45 · 0766 402'], 1: ['#Two students (the model)', '#Two students, the answers'], 2: ['#Spot the mistake'],
     3: ['#Model answers for the swap'], 5: ['#Opinion game'], 6: ['#Part 1 models'], 7: ['#Her Lesson 1 sentences'], 8: ['#Quick check'] },
-  3: { 0: ['#Warm-up'], 2: ['#Read'], 3: ['#Grammar', '#Correct the mistake'], 7: ['#Quick check'] },
+  3: { 0: ['#Two truths and a lie'], 1: ['#Finland facts'], 3: ['#Catch the teacher (answers)'], 4: ['#Story cards'] },
   4: { 1: ['Dictation: 1 Okafor · 2 BH7 4QT · 3 07723 590 184 · 4 23rd September · 5 £14.50 · 6 room 315 · 7 30 (thirty) · 8 Flat 6, 19 Wellington Road · 9 Bennett · 10 2027, 13 weeks', 'Your times and number: 7.15 · 4.30 · 8.45 · 5.50 · 022 55 401'],
     2: ['Answer types: 1 a surname, spelled · 2 a number (the street is printed) · 3 a phone number · 4 a day · 5 a number (a date: “January” is printed) · 6 a number of weeks · 7 a price · 8 a thing (“a” is printed) · 9 a number · 10 a thing (“the college” is printed).', '#Exercise 3'],
     3: ['#Exercise 2'], 5: ['#A-R-E', '#Model answers for the swap'], 7: ['#Quick check'] },
@@ -1367,21 +1339,7 @@ const HER = {
       4: ['#Her Lesson 1 sentences'],
       10: 'For example: “Tenses. I use the present when I talk about the past, like ‘Last weekend I was to a concert’.”' }
   },
-  3: {
-    0: { 1: ['#Warm-up'], 3: 'For example: “The present simple and the present continuous. Because I mix them up.” Any line is fine; the reason matters.' },
-    1: { 6: 'Model: “In my perfect school day, school starts at ten, because I can sleep more. There are only three lessons: English, art and sport. There are two long breaks, and lunch is free. There is no homework, and school finishes at two.”',
-      8: 'For example: “My perfect day is better, because it starts later. In my real day school starts at eight, and I am always tired in the first lesson.”' },
-    2: { 0: 'Any guesses. In the text: school starts at seven years old, a break after every lesson, free lunch, little homework, no national exams until 18.',
-      2: 'B, “A different kind of school day”. A is only one detail (lunch). C is wrong: there are no exams until 18.',
-      10: ['#Read', 'Teachers being men or women: the text doesn’t say → NOT GIVEN.'],
-      13: 'For example: “Yes, I would. There is less homework, so students have time to rest. For example, I could do sport after school.”' },
-    3: { 0: 'tuition fees: money you pay for lessons · assignment: work you give to the teacher · deadline: the last day to give it · attendance: being in class · lecture: a long talk at university (cours magistral, not “lecture” = reading)',
-      4: ['For example: “Every Monday I have maths and physics.” · “These days I’m studying for my exams.”', 'Rule: every Monday = a habit → present simple. These days, now → present continuous.'],
-      7: ['#Grammar'],
-      12: ['#Correct the mistake', 'Codes: 1 Ag · 2 Ag · 3 T · 4 Ag · 5 T · 6 Ag'] },
-    5: { 0: 'Model: “On a normal school day I get up at seven and school starts at eight. This year I’m studying for the bac, so I have a lot of homework. In my perfect day there is no homework, but in my real week I do homework every evening. I’d like to have more sport, because now we only have it once a week.”',
-      11: 'For example: “The last round, because I knew what to say. I used the new phrases.”' }
-  },
+  3: {},
   4: {
     0: { 1: ['For example: “The words quiz was the easiest. The grammar quiz was the hardest, because I mix up the two present tenses.”', 'deadline: “I must finish my assignment before the deadline.” · assignment: “Our physics assignment is very long.” · attendance: “Attendance at my school is compulsory.”'],
       3: 'For example: “Write names and numbers correctly. Because I lost points in Lesson 1.” Any line is fine; the reason matters.' },
@@ -1470,7 +1428,7 @@ const HER = {
 const CANDO = {
   1: ['I can say the four parts of IELTS and how long each one takes.', 'I can write the names and numbers I hear, like “oh” for zero.', 'I can answer questions about me in 2 sentences or more.'],
   2: ['I can answer a question in 3 sentences: an answer, a reason and an example.', 'I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can keep going in English when I don’t know a word: “It’s a kind of…”.'],
-  3: ['I can talk about my school day for 1 minute.', 'I can use the present simple for habits (“I usually walk”) and the present continuous for now (“I’m studying for an exam”).', 'I can use 3 new Education words.'],
+  3: ['I can ask questions to find the lie, and tell my own two truths and a lie.', 'I can say what I’d steal from a school in Finland, and defend it.', 'I can tell a school story in the past and talk longer the second time.'],
   4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
   5: ['I can agree on a plan with a friend: “How about…?”, “I’d rather…”.', 'I can say what I used to do as a child, and what I enjoy doing now.', 'I can talk about a hobby for 1 minute.'],
   6: ['I can scan a text for an answer and copy the words exactly.', 'I can write a paragraph with a point, an explanation, an example and a link.', 'I can answer a Part 3 question with my opinion, a reason and an example.'],
@@ -1480,7 +1438,7 @@ const CANDO = {
 const WBSTEPS = {
   1: ['Today’s goal', 'How our lessons work', 'IELTS at a glance', 'Exam words', 'Listening: Riverside Sports Centre', 'Speaking: about you', 'Your error log', 'What I learned today'],
   2: ['Today’s goal', 'Listen and read: two students', 'Useful language', 'Spot the mistake', 'Build an answer', 'Opinion game: agree or disagree?', 'Speaking chat: Part 1', 'What I learned today'],
-  3: ['Today’s goal', 'Warm-up: times and numbers', 'Task: my perfect school day', 'Read: a school day in Finland', 'Vocabulary: Education', 'Grammar: present simple or continuous?', 'Correct the mistake', 'Task again: my school, my week', 'What I learned today'],
+  3: ['Two truths and a lie: school', 'Finland: steal or skip', 'Catch the teacher', 'Story cards: beat your time', 'She asks, then one line'],
   4: ['Today’s goal', 'Exercise 1: Dictation', 'Exercise 2: Greenfield College', 'Exercise 3: Word limits', 'How to answer Part 1: A-R-E', 'Speaking: Education', 'What I learned today'],
   5: ['Today’s goal', 'Warm-up: last week’s words', 'Task: a weekend plan', 'Read: the rise of “slow” hobbies', 'Vocabulary: Free time', 'Same meaning, different words', 'Grammar: used to, enjoy + -ing', 'Task again: a hobby I would like to try', 'What I learned today'],
   6: ['Today’s goal', 'Skim and scan', 'Exercise 1: Questions 1–6', 'Exercise 2: Linking words', 'A good paragraph: P-E-E-L', 'Exercise 3: Write a paragraph', 'Speaking: Free time', 'What I learned today'],
@@ -1511,11 +1469,12 @@ const PLANS = {
     assume: ['She has opinions but stops after one sentence; she has not yet heard what a longer answer sounds like.', '“According to me” and “I am agree” come from French.', 'A model and a frame lower her stress; no writing today.'],
     probs: [['She still answers in one sentence.', 'Point to the next part of the frame: “Why?”, then “For example?”. Wait 5 seconds.'], ['She says “I don’t know”.', '“Guess. There’s no wrong answer.” Or give two choices: “Is it good or bad for teenagers?”'], ['She copies Yasmine’s answers word for word.', 'Fine at first. Then ask: “And for you? What’s different?”'], ['She switches to French for a word.', 'Point to the two phrases (“It’s a kind of…”). Give the word once; she says the whole sentence again.']],
     st: ['G', ['To give her a model of good answers: she listens for who answers better (gist), then reads to find the answer, reason and example (noticing).', 'T models, then S'], ['To collect the language for a reason, an example and a missing word, and notice common opinion mistakes.', 'S–T'], ['To practise 3-sentence answers with a frame: you model, she answers, then she asks you (controlled practice).', 'T models, then S–T'], 'B', ['To use A-R-E for opinions in a game with no wrong answers (freer practice, frames on screen).', 'T models, then T–S'], ['To use A-R-E in a short Part 1 chat without the frame, then improve her best answer.', 'S→T'], 'C', 'Q'] },
-  3: { aim: 'To help her talk about her school life fluently and accurately, with the present simple and the present continuous.',
-    sub: ['Vocabulary: Education words (tuition fees, assignment, deadline, attendance, lecture).', 'Grammar: present simple for habits and facts; present continuous for now and these days.', 'Reading for gist and detail (a school day in Finland).', 'Fluency: the same talk three times, faster (2 minutes, 1.5, 1).'],
-    assume: ['She knows both tenses but mixes them up (“I am knowing”).', 'Many English school words are new to her.', 'Task first: the first task shows what she is missing; you teach it; she does the task again.'],
-    probs: [['She asks for many words during the first task.', 'Give them and type them in Error notes: they are the language for stage 4.'], ['She mixes the two present tenses again in the last task.', 'Don’t stop her. Before round 2, give back one sentence in each tense; she repeats it.'], ['The reading takes too long.', 'Check 4 of the 6 sentences; she checks the rest with the key at home.'], ['“Lecture” sounds like the French “lecture”.', 'Ask: “Is it reading?” (No: a long talk at university.)']],
-    st: ['G', ['To set a real speaking task (her perfect school day) and notice the words and grammar she is missing.', 'S, then S→T'], ['To read for gist (the best title) and detail (TRUE / FALSE / NOT GIVEN), and react to the text.', 'S, then S–T'], ['To clarify the Education words and the two present tenses: she finds the rule from her own sentences, then practises.', 'T–S'], 'B', ['To do the task again with the new language, three times and faster (fluency and accuracy).', 'S→T'], 'C', 'Q'] },
+  3: { aim: 'To get her talking about school for longer, through games where her answers can be real or invented.',
+    sub: ['Questions with “did” (two truths and a lie).', 'Reading for her own purpose: what to steal or skip from a school in Finland.', 'The past for finished time, from her own Lesson 2 mistakes (catch the teacher).', 'Fluency: a school story twice, longer the second time.'],
+    assume: ['She talks most in games and opinions, least when she must give examples from her life (Lesson 2: “I don’t know” 10 times).', 'Long silent planning loses her: 1 minute, cameras on.', 'She likes reading and writing more than speaking: she types first, then talks.'],
+    probs: [['She says “I don’t know” about a story card.', '“Invent it. It doesn’t have to be true.” Give a first sentence: “One day in primary school…”'], ['She gives up when you play the strict parent.', 'Say no kindly, then lose on purpose to her best argument.'], ['You talk too much.', 'One line to say per step. Then ask and wait 5 seconds.'], ['She is too quiet in round 2.', 'Ask “What happened next?” and “How did you feel?”; her time includes her answers.']],
+    hw: 'Light: one episode of a series she likes with English subtitles and 3 phrases she noticed; a 1-minute voice note on the story card she didn’t pick; in My mistakes, the Catch the teacher sentences she missed.',
+    st: [['To warm up with a game she can win and practise “did” questions.', 'T–S, then S–T'], ['To read for her own purpose (steal or skip) and defend her choices.', 'S, then S→T'], 'B', ['To fix her own Lesson 2 mistakes when you say them, and notice the rule for the past.', 'S–T'], ['To tell a school story in the past, then a second one, longer.', 'S→T'], ['A spare game if there is time: choices and reasons.', 'T–S, then S–T'], ['To lead: she asks you questions, then rates her goals and says what she can do now.', 'S→T, then T–S']] },
   4: { aim: 'To prepare her for Listening Part 1 and Speaking Part 1 on the school topic: predict answers, write names and numbers correctly, and answer in 2–3 sentences.',
     sub: ['Listening: names, spellings, numbers and dates; the word limit.', 'Exam skill: predicting the type of answer; spotting corrections (traps).', 'Speaking Part 1 with A-R-E, using Wednesday’s Education words.'],
     assume: ['From Lesson 1: “oh” for zero, 15 and 50, quarter past and to, and double letters are weak.', 'She knows A-R-E from Lesson 2 but forgets it under pressure.', 'Wednesday’s words are fresh: recycle them.'],
@@ -1544,7 +1503,7 @@ const PLANS = {
 };
 const planHTML = s => {
   const P = PLANS[s.n]; if (!P) return '';
-  const st = startTimes(s), rest = s.stages[s.stages.length - 1].do.replace(/^.*?\(the first item\)\.\s*(Then )?/, ''), hw = 'The Quick check (5 questions) first. ' + rest.charAt(0).toUpperCase() + rest.slice(1);
+  const st = startTimes(s), rest = s.stages[s.stages.length - 1].do.replace(/^.*?\(the first item\)\.\s*(Then )?/, ''), hw = P.hw || 'The Quick check (5 questions) first. ' + rest.charAt(0).toUpperCase() + rest.slice(1);
   const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const prob = r => `<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`;
   const rows = s.stages.map((x, i) => { const a = typeof P.st[i] === 'string' ? PLAN_KIND[P.st[i]] : P.st[i] || ['', ''];
@@ -2277,9 +2236,9 @@ const sayFor = x => {
   if (/Today I learned|Quick check/.test(n)) return ['Say: “Can you do it now? Be honest: nearly is a good answer.” She rates; you don’t.', 'Her sentence: “Today I learned to… For example, I can say…” If the example has a mistake, give the code, not the answer.', 'Homework: read it from her workbook, not from memory, so she never hears two versions.'];
   return [];
 };
-const gfmt = t => esc(t).replace(/(^|\s)(Say|Ask|She|Check|You):/g, '$1<b>$2:</b>').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" ${EXT}>Open it</a>`);
-const guideHTML = x => !x.g ? '' : `<details class="guide" id="sguidebox"${lget('ielts-console-guide') === false ? '' : ' open'}><summary><span class="zlabel">Teaching guide</span><span class="small muted">minute by minute</span></summary>
-  <ol class="gt">${x.g.t.map(r => `<li data-a="${r[0]}" data-b="${r[1]}"><span class="gm">${r[0]}–${r[1]}</span><span>${gfmt(r[2])}${r[3] ? `<details class="gher"><summary>Her answer</summary><div>${ansParts(cur, r[3])}</div></details>` : ''}</span></li>`).join('')}</ol>
+const gfmt = t => esc(t).replace(/(^|\s)(Say|Ask|She|Check|You|Rules|Note):/g, '$1<b>$2:</b>').replace(/\n/g, '<br>').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" ${EXT}>Open it</a>`);
+const guideHTML = x => !x.g ? '' : `<details class="guide" id="sguidebox"${lget('ielts-console-guide') === false ? '' : ' open'}><summary><span class="zlabel">Teaching guide</span><span class="small muted">${x.g.card ? 'say · rules · note' : 'minute by minute'}</span></summary>
+  <ol class="gt">${x.g.t.map(r => `<li data-a="${r[0]}" data-b="${r[1]}"><span class="gm">${x.g.card ? '' : r[0] + '–' + r[1]}</span><span>${gfmt(r[2])}${r[3] ? `<details class="gher"><summary>Her answer</summary><div>${ansParts(cur, r[3])}</div></details>` : ''}</span></li>`).join('')}</ol>
   ${x.g.late ? `<div class="gel"><p><b>Running late?</b> ${gfmt(x.g.late)}</p></div>` : ''}
   ${sayFor(x).length ? `<div class="gsay"><span class="zlabel">Words to use</span><ul>${sayFor(x).map(w => `<li>${gfmt(w)}</li>`).join('')}</ul></div>` : ''}</details>
   ${x.g.early ? `<div class="filler"><span class="zlabel">Filler: if you finish early</span><p>${gfmt(x.g.early)}</p></div>` : ''}`;
