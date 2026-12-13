@@ -561,7 +561,7 @@ with sync_playwright() as p:
     if g.locator('.okbox [data-ok]').count() != 3:
         problems.append('workbook: the Lesson 3 story cards have no success list to tick')
     g.check('[data-ok="l3-story:0"]')
-    g.goto(WB + '#lesson3/she-asks-then-one-line'); g.wait_for_timeout(200)
+    g.goto(WB + '#lesson3/your-questions-then-one-line'); g.wait_for_timeout(200)
     if g.locator('.rate li').count() != 4 or 'my choice' not in g.text_content('.rate'):
         problems.append('workbook: What I learned today should list the 3 goals, her own goal, and mark her choice')
     g.click('[data-canrate="l3:r1"][data-v="nearly"]')

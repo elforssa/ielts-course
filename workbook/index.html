@@ -529,7 +529,7 @@ const SUCCESS = {
   'l1-speak': ['I answer with 2 sentences or more.', 'I say why: “because…”.', 'When I don’t know a word, I keep going in English.'],
   'l2-minute': ['I start with a phrase: “I agree”, “I partly agree” or “I disagree”.', 'I give a reason: “This is because…”.', 'I give an example: “For example,…”.'],
   'l2-chat': ['I answer each question in 2–3 sentences.', 'I give a reason and an example.', 'When I don’t know a word, I keep going in English: “It’s a kind of…”.'],
-  'l3-story': ['I picked a card and made notes in 1 minute.', 'I beat my best time in round 2 or 3.', 'I used the past: went, had, didn’t…'],
+  'l3-story': ['I picked a card and made notes in 1 minute.', 'I used my teacher’s 2 phrases and beat my time.', 'I used the past: went, had, didn’t…'],
   'l4-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'I use 2 Education words from Wednesday.', 'Part 2: I talk for more than 1 minute.'],
   'l5-again': ['I use “used to” for my childhood.', 'I use “enjoy + -ing” for now.', 'I use 3 Free time words.', 'The third time, I talk for the whole minute.'],
   'l6-para': ['My first sentence answers the question (one clear idea).', 'I explain why or how.', 'I give a specific example.', 'I use at least two linking words.', 'Every sentence has a subject and a verb, and ends with a full stop.'],
@@ -671,10 +671,17 @@ ${vtable('exam')}
 <div class="cando" data-cando="3"></div>
 <p class="inst">The same game as Sunday, about school. Your teacher says 3 sentences about his school days. One is a lie. Ask him 3 questions, then guess. Then it’s your turn.</p>
 <div class="card"><p><b>Ask with “did”:</b> Did you…? &middot; Where did you…? &middot; Why did you…? &middot; How old were you?</p></div>
+<p class="inst">Your turn: type your 3 sentences (1 minute, 2 true, 1 lie).</p>
+<p class="inst">Starters: When I was 10, I… &middot; At school I once… &middot; My best friend at school…</p>
+<ol>
+<li><span class="blank"></span></li>
+<li><span class="blank"></span></li>
+<li><span class="blank"></span></li>
+</ol>
 <p>1 point for each right guess. Me: <span class="blank"></span> &nbsp; My teacher: <span class="blank"></span></p>
 <h4>Finland: steal or skip <span class="where here">Type here</span></h4>
 <p class="inst">Guess first: is a school day in Finland longer or shorter than yours? <span class="blank"></span></p>
-<p class="inst">Now read alone (5 minutes). Find 3 things you’d steal for your school, and 1 thing you’d never want.</p>
+<p class="inst">Now you have 6 minutes to read and type. Find 3 things you’d steal for your school, and 1 thing you’d never want.</p>
 <div class="card">
 <p>In Finland, children start school at the age of seven, later than in most countries. A normal school day starts at about half past eight or nine o’clock and finishes at around two in the afternoon. After every 45-minute lesson, students have a 15-minute break, and they usually go outside, even in winter.</p>
 <p>Lunch is free for every student. Students also have very little homework: about half an hour a day. Teachers believe that children learn better when they have time to rest and play.</p>
@@ -691,22 +698,22 @@ ${vtable('exam')}
 <p class="inst">Tell your teacher. He plays a strict parent who says no. Defend your ideas. 1 point for each argument he can’t answer.</p>
 <div class="card"><p><b>Useful phrases</b></p><p>I’d steal… because… &middot; I’d never want… because… &middot; But think about… &middot; That’s true, but…</p></div>
 <h4>Catch the teacher <span class="where">Out loud</span></h4>
-<p class="inst">Your teacher tells you about his school days. There are mistakes in it. Stop me and fix my mistakes. 1 point each.</p>
+<p class="inst">Your teacher tells you about his school days. There are mistakes in it. Stop him and fix his mistakes. 1 point each.</p>
 <p>My points: <span class="blank"></span></p>
 <h4>Story cards: beat your time <span class="where here">Type here</span></h4>
-<p class="inst">Pick a card. Real or invented: you choose. One minute of notes, then talk as long as you can. Your teacher times you. Three rounds: each time, beat your best time.</p>
+<p class="inst">Pick a card. Real or invented: you choose. One minute of notes, then talk as long as you can. Your teacher times you. Three rounds, a new card each time.</p>
 <div class="card"><p><b>Card A:</b> a teacher you remember</p><p><b>Card B:</b> your best day at school</p><p><b>Card C:</b> a day something went wrong at school</p></div>
-<p><b>Round 1.</b> My card: <span class="blank"></span></p>
-<p>My notes (1 minute, just words): <span class="blank"></span></p>
+<p><b>Round 1: tell it.</b> This is your starting time. My card: <span class="blank"></span></p>
+<p>Notes (just words): when &middot; where &middot; who &middot; what happened &middot; how you felt <span class="blank"></span></p>
 <p>My time: <span class="blank"></span></p>
-<p><b>Round 2.</b> A new card. Beat your best time! My card: <span class="blank"></span></p>
-<p>My notes: <span class="blank"></span></p>
+<p><b>Round 2: use the 2 phrases your teacher gave you.</b> Beat your time! My card: <span class="blank"></span></p>
+<p>Notes (just words): when &middot; where &middot; who &middot; what happened &middot; how you felt <span class="blank"></span></p>
 <p>My time: <span class="blank"></span></p>
-<p><b>Round 3.</b> The last card. Beat your best time! My card: <span class="blank"></span></p>
-<p>My notes: <span class="blank"></span></p>
+<p><b>Round 3: true or invented?</b> Tell it. Your teacher guesses if it really happened. 1 point if you fool him. Beat your time! My card: <span class="blank"></span></p>
+<p>Notes (just words): when &middot; where &middot; who &middot; what happened &middot; how you felt <span class="blank"></span></p>
 <p>My time: <span class="blank"></span></p>
 <div class="success" data-success="l3-story"></div>
-<h4>She asks, then one line <span class="where">Out loud</span></h4>
+<h4>Your questions, then one line <span class="where">Out loud</span></h4>
 <p class="inst">Your turn to ask. Write 3 questions about your teacher’s school days, then ask them.</p>
 <ol>
 <li><span class="blank"></span></li>
