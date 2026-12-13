@@ -100,12 +100,12 @@ with sync_playwright() as p:
     pg.goto(WB + '#earlier'); pg.wait_for_timeout(200)
     if pg.locator('.plist a[href="#lesson1"]').count() != 1 or pg.locator('.plist a[href="#lesson2"]').count() != 1 or pg.locator('#hw1').count() != 1:
         problems.append('workbook: Earlier lessons should list Lessons 1–2 and Week 1 homework')
-    pg.goto(WB + '#lesson3/vocabulary-education'); pg.wait_for_timeout(200)
-    if pg.locator('#main h2#l3-vocabulary-education').count() != 1 or pg.locator('#nav .nrow.on').count() != 1:
-        problems.append('workbook: #lesson3/vocabulary-education did not open that step')
+    pg.goto(WB + '#lesson3/catch-the-teacher'); pg.wait_for_timeout(200)
+    if pg.locator('#main h2#l3-catch-the-teacher').count() != 1 or pg.locator('#nav .nrow.on').count() != 1:
+        problems.append('workbook: #lesson3/catch-the-teacher did not open that step')
     # one step at a time; Next marks the step done and opens the next
     pg.click('#main [data-next]'); pg.wait_for_timeout(200)
-    if 'Step 6 of' not in pg.text_content('#main .kick') or pg.locator('#nav .nrow.done').count() != 1:
+    if 'Step 4 of' not in pg.text_content('#main .kick') or pg.locator('#nav .nrow.done').count() != 1:
         problems.append('workbook: Next did not mark the step done and open the next step')
     pg.goto(WB + '#task/w4-vtech'); pg.wait_for_timeout(200)
     if pg.evaluate('location.hash') != '#today':
@@ -382,7 +382,7 @@ with sync_playwright() as p:
             problems.append(f'console S{n}: lesson length is not {want} ({total})')
         if n > 0:
             c.evaluate("document.querySelector('[data-open=\"planbox\"]').click()"); c.wait_for_timeout(50)
-            if not c.is_visible('#planbox') or c.locator('#planbox .pst').count() != c.locator('#sched li').count() or 'Main aim' not in (c.text_content('#planbox') or '') or 'Watch out for' not in (c.text_content('#planbox') or '') or c.locator('#planbox .pproc li').count() < 10:
+            if not c.is_visible('#planbox') or c.locator('#planbox .pst').count() != c.locator('#sched li').count() or 'Main aim' not in (c.text_content('#planbox') or '') or 'Watch out for' not in (c.text_content('#planbox') or '') or c.locator('#planbox .pproc li').count() < c.locator('#sched li').count():
                 problems.append(f'console S{n}: the lesson plan is missing, or has not one row per stage with its procedure')
             c.evaluate("document.querySelector('[data-go=\"0\"]').click()")
         for i in range(c.locator('#sched li').count()):
@@ -440,17 +440,17 @@ with sync_playwright() as p:
     # timer: real clock, no arrow-key reset, restart needs a confirmation
     c.evaluate("location.hash='s3'"); c.wait_for_timeout(150)
     c.click('[data-go="0"]'); c.click('#startbtn'); c.clock.run_for(65000); c.wait_for_timeout(300)
-    if c.text_content('#clock') != '03:55':
+    if c.text_content('#clock') != '08:55':
         problems.append('console: timer is not counting real time: ' + c.text_content('#clock'))
     c.keyboard.press('ArrowRight'); c.wait_for_timeout(100)
-    if c.text_content('#sname') != 'Goal':
+    if c.text_content('#sname') != 'Two truths and a lie: school':
         problems.append('console: arrow key changed the stage')
     c.click('.menu summary'); c.click('#resetbtn'); c.wait_for_timeout(100)
-    if c.text_content('#clock') != '03:55' or not c.is_visible('#resetyes'):
+    if c.text_content('#clock') != '08:55' or not c.is_visible('#resetyes'):
         problems.append('console: Restart lesson did not ask first')
     c.click('#resetno')
     c.reload(); c.wait_for_timeout(300); c.clock.run_for(2000); c.wait_for_timeout(300)
-    if not ('03:40' <= c.text_content('#clock') < '03:55') or c.text_content('#startbtn') != 'Pause':
+    if not ('08:40' <= c.text_content('#clock') < '08:55') or c.text_content('#startbtn') != 'Pause':
         problems.append('console: running timer did not survive a reload: ' + c.text_content('#clock'))
     c.click('#startbtn')
     # error notes rows
@@ -555,13 +555,13 @@ with sync_playwright() as p:
     g = b.new_page(viewport={'width': 390, 'height': 844})
     js_errors(g, errs, 'workbook goals')
     g.clock.install(time=datetime.datetime.fromisoformat('2026-12-17T10:00+00:00'))
-    g.goto(WB + '#lesson3/todays-goal'); g.wait_for_timeout(200)
+    g.goto(WB + '#lesson3/two-truths-and-a-lie-school'); g.wait_for_timeout(200)
     g.click('[data-canpick="3:1"]'); g.fill('[data-cantxt="l3:own"]', 'I can talk about my teachers.')
-    g.goto(WB + '#lesson3/task-again'); g.wait_for_timeout(200)
-    if g.locator('.okbox [data-ok]').count() != 4:
-        problems.append('workbook: the Lesson 3 task again has no success list to tick')
-    g.check('[data-ok="l3-again:0"]')
-    g.goto(WB + '#lesson3/what-i-learned-today'); g.wait_for_timeout(200)
+    g.goto(WB + '#lesson3/story-cards-beat-your-time'); g.wait_for_timeout(200)
+    if g.locator('.okbox [data-ok]').count() != 3:
+        problems.append('workbook: the Lesson 3 story cards have no success list to tick')
+    g.check('[data-ok="l3-story:0"]')
+    g.goto(WB + '#lesson3/your-questions-then-one-line'); g.wait_for_timeout(200)
     if g.locator('.rate li').count() != 4 or 'my choice' not in g.text_content('.rate'):
         problems.append('workbook: What I learned today should list the 3 goals, her own goal, and mark her choice')
     g.click('[data-canrate="l3:r1"][data-v="nearly"]')
@@ -569,7 +569,7 @@ with sync_playwright() as p:
     g.fill('[data-cantxt="l3:example"]', 'This year I’m studying for the bac.')
     g.reload(); g.wait_for_timeout(300)
     can = g.evaluate("JSON.parse(localStorage.getItem('ielts-workbook-v1')).can")
-    if can.get('l3:pick') != 1 or can.get('ok:l3-again:0') is not True or can.get('l3:r1') != 'nearly' or g.input_value('[data-cantxt="l3:learned"]') != 'use the present continuous for now':
+    if can.get('l3:pick') != 1 or can.get('ok:l3-story:0') is not True or can.get('l3:r1') != 'nearly' or g.input_value('[data-cantxt="l3:learned"]') != 'use the present continuous for now':
         problems.append('workbook: her goal, ticks, ratings or sentence were not saved: ' + str(can))
     g.goto(WB + '#cando'); g.wait_for_timeout(300)
     txt = g.text_content('#main')
