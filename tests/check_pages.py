@@ -141,7 +141,7 @@ with sync_playwright() as p:
         pg.click('#nav [data-step]:last-of-type >> nth=-1'); pg.wait_for_timeout(100)
         if pg.locator('#main .rate li').count() < 2 or pg.locator('#main [data-cantxt$=":learned"]').count() != 1:
             problems.append(f'workbook: lesson {n} does not end with “What I learned today” (ratings and her sentence)')
-        if not re.search(rf"id: 'w\d-qc{n}', after: {n}, type: 'quiz', quiz: 'q-l{n}'", (ROOT / 'workbook' / 'index.html').read_text()):
+        if not re.search(rf"id: 'w\d-qc{n}', after: {n}, (?:off: true, )?type: 'quiz', quiz: 'q-l{n}'", (ROOT / 'workbook' / 'index.html').read_text()):
             problems.append(f'workbook: lesson {n} Quick check is not in the homework')
     for w in range(1, 5):
         pg.evaluate(f"location.hash='week{w}'"); pg.wait_for_timeout(100)
@@ -162,6 +162,9 @@ with sync_playwright() as p:
     js_errors(pg, errs, 'workbook quiz')
     at(pg, '2026-12-14T10:00')
     pg.goto(WB + '#homework'); pg.wait_for_timeout(300)
+    if pg.locator('#nav [data-row="w1-read"], #nav [data-row="w1-before"]').count() or not pg.locator('#nav [data-row="w1-video"]').count():
+        problems.append('workbook: the Lesson 2 homework he told her to skip (off: true) shows, or Week 1 homework is gone')
+    pg.goto(WB + '?preview#homework'); pg.wait_for_timeout(300)
     pg.click('#nav [data-row="w1-read"]'); pg.wait_for_timeout(200)
     pg.click('[data-check="r-roof"]')
     if 'Your score' in pg.text_content('#r-r-roof') or pg.evaluate("JSON.parse(localStorage.getItem('ielts-workbook-v1')||'{}').quiz?.['r-roof']"):
@@ -186,14 +189,14 @@ with sync_playwright() as p:
     wa = urllib.parse.unquote(pg.get_attribute('[data-wa="1"]', 'href'))
     if 'Done:' not in wa or 'Still to do:' not in wa or wa.index('Done:') > wa.index('Still to do:'):
         problems.append('workbook: WhatsApp summary should list done first, then still to do')
-    pg.evaluate("location.hash='task/w1-log'"); pg.wait_for_timeout(150)
-    pg.check('[data-tick="w1-log"]')
-    if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
+    pg.evaluate("location.hash='task/w1-typing'"); pg.wait_for_timeout(150)
+    pg.check('[data-tick="w1-typing"]')
+    if pg.locator('#nav .nrow.done[data-row="w1-typing"]').count() != 1:
         problems.append('workbook: a ticked task is not shown as done in the checklist')
     pg.goto(WB + '?preview#task/w2-journal'); pg.wait_for_timeout(300)
     if pg.get_attribute('.item [href*="docs.google.com"]', 'target') != '_blank' or pg.get_attribute('#journal', 'target') != '_blank':
         problems.append('workbook: Writing journal does not open in a new tab')
-    pg.goto(WB + '#homework'); pg.wait_for_timeout(300)
+    pg.goto(WB + '?preview#homework'); pg.wait_for_timeout(300)
     # timer survives a change of tab
     pg.evaluate("location.hash='task/w1-read'"); pg.wait_for_timeout(150)
     pg.click('[data-timer="w1-read"]'); pg.evaluate("location.hash='mistakes'"); pg.wait_for_timeout(1200)
@@ -216,7 +219,7 @@ with sync_playwright() as p:
     m = b.new_page(viewport={'width': 390, 'height': 844})
     js_errors(m, errs, 'workbook mobile')
     at(m, '2027-01-04T10:00')
-    for h in ['#today', '#lesson8', '#lesson1/exam-words', '#earlier', '#mistakes', '#homework', '#task/w1-read', '#task/w4-card4']:
+    for h in ['#today', '#lesson8', '#lesson1/exam-words', '#earlier', '#mistakes', '#homework', '#task/w1-video', '#task/w4-card4']:
         m.goto(WB + h); m.wait_for_timeout(200)
         if m.evaluate('document.documentElement.scrollWidth') > 392:
             problems.append(f'workbook mobile {h}: page wider than the screen')
@@ -232,7 +235,7 @@ with sync_playwright() as p:
     d = b.new_page(viewport={'width': 1440, 'height': 900})
     js_errors(d, errs, 'workbook computer')
     at(d, '2026-12-14T10:00')
-    d.goto(WB + '#task/w1-read'); d.wait_for_timeout(200)
+    d.goto(WB + '?preview#task/w1-read'); d.wait_for_timeout(200)
     if not (d.is_visible('#nav') and d.is_visible('#main')) or d.evaluate("document.querySelector('.splitbody').children[0].getBoundingClientRect().top !== document.querySelector('.splitbody').children[1].getBoundingClientRect().top"):
         problems.append('workbook computer: list and task should sit side by side, with the text beside the questions')
     d.screenshot(path=str(SHOTS / 'workbook_computer.png'))
@@ -284,7 +287,7 @@ with sync_playwright() as p:
             return route.fulfill(status=403, content_type='application/json', body='{"message":"not allowed"}')
         if body.get('p_data') is not None: pushed.append(body['p_data'])
         return route.fulfill(status=200, content_type='application/json', body=_j.dumps({
-            'progress': {'ticks': {'w1-log': True}, '_t': 1}, 'at': None,
+            'progress': {'ticks': {'w1-typing': True}, '_t': 1}, 'at': None,
             'mistakes': [[{'lesson': 2, 'date': '13 Dec', 'wrong': 'He have a car.', 'code': 'Ag', 'right': 'He has a car.'}]],
             'feedback': [{'id': 'f1', 'task': 'Task 2 essay, Week 1', 'date': 'Mon 14 Dec', 'focus': 'Check every verb.', 'rewrite': ['I am agree.']}]}))
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
@@ -296,8 +299,8 @@ with sync_playwright() as p:
         problems.append('workbook online: the key should be kept in the browser and removed from the address')
     if 'My mistakes (9)' not in pg.text_content('#tabs') or 'saved on this device and online' not in pg.text_content('#savenote'):
         problems.append('workbook online: published mistakes or the online note are missing: ' + pg.text_content('#tabs'))
-    pg.goto(WB + '#task/w1-log'); pg.wait_for_timeout(600)
-    if pg.locator('#nav .nrow.done[data-row="w1-log"]').count() != 1:
+    pg.goto(WB + '#task/w1-typing'); pg.wait_for_timeout(600)
+    if pg.locator('#nav .nrow.done[data-row="w1-typing"]').count() != 1:
         problems.append('workbook online: progress from the database did not show')
     pg.goto(WB + '#writing'); pg.wait_for_timeout(600)
     if pg.locator('.fb [data-rewrite]').count() != 1:
