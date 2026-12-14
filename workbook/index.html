@@ -321,6 +321,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .player .amsg{font-size:15px;font-weight:600;color:var(--acc)}
 .player .slow{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .script{display:grid;gap:4px}
+.vid{margin:0 0 14px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.vid video{display:block;width:100%;height:100%}
+.vscript{margin:0 0 14px}.vscript .ws p{margin:0 0 8px}
+.vq{margin:14px 0 6px;display:grid;gap:6px}.vq label{font-weight:500}
+.vq .qn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:600;font-size:14px;margin-right:4px}
+.vq textarea{box-sizing:border-box;width:100%;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
 .sline{text-align:left;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;line-height:1.5;font-size:17px}
 .sline:hover,.sline.on{background:var(--soft)}
 .sline.on{box-shadow:inset 3px 0 0 var(--acc)}
@@ -1067,6 +1073,13 @@ const REVIEW = [['date limite','deadline'],["bourse d'études",'scholarship'],['
 const POOL = ['deadline','scholarship','give up','habit','repair','download','data','rely on','lecture','screen time','enrol','achievement','device','update','attendance','take up'];
 
 const QUIZ = {
+  'v-karim': { title: '“My school days”: tap your answers', items: [
+    { q: 'Watch once. What is the video about?', opts: ['his favourite holidays', 'his school days', 'his job now'], a: 1 },
+    { q: 'True or false? His favourite subject was English.', opts: ['True', 'False'], a: 1 },
+    { q: 'True or false? Mrs Benali was strict but kind.', opts: ['True', 'False'], a: 0 },
+    { q: 'True or false? He walked to school every morning.', opts: ['True', 'False'], a: 1 },
+    { q: 'True or false? He wants school to start later.', opts: ['True', 'False'], a: 0 }
+  ]},
   'v-edu': { title: 'Education vocabulary: choose the French meaning', kind: 'choice', items: vocabQuiz('edu') },
   'v-free': { title: 'Free time vocabulary: choose the French meaning', kind: 'choice', items: vocabQuiz('free') },
   'v-tech': { title: 'Technology vocabulary: choose the French meaning', kind: 'choice', items: vocabQuiz('tech') },
@@ -1124,6 +1137,28 @@ ${BARS.map((b, i) => `<rect x="${46 + i * 57}" y="${190 - b[1] * 21}" width="38"
 <figcaption>Average hours of screen time per day, by age group</figcaption></figure>
 <p><b>Useful words:</b> the highest &middot; the lowest &middot; rise / increase &middot; fall / decrease &middot; about &middot; compared with &middot; Overall, &hellip;</p>`;
 
+/* Homework videos (workbook/video/, made with tools/video/). The script shows after she has watched to the end once (saved under heard). */
+const VIDEOS = {
+  'h1-karim': { src: 'video/h1-mr-karim.mp4', poster: 'video/h1-mr-karim.jpg', title: '“My school days” with Mr Karim', script: [
+    'Hi! I’m Mr Karim. I’m a teacher now, but today I want to tell you about my school days. I went to a big school in the city, a long time ago, in the nineties!',
+    'My favourite subject was geography. I loved maps, and I wanted to visit every country in the world. In my opinion, geography was the most interesting subject.',
+    'I remember one teacher very well: Mrs Benali, my geography teacher. One day, she brought a big map to class, and we planned an imaginary trip around the world. It was the best lesson ever. She was strict, but she was really kind.',
+    'But not everything was great. I hated waking up at six thirty. School started at eight, and I lived far away, so I took the bus every morning. Some people think early mornings are good for studying, but I was always tired in the first lesson!',
+    'If I could change one thing about my school, I’d start school later, at nine o’clock. I think students learn better when they sleep more.',
+    'What about you? Who’s your favourite teacher, and why? Tell me in your workbook. See you soon!'
+  ], notes: [
+    { id: 'w1-karim-c', q: 'Type 2 phrases he uses to give an opinion or to say “but”.', ph: 'phrase 1, phrase 2', rows: 2 },
+    { id: 'w1-karim-d', q: 'Your turn: Who’s your favourite teacher, and why? Write 2–3 sentences. Real or invented: you choose.', ph: 'My favourite teacher is…', rows: 4 }
+  ] }
+};
+const videoHTML = id => {
+  const v = VIDEOS[id], heard = !!S.heard[id];
+  return `<div class="vid"><video controls playsinline preload="metadata" poster="${v.poster}" data-video="${id}" aria-label="${esc(v.title)}"><source src="${v.src}" type="video/mp4"></video></div>
+    ${heard || PREVIEW ? `<details class="text vscript"><summary>The script <span class="tap">tap to open</span></summary><div class="ws">${v.script.map(x => `<p>${esc(x)}</p>`).join('')}</div></details>` : '<p class="ihelp vnote">The script appears here after you watch the video to the end once.</p>'}`;
+};
+const notesHTML = id => VIDEOS[id].notes.map((x, k) => `<div class="vq"><label for="vq-${x.id}"><span class="qn">${QUIZ_LEN(id) + k + 1}</span> ${esc(x.q)}</label><textarea id="vq-${x.id}" rows="${x.rows}" data-words="${x.id}" placeholder="${esc(x.ph)}"></textarea></div>`).join('') + '<p class="ihelp">Your answers save by themselves. Your teacher reads them before the next lesson.</p>';
+const QUIZ_LEN = id => { const it = ALLHW.find(x => x.video === id); return it && QUIZ[it.quiz] ? QUIZ[it.quiz].items.length : 0; };
+
 /* Free official practice tests (British Council). She has no Cambridge book. */
 const FREE = {
   listening: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening',
@@ -1132,13 +1167,14 @@ const FREE = {
 };
 const HW = {
   1: [
-    { id: 'w1-qc1', after: 1, type: 'quiz', quiz: 'q-l1', label: 'Quick check: Lesson 1 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w1-qc1', after: 1, off: true, type: 'quiz', quiz: 'q-l1', label: 'Quick check: Lesson 1 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w1-karim', after: 2, type: 'quiz', quiz: 'v-karim', video: 'h1-karim', label: 'Watch: “My school days” with Mr Karim (about 15 minutes, before Wednesday)', help: 'Watch the video once, then answer question 1. Watch it again and answer questions 2 to 5. Press Check my answers. Then type your answers to the last two questions.' },
     { id: 'w1-qc2', after: 2, off: true, type: 'quiz', quiz: 'q-l2', label: 'Quick check: Lesson 2 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w1-read', after: 2, off: true, type: 'quiz', quiz: 'r-roof', mins: 20, text: ROOF, label: 'Reading practice: “Rooftop farming” (20 minutes, before Lesson 3)', help: 'Press Start timer, read the text, then answer. When the time is up, stop, even if you haven’t finished. Then press Check my answers.' },
     { id: 'w1-log', after: 2, off: true, type: 'tick', page: 'mistakes', label: 'Your error log: read My mistakes and say each sentence correctly', help: 'Your error log is the My mistakes page in this workbook. Your teacher adds the sentences from the error clinic after each lesson. Read each one, say it correctly out loud, then tap to check.' },
     { id: 'w1-before', after: 2, off: true, type: 'tick', label: 'Record yourself: your answers to the 3 questions from Lesson 2', help: 'Answer the three questions from Build an answer: the area where you live, your weekends, books or films. Use 3 sentences for each: an answer, a reason, an example. Send it on WhatsApp and keep it.' },
-    { id: 'w1-video', after: 1, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
-    { id: 'w1-typing', after: 1, type: 'tick', url: 'https://www.keybr.com/', go: 'Open keybr.com', label: 'Typing practice: 10 minutes a week on keybr.com', help: 'The real test is on a computer, so typing matters. Use your own keyboard for now: your teacher will tell you if the test uses a different one. Type slowly with no mistakes first. Speed comes later.' }
+    { id: 'w1-video', after: 1, off: true, type: 'words', label: 'Watch one English video (5–10 min) with English subtitles. Write 5 new words.', help: 'Type the 5 words here, separated by commas.' },
+    { id: 'w1-typing', after: 1, off: true, type: 'tick', url: 'https://www.keybr.com/', go: 'Open keybr.com', label: 'Typing practice: 10 minutes a week on keybr.com', help: 'The real test is on a computer, so typing matters. Use your own keyboard for now: your teacher will tell you if the test uses a different one. Type slowly with no mistakes first. Speed comes later.' }
   ],
   2: [
     { id: 'w2-series', after: 3, type: 'words', ph: 'phrase 1, phrase 2, phrase 3', label: 'English for fun: one episode of a series you like, with English subtitles (about 30 minutes)', help: 'Choose a series you enjoy. Turn on the English subtitles. When you hear a phrase you like, pause and write it down. Type your 3 favourite phrases here.' },
@@ -1318,6 +1354,7 @@ const taskBody = it => {
   const text = `<details class="text"${wide ? ' open' : ''}><summary>The text <span class="tap">tap to open</span></summary><div class="ws">${it.text}</div></details>`;
   let body = '';
   if (it.help) body += howTo(it.help);
+  if (it.video) body += videoHTML(it.video);
   if (it.url) body += `<p class="ihelp"><a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.go || 'Open it')} &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
   if (it.page) body += `<p class="ihelp"><a href="#${it.page}">Open My mistakes &rsaquo;</a></p>`;
   if (it.link) body += `<p class="ihelp"><a href="${JOURNAL}" target="_blank" rel="noopener">Open my Writing journal &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
@@ -1327,6 +1364,7 @@ const taskBody = it => {
   else {
     if (it.text) body += text;
     if (it.type === 'quiz') body += quizHTML(it.quiz);
+    if (it.video) body += notesHTML(it.video);
   }
   if (it.type === 'score') body += `<div class="field"><label for="sc-${it.id}">My score</label><input type="number" inputmode="numeric" min="0" max="${it.max}" id="sc-${it.id}" data-score="${it.id}"> <span>/ ${it.max}</span></div>`;
   if (it.type === 'words') body += `<div class="field"><input type="text" data-words="${it.id}" aria-label="${it.ph ? 'My phrases' : 'My 5 new words'}" placeholder="${esc(it.ph || 'word, word, word, word, word')}"></div>`;
@@ -1335,7 +1373,7 @@ const taskBody = it => {
 };
 const summary = w => {
   const items = visHW(w), done = items.filter(isDone), todo = items.filter(it => !isDone(it));
-  const line = it => { let s = '- ' + it.label; if (it.type === 'quiz' || it.type === 'score') s += ': ' + status(it); if (it.type === 'words') s += ': ' + S.words[it.id].trim(); return s; };
+  const line = it => { let s = '- ' + it.label; if (it.type === 'quiz' || it.type === 'score') s += ': ' + status(it); if (it.type === 'words') s += ': ' + S.words[it.id].trim(); if (it.video) VIDEOS[it.video].notes.forEach(x => { const a = (S.words[x.id] || '').trim(); if (a) s += '\n  ' + x.q + ' ' + a; }); return s; };
   const lines = [`IELTS homework, Week ${w}`];
   const dl = done.map(line);
   if (dl.length) lines.push('', 'Done:', ...dl);
@@ -1850,6 +1888,13 @@ root.addEventListener('click', e => {
   }
 });
 
+root.addEventListener('ended', e => {
+  const id = e.target.dataset && e.target.dataset.video;
+  if (!id || S.heard[id]) return;
+  S.heard[id] = true; save();
+  const v = e.target.closest('.task'), n = v && v.querySelector('.vnote');
+  if (n) n.outerHTML = `<details class="text vscript" open><summary>The script <span class="tap">tap to open</span></summary><div class="ws">${VIDEOS[id].script.map(x => `<p>${esc(x)}</p>`).join('')}</div></details>`;
+}, true);
 root.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.daily) { const d = dayKey(); S.daily[d] = Object.assign({}, S.daily[d], { [t.dataset.daily]: t.checked }); Object.keys(S.daily).sort().slice(0, -14).forEach(k => delete S.daily[k]); save(); }
