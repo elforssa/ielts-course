@@ -21,6 +21,7 @@ TAIL = 1.5        # and holds this long after its last word
 Q_HOLD = 3.0      # the big question stays after the last words of scene 6
 FAKE_CPS = 13.5   # characters per second for the fake timing
 
+# The voice comes from ElevenLabs quiet (about -35 dB average): it plays at 2.8x (+9 dB), plain gain, no other processing.
 # Workbook colours
 INK, ACC, SOFT, LINE = '#14110f', '#1d2bd8', '#f4f5fb', '#e2e4ec'
 ACC2, ACC3 = '#5b67f0', '#c9cdfb'          # lighter blues
@@ -571,7 +572,7 @@ tl(f"tl.fromTo('#s6-wb',{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.45,ease:'p
 wave(cue(6, 'see') - 0.15, 2)
 
 body = ''.join(f'<div id="sc{s["n"]}" class="scene clip" data-start="{r(s["start"])}" data-duration="{r(s["end"] - s["start"])}">{SCENES[s["n"]]()}</div>' for s in SC)
-audio = ''.join(f'<audio id="vo{s["n"]}" class="clip" src="voice/scene{s["n"]}.mp3" data-start="{r(s["vstart"])}" data-duration="{r(s["vdur"])}" data-volume="1"></audio>'
+audio = ''.join(f'<audio id="vo{s["n"]}" class="clip" src="voice/scene{s["n"]}.mp3" data-start="{r(s["vstart"])}" data-duration="{r(s["vdur"])}" data-volume="2.8"></audio>'
                 for s in SC if s['mp3'])
 MUSIC = os.path.exists(os.path.join(HERE, 'voice', 'music.mp3'))
 if MUSIC:
