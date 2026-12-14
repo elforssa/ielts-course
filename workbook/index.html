@@ -214,6 +214,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);f
 .secnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;padding:0;list-style:none}
 .secnav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px;font-weight:500}
 .ws input.gap{width:8em;max-width:100%;min-height:36px;padding:2px 8px;border:0;border-bottom:1.5px solid var(--muted);border-radius:6px 6px 0 0;background:var(--soft);font-size:16px}
+.ws input.gap.long{width:100%}
+.ws textarea.gap.big{display:block;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--soft);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
 .grp{font-size:20px;margin:18px 0 10px}
 .kick{font-size:15px;font-weight:600;color:var(--acc);margin:0}
 .jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
@@ -423,6 +425,14 @@ const SLOW = `<p class="para"><b>A.</b> In recent years, many young people have 
 <p class="para"><b>E.</b> Not everyone is convinced that the trend will last. Some experts point out that many people start a new hobby with enthusiasm but give up after a few months. Others believe that slow hobbies are popular partly because they look good in photos on social media, which is, ironically, a screen activity.</p>
 <p class="para"><b>F.</b> Still, the shop owners are optimistic. The owner of one small wool shop explained that her youngest customers often come back for more materials, which suggests that, for at least some of them, the hobby has become a habit.</p>`;
 
+// Lesson 3: the Finland text (shown in Fast read, and folded in the later steps) and the 6 sentences she bets on.
+const FINLAND_P = `<p>In Finland, children start school at the age of seven, later than in most countries. A normal school day starts at about half past eight or nine o’clock and finishes at around two in the afternoon. After every 45-minute lesson, students have a 15-minute break, and they usually go outside, even in winter.</p>
+<p>Lunch is free for every student. Students also have very little homework: about half an hour a day. Teachers believe that children learn better when they have time to rest and play.</p>
+<p>There are no national exams until the end of secondary school, when students are about eighteen. Instead, teachers check progress in class. Many people are surprised by this, but Finnish students often do well in international tests.</p>
+<p>Not everyone agrees with the system. Some parents think their children need more homework to prepare for university. But most Finnish students say they enjoy going to school.</p>`;
+const FINLAND = `<div class="card">\n${FINLAND_P}\n</div>`;
+const FINLAND_OPEN = `<details class="reveal"><summary>Open the text</summary><div class="card">${FINLAND_P}</div></details>`;
+const FINLAND_TF = ['Children start school at 7.', 'The school day finishes at about 4 pm.', 'In winter, students stay inside at break.', 'Students pay for lunch.', 'Students have about 30 minutes of homework a day.', 'Students take national exams every year.'];
 const ROOF = `<h4 class="ttl">Rooftop farming in growing cities</h4>
 <p class="para"><b>A.</b> For most of the twentieth century, the flat roofs of city buildings were treated as empty space, used for little more than water tanks and air-conditioning units. Over the past two decades, however, architects and city planners have begun to see these surfaces as a resource. In cities from Montreal to Singapore, roofs now support vegetable beds, beehives and even small fish farms.</p>
 <p class="para"><b>B.</b> Supporters point to several benefits. Plants on a roof absorb part of the sun's heat, which can lower the temperature of the floors below in summer and reduce the need for air conditioning. Planted roofs also hold rainwater for some hours after a storm, which reduces pressure on drainage systems during heavy rain.</p>
@@ -518,7 +528,7 @@ const LQUIZ = {
 const CANDO = {
   1: ['I can say the four parts of IELTS and how long each one takes.', 'I can write the names and numbers I hear, like “oh” for zero.', 'I can answer questions about me in 2 sentences or more.'],
   2: ['I can answer a question in 3 sentences: an answer, a reason and an example.', 'I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can keep going in English when I don’t know a word: “It’s a kind of…”.'],
-  3: ['I can ask questions to find the lie, and tell my own two truths and a lie.', 'I can say what I’d steal from a school in Finland, and defend it.', 'I can tell a school story in the past and talk longer the second time.'],
+  3: ['I can read a text fast and choose the best title.', 'I can find the line in a text that proves an answer.', 'I can give my opinion about a text, with a reason from it.'],
   4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
   5: ['I can agree on a plan with a friend: “How about…?”, “I’d rather…”.', 'I can say what I used to do as a child, and what I enjoy doing now.', 'I can talk about a hobby for 1 minute.'],
   6: ['I can scan a text for an answer and copy the words exactly.', 'I can write a paragraph with a point, an explanation, an example and a link.', 'I can answer a Part 3 question with my opinion, a reason and an example.'],
@@ -529,7 +539,7 @@ const SUCCESS = {
   'l1-speak': ['I answer with 2 sentences or more.', 'I say why: “because…”.', 'When I don’t know a word, I keep going in English.'],
   'l2-minute': ['I start with a phrase: “I agree”, “I partly agree” or “I disagree”.', 'I give a reason: “This is because…”.', 'I give an example: “For example,…”.'],
   'l2-chat': ['I answer each question in 2–3 sentences.', 'I give a reason and an example.', 'When I don’t know a word, I keep going in English: “It’s a kind of…”.'],
-  'l3-story': ['I picked a card and made notes in 1 minute.', 'I used my teacher’s 2 phrases and beat my time.', 'I used the past: went, had, didn’t…'],
+  'l3-write': ['I wrote 5 or 6 sentences.', 'I used 2 facts from the text.', 'I used “but” or “Not everyone agrees”.'],
   'l4-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'I use 2 Education words from Wednesday.', 'Part 2: I talk for more than 1 minute.'],
   'l5-again': ['I use “used to” for my childhood.', 'I use “enjoy + -ing” for now.', 'I use 3 Free time words.', 'The third time, I talk for the whole minute.'],
   'l6-para': ['My first sentence answers the question (one clear idea).', 'I explain why or how.', 'I give a specific example.', 'I use at least two linking words.', 'Every sentence has a subject and a verb, and ends with a full stop.'],
@@ -669,56 +679,72 @@ ${vtable('exam')}
 <h4>Two truths and a lie: school <span class="where">Out loud</span></h4>
 <p class="inst">First, tap the goal that matters most to you.</p>
 <div class="cando" data-cando="3"></div>
-<p class="inst">The same game as Sunday, about school. Your teacher says 3 sentences about his school days. One is a lie. Ask him 3 questions, then guess. Then it’s your turn.</p>
+<p class="inst">The same game as Sunday, about school. Your teacher says 3 sentences about his school days. One is a lie. Ask him 2 questions, then guess. Then it’s your turn.</p>
 <div class="card"><p><b>Ask with “did”:</b> Did you…? &middot; Where did you…? &middot; Why did you…? &middot; How old were you?</p></div>
-<p class="inst">Your turn: type your 3 sentences (1 minute, 2 true, 1 lie).</p>
-<p class="inst">Starters: When I was 10, I… &middot; At school I once… &middot; My best friend at school…</p>
-<ol>
-<li><span class="blank"></span></li>
-<li><span class="blank"></span></li>
-<li><span class="blank"></span></li>
-</ol>
-<p>1 point for each right guess. Me: <span class="blank"></span> &nbsp; My teacher: <span class="blank"></span></p>
-<h4>Finland: steal or skip <span class="where here">Type here</span></h4>
-<p class="inst">Guess first: is a school day in Finland longer or shorter than yours? <span class="blank"></span></p>
-<p class="inst">Now you have 6 minutes to read and type. Find 3 things you’d steal for your school, and 1 thing you’d never want.</p>
+<p class="inst">Your turn. Starters: When I was 10, I… &middot; At school I once… &middot; My best friend at school…</p>
+<p>Points: Me <span class="blank"></span> &nbsp; My teacher <span class="blank"></span></p>
+<h4>4 key words <span class="where here">Type here</span></h4>
+<p class="inst">Match each word with its meaning. Type 1c, 2…</p>
 <div class="card">
-<p>In Finland, children start school at the age of seven, later than in most countries. A normal school day starts at about half past eight or nine o’clock and finishes at around two in the afternoon. After every 45-minute lesson, students have a 15-minute break, and they usually go outside, even in winter.</p>
-<p>Lunch is free for every student. Students also have very little homework: about half an hour a day. Teachers believe that children learn better when they have time to rest and play.</p>
-<p>There are no national exams until the end of secondary school, when students are about eighteen. Instead, teachers check progress in class. Many people are surprised by this, but Finnish students often do well in international tests.</p>
-<p>Not everyone agrees with the system. Some parents think their children need more homework to prepare for university. But most Finnish students say they enjoy going to school.</p>
+<p><b>1</b> secondary school &middot; <b>2</b> national exams &middot; <b>3</b> progress &middot; <b>4</b> international tests</p>
+<p><b>a)</b> how much you improve<br><b>b)</b> tests that students in many countries take<br><b>c)</b> school for students from about 11 to 18<br><b>d)</b> exams for every student in the whole country</p>
 </div>
+<p>My matches: <span class="blank"></span></p>
+<h4>Predict and bet <span class="where here">Type here</span></h4>
+<p class="inst">6 sentences about schools in Finland. You haven’t read anything yet. Guess True or False, and bet 1, 2 or 3 points on each.</p>
+<ol>
+${FINLAND_TF.map(s => `<li>${s}<br>T/F <span class="blank"></span> Bet <span class="blank"></span></li>`).join('\n')}
+</ol>
+<h4>Fast read: pick the title <span class="where here">Type here</span></h4>
+<p class="inst">You have 2 minutes. Read fast. Don’t stop at words you don’t know. Which is the best title?</p>
+<div class="card"><p><b>A</b> Free lunches in Europe<br><b>B</b> A different kind of school day<br><b>C</b> How to pass exams in Finland</p></div>
+<p>My title: <span class="blank"></span></p>
+${FINLAND}
+<h4>Check your bets <span class="where here">Type here</span></h4>
+<p class="inst">Read the text again, slowly. For each sentence, copy the line that proves True or False. Then count your points.</p>
+${FINLAND_OPEN}
+<ol>
+${FINLAND_TF.map(s => `<li>${s}<br>Proof line: <span class="blank long"></span><br>True or False: <span class="blank"></span> Points: <span class="blank"></span></li>`).join('\n')}
+</ol>
+<p><b>Total:</b> <span class="blank"></span></p>
+<h4>Steal or skip <span class="where here">Type here</span></h4>
+<p class="inst">Find 3 things you’d steal for your school, and 1 thing you’d never want.</p>
+${FINLAND_OPEN}
 <p><b>3 things I’d steal:</b></p>
 <ol>
-<li><span class="blank"></span></li>
-<li><span class="blank"></span></li>
-<li><span class="blank"></span></li>
+<li><span class="blank long"></span></li>
+<li><span class="blank long"></span></li>
+<li><span class="blank long"></span></li>
 </ol>
-<p><b>1 thing I’d skip:</b> <span class="blank"></span></p>
+<p><b>1 thing I’d skip:</b> <span class="blank long"></span></p>
 <p class="inst">Tell your teacher. He plays a strict parent who says no. Defend your ideas. 1 point for each argument he can’t answer.</p>
 <div class="card"><p><b>Useful phrases</b></p><p>I’d steal… because… &middot; I’d never want… because… &middot; But think about… &middot; That’s true, but…</p></div>
 <h4>Catch the teacher <span class="where">Out loud</span></h4>
 <p class="inst">Your teacher tells you about his school days. There are mistakes in it. Stop him and fix his mistakes. 1 point each.</p>
 <p>My points: <span class="blank"></span></p>
-<h4>Story cards: beat your time <span class="where here">Type here</span></h4>
-<p class="inst">Pick a card. Real or invented: you choose. One minute of notes, then talk as long as you can. Your teacher times you. Three rounds, a new card each time.</p>
-<div class="card"><p><b>Card A:</b> a teacher you remember</p><p><b>Card B:</b> your best day at school</p><p><b>Card C:</b> a day something went wrong at school</p></div>
-<p><b>Round 1: tell it.</b> This is your starting time. My card: <span class="blank"></span></p>
-<p>Notes (just words): when &middot; where &middot; who &middot; what happened &middot; how you felt <span class="blank"></span></p>
-<p>My time: <span class="blank"></span></p>
-<p><b>Round 2: use the 2 phrases your teacher gave you.</b> Beat your time! My card: <span class="blank"></span></p>
-<p>Notes (just words): when &middot; where &middot; who &middot; what happened &middot; how you felt <span class="blank"></span></p>
-<p>My time: <span class="blank"></span></p>
-<p><b>Round 3: true or invented?</b> Tell it. Your teacher guesses if it really happened. 1 point if you fool him. Beat your time! My card: <span class="blank"></span></p>
-<p>Notes (just words): when &middot; where &middot; who &middot; what happened &middot; how you felt <span class="blank"></span></p>
-<p>My time: <span class="blank"></span></p>
-<div class="success" data-success="l3-story"></div>
-<h4>Your questions, then one line <span class="where">Out loud</span></h4>
-<p class="inst">Your turn to ask. Write 3 questions about your teacher’s school days, then ask them.</p>
+<h4>Steal the phrases <span class="where here">Type here</span></h4>
+<p class="inst">Good writers show two sides. Find 3 phrases in the text that do that, or that give an opinion.</p>
+${FINLAND_OPEN}
 <ol>
-<li><span class="blank"></span></li>
-<li><span class="blank"></span></li>
-<li><span class="blank"></span></li>
+<li><span class="blank long"></span></li>
+<li><span class="blank long"></span></li>
+<li><span class="blank long"></span></li>
+</ol>
+<p class="inst">Finish my sentence: your teacher says the start, you finish it with a reason. 1 point each.</p>
+<p>My points: <span class="blank"></span></p>
+<h4>Write it <span class="where here">Type here</span></h4>
+<p class="inst">Would you like a school day like Finland’s? Write 5 or 6 sentences. Use 2 facts from the text and one of today’s phrases. No dictionary.</p>
+<div class="card"><p><b>Plan</b></p>
+<p>1 Your opinion: I’d like… / I wouldn’t like…<br>2 Reason 1, with a fact from the text.<br>3 Reason 2, with a fact from the text.<br>4 The other side: Some people think…, but… / Not everyone agrees…<br>5 Your ending: So, in my opinion…</p></div>
+${FINLAND_OPEN}
+<p><span class="blank big"></span></p>
+<div class="success" data-success="l3-write"></div>
+<h4>Your questions, then one line <span class="where">Out loud</span></h4>
+<p class="inst">Write 3 questions about your teacher’s school days, then ask them.</p>
+<ol>
+<li><span class="blank long"></span></li>
+<li><span class="blank long"></span></li>
+<li><span class="blank long"></span></li>
 </ol>
 <div class="learned" data-learned="3"></div>
 `},
@@ -1116,7 +1142,8 @@ const HW = {
   ],
   2: [
     { id: 'w2-series', after: 3, type: 'words', ph: 'phrase 1, phrase 2, phrase 3', label: 'English for fun: one episode of a series you like, with English subtitles (about 30 minutes)', help: 'Choose a series you enjoy. Turn on the English subtitles. When you hear a phrase you like, pause and write it down. Type your 3 favourite phrases here.' },
-    { id: 'w2-story', after: 3, type: 'tick', label: 'Voice note: the story card you didn’t pick (1 minute)', help: 'Look at the story cards from Lesson 3. Pick the card you didn’t use. Make notes for 1 minute. Then record a 1-minute voice note and send it to your teacher on WhatsApp. Real or invented: you choose.' },
+    { id: 'w2-steal', after: 3, type: 'tick', label: 'Voice note: one thing you’d steal from Finland’s schools, and why (1 minute)', help: 'Choose one thing from the Finland text. Say what it is and why you’d like it at your school. Use a fact from the text. Record a 1-minute voice note and send it to your teacher on WhatsApp.' },
+    { id: 'w2-story', after: 3, off: true, type: 'tick', label: 'Voice note: the story card you didn’t pick (1 minute)', help: 'Look at the story cards from Lesson 3. Pick the card you didn’t use. Make notes for 1 minute. Then record a 1-minute voice note and send it to your teacher on WhatsApp. Real or invented: you choose.' },
     { id: 'w2-fix', after: 3, type: 'tick', page: 'mistakes', label: 'My mistakes: fix the sentences you missed in Catch the teacher (5 minutes)', help: 'Open My mistakes. Find the sentences from Lesson 3. Say each one correctly, out loud.' },
     { id: 'w2-qc3', after: 3, off: true, type: 'quiz', quiz: 'q-l3', label: 'Quick check: Lesson 3 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w2-qc4', after: 4, type: 'quiz', quiz: 'q-l4', label: 'Quick check: Lesson 4 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
@@ -1318,7 +1345,8 @@ const summary = w => {
 };
 
 /* ---------- lessons ---------- */
-const gapify = l => { let k = 0; return l.html.replace(/<span class="blank"><\/span>/g, () => `<input class="gap" type="text" data-gap="l${l.n}-${k++}" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">`); };
+// <span class="blank"></span> is a short box; "blank long" a full-width line; "blank big" a box for a paragraph.
+const gapify = l => { let k = 0; return l.html.replace(/<span class="blank( long| big)?"><\/span>/g, (_, v) => v === ' big' ? `<textarea class="gap big" rows="7" data-gap="l${l.n}-${k++}" aria-label="Your answer"></textarea>` : `<input class="gap${v ? ' long' : ''}" type="text" data-gap="l${l.n}-${k++}" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">`); };
 /* A lesson is shown one step at a time: each <h4> section is a step that folds away. */
 const stepsOf = l => {
   const box = document.createElement('div'); box.innerHTML = gapify(l);
