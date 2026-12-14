@@ -162,8 +162,21 @@ with sync_playwright() as p:
     js_errors(pg, errs, 'workbook quiz')
     at(pg, '2026-12-14T10:00')
     pg.goto(WB + '#homework'); pg.wait_for_timeout(300)
-    if pg.locator('#nav [data-row="w1-read"], #nav [data-row="w1-before"]').count() or not pg.locator('#nav [data-row="w1-video"]').count():
-        problems.append('workbook: the Lesson 2 homework he told her to skip (off: true) shows, or Week 1 homework is gone')
+    if pg.locator('#nav [data-row="w1-read"], #nav [data-row="w1-before"], #nav [data-row="w1-qc1"], #nav [data-row="w1-video"], #nav [data-row="w1-typing"]').count() or not pg.locator('#nav [data-row="w1-karim"]').count():
+        problems.append('workbook: homework he switched off (off: true) shows, or the Mr Karim video is missing')
+    # The homework video: it plays in the card, the script shows only after one full watch, her typed answers save
+    pg.goto(WB + '#task/w1-karim'); pg.wait_for_timeout(300)
+    if pg.locator('.task video[data-video="h1-karim"]').count() != 1 or pg.get_attribute('.task video', 'autoplay') is not None:
+        problems.append('workbook: the Mr Karim video player is missing (or autoplays)')
+    if pg.locator('.vscript').count():
+        problems.append('workbook: the video script shows before she has watched to the end')
+    pg.evaluate("document.querySelector('video[data-video]').dispatchEvent(new Event('ended'))"); pg.wait_for_timeout(200)
+    if pg.locator('.vscript').count() != 1:
+        problems.append('workbook: the video script did not appear after the video ended')
+    pg.fill('[data-words="w1-karim-d"]', 'My favourite teacher is kind.')
+    pg.reload(); pg.wait_for_timeout(300)
+    if pg.input_value('[data-words="w1-karim-d"]') != 'My favourite teacher is kind.' or pg.locator('.vscript').count() != 1:
+        problems.append('workbook: her video answers or the script were lost on reload')
     pg.goto(WB + '?preview#homework'); pg.wait_for_timeout(300)
     pg.click('#nav [data-row="w1-read"]'); pg.wait_for_timeout(200)
     pg.click('[data-check="r-roof"]')
@@ -219,7 +232,7 @@ with sync_playwright() as p:
     m = b.new_page(viewport={'width': 390, 'height': 844})
     js_errors(m, errs, 'workbook mobile')
     at(m, '2027-01-04T10:00')
-    for h in ['#today', '#lesson8', '#lesson1/exam-words', '#earlier', '#mistakes', '#homework', '#task/w1-video', '#task/w4-card4']:
+    for h in ['#today', '#lesson8', '#lesson1/exam-words', '#earlier', '#mistakes', '#homework', '#task/w1-karim', '#task/w4-card4']:
         m.goto(WB + h); m.wait_for_timeout(200)
         if m.evaluate('document.documentElement.scrollWidth') > 392:
             problems.append(f'workbook mobile {h}: page wider than the screen')
@@ -287,7 +300,7 @@ with sync_playwright() as p:
             return route.fulfill(status=403, content_type='application/json', body='{"message":"not allowed"}')
         if body.get('p_data') is not None: pushed.append(body['p_data'])
         return route.fulfill(status=200, content_type='application/json', body=_j.dumps({
-            'progress': {'ticks': {'w1-typing': True}, '_t': 1}, 'at': None,
+            'progress': {'quiz': {'v-karim': {'s': 4, 't': 5}}, '_t': 1}, 'at': None,
             'mistakes': [[{'lesson': 2, 'date': '13 Dec', 'wrong': 'He have a car.', 'code': 'Ag', 'right': 'He has a car.'}]],
             'feedback': [{'id': 'f1', 'task': 'Task 2 essay, Week 1', 'date': 'Mon 14 Dec', 'focus': 'Check every verb.', 'rewrite': ['I am agree.']}]}))
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
@@ -299,8 +312,8 @@ with sync_playwright() as p:
         problems.append('workbook online: the key should be kept in the browser and removed from the address')
     if 'My mistakes (9)' not in pg.text_content('#tabs') or 'saved on this device and online' not in pg.text_content('#savenote'):
         problems.append('workbook online: published mistakes or the online note are missing: ' + pg.text_content('#tabs'))
-    pg.goto(WB + '#task/w1-typing'); pg.wait_for_timeout(600)
-    if pg.locator('#nav .nrow.done[data-row="w1-typing"]').count() != 1:
+    pg.goto(WB + '#task/w1-karim'); pg.wait_for_timeout(600)
+    if pg.locator('#nav .nrow.done[data-row="w1-karim"]').count() != 1:
         problems.append('workbook online: progress from the database did not show')
     pg.goto(WB + '#writing'); pg.wait_for_timeout(600)
     if pg.locator('.fb [data-rewrite]').count() != 1:

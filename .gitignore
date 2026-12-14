@@ -3,3 +3,7 @@ __pycache__/
 .DS_Store
 .vercel
 .elevenlabs-key
+
+# HyperFrames working files
+tools/video/*/.hyperframes/
+tools/video/*/renders/
