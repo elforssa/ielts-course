@@ -814,7 +814,7 @@ const S = [
         ['What she learned','2 min. “Look at your 3 ‘I can’ lines. Tap Yes, Nearly or Not yet. Now finish this out loud, then type it: ‘Today I learned to… For example, I can say…’” A good answer: “Today I learned to find the line that proves an answer. For example: ‘Lunch is free for every student.’”'],
         ['Close','3 min. Read her the scoreboard. “Your homework is in the workbook: an episode of a series, a 1-minute voice note about Finland, and fixing today’s mistakes. Which day will you do it?” Then: “Great work. See you on Sunday at 9.”']]}
   ], score:['Bet points','Title time','Proof lines /6','Parent points','Catch points','Sentences written'],
-  cold:{ who:'15, about Band 4. She uses French when a word is missing and gets nervous about tests: keep it a game, never mention bands. Correct her after she speaks, never during. Write her mistakes in Error notes for Sunday.', late:'Cut in this order: the spare step → Steal or skip to 2 rounds → Catch the teacher after 5 sentences → Finish my sentence to 2 starts. Never cut the last step.' },
+  cold:{ late:'Cut in this order: the spare step → Steal or skip to 2 rounds → Catch the teacher after 5 sentences → Finish my sentence to 2 starts. Never cut the last step.' },
   notes:['A reading lesson in the CELTA order: words she needs, predict, read fast for the main idea, read again for detail, react to the text, notice its language, then write.','General English: no exam questions today. The bets and the strict parent make it a game.','Cards, not scripts: each step has one thing to say, the rules, and one note. All examples and answers are in the key.','Fixed frame: opening 8 · break at about 0:41 · Catch the teacher 8 · write it 12 · spare · the last step starts by 1:22.','Grammar comes only from her own mistakes (Catch the teacher).'],
   audio:[],
   key:`<p><b>Two truths and a lie (yours):</b> use 2 real facts and 1 lie. Ideas, if they are true for you: “My favourite subject at school was English.” · “I went to the UK to study English.” (If asked: “After university. My tutor there told me about teaching in China.”) Lie: “I had a teacher from Japan.” (If asked: “She taught us art. Her name was Ms Sato. She was very strict.”) Spare lies: “I changed school 5 times.” · “I won a prize for the best student in Casablanca.”</p>
@@ -1807,6 +1807,7 @@ const renderChips = () => {
 /* ---------- home ---------- */
 /* The next lesson is the first one that has not ended yet, by date. */
 const nextSession = () => LESSONS.find(s => lessonEnd(s) !== null && Date.now() < lessonEnd(s)) || LESSONS.find(s => !LOGS['s' + s.n]) || LESSONS[LESSONS.length - 1];
+const lastName = s => s.n > 1 ? 'Lesson ' + (s.n - 1) : 'the first call';
 const prevOf = s => S.filter(x => x.n < s.n && LOGS['s' + x.n]).pop();
 /* Notes as short points: one per line, or one per sentence when they are a paragraph. */
 const notePoints = t => { t = String(t || '').trim(); if (!t) return [];
@@ -2412,7 +2413,7 @@ const renderSession = () => {
         ${/^Level check/.test(s.title) ? `<p class="lgoal"><b>On purpose:</b> her workbook calls it “${esc(s.title.replace(/^Level check/, 'First try'))}”. Don’t say “level check” or “test” to her: she gets nervous.</p>` : ''}
       </div>
       <p class="lab"><span>Before</span></p>
-      <ul class="sched side"><li><button type="button" data-open="beforebox"><span class="dot">0</span><span class="n">Zoom setup</span></button></li>${PLANS[s.n] ? '<li><button type="button" data-open="planbox"><span class="dot">P</span><span class="n">Lesson plan</span></button></li>' : ''}</ul>
+      <ul class="sched side"><li><button type="button" data-open="beforebox"><span class="dot">0</span><span class="n">Zoom setup</span></button></li>${PLANS[s.n] ? '<li><button type="button" data-open="planbox"><span class="dot">P</span><span class="n">Lesson plan</span></button></li>' : ''}${s.n ? `<li><button type="button" data-open="lastbox"><span class="dot">L</span><span class="n">From ${lastName(s)}</span></button></li>` : ''}</ul>
       <p class="lab"><span>The lesson</span><span id="lclock"></span></p>
       <ol class="sched side" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="dot" title="Her workbook step">${herLabel(herSteps(x)).split('–')[0] || (x.name === 'Break' ? '☕' : '·')}</span><span class="n">${esc(x.name)}${herSteps(x).length > 1 ? ` <span class="m">(her ${herLabel(herSteps(x))})</span>` : ''}</span><span class="m">${hm(st[i])}</span></button></li>`).join('')}</ol>
       <p class="lab"><span>After and reference</span></p>
@@ -2433,6 +2434,7 @@ const renderSession = () => {
     <button type="button" class="linkbtn backstep" id="backstep" hidden>&lsaquo; Back to the lesson</button>
     ${beforeHTML(s)}
     ${planHTML(s)}
+    ${s.n ? `<details class="box" id="lastbox"><summary>From ${lastName(s)}</summary><div class="in" id="lastin"></div></details>` : ''}
     <div class="stage" aria-live="polite">
       <p class="sn"><span id="sn"></span> <span class="zbadge" id="szq"></span></p>
       <h2 id="sname"></h2>
@@ -2830,13 +2832,13 @@ setInterval(() => { if (cur && T.run && ++saveTick % 5 === 0) { sync(); saveTime
 $('#tstart').addEventListener('click', startStop);
 $('#tnext').addEventListener('click', () => goStage(T.i + 1));
 
-const renderPrev = () => { const b = $('#sprev'); if (b) b.innerHTML = T.i === 0 ? prevHTML(cur) : ''; };
+const renderPrev = () => { const b = $('#lastin'); if (b) b.innerHTML = prevHTML(cur) || '<p class="muted">Nothing saved from the last lesson yet.</p>'; };
 /* Step sheet: [label, text] lines and {head, rows, copy} tables; the lesson's scoreboard on every step; on the
-   first step, who she is and what to cut when late (cur.cold). */
+   first step, what to cut when late (cur.cold). */
 const sheetHTML = (x, i) => {
   const sc = cur.score ? lget('ielts-console-score-' + cur.n) || {} : {};
   const score = cur.score ? `<div class="scoreb"><b>Scoreboard</b>${cur.score.map(f => `<label>${esc(f)} <input data-sc="${esc(f)}" value="${esc(sc[f] || '')}" autocomplete="off"></label>`).join('')}</div>` : '';
-  const cold = i === 0 && cur.cold ? `<div class="cold"><p><b>Who she is:</b> ${esc(cur.cold.who)}</p><p><b>Running late?</b> ${esc(cur.cold.late)}</p></div>` : '';
+  const cold = i === 0 && cur.cold ? `<div class="cold"><p><b>Running late?</b> ${esc(cur.cold.late)}</p></div>` : '';
   const body = x.sheet.map(it => Array.isArray(it) ? `<p class="sl"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p>`
     : `<div class="scroll"><table class="stack"><thead><tr>${it.head.map(h => `<th>${esc(h)}</th>`).join('')}${it.copy ? '<th></th>' : ''}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(it.head[j])}">${esc(c)}</td>`).join('')}${it.copy ? `<td><button type="button" class="btn quiet cp" data-cp="${esc(r[0])}">Copy</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`).join('');
   return cold + body + score;
