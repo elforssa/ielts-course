@@ -79,6 +79,7 @@ button,input{font:inherit;color:inherit}
 .ws li{margin:5px 0}
 .ws .inst{font-size:15px;color:var(--muted);font-weight:500}
 .ws .card{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:10px 0;background:var(--soft)}
+.ws .card.rule{border:0;box-shadow:inset 4px 0 0 var(--acc);padding:10px 14px}
 .ws .card b{font-family:Spectral,Georgia,serif;font-size:20px;font-weight:600}
 .ws .para{margin:10px 0}
 .ws .para b{color:var(--acc)}
@@ -698,6 +699,7 @@ ${vtable('exam')}
 <p>My matches: <span class="blank"></span></p>
 <h4>Predict and bet <span class="where here">Type here</span></h4>
 <p class="inst">6 sentences about schools in Finland. You haven’t read anything yet. Guess True or False, and bet 1, 2 or 3 points on each.</p>
+<div class="card rule"><p><b>The rule:</b> Sure? Bet 3. Not sure? Bet 1. Right = you win your bet. Wrong = you lose your bet.</p></div>
 <ol>
 ${FINLAND_TF.map(s => `<li>${s}<br>T/F <span class="blank"></span> Bet <span class="blank"></span></li>`).join('\n')}
 </ol>
@@ -708,6 +710,7 @@ ${FINLAND_TF.map(s => `<li>${s}<br>T/F <span class="blank"></span> Bet <span cla
 ${FINLAND}
 <h4>Check your bets <span class="where here">Type here</span></h4>
 <p class="inst">Read the text again, slowly. For each sentence, copy the line that proves True or False. Then count your points.</p>
+<div class="card rule"><p><b>The rule:</b> Copy the line from the text. Right = + your bet. Wrong = − your bet.</p></div>
 ${FINLAND_OPEN}
 <ol>
 ${FINLAND_TF.map(s => `<li>${s}<br>Proof line: <span class="blank long"></span><br>True or False: <span class="blank"></span> Points: <span class="blank"></span></li>`).join('\n')}
@@ -723,20 +726,24 @@ ${FINLAND_OPEN}
 <li><span class="blank long"></span></li>
 </ol>
 <p><b>1 thing I’d skip:</b> <span class="blank long"></span></p>
-<p class="inst">Tell your teacher. He plays a strict parent who says no. Defend your ideas. 1 point for each argument he can’t answer.</p>
+<p class="inst">Tell your teacher. He plays a strict parent who says no. Answer him.</p>
+<div class="card rule"><p><b>The rule:</b> He says no. You say: But… + a fact from the text. Good answer = 1 point.</p></div>
 <div class="card"><p><b>Useful phrases</b></p><p>I’d steal… because… &middot; I’d never want… because… &middot; But think about… &middot; That’s true, but…</p></div>
 <h4>Catch the teacher <span class="where">Out loud</span></h4>
-<p class="inst">Your teacher tells you about his school days. There are mistakes in it. Stop him and fix his mistakes. 1 point each.</p>
+<p class="inst">Your teacher reads sentences with your mistakes from Sunday in them. One sentence at a time.</p>
+<div class="card rule"><p><b>The rule:</b> Listen to one sentence. Say “OK” or “Mistake!”. Then fix it. 1 point each.</p></div>
 <p>My points: <span class="blank"></span></p>
-<h4>Steal the phrases <span class="where here">Type here</span></h4>
-<p class="inst">Good writers show two sides. Find 3 phrases in the text that do that, or that give an opinion.</p>
+<h4>Find the phrases <span class="where here">Type here</span></h4>
+<p class="inst">Good writers show two sides. Here are 4 phrases from the text. One word is missing in each. Find it in the text and type it.</p>
 ${FINLAND_OPEN}
 <ol>
-<li><span class="blank long"></span></li>
-<li><span class="blank long"></span></li>
-<li><span class="blank long"></span></li>
+<li>Teachers <span class="blank"></span> that…</li>
+<li>Many people are <span class="blank"></span> by this, but…</li>
+<li>Not everyone <span class="blank"></span> with…</li>
+<li>Some parents <span class="blank"></span>…, but most…</li>
 </ol>
-<p class="inst">Finish my sentence: your teacher says the start, you finish it with a reason. 1 point each.</p>
+<p class="inst">Finish my sentence: your teacher says the start, you finish it with a reason.</p>
+<div class="card rule"><p><b>The rule:</b> Find the missing word. Then finish his sentence with a reason. 1 point each.</p></div>
 <p>My points: <span class="blank"></span></p>
 <h4>Write it <span class="where here">Type here</span></h4>
 <p class="inst">Would you like a school day like Finland’s? Write 5 or 6 sentences. Use 2 facts from the text and one of today’s phrases. No dictionary.</p>
@@ -745,8 +752,9 @@ ${FINLAND_OPEN}
 ${FINLAND_OPEN}
 <p><span class="blank big"></span></p>
 <div class="success" data-success="l3-write"></div>
-<h4>Your questions, then one line <span class="where">Out loud</span></h4>
-<p class="inst">Write 3 questions about your teacher’s school days, then ask them.</p>
+<h4>Ask me, then say what you learned <span class="where">Out loud</span></h4>
+<p class="inst">Write 3 questions about your teacher’s school days, then ask them. Then say what you learned today.</p>
+<div class="card rule"><p><b>The rule:</b> Ask with “did”: Did you…? After “did”, no -ed. Then say: “Today I learned to… For example, I can say…”</p></div>
 <ol>
 <li><span class="blank long"></span></li>
 <li><span class="blank long"></span></li>

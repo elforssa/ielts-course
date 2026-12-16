@@ -444,6 +444,17 @@ body:not(.clockoff) .tbar{display:none}
   .hero{padding-top:28px}
   .plancard{border-left:0;padding:0;border-top:1px solid var(--line);padding-top:16px}
 }
+/* Half a laptop screen (about 640–900 px, Zoom or her workbook on the other half): one column, the step first,
+   Error notes under it. */
+@media(max-width:899px){
+  .teach{grid-template-columns:1fr}
+  .pane{padding:16px 0 32px}
+  .errcol{grid-column:1;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:20px 0 32px}
+  .errcol .code span{display:inline}
+  .stage h2{font-size:28px}
+  .clock{font-size:44px}
+  .steps{font-size:16px}
+}
 @media(max-width:599px){
   .teach{grid-template-columns:1fr}
   .pane{padding:20px 0 40px}
@@ -451,6 +462,19 @@ body:not(.clockoff) .tbar{display:none}
   .errcol .code span{display:inline}
 }
 .erow.on{border-color:var(--acc)}
+/* Step sheet (Lesson 3 on): everything he says, reads out and checks, on the step itself. */
+.sheet{display:grid;gap:10px;font-size:17px;line-height:1.5}
+.sheet .sl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+.sheet .sl>b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);padding-top:3px}
+.sheet table{font-size:15px}
+.sheet td,.sheet th{vertical-align:top}
+.sheet .cp{min-height:32px;padding:0 10px;font-size:13px}
+.sheet .cold{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px}
+.sheet .cold p{margin:0}
+.scoreb{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted);align-items:center}
+.scoreb label{display:inline-flex;gap:5px;align-items:center}
+.scoreb input{width:4.2em;min-height:30px;padding:2px 6px;font:inherit;color:var(--ink,inherit);border:1px solid var(--line);border-radius:8px}
+@media(max-width:700px){.sheet .sl{grid-template-columns:1fr;gap:2px}}
 .bplan li{grid-template-columns:6.5em minmax(0,1fr) auto!important}
 </style>
 <script>
@@ -719,19 +743,74 @@ const S = [
 { n:3, week:2, title:'English: school life', theme:'Education', kind:'English',
   goal:'By the end, she reads a short text fast for the main idea, finds the lines that prove details, and writes her opinion about it in 5–6 sentences with a reason from the text. Other aims: she defends an opinion out loud, uses 2 phrases for showing two sides, and fixes her past-tense mistakes. General English (CELTA reading framework), no exam questions.',
   stages:[
-    {m:8, name:'Two truths and a lie: school', do:'Hello and the link. She taps her “I can” line. You say 3 sentences about your school days, one is a lie; she asks 2 questions and guesses. Then her round; you ask 2.', ask:['Did you…? Where did you…? Why did you…?','Which one is the lie?'], errs:true, l:3, show:'Two truths and a lie: school'},
-    {m:4, name:'4 key words', do:'Paste the 4 words and meanings in the Zoom chat. She matches them in her workbook. Check with 2 questions, then she says each word.', ask:['Are national exams only in your school?','If your progress is good, are you getting better or worse?'], zs:{ share:'none', you:'The console. The Zoom chat, with the 4 words pasted.', her:'Her workbook at “4 key words”.', sees:'Your face, and the words in the chat.', tips:['Paste the table from the key in the Zoom chat before you start.'] }, l:3, show:'4 key words'},
-    {m:5, name:'Predict and bet', do:'She guesses True or False for 6 sentences about Finland and bets 1–3 points on each, before reading. Ask “Why do you think so?” about 2. Don’t give answers.', ask:['Why do you think so?'], zs:{ share:'none', you:'The console with the key.', her:'Her workbook at “Predict and bet”.', sees:'Your face. Nothing shared.', tips:['No answers yet: the text gives them.'] }, l:3, show:'Predict and bet'},
-    {m:4, name:'Fast read: pick the title', do:'2 minutes of fast silent reading for the main idea. She picks the best title, A, B or C, and says why the other two are wrong.', ask:['Which title? Why not the other two?'], zs:{ share:'none', you:'The console with the timer.', her:'Her workbook at “Fast read: pick the title”.', sees:'Your face. Nothing shared.', tips:['Cameras on, you silent for the 2 minutes.', 'Stop her at 2 minutes, even if she hasn’t finished.'] }, l:3, show:'Fast read: pick the title'},
-    {m:8, name:'Check your bets', do:'She reads again slowly and types the line that proves each sentence true or false. She reads each line aloud; add or take away her bet points.', ask:['Which line proves it?','Which answer surprised you most?'], zs:{ share:'none', you:'The console with the key.', her:'Her workbook at “Check your bets” (the text is folded in the step).', sees:'Your face. Nothing shared.', tips:['Silent while she finds the lines.'] }, l:3, show:'Check your bets'},
-    {m:12, name:'Steal or skip', do:'She types 3 things to steal for her school and 1 to skip. You play a strict parent who says no; she defends with reasons and facts from the text. Then swap roles for her skip.', ask:['What would you steal? Why?','And what would you never want?'], errs:true, zs:{ share:'none', you:'The console with Error notes and the strict parent lines in the key.', her:'Her workbook at “Steal or skip”.', sees:'Your face. Nothing shared.', tips:['Say no to everything, kindly. Lose on purpose when her argument is good.'] }, l:3, show:'Steal or skip'},
+    {m:8, name:'Two truths and a lie: school', do:'Hello and the link. She taps her “I can” line. You say 3 sentences about your school days, one is a lie; she asks 2 questions and guesses. Then her round; you ask 2.', ask:['Did you…? Where did you…? Why did you…?','Which one is the lie?'], errs:true, l:3, show:'Two truths and a lie: school',
+      sheet:[['Say','“Hi! Can you hear me? Tap the ‘I can’ line that matters most to you.” Then: “Same game as Sunday, about school. I say 3 things. One is a lie. Ask me 2 questions, then guess.”'],
+        ['Read out','“My favourite subject at school was English.” · “I went to the UK to study English.” · “I had a teacher from Japan.” (the lie; if asked: “She taught us art. She was very strict.”) Another teacher: 2 true facts of your own and 1 lie.'],
+        ['Her turn','“Now you. 3 things about your school, one is a lie.” You ask 2 questions: “When was that?” · “How did you feel?” If she freezes: “When I was 10, I…”']]},
+    {m:4, name:'4 key words', do:'She matches the 4 words with their meanings in her workbook. Check with one question, then she says each word.', ask:['Is “progress” good or bad?'], zs:{ share:'none', you:'The console.', her:'Her workbook at “4 key words”.', sees:'Your face. Nothing shared.', tips:['The words are on her screen: nothing to paste.'] }, l:3, show:'4 key words',
+      sheet:[['Say','“4 words for the text. Match each word with its meaning. Type 1c, 2…”'],
+        ['Answers','1c · 2d · 3a · 4b. Then: “Is ‘progress’ good or bad?” (good) She says each word.']]},
+    {m:5, name:'Predict and bet', do:'She guesses True or False for 6 sentences about Finland and bets 1–3 points on each, before reading. Ask “Why do you think so?” about 2. Don’t give answers.', ask:['Why do you think so?'], zs:{ share:'none', you:'The console.', her:'Her workbook at “Predict and bet”.', sees:'Your face. Nothing shared.', tips:['No answers yet: the text gives them.'] }, l:3, show:'Predict and bet',
+      sheet:[['Say','“You haven’t read the text yet. Guess: true or false? Then bet 1, 2 or 3 points. Sure? Bet 3. Not sure? Bet 1.”'],
+        ['Demo','“I’ll do one. ‘In Finland, students wear a uniform.’ I think false. I’m not sure, so I bet 1.”'],
+        ['Check','“You bet 3 and you’re wrong. What happens?” (I lose 3)'],
+        ['Then','Ask “Why do you think so?” about 2 of them. Give no answers yet.']]},
+    {m:4, name:'Fast read: pick the title', do:'2 minutes of fast silent reading for the main idea. She picks the best title, A, B or C, and says why the other two are wrong.', ask:['Which title? Why not the other two?'], zs:{ share:'none', you:'The console with the timer.', her:'Her workbook at “Fast read: pick the title”.', sees:'Your face. Nothing shared.', tips:['Cameras on, you silent for the 2 minutes.', 'Stop her at 2 minutes, even if she hasn’t finished.'] }, l:3, show:'Fast read: pick the title',
+      sheet:[['Say','“2 minutes. Read fast. Don’t stop at new words. Then choose the best title: A, B or C.” Start the timer and stay silent.'],
+        ['Answer','B. Ask: “Why not A and C?” (A is one detail, lunch. C: no national exams until 18.)'],
+        ['Scoreboard','Her time.']]},
+    {m:8, name:'Check your bets', do:'She reads again slowly and types the line that proves each sentence true or false. She reads each line aloud; add or take away her bet points.', ask:['Which line proves it?','Which answer surprised you most?'], zs:{ share:'none', you:'The console.', her:'Her workbook at “Check your bets” (the text is folded in the step).', sees:'Your face. Nothing shared.', tips:['Silent while she finds the lines.'] }, l:3, show:'Check your bets',
+      sheet:[['Say','“Now read slowly. For each sentence, copy the line that proves it. Then we count your points.”'],
+        ['Demo','With her: “Number 1. Where does it say 7? … ‘children start school at the age of seven’. True. You bet 2? Plus 2.”'],
+        ['Answers','1 T (start at 7) · 2 F (finish at 2) · 3 F (they go outside) · 4 F (lunch is free) · 5 T (half an hour) · 6 F (no national exams until 18)'],
+        ['Scoreboard','Bet points, proof lines out of 6.']]},
+    {m:12, name:'Steal or skip', do:'She types 3 things to steal for her school and 1 to skip. You play a strict parent who says no; she answers with “But…” and a fact from the text, 1 point each. Then she says why she’d skip her last one.', ask:['What would you steal? Why?','And what would you never want?'], errs:true, zs:{ share:'none', you:'The console with Error notes.', her:'Her workbook at “Steal or skip”.', sees:'Your face. Nothing shared.', tips:['Say no to everything, kindly. Give the point when her answer is good.'] }, l:3, show:'Steal or skip',
+      sheet:[['Say','“Choose 3 good things from Finland for your school, and 1 you don’t want. I’m a strict parent. I say no. You answer with ‘But…’ and a fact from the text. A good answer is 1 point.”'],
+        ['Demo','“I’ll play you first. Parent: ‘Free lunch? Who pays?’ Me: ‘But the government pays, and hungry students can’t learn.’ 1 point. Now you.”'],
+        ['Then','3 rounds, one per thing she steals. Then: “And the thing you don’t want: why not?”'],
+        {head:['She steals','You say no','Give the point for something like'], rows:[
+          ['Free lunch','“Free? Who pays?”','“The government pays, and hungry students can’t learn.”'],
+          ['Finish at 2','“No! Students need more hours.”','“They finish at 2 and still do well in tests.”'],
+          ['Break after every lesson','“They’ll only play.”','“After a break we focus better.”'],
+          ['Little homework','“My child needs 3 hours!”','“Too much homework makes students tired.”'],
+          ['No exams until 18','“How do teachers know who is good?”','“Teachers check progress in class.”'],
+          ['Outside in winter','“They’ll get sick!”','“Fresh air is good, and they wear warm clothes.”']]}]},
     BREAK,
-    {m:8, name:'Catch the teacher', do:'You read your “school days” story with her Lesson 2 mistakes in it. She stops you at each mistake and fixes it. Last, she finds the rule: a finished time takes the past.', ask:['Stop me when you hear a mistake.','Why “had”, not “did”?'], errs:true, l:3, show:'Catch the teacher'},
-    {m:8, name:'Steal the phrases', do:'She finds 3 phrases in the text that show two sides or give an opinion. Then Finish my sentence: you say a start, she finishes with a reason. Then she gives you one.', ask:['Which phrases show two sides?'], errs:true, l:3, show:'Steal the phrases'},
-    {m:12, name:'Write it', do:'She writes 5–6 sentences: would she like a school day like Finland’s? 2 facts from the text and one of today’s phrases. 9 minutes, you silent. Then she reads it aloud; one good thing, one mistake with its code, she fixes it.', ask:['Read it to me.'], zs:{ share:'none', you:'Camera on, microphone off while she writes. The model is in the key.', her:'Her workbook at “Write it”.', sees:'Your face. Nothing shared.', tips:['9 minutes of silence, cameras on.', 'Copy 2 of her sentences into Error notes for Sunday’s clinic.'] }, l:3, show:'Write it'},
-    {m:8, name:'Spare: would you rather', do:'Only if you have time; otherwise go straight to the last step, which starts by 1:22. School choices: she picks one side and says why, then asks you one.', ask:['Short days or long holidays?','No homework or no exams?','A uniform or no uniform?']},
-    {m:8, name:'Your questions, then one line', do:'She asks you 3 questions about your school days. Then she rates her “I can” lines and says her “Today I can…” line. Tell her her numbers: title time, proof lines out of 6, sentences written.', ask:['Your turn: 3 questions about my school days.','What can you do today that you couldn’t on Sunday?'], zoom:Z.end, l:3, show:'Your questions, then one line'}
-  ],
+    {m:8, name:'Catch the teacher', do:'You read one sentence at a time with her Lesson 2 mistakes in it. She says “OK” or “Mistake!” and fixes it. Last, she finds the rule: a finished time takes the past.', ask:['OK or mistake?','Had, didn’t enjoy, made: is that now or finished?'], errs:true, l:3, show:'Catch the teacher',
+      sheet:[['Say','“On Sunday you made some mistakes. I put them in sentences. I read one sentence. You say ‘OK’ or ‘Mistake!’ and fix it. 1 point each.”'],
+        ['Demo','“‘Yesterday I go to the shop.’ Mistake! ‘Yesterday I went to the shop.’ Now you.”'],
+        ['Then','Read one sentence, press Copy and paste it in the Zoom chat. Wait. Give the hint only if she misses the mistake.'],
+        {head:['Read out','She fixes it to','Hint'], copy:true, rows:[
+          ['Last summer I did an accident on my bike.','had an accident','“We don’t ‘do’ an accident.”'],
+          ['At school I don’t enjoy English.','didn’t enjoy','“Is school now or finished?”'],
+          ['My teacher make me hate it.','made','“Finished time again.”'],
+          ['Students today are addicts.','addicted','“An addict is a person.”'],
+          ['They do everything in their phone.','on their phone','“In or on?”'],
+          ['I like my town because it’s peace.','peaceful','“What’s the adjective?”'],
+          ['My new phone is more little than my old one.','smaller','“One word with -er.”']]},
+        ['Last','“Had, didn’t enjoy, made: is that now or finished?” (finished → the past)']]},
+    {m:8, name:'Find the phrases', do:'She finds the missing word in 4 phrases from the text. Then Finish my sentence: you say a start, she finishes with a reason, 1 point each.', ask:['Which word is missing?'], errs:true, l:3, show:'Find the phrases',
+      sheet:[['Say','“Here are 4 phrases from the text. One word is missing in each. Find it.”'],
+        ['Answers','Teachers believe that… · Many people are surprised by this, but… · Not everyone agrees with… · Some parents think…, but most…'],
+        ['Then','“Now I say the start of a sentence. You finish it with a reason. 1 point each.”'],
+        ['Demo','“‘Some people think school should start at 10, but… parents start work early.’ Now you.”'],
+        ['Read out','“Some people think phones should be banned at school, but…” · “Not everyone agrees with school uniforms, because…” · “Teachers believe that homework…” · “Not everyone agrees with exams every month, because…”']]},
+    {m:12, name:'Write it', do:'She writes 5–6 sentences: would she like a school day like Finland’s? 2 facts from the text and one of today’s phrases. 9 minutes, you silent. Then she reads it aloud; one good thing, one mistake with its code, she fixes it.', ask:['Read it to me.'], zs:{ share:'none', you:'Camera on, microphone off while she writes.', her:'Her workbook at “Write it”.', sees:'Your face. Nothing shared.', tips:['9 minutes of silence, cameras on.', 'Copy 2 of her sentences into Error notes for Sunday’s clinic.'] }, l:3, show:'Write it',
+      sheet:[['Say','“Would you like a school day like Finland’s? Write 5 or 6 sentences. Follow the plan on your screen. 9 minutes. I’ll be quiet.” Microphone off, camera on.'],
+        ['After 9 minutes','“Read it to me.” Say one good thing, then one mistake with its code. She fixes it.'],
+        ['Model','Only if she’s stuck after 2 minutes: “I would like a school day like Finland’s. First, students finish at about two o’clock, so they have time to rest. Second, lunch is free for every student. Some parents think children need more homework, but I think half an hour is enough. So, in my opinion, Finland’s school day is better.”'],
+        ['Scoreboard','Sentences written.']]},
+    {m:8, name:'Spare: would you rather', do:'Only if you have time; otherwise go straight to the last step, which starts by 1:22. School choices: she picks one side and says why, then asks you one.', ask:['Short days or long holidays?','No homework or no exams?','A uniform or no uniform?'],
+      sheet:[['When','Only if you’re on time. Start the last step at 1:22 at the latest.'],
+        ['Say','“Would you rather…? Pick one and say why. Then ask me one.”'],
+        ['Read out','“Short school days or long holidays?” · “No homework or no exams?” · “A uniform or no uniform?” · “A strict teacher or a funny teacher?”'],
+        ['Your answer','If she asks: “A funny teacher, because I learn more when I’m relaxed.”']]},
+    {m:8, name:'Ask me, then say what you learned', do:'She asks you 3 questions about your school days with “did”. Then she rates her “I can” lines and says “Today I learned to… For example, I can say…”. Read her the scoreboard, then homework.', ask:['Now you ask me: 3 questions with “did”.','Which day will you do your homework?'], zoom:Z.end, l:3, show:'Ask me, then say what you learned',
+      sheet:[['She asks you','3 min. “Now you ask me. Write 3 questions about my school days. Use ‘did’. For example: ‘Did you like your teachers?’” Answer each in 2 short sentences. If she says “Did you liked…?”: “After ‘did’, no -ed.”'],
+        ['What she learned','2 min. “Look at your 3 ‘I can’ lines. Tap Yes, Nearly or Not yet. Now finish this out loud, then type it: ‘Today I learned to… For example, I can say…’” A good answer: “Today I learned to find the line that proves an answer. For example: ‘Lunch is free for every student.’”'],
+        ['Close','3 min. Read her the scoreboard. “Your homework is in the workbook: an episode of a series, a 1-minute voice note about Finland, and fixing today’s mistakes. Which day will you do it?” Then: “Great work. See you on Sunday at 9.”']]}
+  ], score:['Bet points','Title time','Proof lines /6','Parent points','Catch points','Sentences written'],
+  cold:{ who:'15, about Band 4. She uses French when a word is missing and gets nervous about tests: keep it a game, never mention bands. Correct her after she speaks, never during. Write her mistakes in Error notes for Sunday.', late:'Cut in this order: the spare step → Steal or skip to 2 rounds → Catch the teacher after 5 sentences → Finish my sentence to 2 starts. Never cut the last step.' },
   notes:['A reading lesson in the CELTA order: words she needs, predict, read fast for the main idea, read again for detail, react to the text, notice its language, then write.','General English: no exam questions today. The bets and the strict parent make it a game.','Cards, not scripts: each step has one thing to say, the rules, and one note. All examples and answers are in the key.','Fixed frame: opening 8 · break at about 0:41 · Catch the teacher 8 · write it 12 · spare · the last step starts by 1:22.','Grammar comes only from her own mistakes (Catch the teacher).'],
   audio:[],
   key:`<p><b>Two truths and a lie (yours):</b> use 2 real facts and 1 lie. Ideas, if they are true for you: “My favourite subject at school was English.” · “I went to the UK to study English.” (If asked: “After university. My tutor there told me about teaching in China.”) Lie: “I had a teacher from Japan.” (If asked: “She taught us art. Her name was Ms Sato. She was very strict.”) Spare lies: “I changed school 5 times.” · “I won a prize for the best student in Casablanca.”</p>
@@ -1119,17 +1198,17 @@ Object.assign(GUIDE, {
 ],
 3: [
   Object.assign(card(8, '“Hi! Can you hear me well? Today we read about a very different school, you decide if it’s better than yours, and you write your opinion.” Then: “Same game as Sunday, about school. I go first. Ask me 2 questions, then guess the lie.”', '3 min hello, link, she taps her “I can” line · 2 min your round (3 sentences, she asks 2 questions, guesses) · 2.5 min hers (you ask 2) · 30 s score, 1 point per right guess.', 'Your sentences, spare lies, her starters and your questions are in the key.', ['#Two truths and a lie (yours)', '#Two truths and a lie (hers)']), { early:'A second round with a spare lie (key).', late:'Your round only.' }),
-  Object.assign(card(4, '“Before we read, 4 words you’ll need. Match each word with its meaning.” (Paste the table in the Zoom chat.)', '2 min she matches · 1 min check questions · 1 min she repeats each word.', 'The table to paste, the answers and the check questions are in the key.', ['#4 key words (answers)']), { early:'One sentence about her school with “progress”.' }),
+  Object.assign(card(4, '“4 words for the text. Match each word with its meaning. Type 1c, 2…”', '2 min she matches · 1 min one check question · 1 min she says each word.', 'The words are on her screen: nothing to paste.', ['#4 key words (answers)']), { early:'One sentence about her school with “progress”.' }),
   Object.assign(card(5, '“These are 6 sentences about schools in Finland. True or false? Guess, and bet 1, 2 or 3 points on each. Right = you win the points; wrong = you lose them.”', '3 min she writes T/F and a bet · 2 min ask “Why do you think so?” about 2 of them. Don’t give answers.', 'Answers come in step 5 (key).'), { early:'She adds her own guess: “I think in Finland…”.' }),
   Object.assign(card(4, '“You have 2 minutes. Read fast, and don’t stop at words you don’t know. Then choose the best title: A, B or C.”', '30 s set · 2 min silent reading, timer, cameras on, you silent · 1.5 min she chooses and says why the other two are wrong.', 'Titles and why in the key. Note her time.', ['#Titles']), { early:'“Which paragraph surprised you most?”' }),
   Object.assign(card(8, '“Now read again, slowly. For each sentence, find the line that proves true or false. Then we count your points.”', '4 min she finds and types the proof lines, you silent · 3 min she reads each line aloud, add or take away bet points · 1 min total and “Which answer surprised you most?”', 'Answers and proof lines in the key.', ['#Predict and bet (answers and proof)']), { early:'2 extra statements (key).', late:'4 of the 6.' }),
-  Object.assign(card(12, '“Which 3 things would you steal for your school, and 1 you’d never want? Then convince me: I’m a strict parent and I say no to everything.”', '1 min she types 3 + 1 · 8 min strict parent, 1 point per reason or fact from the text, lose on purpose to good arguments · 3 min her skip with roles swapped.', 'Your “no” lines and good answers in the key. Note words she reaches for.', ['#Strict parent']), { early:'“What’s one thing you’d change in your own school? Why?”' }),
+  Object.assign(card(12, '“Choose 3 good things from Finland for your school, and 1 you don’t want. I’m a strict parent. I say no. You answer with ‘But…’ and a fact from the text.”', '1 min she types 3 + 1 · 30 s your demo round · 8 min 3 rounds, 1 point per good “But…” answer · 2 min why she’d skip her last one.', 'Your “no” lines and good answers are on the step.', ['#Strict parent']), { early:'“What’s one thing you’d change in your own school? Why?”' }),
   null,
-  Object.assign(card(8, '“I’ll tell you about my school days. Your mistakes from Sunday are in it. Say ‘stop’ and fix them. 1 point each.”', '1 min read slowly · 5 min she stops and fixes, hint only if she misses one · 1 min read the correct story · 1 min the rule: finished time = past.', 'Story, answers, hints and the correct story in the key.', ['#Catch the teacher (answers and hints)']), { early:'She retells your story from memory with the past correct.', late:'Stop after 5.' }),
-  Object.assign(card(8, '“Good writers show two sides. Find 3 phrases in the text that do that, or that give an opinion.”', '3 min she finds and types 3 phrases, you confirm · 5 min Finish my sentence: you say a start, she finishes with a reason, 1 point each; then she gives you one.', 'The phrases and 8 sentence starts in the key.', ['#Phrases in the text', '#Finish my sentence']), { early:'She writes 2 sentences in the chat; you fix one thing in each.' }),
+  Object.assign(card(8, '“I read one sentence. You say ‘OK’ or ‘Mistake!’ and fix it. 1 point each.”', '30 s demo · 6 min one sentence at a time, pasted in the chat, hint only if she misses it · 1 min the rule: finished time = past.', 'Sentences, fixes and hints are on the step.', ['#Catch the teacher (answers and hints)']), { early:'She retells your story from memory with the past correct.', late:'Stop after 5.' }),
+  Object.assign(card(8, '“Here are 4 phrases from the text. One word is missing in each. Find it.”', '3 min she finds the 4 words · 5 min Finish my sentence: you say a start, she finishes with a reason, 1 point each.', 'The words and the sentence starts are on the step.', ['#Phrases in the text', '#Finish my sentence']), { early:'She writes 2 sentences in the chat; you fix one thing in each.', late:'2 sentence starts.' }),
   card(12, '“Would you like a school day like Finland’s? Write 5 or 6 sentences. Use 2 facts from the text and one of today’s phrases. 9 minutes; I’ll be quiet.”', '9 min writing, cameras on, you silent · 3 min she reads it aloud, one good thing, one mistake with its code, she fixes it.', 'Model (key) only if she’s stuck after 2 minutes. Copy 2 sentences for Sunday’s clinic.', ['#Write it (model']),
   card(8, '“Would you rather…? Pick one and say why. Then ask me one.”', 'Only if there’s time; stop at 1:22.', 'Your answers in the key.', ['#Would you rather']),
-  card(8, '“Your turn: 3 questions about my school days.”', '1 min she writes 3 questions · 2 min she asks, you answer in 2 sentences · 1.5 min “I can” ratings and her “Today I can…” line · 30 s her numbers (title time, proof lines out of 6, sentences written) · 2 min homework, “Which day?” · 1 min bye.', 'Listen for “did” + base verb.', 'For example: “Today I can find the line in a text that proves an answer.”')
+  card(8, '“Now you ask me. Write 3 questions about my school days. Use ‘did’.”', '3 min she asks, you answer in 2 sentences · 2 min “I can” ratings and her “Today I learned to…” line · 3 min scoreboard, homework, “Which day?”, bye.', 'Listen for “did” + base verb.', 'For example: “Today I learned to find the line that proves an answer. For example: ‘Lunch is free for every student.’”')
 ],
 4: [
   gGoal('Ask: “Which homework was the easiest? Which was the hardest?” Then recycle Wednesday: “Make a sentence about your school with ‘deadline’… now ‘assignment’… now ‘attendance’.”', 'Today is the exam lesson: Listening Part 1 and Speaking Part 1, on Wednesday’s topic, school.'),
@@ -1484,7 +1563,7 @@ const CANDO = {
 const WBSTEPS = {
   1: ['Today’s goal', 'How our lessons work', 'IELTS at a glance', 'Exam words', 'Listening: Riverside Sports Centre', 'Speaking: about you', 'Your error log', 'What I learned today'],
   2: ['Today’s goal', 'Listen and read: two students', 'Useful language', 'Spot the mistake', 'Build an answer', 'Opinion game: agree or disagree?', 'Speaking chat: Part 1', 'What I learned today'],
-  3: ['Two truths and a lie: school', '4 key words', 'Predict and bet', 'Fast read: pick the title', 'Check your bets', 'Steal or skip', 'Catch the teacher', 'Steal the phrases', 'Write it', 'Your questions, then one line'],
+  3: ['Two truths and a lie: school', '4 key words', 'Predict and bet', 'Fast read: pick the title', 'Check your bets', 'Steal or skip', 'Catch the teacher', 'Find the phrases', 'Write it', 'Ask me, then say what you learned'],
   4: ['Today’s goal', 'Exercise 1: Dictation', 'Exercise 2: Greenfield College', 'Exercise 3: Word limits', 'How to answer Part 1: A-R-E', 'Speaking: Education', 'What I learned today'],
   5: ['Today’s goal', 'Warm-up: last week’s words', 'Task: a weekend plan', 'Read: the rise of “slow” hobbies', 'Vocabulary: Free time', 'Same meaning, different words', 'Grammar: used to, enjoy + -ing', 'Task again: a hobby I would like to try', 'What I learned today'],
   6: ['Today’s goal', 'Skim and scan', 'Exercise 1: Questions 1–6', 'Exercise 2: Linking words', 'A good paragraph: P-E-E-L', 'Exercise 3: Write a paragraph', 'Speaking: Free time', 'What I learned today'],
@@ -2360,6 +2439,7 @@ const renderSession = () => {
       <div class="prog" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
       <div class="nowcard" id="snow" aria-live="polite"></div>
       <div id="sprev"></div>
+      <div class="sheet" id="ssheet" hidden></div>
       <ol class="steps" id="sdo"></ol>
       <div class="askbox" id="saskbox"><b>Ask her</b><ul class="ask" id="sask"></ul></div>
       <div id="stools"></div>
@@ -2702,9 +2782,9 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
 /* “Only now”: while the clock runs, the step shows just the current guide row (and the next one, small). */
 let FOCUS = lget('ielts-console-focus') !== false, NOWK = '';
 const paintNow = (x, gmin) => {
-  const on = !!(FOCUS && T.run && x.g);
+  const on = !!(FOCUS && T.run && x.g && !x.sheet);
   document.body.classList.toggle('focus', on);
-  const fb = $('#focusbtn'); if (fb) { fb.hidden = !x.g; fb.setAttribute('aria-pressed', String(FOCUS)); fb.textContent = FOCUS ? 'Only now: on' : 'Only now: off'; }
+  const fb = $('#focusbtn'); if (fb) { fb.hidden = !x.g || !!x.sheet; fb.setAttribute('aria-pressed', String(FOCUS)); fb.textContent = FOCUS ? 'Only now: on' : 'Only now: off'; }
   const box = $('#snow'); if (!box || !x.g) return;
   const t = x.g.t; let k = t.findIndex(r => gmin >= r[0] && gmin < r[1]); if (k < 0) k = gmin >= t[t.length - 1][1] ? t.length - 1 : 0;
   const key = T.i + ':' + k + ':' + on; if (key === NOWK) return; NOWK = key;
@@ -2745,16 +2825,32 @@ $('#tstart').addEventListener('click', startStop);
 $('#tnext').addEventListener('click', () => goStage(T.i + 1));
 
 const renderPrev = () => { const b = $('#sprev'); if (b) b.innerHTML = T.i === 0 ? prevHTML(cur) : ''; };
+/* Step sheet: [label, text] lines and {head, rows, copy} tables; the lesson's scoreboard on every step; on the
+   first step, who she is and what to cut when late (cur.cold). */
+const sheetHTML = (x, i) => {
+  const sc = cur.score ? lget('ielts-console-score-' + cur.n) || {} : {};
+  const score = cur.score ? `<div class="scoreb"><b>Scoreboard</b>${cur.score.map(f => `<label>${esc(f)} <input data-sc="${esc(f)}" value="${esc(sc[f] || '')}" autocomplete="off"></label>`).join('')}</div>` : '';
+  const cold = i === 0 && cur.cold ? `<div class="cold"><p><b>Who she is:</b> ${esc(cur.cold.who)}</p><p><b>Running late?</b> ${esc(cur.cold.late)}</p></div>` : '';
+  const body = x.sheet.map(it => Array.isArray(it) ? `<p class="sl"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p>`
+    : `<div class="scroll"><table class="stack"><thead><tr>${it.head.map(h => `<th>${esc(h)}</th>`).join('')}${it.copy ? '<th></th>' : ''}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(it.head[j])}">${esc(c)}</td>`).join('')}${it.copy ? `<td><button type="button" class="btn quiet cp" data-cp="${esc(r[0])}">Copy</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`).join('');
+  return cold + score + body;
+};
+const stageClock = i => { const st = lessonStart(cur); if (st === null) return ''; const d = new Date(st + cur.stages.slice(0, i).reduce((a, s) => a + s.m, 0) * 60000); return ' · starts ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
 const renderStage = () => {
   const x = cur.stages[T.i];
   main.querySelectorAll('#sched li').forEach((li, i) => { li.classList.toggle('cur', VIEW === 'stage' && i === T.i); li.classList.toggle('past', i < T.i); });
-  $('#sn').textContent = (cur.n ? 'Lesson ' + cur.n + ' · ' : '') + (WBSTEPS[cur.n] ? (herSteps(x).length ? 'Her step ' + herLabel(herSteps(x)) + ' of ' + WBSTEPS[x.l].length : x.name === 'Break' ? 'Break' : 'Not in her lesson steps') : 'Step ' + (T.i + 1) + ' of ' + cur.stages.length) + ' · ' + x.m + ' minutes';
+  $('#sn').textContent = (cur.n ? 'Lesson ' + cur.n + ' · ' : '') + (WBSTEPS[cur.n] ? (herSteps(x).length ? 'Her step ' + herLabel(herSteps(x)) + ' of ' + WBSTEPS[x.l].length : x.name === 'Break' ? 'Break' : 'Not in her lesson steps') : 'Step ' + (T.i + 1) + ' of ' + cur.stages.length) + ' · ' + x.m + ' minutes' + stageClock(T.i);
   $('#sname').textContent = x.name;
   $('#sdo').innerHTML = steps(x.do).map(t => `<li>${esc(t)}</li>`).join('');
   $('#saskbox').style.display = x.ask && x.ask.length ? '' : 'none';
   $('#sask').innerHTML = (x.ask || []).map(q => `<li>${esc(q)}</li>`).join('');
-  $('#sguide').innerHTML = guideHTML(x); NOWK = '';
-  $('#sans').innerHTML = x.ans ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
+  $('#sguide').innerHTML = x.sheet ? '' : guideHTML(x); NOWK = '';
+  const ss = $('#ssheet'); ss.hidden = !x.sheet; ss.innerHTML = x.sheet ? sheetHTML(x, T.i) : '';
+  $('#sdo').style.display = x.sheet ? 'none' : '';
+  if (x.sheet) $('#saskbox').style.display = 'none';
+  ss.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', async () => { const ok = await copyText(b.dataset.cp); b.textContent = ok ? 'Copied' : 'Copy didn’t work'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }));
+  ss.querySelectorAll('[data-sc]').forEach(inp => inp.addEventListener('input', () => { const k = 'ielts-console-score-' + cur.n, v = lget(k) || {}; v[inp.dataset.sc] = inp.value; lset(k, v); }));
+  $('#sans').innerHTML = x.ans && !x.sheet ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
   const fk = $('#fullkey'); if (fk) fk.addEventListener('click', () => setView('keybox'));
   const gb = $('#sguidebox'); if (gb) gb.addEventListener('toggle', () => lset('ielts-console-guide', gb.open));
   const z = zsFor(x, cur); $('#szs').innerHTML = zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
