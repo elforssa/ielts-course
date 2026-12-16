@@ -447,13 +447,17 @@ body:not(.clockoff) .tbar{display:none}
 /* Half a laptop screen (about 640–900 px, Zoom or her workbook on the other half): one column, the step first,
    Error notes under it. */
 @media(max-width:899px){
-  .teach{grid-template-columns:1fr}
-  .pane{padding:16px 0 32px}
-  .errcol{grid-column:1;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:20px 0 32px}
-  .errcol .code span{display:inline}
+  .teach{grid-template-columns:minmax(0,1fr) 240px}
+  .pane{padding:16px 16px 32px 0}
+  .errcol p.small,.errcol>p{display:none}
   .stage h2{font-size:28px}
   .clock{font-size:44px}
   .steps{font-size:16px}
+}
+@media(max-width:699px){
+  .teach{grid-template-columns:1fr}
+  .pane{padding:16px 0 32px}
+  .errcol{grid-column:1;position:static;max-height:none;border-left:0;border-top:1px solid var(--line);padding:20px 0 32px}
 }
 @media(max-width:599px){
   .teach{grid-template-columns:1fr}
@@ -464,14 +468,14 @@ body:not(.clockoff) .tbar{display:none}
 .erow.on{border-color:var(--acc)}
 /* Step sheet (Lesson 3 on): everything he says, reads out and checks, on the step itself. */
 .sheet{display:grid;gap:10px;font-size:17px;line-height:1.5}
-.sheet .sl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px}
+.sheet .sl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px}
 .sheet .sl>b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);padding-top:3px}
 .sheet table{font-size:15px}
 .sheet td,.sheet th{vertical-align:top}
 .sheet .cp{min-height:32px;padding:0 10px;font-size:13px}
 .sheet .cold{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px}
 .sheet .cold p{margin:0}
-.scoreb{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted);align-items:center}
+.scoreb{border-top:1px solid var(--line);padding-top:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted);align-items:center}
 .scoreb label{display:inline-flex;gap:5px;align-items:center}
 .scoreb input{width:4.2em;min-height:30px;padding:2px 6px;font:inherit;color:var(--ink,inherit);border:1px solid var(--line);border-radius:8px}
 @media(max-width:700px){.sheet .sl{grid-template-columns:1fr;gap:2px}}
@@ -2434,7 +2438,7 @@ const renderSession = () => {
       <h2 id="sname"></h2>
       <div class="clockrow">
         <div class="clock" id="clock">00:00</div>
-        <div class="ctrls"><button type="button" class="btn" id="startbtn">Start</button><button type="button" class="btn quiet" id="plusbtn">+1 min</button><button type="button" class="btn quiet" id="focusbtn" aria-pressed="true" title="While the clock runs, show only what to do this minute">Only now</button></div>
+        <div class="ctrls"><button type="button" class="btn" id="startbtn">Start</button><button type="button" class="btn quiet" id="plusbtn">+1 min</button><button type="button" class="btn quiet" id="prevtop" aria-label="Previous step">&lsaquo;</button><button type="button" class="btn quiet" id="nexttop">Next &rsaquo;</button><button type="button" class="btn quiet" id="focusbtn" aria-pressed="true" title="While the clock runs, show only what to do this minute">Only now</button></div>
       </div>
       <div class="prog" aria-hidden="true"><i id="sprog" style="width:0"></i></div>
       <div class="nowcard" id="snow" aria-live="polite"></div>
@@ -2492,6 +2496,8 @@ const renderSession = () => {
   main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { setView(b.dataset.open); if (innerWidth < 1280) $('#planfold').open = false; }));
   main.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { if (b.dataset.view === 'stage' && VIEW === 'beforebox') goStage(0); setView('stage'); }));
   $('#backstep').addEventListener('click', () => setView('stage'));
+  $('#prevtop').addEventListener('click', () => $('#prevbtn').click());
+  $('#nexttop').addEventListener('click', () => $('#nextbtn').click());
   main.querySelectorAll('[data-printplan]').forEach(b => b.addEventListener('click', () => { const pb = $('#planbox'), shut = [...pb.querySelectorAll('details:not([open])')]; shut.forEach(d => d.open = true); document.body.classList.add('printplan'); window.print(); setTimeout(() => shut.forEach(d => d.open = false), 500); }));
   setView(T.el > 0 || T.i > 0 ? 'stage' : 'beforebox');
   if (innerWidth < 1280) $('#planfold').open = false;
@@ -2833,7 +2839,7 @@ const sheetHTML = (x, i) => {
   const cold = i === 0 && cur.cold ? `<div class="cold"><p><b>Who she is:</b> ${esc(cur.cold.who)}</p><p><b>Running late?</b> ${esc(cur.cold.late)}</p></div>` : '';
   const body = x.sheet.map(it => Array.isArray(it) ? `<p class="sl"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p>`
     : `<div class="scroll"><table class="stack"><thead><tr>${it.head.map(h => `<th>${esc(h)}</th>`).join('')}${it.copy ? '<th></th>' : ''}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(it.head[j])}">${esc(c)}</td>`).join('')}${it.copy ? `<td><button type="button" class="btn quiet cp" data-cp="${esc(r[0])}">Copy</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`).join('');
-  return cold + score + body;
+  return cold + body + score;
 };
 const stageClock = i => { const st = lessonStart(cur); if (st === null) return ''; const d = new Date(st + cur.stages.slice(0, i).reduce((a, s) => a + s.m, 0) * 60000); return ' · starts ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
 const renderStage = () => {
@@ -2853,7 +2859,7 @@ const renderStage = () => {
   $('#sans').innerHTML = x.ans && !x.sheet ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
   const fk = $('#fullkey'); if (fk) fk.addEventListener('click', () => setView('keybox'));
   const gb = $('#sguidebox'); if (gb) gb.addEventListener('toggle', () => lset('ielts-console-guide', gb.open));
-  const z = zsFor(x, cur); $('#szs').innerHTML = zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
+  const z = zsFor(x, cur); $('#szs').innerHTML = x.sheet ? '' : zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
   renderPrev();
   const sh = $('#sshow');
   if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}" ${EXT}>Open slide ${x.slide}</a>`; }
@@ -2867,8 +2873,8 @@ const renderStage = () => {
   const last = T.i === cur.stages.length - 1;
   $('#sfinish').innerHTML = last ? '<button type="button" class="btn" id="gofinish">Finish lesson &darr;</button>' : '';
   if (last) $('#gofinish').addEventListener('click', () => setView('logbox'));
-  $('#prevbtn').disabled = T.i === 0;
-  $('#nextbtn').disabled = last;
+  $('#prevbtn').disabled = $('#prevtop').disabled = T.i === 0;
+  $('#nextbtn').disabled = $('#nexttop').disabled = last;
   paintTimer();
 };
 
