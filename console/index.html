@@ -475,6 +475,7 @@ body:not(.clockoff) .tbar{display:none}
 .sheet .cp{min-height:32px;padding:0 10px;font-size:13px}
 .sheet .cold{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px}
 .sheet .cold p{margin:0}
+.zsfold>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
 .scoreb{border-top:1px solid var(--line);padding-top:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--muted);align-items:center}
 .scoreb label{display:inline-flex;gap:5px;align-items:center}
 .scoreb input{width:4.2em;min-height:30px;padding:2px 6px;font:inherit;color:var(--ink,inherit);border:1px solid var(--line);border-radius:8px}
@@ -831,7 +832,7 @@ const S = [
 <p><b>Extra statements</b> (if early): “Most Finnish students don’t like school.” FALSE (most say they enjoy it, 4) · “All parents agree with the system.” FALSE (not everyone agrees, 4).</p>
 <p><b>Titles:</b> A. Free lunches in Europe — no (lunch is one detail; only Finland) · <b>B. A different kind of school day — YES</b> · C. How to pass exams in Finland — no (no national exams until 18).</p>
 <p><b>Words she may ask:</b> break = a short rest between lessons · surprised = when something is not what you expected · enjoy = like doing something.</p>
-<p><b>Strict parent:</b> give her the point when she uses a reason or a fact from the text. Her “skip”: ask “Why not?”, then swap roles: she is the parent and you defend it. Spare question: “What’s one thing you’d change in your own school? Why?”</p>
+<p><b>Strict parent:</b> give her the point when she uses a reason or a fact from the text. Her “skip”: ask “Why not?” and let her give 2 reasons (no role swap). Spare question: “What’s one thing you’d change in your own school? Why?”</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Her idea</th><th>You say</th><th>A good answer</th></tr></thead><tbody>
 <tr><td>Free lunch</td><td>“Free? Who pays? The school has no money.”</td><td>“The government pays, and hungry students can’t learn.”</td></tr>
 <tr><td>Finish at 2</td><td>“No! Students need more hours.”</td><td>“Finnish students finish at 2 and still do well in international tests.”</td></tr>
@@ -2842,7 +2843,8 @@ const sheetHTML = (x, i) => {
   const body = x.sheet.map(it => Array.isArray(it) ? `<p class="sl"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p>`
     : `<div class="scroll"><table class="stack"><thead><tr>${it.head.map(h => `<th>${esc(h)}</th>`).join('')}${it.copy ? '<th></th>' : ''}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(it.head[j])}">${esc(c)}</td>`).join('')}${it.copy ? `<td><button type="button" class="btn quiet cp" data-cp="${esc(r[0])}">Copy</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`).join('');
   const her = x.sheet && x.g ? x.g.t.filter(r => r[3]).map(r => `<details class="gher"><summary>Her answer</summary><div>${ansParts(cur, r[3])}</div></details>`).join('') : '';
-  return cold + body + her + score;
+  const fit = x.g ? (x.g.early ? `<p class="sl"><b>If early</b><span>${esc(x.g.early)}</span></p>` : '') + (x.g.late ? `<p class="sl"><b>If late</b><span>${esc(x.g.late)}</span></p>` : '') : '';
+  return cold + body + fit + her + score;
 };
 const stageClock = i => { const st = lessonStart(cur); if (st === null) return ''; const d = new Date(st + cur.stages.slice(0, i).reduce((a, s) => a + s.m, 0) * 60000); return ' · starts ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
 const renderStage = () => {
@@ -2862,7 +2864,7 @@ const renderStage = () => {
   $('#sans').innerHTML = x.ans ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
   const fk = $('#fullkey'); if (fk) fk.addEventListener('click', () => setView('keybox'));
   const gb = $('#sguidebox'); if (gb) gb.addEventListener('toggle', () => lset('ielts-console-guide', gb.open));
-  const z = zsFor(x, cur); $('#szs').innerHTML = x.sheet ? '' : zsHTML(z, x); $('#szs').style.display = x.sheet ? 'none' : ''; const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
+  const z = zsFor(x, cur); $('#szs').innerHTML = x.sheet ? `<details class="zsfold"><summary>Zoom setup</summary>${zsHTML(z, x)}</details>` : zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
   renderPrev();
   const sh = $('#sshow');
   if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}" ${EXT}>Open slide ${x.slide}</a>`; }
