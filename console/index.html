@@ -1807,6 +1807,7 @@ const renderChips = () => {
 /* ---------- home ---------- */
 /* The next lesson is the first one that has not ended yet, by date. */
 const nextSession = () => LESSONS.find(s => lessonEnd(s) !== null && Date.now() < lessonEnd(s)) || LESSONS.find(s => !LOGS['s' + s.n]) || LESSONS[LESSONS.length - 1];
+const lastName = s => s.n > 1 ? 'Lesson ' + (s.n - 1) : 'the first call';
 const prevOf = s => S.filter(x => x.n < s.n && LOGS['s' + x.n]).pop();
 /* Notes as short points: one per line, or one per sentence when they are a paragraph. */
 const notePoints = t => { t = String(t || '').trim(); if (!t) return [];
@@ -2412,7 +2413,7 @@ const renderSession = () => {
         ${/^Level check/.test(s.title) ? `<p class="lgoal"><b>On purpose:</b> her workbook calls it “${esc(s.title.replace(/^Level check/, 'First try'))}”. Don’t say “level check” or “test” to her: she gets nervous.</p>` : ''}
       </div>
       <p class="lab"><span>Before</span></p>
-      <ul class="sched side"><li><button type="button" data-open="beforebox"><span class="dot">0</span><span class="n">Zoom setup</span></button></li>${PLANS[s.n] ? '<li><button type="button" data-open="planbox"><span class="dot">P</span><span class="n">Lesson plan</span></button></li>' : ''}</ul>
+      <ul class="sched side"><li><button type="button" data-open="beforebox"><span class="dot">0</span><span class="n">Zoom setup</span></button></li>${PLANS[s.n] ? '<li><button type="button" data-open="planbox"><span class="dot">P</span><span class="n">Lesson plan</span></button></li>' : ''}${s.n ? `<li><button type="button" data-open="lastbox"><span class="dot">L</span><span class="n">From ${lastName(s)}</span></button></li>` : ''}</ul>
       <p class="lab"><span>The lesson</span><span id="lclock"></span></p>
       <ol class="sched side" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="dot" title="Her workbook step">${herLabel(herSteps(x)).split('–')[0] || (x.name === 'Break' ? '☕' : '·')}</span><span class="n">${esc(x.name)}${herSteps(x).length > 1 ? ` <span class="m">(her ${herLabel(herSteps(x))})</span>` : ''}</span><span class="m">${hm(st[i])}</span></button></li>`).join('')}</ol>
       <p class="lab"><span>After and reference</span></p>
@@ -2433,6 +2434,7 @@ const renderSession = () => {
     <button type="button" class="linkbtn backstep" id="backstep" hidden>&lsaquo; Back to the lesson</button>
     ${beforeHTML(s)}
     ${planHTML(s)}
+    ${s.n ? `<details class="box" id="lastbox"><summary>From ${lastName(s)}</summary><div class="in" id="lastin"></div></details>` : ''}
     <div class="stage" aria-live="polite">
       <p class="sn"><span id="sn"></span> <span class="zbadge" id="szq"></span></p>
       <h2 id="sname"></h2>
@@ -2830,7 +2832,7 @@ setInterval(() => { if (cur && T.run && ++saveTick % 5 === 0) { sync(); saveTime
 $('#tstart').addEventListener('click', startStop);
 $('#tnext').addEventListener('click', () => goStage(T.i + 1));
 
-const renderPrev = () => { const b = $('#sprev'); if (b) b.innerHTML = T.i === 0 ? prevHTML(cur) : ''; };
+const renderPrev = () => { const b = $('#lastin'); if (b) b.innerHTML = prevHTML(cur) || '<p class="muted">Nothing saved from the last lesson yet.</p>'; };
 /* Step sheet: [label, text] lines and {head, rows, copy} tables; the lesson's scoreboard on every step; on the
    first step, who she is and what to cut when late (cur.cold). */
 const sheetHTML = (x, i) => {

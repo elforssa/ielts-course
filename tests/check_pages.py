@@ -492,8 +492,8 @@ with sync_playwright() as p:
     if 's3' not in DBS or 'Ag' not in DBS['s3'].get('errors', ''):
         problems.append('console: lesson did not save to the database')
     c.evaluate("location.hash='s4'"); c.wait_for_timeout(150)
-    c.click('[data-go="0"]')
-    if 'test note' not in (c.text_content('#sprev') or ''):
+    c.click('[data-open="lastbox"]')
+    if 'test note' not in (c.text_content('#lastbox') or ''):
         problems.append('console: Lesson 4 does not show the notes from Lesson 3')
     if c.locator('a[href^="http"]:not([target="_blank"])').count():
         problems.append('console: some outside links open in the same tab')
