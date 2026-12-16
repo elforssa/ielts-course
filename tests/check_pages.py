@@ -403,6 +403,8 @@ with sync_playwright() as p:
             if not (c.text_content('#sdo') or '').strip():
                 problems.append(f'console S{n} stage {i}: no instructions')
             # teaching guide: rows run from 0 to the stage's minutes with no gaps; Lesson 1 has one on every stage
+            # a step sheet (Lesson 3 on) carries the guide and the answers on the step itself
+            has_sheet = c.evaluate("!!document.querySelector('#ssheet:not([hidden]) .sl')")
             rows = c.eval_on_selector_all('#sguide .gt > li', 'e => e.map(x => [+x.dataset.a, +x.dataset.b])')
             mins = int(re.search(r'(\d+) minutes', c.text_content('#sn') or '').group(1))
             if rows:
@@ -413,13 +415,13 @@ with sync_playwright() as p:
                     at = r[1]
                 if at != mins:
                     problems.append(f'console S{n} stage {i}: guide ends at {at} but the step is {mins} minutes')
-            elif n > 0:
+            elif n > 0 and not has_sheet:
                 problems.append(f'console S{n} stage {i}: no teaching guide')
             # answers: each step's box and each guide row's “Her answer” must hold something
             if c.evaluate("[...document.querySelectorAll('#sans .in, #sguide .gher > div')].some(e => !e.textContent.trim())"):
                 problems.append(f'console S{n} stage {i}: an answers box is empty')
-            seen_ans[n] = seen_ans.get(n, 0) + c.locator('#sans .sans').count()
-            seen_her[n] = seen_her.get(n, 0) + c.locator('#sguide .gher').count()
+            seen_ans[n] = seen_ans.get(n, 0) + c.locator('#sans .sans').count() + int(has_sheet)
+            seen_her[n] = seen_her.get(n, 0) + c.locator('#sguide .gher').count() + int(has_sheet)
             link = c.get_attribute('#sshow a', 'href') if c.locator('#sshow a').count() else None
             if n > 0 and link and not link.startswith('https://ielts.english-hills.com/?preview#'):
                 problems.append(f'console S{n} stage {i}: workbook link is {link}')
@@ -578,7 +580,7 @@ with sync_playwright() as p:
     else:
         g.fill('#main textarea.gap.big', 'I would like a school day like Finland’s.')
     g.check('[data-ok="l3-write:0"]')
-    g.goto(WB + '#lesson3/your-questions-then-one-line'); g.wait_for_timeout(200)
+    g.goto(WB + '#lesson3/ask-me-then-say-what-you-learned'); g.wait_for_timeout(200)
     if g.locator('.rate li').count() != 4 or 'my choice' not in g.text_content('.rate'):
         problems.append('workbook: What I learned today should list the 3 goals, her own goal, and mark her choice')
     g.click('[data-canrate="l3:r1"][data-v="nearly"]')
