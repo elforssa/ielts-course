@@ -2841,7 +2841,8 @@ const sheetHTML = (x, i) => {
   const cold = i === 0 && cur.cold ? `<div class="cold"><p><b>Running late?</b> ${esc(cur.cold.late)}</p></div>` : '';
   const body = x.sheet.map(it => Array.isArray(it) ? `<p class="sl"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p>`
     : `<div class="scroll"><table class="stack"><thead><tr>${it.head.map(h => `<th>${esc(h)}</th>`).join('')}${it.copy ? '<th></th>' : ''}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(it.head[j])}">${esc(c)}</td>`).join('')}${it.copy ? `<td><button type="button" class="btn quiet cp" data-cp="${esc(r[0])}">Copy</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`).join('');
-  return cold + body + score;
+  const her = x.sheet && x.g ? x.g.t.filter(r => r[3]).map(r => `<details class="gher"><summary>Her answer</summary><div>${ansParts(cur, r[3])}</div></details>`).join('') : '';
+  return cold + body + her + score;
 };
 const stageClock = i => { const st = lessonStart(cur); if (st === null) return ''; const d = new Date(st + cur.stages.slice(0, i).reduce((a, s) => a + s.m, 0) * 60000); return ' · starts ' + String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
 const renderStage = () => {
@@ -2858,10 +2859,10 @@ const renderStage = () => {
   if (x.sheet) $('#saskbox').style.display = 'none';
   ss.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', async () => { const ok = await copyText(b.dataset.cp); b.textContent = ok ? 'Copied' : 'Copy didn’t work'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }));
   ss.querySelectorAll('[data-sc]').forEach(inp => inp.addEventListener('input', () => { const k = 'ielts-console-score-' + cur.n, v = lget(k) || {}; v[inp.dataset.sc] = inp.value; lset(k, v); }));
-  $('#sans').innerHTML = x.ans && !x.sheet ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
+  $('#sans').innerHTML = x.ans ? `<details class="sans key"><summary><span class="zlabel">Answers for this step</span><span class="small muted">open if you need them</span></summary><div class="in">${ansParts(cur, x.ans)}<button type="button" class="linkbtn small" id="fullkey">Full answer key</button></div></details>` : '';
   const fk = $('#fullkey'); if (fk) fk.addEventListener('click', () => setView('keybox'));
   const gb = $('#sguidebox'); if (gb) gb.addEventListener('toggle', () => lset('ielts-console-guide', gb.open));
-  const z = zsFor(x, cur); $('#szs').innerHTML = x.sheet ? '' : zsHTML(z, x); const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
+  const z = zsFor(x, cur); $('#szs').innerHTML = x.sheet ? '' : zsHTML(z, x); $('#szs').style.display = x.sheet ? 'none' : ''; const q = $('#szq'); q.className = 'zbadge z-' + z.share; q.textContent = 'Zoom: ' + ZSHARE[z.share];
   renderPrev();
   const sh = $('#sshow');
   if (x.slide) { sh.style.display = ''; sh.innerHTML = `<b>She sees:</b><span>Slide ${x.slide} · ${esc(x.show || '')}</span><a class="btn ghost" href="${DECK}#slide-${x.slide}" ${EXT}>Open slide ${x.slide}</a>`; }
