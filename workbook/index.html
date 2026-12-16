@@ -80,6 +80,8 @@ button,input{font:inherit;color:inherit}
 .ws .inst{font-size:15px;color:var(--muted);font-weight:500}
 .ws .card{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:10px 0;background:var(--soft)}
 .ws .card.rule{border:0;box-shadow:inset 4px 0 0 var(--acc);padding:10px 14px}
+.ws .myguess{display:inline-block;font-size:14px;color:var(--muted);margin:2px 0}
+.ws .bpts input,.ws .bettotal input{width:4.5em;min-width:0;background:transparent;font-weight:600}
 .ws .card b{font-family:Spectral,Georgia,serif;font-size:20px;font-weight:600}
 .ws .para{margin:10px 0}
 .ws .para b{color:var(--acc)}
@@ -439,6 +441,7 @@ const FINLAND_P = `<p>In Finland, children start school at the age of seven, lat
 <p>Not everyone agrees with the system. Some parents think their children need more homework to prepare for university. But most Finnish students say they enjoy going to school.</p>`;
 const FINLAND = `<div class="card">\n${FINLAND_P}\n</div>`;
 const FINLAND_OPEN = `<details class="reveal"><summary>Open the text</summary><div class="card">${FINLAND_P}</div></details>`;
+const GREEN_FORM = ['Surname: Daniel ___', 'Address: ___ Station Road, Hillford', 'Phone: ___', 'Day of class: ___', 'Start date: ___ January', 'Length of course: ___ weeks', 'Fee: &pound;___', 'Student must bring: a ___', 'Room: Arts Building, room ___', 'Found the course through: the college ___'];
 const FINLAND_TF = ['Children start school at 7.', 'The school day finishes at about 4 pm.', 'In winter, students stay inside at break.', 'Students pay for lunch.', 'Students have about 30 minutes of homework a day.', 'Students take national exams every year.'];
 const ROOF = `<h4 class="ttl">Rooftop farming in growing cities</h4>
 <p class="para"><b>A.</b> For most of the twentieth century, the flat roofs of city buildings were treated as empty space, used for little more than water tanks and air-conditioning units. Over the past two decades, however, architects and city planners have begun to see these surfaces as a resource. In cities from Montreal to Singapore, roofs now support vegetable beds, beehives and even small fish farms.</p>
@@ -546,8 +549,9 @@ const SUCCESS = {
   'l1-speak': ['I answer with 2 sentences or more.', 'I say why: “because…”.', 'When I don’t know a word, I keep going in English.'],
   'l2-minute': ['I start with a phrase: “I agree”, “I partly agree” or “I disagree”.', 'I give a reason: “This is because…”.', 'I give an example: “For example,…”.'],
   'l2-chat': ['I answer each question in 2–3 sentences.', 'I give a reason and an example.', 'When I don’t know a word, I keep going in English: “It’s a kind of…”.'],
-  'l3-write': ['I wrote 5 or 6 sentences.', 'I used 2 facts from the text.', 'I used “but” or “Not everyone agrees”.'],
-  'l4-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'I use 2 Education words from Wednesday.', 'Part 2: I talk for more than 1 minute.'],
+  'l3-write': ['I wrote 5 or 6 sentences.', 'I used 2 facts from the text.', 'I used “but” or “Not everyone agrees”.', 'I checked: a capital I, capitals for names, a full stop after each sentence.'],
+  'l4-write': ['I wrote 2 or 3 sentences for each question.', 'Each answer has a reason: “because…”.', 'One answer has an example: “For example,…”.', 'I checked: a capital I, capitals for names, a full stop after each sentence.'],
+  'l4-speak': ['I answer in 2–3 sentences: an answer, a reason, an example.', 'I don’t look at my writing.', 'As the examiner, I ask “Why?” or “For example?”.'],
   'l5-again': ['I use “used to” for my childhood.', 'I use “enjoy + -ing” for now.', 'I use 3 Free time words.', 'The third time, I talk for the whole minute.'],
   'l6-para': ['My first sentence answers the question (one clear idea).', 'I explain why or how.', 'I give a specific example.', 'I use at least two linking words.', 'Every sentence has a subject and a verb, and ends with a full stop.'],
   'l6-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'Part 3: I give my opinion, a reason and an example.', 'I use 2 linking words: because, so, however, for example.'],
@@ -700,8 +704,8 @@ ${vtable('exam')}
 <h4>Predict and bet <span class="where here">Type here</span></h4>
 <p class="inst">6 sentences about schools in Finland. You haven’t read anything yet. Guess True or False, and bet 1, 2 or 3 points on each.</p>
 <div class="card rule"><p><b>The rule:</b> Sure? Bet 3. Not sure? Bet 1. Right = you win your bet. Wrong = you lose your bet.</p></div>
-<ol>
-${FINLAND_TF.map(s => `<li>${s}<br>T/F <span class="blank"></span> Bet <span class="blank"></span></li>`).join('\n')}
+<ol class="bets" data-bets="l3">
+${FINLAND_TF.map(s => `<li>${s}<br>T/F <span class="bguess"><span class="blank"></span></span> Bet <span class="bbet"><span class="blank"></span></span></li>`).join('\n')}
 </ol>
 <h4>Fast read: pick the title <span class="where here">Type here</span></h4>
 <p class="inst">You have 2 minutes. Read fast. Don’t stop at words you don’t know. Which is the best title?</p>
@@ -709,13 +713,13 @@ ${FINLAND_TF.map(s => `<li>${s}<br>T/F <span class="blank"></span> Bet <span cla
 <p>My title: <span class="blank"></span></p>
 ${FINLAND}
 <h4>Check your bets <span class="where here">Type here</span></h4>
-<p class="inst">Read the text again, slowly. For each sentence, copy the line that proves True or False. Then count your points.</p>
-<div class="card rule"><p><b>The rule:</b> Copy the line from the text. Right = + your bet. Wrong = − your bet.</p></div>
+<p class="inst">Read the text again, slowly. For each sentence, copy the line that proves True or False. Then type what the text says. Your points add up by themselves.</p>
+<div class="card rule"><p><b>The rule:</b> Your guess is under each sentence. The text agrees = + your bet. The text doesn’t agree = − your bet.</p></div>
 ${FINLAND_OPEN}
-<ol>
-${FINLAND_TF.map(s => `<li>${s}<br>Proof line: <span class="blank long"></span><br>True or False: <span class="blank"></span> Points: <span class="blank"></span></li>`).join('\n')}
+<ol class="betcheck" data-bets="l3" data-mode="tf">
+${FINLAND_TF.map(s => `<li>${s}<br><span class="myguess"></span><br>Proof line: <span class="blank long"></span><br>The text says (T or F): <span class="bsays"><span class="blank"></span></span> Points: <span class="bpts"><span class="blank"></span></span></li>`).join('\n')}
 </ol>
-<p><b>Total:</b> <span class="blank"></span></p>
+<p class="bettotal" data-bets="l3"><b>Total:</b> <span class="blank"></span></p>
 <h4>Steal or skip <span class="where here">Type here</span></h4>
 <p class="inst">Find 3 things you’d steal for your school, and 1 thing you’d never want.</p>
 ${FINLAND_OPEN}
@@ -763,58 +767,67 @@ ${FINLAND_OPEN}
 <div class="learned" data-learned="3"></div>
 `},
 { n:4, week:2, title:'Exam practice: Listening Part 1 and Speaking Part 1', html:`
-<h4>Today’s goal</h4>
-<p class="goal">I predict the answers in Listening Part 1 and write names and numbers correctly. I answer Speaking Part 1 questions in 2&ndash;3 sentences.</p>
-<p class="inst">Same topic as Wednesday: school. Today we use it for the exam.</p>
+<h4>Race: numbers and words <span class="where">Out loud</span></h4>
+<p class="inst">First, tap the goal that matters most to you.</p>
 <div class="cando" data-cando="4"></div>
-<h4>Exercise 1: Dictation <span class="where">On paper</span></h4>
-<p class="inst">Your teacher plays 10 names, numbers and dates. Write exactly what you hear, on paper.</p>
-<h4>Exercise 2: Greenfield College <span class="where here">Type here</span></h4>
-<p class="inst">Evening course booking. Before you listen: what kind of answer goes in each gap? Write NO MORE THAN TWO WORDS AND/OR A NUMBER. You will hear the recording once.</p>
+<p class="inst">Same topic as Wednesday: school. Today it’s the exam: Listening Part 1 and Speaking Part 1.</p>
+<p class="inst">Round 1: your teacher says numbers, times and names. Type them in the Zoom chat, fast. Round 2: he explains a word. You say it in English.</p>
+<div class="card rule"><p><b>The rule:</b> Right = 1 point. Say “th” with your tongue between your teeth: three, not tree.</p></div>
+<p>My points: <span class="blank"></span></p>
+<h4>4 key words <span class="where here">Type here</span></h4>
+<p class="inst">You will hear a man phoning a college. Match each word with its meaning. Type 1c, 2…</p>
+<div class="card">
+<p><b>1</b> an evening course &middot; <b>2</b> sign up &middot; <b>3</b> full price &middot; <b>4</b> provide</p>
+<p><b>a)</b> give something that people need<br><b>b)</b> the normal price, with no discount<br><b>c)</b> lessons after work, in the evening<br><b>d)</b> put your name on the list for a course</p>
+</div>
+<p>My matches: <span class="blank"></span></p>
+<h4>Predict and bet <span class="where here">Type here</span></h4>
+<p class="inst">This is the form from the phone call. You haven’t heard it yet. What kind of answer goes in each gap? Write one word: name, number, day, date, price or thing. Then bet 1, 2 or 3 points.</p>
+<div class="card rule"><p><b>The rule:</b> Look at the words around the gap. Sure? Bet 3. Not sure? Bet 1. Right = you win your bet. Wrong = you lose your bet.</p></div>
+<ol class="bets" data-bets="l4">
+${GREEN_FORM.map(s => `<li>${s.replace('___', '…')}<br>Kind of answer <span class="bguess"><span class="blank"></span></span> Bet <span class="bbet"><span class="blank"></span></span></li>`).join('\n')}
+</ol>
+<h4>Listen once: Greenfield College <span class="where here">Type here</span></h4>
+<p class="inst">A man phones a college about an evening course. You hear the call once, like the real test. If you miss an answer, go to the next one.</p>
+<div class="card rule"><p><b>The rule:</b> Write NO MORE THAN TWO WORDS AND/OR A NUMBER. Spelling counts. Capital letters don’t.</p></div>
 <p>Course: <i>photography</i> (example)</p>
 <ol>
-<li>Surname: Daniel <span class="blank"></span></li>
-<li>Address: <span class="blank"></span> Station Road, Hillford</li>
-<li>Phone: <span class="blank"></span></li>
-<li>Day of class: <span class="blank"></span></li>
-<li>Start date: <span class="blank"></span> January</li>
-<li>Length of course: <span class="blank"></span> weeks</li>
-<li>Fee: &pound;<span class="blank"></span></li>
-<li>Student must bring: a <span class="blank"></span></li>
-<li>Room: Arts Building, room <span class="blank"></span></li>
-<li>Found the course through: the college <span class="blank"></span></li>
+${GREEN_FORM.map(s => `<li>${s.replace('___', '<span class="blank"></span>')}</li>`).join('\n')}
 </ol>
-<h4>Exercise 3: Word limits <span class="where">Out loud</span></h4>
-<p class="inst">The instruction says NO MORE THAN TWO WORDS AND/OR A NUMBER. Is each answer acceptable? Say yes or no, and why.</p>
+<h4>Check your bets <span class="where here">Type here</span></h4>
+<p class="inst">Your teacher says each answer and its kind. Was your kind of answer right? Type yes or no. Your points add up by themselves.</p>
+<div class="card rule"><p><b>The rule:</b> Right kind = + your bet. Wrong kind = − your bet.</p></div>
+<ol class="betcheck" data-bets="l4" data-mode="yn">
+${GREEN_FORM.map(s => `<li>${s.replace('___', '…')}<br><span class="myguess"></span><br>My kind was right (yes / no): <span class="bsays"><span class="blank"></span></span> Points: <span class="bpts"><span class="blank"></span></span></li>`).join('\n')}
+</ol>
+<p class="bettotal" data-bets="l4"><b>My bet points:</b> <span class="blank"></span></p>
+<p>My answers right in “Listen once”: <span class="blank"></span> of 10</p>
+<h4>Catch the trap <span class="where here">Type here</span></h4>
+<p class="inst">Your teacher plays the call again. Say “Stop!” when the speaker changes an answer. What did they say first? What is the answer?</p>
+<div class="card rule"><p><b>The rule:</b> There are 3 traps. Say “Stop!” at each one. 1 point each.</p></div>
 <ol>
-<li>memory card</li><li>a new memory card</li><li>24</li><li>the Arts Building</li><li>15 January</li><li>twelve weeks</li><li>on Wednesday evening</li><li>&pound;180</li>
+<li>First they say <span class="blank"></span> The answer is <span class="blank"></span></li>
+<li>First they say <span class="blank"></span> The answer is <span class="blank"></span></li>
+<li>First they say <span class="blank"></span> The answer is <span class="blank"></span></li>
 </ol>
-<h4>How to answer Part 1: A-R-E</h4>
-<p><b>A</b>nswer, then a <b>R</b>eason, then an <b>E</b>xample. Two or three sentences.</p>
-<div class="card"><p><i>Do you like reading?</i></p><p>“Yes, I do, especially novels. I find it relaxing after a long day at school. For example, last month I read a detective story in just three days.”</p></div>
-<p class="inst">Make these answers better, out loud, with A-R-E:</p>
+<div class="card"><p><b>Words that tell you the answer changes:</b> No, sorry… &middot; Actually… &middot; …is difficult for me, so… &middot; …but…</p></div>
+<h4>Catch the teacher <span class="where">Out loud</span></h4>
+<p class="inst">Your teacher reads sentences with your mistakes from Wednesday in them. One sentence at a time. Careful: one sentence is OK.</p>
+<div class="card rule"><p><b>The rule:</b> Listen and read it in the chat. Say “OK” or “Mistake!”. Then fix it. 1 point each.</p></div>
+<p>My points: <span class="blank"></span></p>
+<h4>Write it: 3 answers <span class="where here">Type here</span></h4>
+<p class="inst">Speaking Part 1 questions about school. Write 2 or 3 sentences for each. 8 minutes. No dictionary.</p>
+<div class="card"><p><b>A-R-E:</b> <b>A</b>nswer, then a <b>R</b>eason (because…), then an <b>E</b>xample (For example,…).</p><p><i>Do you like reading?</i> “Yes, I do, especially novels. I find it relaxing after a long day at school. For example, last month I read a detective story in three days.”</p></div>
 <ol>
-<li><i>Do you like your hometown?</i> “Yes.”</li>
-<li><i>What do you do at weekends?</i> “Nothing special.”</li>
-<li><i>Do you use your phone a lot?</i> “Yes, a lot.”</li>
+<li>Which subject do you enjoy most at school? Why?<br><span class="blank long"></span></li>
+<li>Is there a subject you find difficult?<br><span class="blank long"></span></li>
+<li>What would you like to study in the future?<br><span class="blank long"></span></li>
 </ol>
-<h4>Speaking: Education <span class="where">Out loud</span></h4>
-<p><b>Part 1</b></p>
-<ol>
-<li>Do you work or are you a student?</li>
-<li>Which subject do you enjoy most at school? Why?</li>
-<li>Is there a subject you find difficult?</li>
-<li>What would you like to study in the future?</li>
-<li>Do you prefer studying alone or with friends?</li>
-</ol>
-<p><b>Part 2</b> <span class="inst">1 minute to make notes, then talk for up to 2 minutes.</span></p>
-<div class="card"><b>Describe a teacher who helped you.</b>
-<p>You should say:</p><ul><li>who this teacher was</li><li>what subject they taught</li><li>what they did to help you</li></ul><p>and explain why you remember them.</p></div>
-<p><b>Part 3</b></p>
-<ol>
-<li>What makes a good teacher?</li>
-<li>Is it better to study in a big class or a small class? Why?</li>
-</ol>
+<div class="success" data-success="l4-write"></div>
+<h4>Say it: the interview game <span class="where">Out loud</span></h4>
+<p class="inst">Round 1: your teacher is the examiner. Answer without looking at your writing. Round 2: you are the examiner. Ask him the questions. When he says only one sentence, ask “Why?” or “For example?”. Round 3: two new questions.</p>
+<div class="card rule"><p><b>The rule:</b> 2 or 3 sentences for each answer. Don’t look at your writing.</p></div>
+<div class="card"><p><b>Questions</b></p><p>Do you work or are you a student? &middot; Which subject do you enjoy most at school? Why? &middot; Is there a subject you find difficult? &middot; What would you like to study in the future? &middot; Do you prefer studying alone or with friends?</p></div>
 <div class="success" data-success="l4-speak"></div>
 <h4>What I learned today <span class="where">Out loud</span></h4>
 <div class="learned" data-learned="4"></div>
@@ -1111,6 +1124,14 @@ const QUIZ = {
     { q: 'rise', opts: ['increase', 'decrease', 'remain'], a: 0 },
     { q: 'every day', opts: ['weekly', 'daily', 'yearly'], a: 1 }
   ]},
+  'v-l3words': { title: 'New words from Lesson 3', kind: 'typed', items: [
+    { q: 'une dispute: I had an ___ with my teacher.', a: ['argument'] },
+    { q: 'les trois meilleurs: I’m not in the ___ three.', a: ['top', 'best'] },
+    { q: 'suivre en classe: I don’t need homework if I ___ in class.', a: ['listen', 'follow', 'pay attention'] },
+    { q: 'des points de suture: The doctor gave me two ___.', a: ['stitches'] },
+    { q: 's’améliorer: I want to make ___ in English.', a: ['progress'] },
+    { q: 'montrer son style: Some students want to ___ their style.', a: ['express', 'show'] }
+  ]},
   'sp-double': { title: 'Spelling: fix each word', kind: 'typed', items: [
     { q: 'swiming', a: ['swimming'] }, { q: 'adress', a: ['address'] }, { q: 'begining', a: ['beginning'] }, { q: 'tommorow', a: ['tomorrow'] }, { q: 'improvrs', a: ['improvers'] },
     { q: 'apointment', a: ['appointment'] }, { q: 'accomodation', a: ['accommodation'] }, { q: 'necesary', a: ['necessary'] }, { q: 'diner (the evening meal)', a: ['dinner'] }, { q: 'diferent', a: ['different'] }
@@ -1191,10 +1212,11 @@ const HW = {
     { id: 'w2-fix', after: 3, type: 'tick', page: 'mistakes', label: 'My mistakes: fix the sentences you missed in Catch the teacher (5 minutes)', help: 'Open My mistakes. Find the sentences from Lesson 3. Say each one correctly, out loud.' },
     { id: 'w2-qc3', after: 3, off: true, type: 'quiz', quiz: 'q-l3', label: 'Quick check: Lesson 3 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w2-qc4', after: 4, type: 'quiz', quiz: 'q-l4', label: 'Quick check: Lesson 4 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
+    { id: 'w2-words', after: 4, type: 'quiz', quiz: 'v-l3words', label: 'New words: 6 words you needed on Wednesday (5 minutes)', help: 'You wanted these words in Lesson 3. Type the English word. Then say each one in a sentence about you, out loud.' },
     { id: 'w2-vedu', after: 3, off: true, type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
     { id: 'w2-spell', after: 4, type: 'quiz', quiz: 'sp-double', label: 'Spelling: 10 words people often get wrong in Listening (5 minutes)', help: 'Type each word correctly. Look for letters that are double, like the m in swimming. Spelling counts in the test; capital letters don’t.' },
     { id: 'w2-cam-l1', after: 4, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 1 (questions 1–10)', help: 'Open the free British Council Listening test and do Part 1 only. Read the questions first and guess the kind of answer. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
-    { id: 'w2-journal', after: 4, type: 'tick', link: true, writing: true, label: 'Writing journal: answer the 5 Education questions from Lesson 4 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
+    { id: 'w2-journal', after: 4, off: true, type: 'tick', link: true, writing: true, label: 'Writing journal: answer the 5 Education questions from Lesson 4 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
     { id: 'w2-before', after: 4, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Card: describe a place in your city where you like to spend time. Say where it is, when you go there, what you do there, and why you like it. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
     { id: 'w2-record', after: 3, off: true, type: 'tick', label: 'Voice note: talk about your school week for 1 minute and send it on WhatsApp', help: 'Do the “Task again” from Lesson 3 one more time. Listen back first and add 2 mistakes to My mistakes.' },
     { id: 'w2-present', after: 3, off: true, type: 'quiz', quiz: 'g-present', label: 'Grammar quiz: present simple or continuous' },
@@ -1393,6 +1415,43 @@ const summary = w => {
 /* ---------- lessons ---------- */
 // <span class="blank"></span> is a short box; "blank long" a full-width line; "blank big" a box for a paragraph.
 const gapify = l => { let k = 0; return l.html.replace(/<span class="blank( long| big)?"><\/span>/g, (_, v) => v === ' big' ? `<textarea class="gap big" rows="7" data-gap="l${l.n}-${k++}" aria-label="Your answer"></textarea>` : `<input class="gap${v ? ' long' : ''}" type="text" data-gap="l${l.n}-${k++}" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">`); };
+/* Bets (16 Dec 2026, Lesson 3 went wrong on the scoring): in “Check your bets” her guess and bet from “Predict and bet”
+   show under each item, and her points and the total add up by themselves. Mark-up: <ol class="bets" data-bets="lN">
+   with .bguess and .bbet around the blanks; <ol class="betcheck" data-bets="lN" data-mode="tf|yn"> with .myguess, .bsays
+   and .bpts; <p class="bettotal" data-bets="lN">. tf: she types what the text says (T/F); yn: she types if her guess was right. */
+const BETKEYS = {};
+const betKeys = id => {
+  if (!BETKEYS[id]) {
+    const l = LESSONS.find(x => 'l' + x.n === id), box = document.createElement('div'); box.innerHTML = l ? gapify(l) : '';
+    BETKEYS[id] = [...box.querySelectorAll(`.bets[data-bets="${id}"] > li`)].map(li => [(li.querySelector('.bguess [data-gap]') || {}).dataset, (li.querySelector('.bbet [data-gap]') || {}).dataset].map(d => d ? d.gap : ''));
+  }
+  return BETKEYS[id];
+};
+const firstOf = v => norm(v || '').charAt(0);
+const tfOf = v => { const c = firstOf(v); return c === 't' || c === 'v' ? 'T' : c === 'f' ? 'F' : ''; };
+const ynOf = v => { const c = firstOf(v); return c === 'y' || c === 'o' ? 'Y' : c === 'n' ? 'N' : ''; };
+const signed = p => p === '' ? '' : p > 0 ? '+' + p : p < 0 ? '−' + (-p) : '0';
+const paintBets = () => {
+  let changed = false;
+  const put = (inp, v) => { if (!inp) return; inp.readOnly = true; inp.tabIndex = -1; if (inp.value !== v) inp.value = v; if ((S.gaps[inp.dataset.gap] || '') !== v) { S.gaps[inp.dataset.gap] = v; changed = true; } };
+  pane.querySelectorAll('.betcheck[data-bets]').forEach(ol => {
+    const id = ol.dataset.bets, keys = betKeys(id), mode = ol.dataset.mode || 'tf';
+    let tot = 0, any = false;
+    ol.querySelectorAll(':scope > li').forEach((li, i) => {
+      const [gk, bk] = keys[i] || [], g = (S.gaps[gk] || '').trim(), b = Math.max(0, Math.min(3, parseInt(S.gaps[bk], 10) || 0));
+      const mg = li.querySelector('.myguess'); if (mg) mg.textContent = g ? `Your guess: ${mode === 'tf' ? (tfOf(g) || g) : g} · your bet: ${b || 'none'}` : 'No guess in “Predict and bet”.';
+      const says = li.querySelector('.bsays [data-gap]'); let p = '';
+      if (says && b) {
+        if (mode === 'tf') { const a = tfOf(says.value), q = tfOf(g); if (a && q) p = a === q ? b : -b; }
+        else { const a = ynOf(says.value); if (a) p = a === 'Y' ? b : -b; }
+      }
+      put(li.querySelector('.bpts [data-gap]'), signed(p));
+      if (p !== '') { tot += p; any = true; }
+    });
+    put(pane.querySelector(`.bettotal[data-bets="${id}"] [data-gap]`), any ? signed(tot) : '');
+  });
+  if (changed) save();
+};
 /* A lesson is shown one step at a time: each <h4> section is a step that folds away. */
 const stepsOf = l => {
   const box = document.createElement('div'); box.innerHTML = gapify(l);
@@ -1684,7 +1743,7 @@ const sprintInit = words => {
    A recording opens once its lesson has ended. The script stays hidden until she has listened to the whole
    recording once. “Line by line” plays one line and stops, so she can say it after the speaker (shadowing). */
 /* LISTEN:BEGIN (made by tools/workbook_audio.py; do not edit by hand) */
-const LISTEN = [{"id":"a1","lesson":1,"step":"Listening: Riverside Sports Centre","title":"Riverside Sports Centre (a phone call)","segs":[[0,"Narrator","Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 5."],[2,"Narrator","Now listen carefully and answer questions 1 to 5."],[3,"Receptionist","Good morning, Riverside Sports Centre. How can I help you?"],[4,"Caller","Hi, I’d like to join the adult swimming classes, please."],[5,"Receptionist","Of course. Can I take your name?"],[6,"Caller","Yes, it’s Sarah Collins. That’s C, O, double L, I, N, S."],[7,"Receptionist","Thank you. And your date of birth?"],[8,"Caller","The fourteenth of March, nineteen ninety-five."],[9,"Receptionist","And a phone number we can reach you on?"],[10,"Caller","It’s oh seven six one, four four eight, nine two oh. Oh, sorry, the last part is nine oh two, not nine two oh."],[11,"Receptionist","No problem. Oh seven six one, four four eight, nine oh two. Now, we have three levels: beginners, improvers and advanced."],[12,"Caller","Well, I can swim a little, but not very well. I don’t think I’m a complete beginner, so improvers, I suppose."],[13,"Receptionist","Improvers classes run on Tuesday and Thursday evenings. Tuesday is full at the moment, I’m afraid, so it would be Thursday."],[14,"Narrator","Before you hear the rest of the conversation, you have some time to look at questions 6 to 9."],[16,"Narrator","Now listen and answer questions 6 to 9."],[17,"Caller","That’s fine. What time does it start?"],[18,"Receptionist","At a quarter past seven, and it finishes at eight fifteen."],[19,"Caller","And how much does the course cost?"],[20,"Receptionist","It’s ten weeks, normally ninety-five pounds, but there’s a discount this month, so you’d pay eighty-five."],[21,"Caller","Great. Do I need to bring anything?"],[22,"Receptionist","We provide towels, but you must bring a swimming cap. Goggles are optional."],[23,"Caller","OK."],[24,"Receptionist","And just for our records, how did you hear about us?"],[25,"Caller","A friend mentioned it, but actually I first saw your advert in the local newspaper."],[26,"Receptionist","Lovely. You’re all booked in, Sarah."],[27,"Narrator","That is the end of Part 1. You now have half a minute to check your answers."]]},{"id":"a3d","lesson":4,"step":"Exercise 1: Dictation","title":"Dictation: names, numbers and times","segs":[[0,"","My surname is Okafor. O, K, A, F, O, R."],[1,"","The postcode is B, H, seven, four, Q, T."],[2,"","My number is oh seven seven two three, five nine oh, one eight four."],[3,"","The meeting is on the twenty-third of September."],[4,"","It costs fourteen pounds fifty."],[5,"","Go to room three one five."],[6,"","There are thirty students in the class."],[7,"","I live at Flat six, nineteen Wellington Road."],[8,"","Her name is Jessica Bennett. B, E, double N, E, double T."],[9,"","The course starts in twenty twenty-seven and lasts thirteen weeks."]]},{"id":"a3","lesson":4,"step":"Exercise 2: Greenfield College","title":"Greenfield College (a phone call)","segs":[[0,"Narrator","Part 1. You will hear a man phoning a college about an evening course. First, you have some time to look at questions 1 to 4."],[2,"Narrator","Now listen carefully and answer questions 1 to 4."],[3,"Woman","Good afternoon, Greenfield College, student services. How can I help?"],[4,"Man","Hi, I’m calling about the evening courses. I’d like to sign up for the photography course."],[5,"Woman","Certainly. Let me take some details. What’s your full name?"],[6,"Man","Daniel Whitmore. Whitmore is W, H, I, T, M, O, R, E."],[7,"Woman","Thank you. And your address?"],[8,"Man","It’s forty-two Station Road. No, sorry, twenty-four Station Road, Hillford."],[9,"Woman","Twenty-four Station Road. And a contact number?"],[10,"Man","Oh seven nine four five, three three oh, two one six."],[11,"Woman","Lovely. The photography course runs on Monday or Wednesday evenings. Which would you prefer?"],[12,"Man","Monday’s difficult for me because of work, so Wednesday, please."],[13,"Narrator","Before you hear the rest of the conversation, you have some time to look at questions 5 to 10."],[15,"Narrator","Now listen and answer questions 5 to 10."],[16,"Woman","Wednesday it is. Classes start on the fifteenth of January and run for twelve weeks."],[17,"Man","And how much is it?"],[18,"Woman","The full price is a hundred and eighty pounds, but students and people over sixty pay a hundred and forty."],[19,"Man","I’m not a student, so the full price, then."],[20,"Woman","Fine. Do you have your own camera?"],[21,"Man","Yes, I do."],[22,"Woman","Good. You’ll also need a memory card. We don’t provide those."],[23,"Man","OK. And where are the classes?"],[24,"Woman","In the Arts Building, room nine."],[25,"Man","Great."],[26,"Woman","Finally, how did you find out about the course?"],[27,"Man","From your website."],[28,"Narrator","That is the end of Part 1. You now have half a minute to check your answers."]]},{"id":"a8","lesson":7,"step":"Listen: my laptop","title":"My laptop (a short talk)","segs":[[0,"","I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well."],[1,"","I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France."],[2,"","The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it."]]},{"id":"a7d","lesson":8,"step":"Exercise 1: Spot the distractor","title":"Spot the distractor (4 short dialogues)","segs":[[0,"","We were going to meet at six, but the film starts at seven, so let’s say half past six."],[1,"","I thought about buying a tablet, and my brother suggested a laptop, but in the end I chose a desktop computer."],[2,"","The meeting is usually in room twelve, but this week it’s in room twenty, because room twelve is being painted."],[3,"","Most students come by bus. Some cycle. Only a few walk, although the school is very close."]]},{"id":"a7","lesson":8,"step":"Exercise 2: Riverside Digital Library","title":"Riverside Digital Library (a guide)","segs":[[0,"Narrator","Part 2. You will hear a guide talking to a group of new members at a library. First, you have some time to look at questions 1 to 4."],[2,"Narrator","Now listen carefully and answer questions 1 to 4."],[3,"Helen","Good morning, everyone, and welcome to the Riverside Digital Library. My name is Helen, and I’m going to tell you a bit about the library before you start using it."],[4,"Helen","The building opened just over two years ago. Many people think it was built as a library, but in fact it used to be a bus station. The city council bought it and spent three years changing it into what you see today."],[5,"Helen","The library is open from nine in the morning until eight in the evening, Monday to Saturday. We used to open on Sunday afternoons too, but it was very expensive, so now we’re closed on Sundays."],[6,"Helen","Let me tell you about the different floors. On the ground floor you’ll find the café and the information desk. The first floor is for quiet study, so no phones, please. The computer room is on the second floor, and that’s also where you can borrow laptops."],[7,"Helen","Borrowing a laptop is free for members, and you can keep it for up to four hours. A lot of people ask if they can take the laptops home. I’m afraid that isn’t possible; they must stay in the building."],[8,"Narrator","Now look at questions 5 to 8."],[10,"Narrator","Now listen and answer questions 5 to 8."],[11,"Helen","We also run free classes. The most popular is our coding class for teenagers, which takes place on Thursday afternoons. We used to offer a photography class too, but the teacher left, so that has stopped for now. There’s also a class on staying safe online, which is aimed at older people and runs every Tuesday morning."],[12,"Helen","To become a member, you need to fill in a form at the information desk and show a document with your address on it, such as an electricity bill. Membership is free for people under eighteen. For adults, it’s ten pounds a year."],[13,"Helen","Right, if you’d like to follow me, we’ll start with the computer room."],[14,"Narrator","That is the end of Part 2. You now have half a minute to check your answers."]]},{"id":"a7m","lesson":8,"step":"Extra: label the map","title":"The library map (a guide)","segs":[[0,"","Welcome to the ground floor of the library. You’re standing at the main entrance now. On your right, just next to the entrance, is the reception desk, where you can ask us anything."],[1,"","A lot of people think the café is upstairs, but actually it’s down here: it’s on your left as you come in."],[2,"","If you go straight ahead, you come to the stairs. To the left of the stairs is the laptop desk. That’s where you borrow a laptop."],[3,"","The children’s corner used to be next to the café, but it was too noisy there, so now it’s in the top left-hand corner, at the back of the building."],[4,"","The quiet study room is in the opposite corner, at the back on the right, as far as possible from the entrance."],[5,"","And finally, the toilets are at the back too, in the middle, just behind the stairs."]]}];
+const LISTEN = [{"id":"a1","lesson":1,"step":"Listening: Riverside Sports Centre","title":"Riverside Sports Centre (a phone call)","segs":[[0,"Narrator","Part 1. You will hear a woman phoning a sports centre to join a swimming class. First, you have some time to look at questions 1 to 5."],[2,"Narrator","Now listen carefully and answer questions 1 to 5."],[3,"Receptionist","Good morning, Riverside Sports Centre. How can I help you?"],[4,"Caller","Hi, I’d like to join the adult swimming classes, please."],[5,"Receptionist","Of course. Can I take your name?"],[6,"Caller","Yes, it’s Sarah Collins. That’s C, O, double L, I, N, S."],[7,"Receptionist","Thank you. And your date of birth?"],[8,"Caller","The fourteenth of March, nineteen ninety-five."],[9,"Receptionist","And a phone number we can reach you on?"],[10,"Caller","It’s oh seven six one, four four eight, nine two oh. Oh, sorry, the last part is nine oh two, not nine two oh."],[11,"Receptionist","No problem. Oh seven six one, four four eight, nine oh two. Now, we have three levels: beginners, improvers and advanced."],[12,"Caller","Well, I can swim a little, but not very well. I don’t think I’m a complete beginner, so improvers, I suppose."],[13,"Receptionist","Improvers classes run on Tuesday and Thursday evenings. Tuesday is full at the moment, I’m afraid, so it would be Thursday."],[14,"Narrator","Before you hear the rest of the conversation, you have some time to look at questions 6 to 9."],[16,"Narrator","Now listen and answer questions 6 to 9."],[17,"Caller","That’s fine. What time does it start?"],[18,"Receptionist","At a quarter past seven, and it finishes at eight fifteen."],[19,"Caller","And how much does the course cost?"],[20,"Receptionist","It’s ten weeks, normally ninety-five pounds, but there’s a discount this month, so you’d pay eighty-five."],[21,"Caller","Great. Do I need to bring anything?"],[22,"Receptionist","We provide towels, but you must bring a swimming cap. Goggles are optional."],[23,"Caller","OK."],[24,"Receptionist","And just for our records, how did you hear about us?"],[25,"Caller","A friend mentioned it, but actually I first saw your advert in the local newspaper."],[26,"Receptionist","Lovely. You’re all booked in, Sarah."],[27,"Narrator","That is the end of Part 1. You now have half a minute to check your answers."]]},{"id":"a3d","lesson":4,"step":"Race: numbers and words","title":"Dictation: names, numbers and times","segs":[[0,"","My surname is Okafor. O, K, A, F, O, R."],[1,"","The postcode is B, H, seven, four, Q, T."],[2,"","My number is oh seven seven two three, five nine oh, one eight four."],[3,"","The meeting is on the twenty-third of September."],[4,"","It costs fourteen pounds fifty."],[5,"","Go to room three one five."],[6,"","There are thirty students in the class."],[7,"","I live at Flat six, nineteen Wellington Road."],[8,"","Her name is Jessica Bennett. B, E, double N, E, double T."],[9,"","The course starts in twenty twenty-seven and lasts thirteen weeks."]]},{"id":"a3","lesson":4,"step":"Listen once: Greenfield College","title":"Greenfield College (a phone call)","segs":[[0,"Narrator","Part 1. You will hear a man phoning a college about an evening course. First, you have some time to look at questions 1 to 4."],[2,"Narrator","Now listen carefully and answer questions 1 to 4."],[3,"Woman","Good afternoon, Greenfield College, student services. How can I help?"],[4,"Man","Hi, I’m calling about the evening courses. I’d like to sign up for the photography course."],[5,"Woman","Certainly. Let me take some details. What’s your full name?"],[6,"Man","Daniel Whitmore. Whitmore is W, H, I, T, M, O, R, E."],[7,"Woman","Thank you. And your address?"],[8,"Man","It’s forty-two Station Road. No, sorry, twenty-four Station Road, Hillford."],[9,"Woman","Twenty-four Station Road. And a contact number?"],[10,"Man","Oh seven nine four five, three three oh, two one six."],[11,"Woman","Lovely. The photography course runs on Monday or Wednesday evenings. Which would you prefer?"],[12,"Man","Monday’s difficult for me because of work, so Wednesday, please."],[13,"Narrator","Before you hear the rest of the conversation, you have some time to look at questions 5 to 10."],[15,"Narrator","Now listen and answer questions 5 to 10."],[16,"Woman","Wednesday it is. Classes start on the fifteenth of January and run for twelve weeks."],[17,"Man","And how much is it?"],[18,"Woman","The full price is a hundred and eighty pounds, but students and people over sixty pay a hundred and forty."],[19,"Man","I’m not a student, so the full price, then."],[20,"Woman","Fine. Do you have your own camera?"],[21,"Man","Yes, I do."],[22,"Woman","Good. You’ll also need a memory card. We don’t provide those."],[23,"Man","OK. And where are the classes?"],[24,"Woman","In the Arts Building, room nine."],[25,"Man","Great."],[26,"Woman","Finally, how did you find out about the course?"],[27,"Man","From your website."],[28,"Narrator","That is the end of Part 1. You now have half a minute to check your answers."]]},{"id":"a8","lesson":7,"step":"Listen: my laptop","title":"My laptop (a short talk)","segs":[[0,"","I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well."],[1,"","I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France."],[2,"","The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it."]]},{"id":"a7d","lesson":8,"step":"Exercise 1: Spot the distractor","title":"Spot the distractor (4 short dialogues)","segs":[[0,"","We were going to meet at six, but the film starts at seven, so let’s say half past six."],[1,"","I thought about buying a tablet, and my brother suggested a laptop, but in the end I chose a desktop computer."],[2,"","The meeting is usually in room twelve, but this week it’s in room twenty, because room twelve is being painted."],[3,"","Most students come by bus. Some cycle. Only a few walk, although the school is very close."]]},{"id":"a7","lesson":8,"step":"Exercise 2: Riverside Digital Library","title":"Riverside Digital Library (a guide)","segs":[[0,"Narrator","Part 2. You will hear a guide talking to a group of new members at a library. First, you have some time to look at questions 1 to 4."],[2,"Narrator","Now listen carefully and answer questions 1 to 4."],[3,"Helen","Good morning, everyone, and welcome to the Riverside Digital Library. My name is Helen, and I’m going to tell you a bit about the library before you start using it."],[4,"Helen","The building opened just over two years ago. Many people think it was built as a library, but in fact it used to be a bus station. The city council bought it and spent three years changing it into what you see today."],[5,"Helen","The library is open from nine in the morning until eight in the evening, Monday to Saturday. We used to open on Sunday afternoons too, but it was very expensive, so now we’re closed on Sundays."],[6,"Helen","Let me tell you about the different floors. On the ground floor you’ll find the café and the information desk. The first floor is for quiet study, so no phones, please. The computer room is on the second floor, and that’s also where you can borrow laptops."],[7,"Helen","Borrowing a laptop is free for members, and you can keep it for up to four hours. A lot of people ask if they can take the laptops home. I’m afraid that isn’t possible; they must stay in the building."],[8,"Narrator","Now look at questions 5 to 8."],[10,"Narrator","Now listen and answer questions 5 to 8."],[11,"Helen","We also run free classes. The most popular is our coding class for teenagers, which takes place on Thursday afternoons. We used to offer a photography class too, but the teacher left, so that has stopped for now. There’s also a class on staying safe online, which is aimed at older people and runs every Tuesday morning."],[12,"Helen","To become a member, you need to fill in a form at the information desk and show a document with your address on it, such as an electricity bill. Membership is free for people under eighteen. For adults, it’s ten pounds a year."],[13,"Helen","Right, if you’d like to follow me, we’ll start with the computer room."],[14,"Narrator","That is the end of Part 2. You now have half a minute to check your answers."]]},{"id":"a7m","lesson":8,"step":"Extra: label the map","title":"The library map (a guide)","segs":[[0,"","Welcome to the ground floor of the library. You’re standing at the main entrance now. On your right, just next to the entrance, is the reception desk, where you can ask us anything."],[1,"","A lot of people think the café is upstairs, but actually it’s down here: it’s on your left as you come in."],[2,"","If you go straight ahead, you come to the stairs. To the left of the stairs is the laptop desk. That’s where you borrow a laptop."],[3,"","The children’s corner used to be next to the café, but it was too noisy there, so now it’s in the top left-hand corner, at the back of the building."],[4,"","The quiet study room is in the opposite corner, at the back on the right, as far as possible from the entrance."],[5,"","And finally, the toilets are at the back too, in the middle, just behind the stairs."]]}];
 /* LISTEN:END */
 const openTracks = () => LISTEN.filter(t => PREVIEW || lessonEnded(t.lesson));
 const AP = { id: null, k: 0, el: null, line: false, rate: 1 };
@@ -1804,6 +1863,7 @@ const render = v => {
   pane.querySelectorAll('[data-score]').forEach(c => { if (S.scores[c.dataset.score] !== undefined) c.value = S.scores[c.dataset.score]; });
   pane.querySelectorAll('[data-words]').forEach(c => { c.value = S.words[c.dataset.words] || ''; });
   pane.querySelectorAll('[data-gap]').forEach(c => { c.value = S.gaps[c.dataset.gap] || ''; });
+  paintBets();
   pane.querySelectorAll('.vgrid').forEach(g => { if (g.children.length > 1) g.insertAdjacentHTML('afterend', `<p class="swipe">Swipe for more words &rarr; (${g.children.length} words)</p>`); });
   refresh();
   paintTimers();
@@ -1914,7 +1974,7 @@ root.addEventListener('change', e => {
 root.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.words) { S.words[t.dataset.words] = t.value; save(); refresh(); }
-  if (t.dataset.gap) { S.gaps[t.dataset.gap] = t.value; save(); }
+  if (t.dataset.gap) { S.gaps[t.dataset.gap] = t.value; save(); if (t.closest('.bsays')) paintBets(); }
   if (t.dataset.rewrite) { S.rewrites[t.dataset.rewrite] = t.value; save(); }
   if (t.dataset.cantxt) { S.can[t.dataset.cantxt] = t.value; save(); }
   if (t.classList.contains('qinput')) { const id = t.dataset.quiz; S.ans[id] = S.ans[id] || {}; S.ans[id][+t.dataset.q] = t.value; PENDING[id] = false; save(); }

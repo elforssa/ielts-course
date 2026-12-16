@@ -152,8 +152,8 @@ with sync_playwright() as p:
         if pg.locator(f'[data-item="{it}"]').count() != 1:
             problems.append(f'workbook: homework task {it} has no page')
     # console section links open the best-matching step
-    pg.evaluate("location.hash='lesson4/exercise-2-the-form'"); pg.wait_for_timeout(150)
-    if pg.locator('#l4-exercise-2-greenfield-college').count() != 1:
+    pg.evaluate("location.hash='lesson4/listen-once-the-form'"); pg.wait_for_timeout(150)
+    if pg.locator('#l4-listen-once-greenfield-college').count() != 1:
         problems.append('workbook: console section link did not open the right step')
     pg.close()
 
@@ -573,7 +573,7 @@ with sync_playwright() as p:
     g.goto(WB + '#lesson3/two-truths-and-a-lie-school'); g.wait_for_timeout(200)
     g.click('[data-canpick="3:1"]'); g.fill('[data-cantxt="l3:own"]', 'I can talk about my teachers.')
     g.goto(WB + '#lesson3/write-it'); g.wait_for_timeout(200)
-    if g.locator('.okbox [data-ok]').count() != 3:
+    if g.locator('.okbox [data-ok]').count() != 4:
         problems.append('workbook: the Lesson 3 writing step has no success list to tick')
     if g.locator('#main textarea.gap.big').count() != 1:
         problems.append('workbook: the Lesson 3 writing step has no big box to write in')

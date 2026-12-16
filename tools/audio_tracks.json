@@ -133,7 +133,7 @@
  {
   "id": "a3d",
   "lesson": 4,
-  "title": "Exercise 1: Dictation (each item plays twice)",
+  "title": "Dictation: names, numbers and times (each item plays twice)",
   "voices": {
    "*": "Alice"
   },
@@ -153,7 +153,7 @@
  {
   "id": "a3",
   "lesson": 4,
-  "title": "Exercise 2: Greenfield College (play once)",
+  "title": "Greenfield College (play once)",
   "voices": {
    "Narrator": "Daniel",
    "Man": "George",
