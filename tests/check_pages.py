@@ -98,8 +98,14 @@ with sync_playwright() as p:
     if pg.locator('#main .quiz, #main .ws').count():
         problems.append('workbook 17 Dec: Today should show no lesson or homework content, only the start card')
     pg.goto(WB + '#earlier'); pg.wait_for_timeout(200)
-    if pg.locator('.plist a[href="#lesson1"]').count() != 1 or pg.locator('.plist a[href="#lesson2"]').count() != 1 or pg.locator('#hw1').count() != 1:
-        problems.append('workbook: Earlier lessons should list Lessons 1–2 and Week 1 homework')
+    if pg.locator('.plist a[href="#lesson1"]').count() != 1 or pg.locator('.plist a[href="#lesson2"]').count() != 1:
+        problems.append('workbook: Earlier lessons should list Lessons 1–2')
+    # 17 Dec 2026: only the latest lesson's homework shows (2 tasks); earlier lessons' homework is gone
+    rows = pg.evaluate("[...document.querySelectorAll('#nav [data-row]')].map(a => a.dataset.row)")
+    pg.goto(WB); pg.wait_for_timeout(200)
+    rows = pg.evaluate("[...document.querySelectorAll('#nav [data-row]')].map(a => a.dataset.row)")
+    if sorted(rows) != ['w2-series', 'w2-steal']:
+        problems.append(f'workbook 17 Dec: homework should be only the 2 Lesson 3 tasks, not {rows}')
     pg.goto(WB + '#lesson3/catch-the-teacher'); pg.wait_for_timeout(200)
     if pg.locator('#main h2#l3-catch-the-teacher').count() != 1 or pg.locator('#nav .nrow.on').count() != 1:
         problems.append('workbook: #lesson3/catch-the-teacher did not open that step')
@@ -152,8 +158,8 @@ with sync_playwright() as p:
         if pg.locator(f'[data-item="{it}"]').count() != 1:
             problems.append(f'workbook: homework task {it} has no page')
     # console section links open the best-matching step
-    pg.evaluate("location.hash='lesson4/exercise-2-the-form'"); pg.wait_for_timeout(150)
-    if pg.locator('#l4-exercise-2-greenfield-college').count() != 1:
+    pg.evaluate("location.hash='lesson4/listen-once-the-form'"); pg.wait_for_timeout(150)
+    if pg.locator('#l4-listen-once-greenfield-college').count() != 1:
         problems.append('workbook: console section link did not open the right step')
     pg.close()
 
@@ -232,7 +238,7 @@ with sync_playwright() as p:
     m = b.new_page(viewport={'width': 390, 'height': 844})
     js_errors(m, errs, 'workbook mobile')
     at(m, '2027-01-04T10:00')
-    for h in ['#today', '#lesson8', '#lesson1/exam-words', '#earlier', '#mistakes', '#homework', '#task/w1-karim', '#task/w4-card4']:
+    for h in ['#today', '#lesson8', '#lesson1/exam-words', '#earlier', '#mistakes', '#homework', '#task/w4-card4']:
         m.goto(WB + h); m.wait_for_timeout(200)
         if m.evaluate('document.documentElement.scrollWidth') > 392:
             problems.append(f'workbook mobile {h}: page wider than the screen')
@@ -573,7 +579,7 @@ with sync_playwright() as p:
     g.goto(WB + '#lesson3/two-truths-and-a-lie-school'); g.wait_for_timeout(200)
     g.click('[data-canpick="3:1"]'); g.fill('[data-cantxt="l3:own"]', 'I can talk about my teachers.')
     g.goto(WB + '#lesson3/write-it'); g.wait_for_timeout(200)
-    if g.locator('.okbox [data-ok]').count() != 3:
+    if g.locator('.okbox [data-ok]').count() != 4:
         problems.append('workbook: the Lesson 3 writing step has no success list to tick')
     if g.locator('#main textarea.gap.big').count() != 1:
         problems.append('workbook: the Lesson 3 writing step has no big box to write in')

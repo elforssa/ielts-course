@@ -19,8 +19,8 @@ PAGE = os.path.join(ROOT, 'workbook', 'index.html')
 # id: (lesson, the workbook step it belongs to (its <h4> text), title she sees)
 HOME = {
     'a1': (1, 'Listening: Riverside Sports Centre', 'Riverside Sports Centre (a phone call)'),
-    'a3d': (4, 'Exercise 1: Dictation', 'Dictation: names, numbers and times'),
-    'a3': (4, 'Exercise 2: Greenfield College', 'Greenfield College (a phone call)'),
+    'a3d': (4, 'Race: numbers and words', 'Dictation: names, numbers and times'),
+    'a3': (4, 'Listen once: Greenfield College', 'Greenfield College (a phone call)'),
     'a8': (7, 'Listen: my laptop', 'My laptop (a short talk)'),
     'a7d': (8, 'Exercise 1: Spot the distractor', 'Spot the distractor (4 short dialogues)'),
     'a7': (8, 'Exercise 2: Riverside Digital Library', 'Riverside Digital Library (a guide)'),
