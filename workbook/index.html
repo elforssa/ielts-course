@@ -40,6 +40,7 @@ button,input{font:inherit;color:inherit}
 .links a:hover{color:var(--ink)}
 .links a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
 @media(max-width:899px){.topin{padding:6px 18px 0;gap:0 18px}.brand{font-size:20px;flex:1 1 100%;margin:6px 0 0}.links{gap:18px}}
+@media(max-width:479px){.links a{white-space:nowrap}.links .lw{display:none}.links .lj{text-transform:capitalize}}
 .tbar{position:sticky;top:0;z-index:5;background:var(--acc);color:var(--on-acc)}
 .tbar .wrap{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
 .tbar .tl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
@@ -401,6 +402,10 @@ const VOCAB = {
   ]
 };
 
+/* Words she met in the rebuilt lessons (their key words and the words she reached for), for the word sprint. */
+VOCAB.l3 = [['secondary school', 'collège et lycée'], ['progress', 'les progrès'], ['national exams', 'examens nationaux'], ['argument', 'une dispute'], ['stitches', 'des points de suture'], ['stressful', 'stressant']];
+VOCAB.l4 = [['evening course', 'cours du soir'], ['sign up', 's’inscrire'], ['full price', 'plein tarif'], ['provide', 'fournir'], ['memory card', 'carte mémoire']];
+VOCAB.l5 = [['take up', 'commencer (une activité)'], ['give up', 'abandonner, arrêter'], ['recipe', 'recette'], ['relaxing', 'relaxant'], ['bored', 'qui s’ennuie']];
 VOCAB.exam = [
   ['band', 'niveau, note (de 0 à 9)', 'My target is Band 6.'],
   ['paper', 'épreuve', 'The Listening paper takes 30 minutes.'],
@@ -441,6 +446,14 @@ const FINLAND_P = `<p>In Finland, children start school at the age of seven, lat
 <p>Not everyone agrees with the system. Some parents think their children need more homework to prepare for university. But most Finnish students say they enjoy going to school.</p>`;
 const FINLAND = `<div class="card">\n${FINLAND_P}\n</div>`;
 const FINLAND_OPEN = `<details class="reveal"><summary>Open the text</summary><div class="card">${FINLAND_P}</div></details>`;
+/* Lesson 5 (a writing lesson): the model text she reads, then copies the shape of. Made up; no real person. */
+const HOBBY_P = `<p><b>By Lina, 16</b></p>
+<p>I took up baking two years ago. Before that, I used to spend all my free time on my phone, and I was often bored. One Saturday, my aunt showed me how to make a lemon cake. I loved it.</p>
+<p>Now I bake every weekend. I enjoy trying new recipes, and I don’t mind washing up. Baking is relaxing because I forget about school for an hour. It is cheap too: I only need flour, eggs and sugar.</p>
+<p>Not every cake is good. Last month I burned a chocolate cake! But I didn’t give up. Next year, I’d like to sell my cakes at school.</p>`;
+const HOBBY = `<div class="card">\n${HOBBY_P}\n</div>`;
+const HOBBY_OPEN = `<details class="reveal"><summary>Open the text</summary><div class="card">${HOBBY_P}</div></details>`;
+const HOBBY_TF = ['Lina started baking two years ago.', 'Before baking, she used to read a lot.', 'Someone in her family taught her.', 'She bakes every day.', 'Baking costs her a lot of money.', 'She stopped baking after a bad cake.'];
 const GREEN_FORM = ['Surname: Daniel ___', 'Address: ___ Station Road, Hillford', 'Phone: ___', 'Day of class: ___', 'Start date: ___ January', 'Length of course: ___ weeks', 'Fee: &pound;___', 'Student must bring: a ___', 'Room: Arts Building, room ___', 'Found the course through: the college ___'];
 const FINLAND_TF = ['Children start school at 7.', 'The school day finishes at about 4 pm.', 'In winter, students stay inside at break.', 'Students pay for lunch.', 'Students have about 30 minutes of homework a day.', 'Students take national exams every year.'];
 const ROOF = `<h4 class="ttl">Rooftop farming in growing cities</h4>
@@ -502,8 +515,8 @@ const LQUIZ = {
     { q: 'When I was a child, I ___ play outside every day.', opts: ['used to', 'use to', 'was used'], a: 0 },
     { q: 'I enjoy ___ with my friends.', opts: ['to go out', 'going out', 'go out'], a: 1 },
     { q: '“give up” means…', opts: ['start', 'stop doing', 'repair'], a: 1 },
-    { q: '“a sense of achievement” means…', opts: ['a feeling of success', 'a type of hobby', 'a problem'], a: 0 },
-    { q: 'To agree on a plan, you can say…', opts: ['How about going to the beach?', 'You go to the beach.'], a: 0 }
+    { q: '“take up a hobby” means…', opts: ['start it', 'stop it', 'pay for it'], a: 0 },
+    { q: 'Before you write, it helps to…', opts: ['make short notes', 'write very fast', 'look up every word'], a: 0 }
   ]},
   'q-l6': { title: 'Quick check: Lesson 6', items: [
     { q: 'To find a name or a number quickly, you…', opts: ['skim', 'scan'], a: 1 },
@@ -540,7 +553,7 @@ const CANDO = {
   2: ['I can answer a question in 3 sentences: an answer, a reason and an example.', 'I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can keep going in English when I don’t know a word: “It’s a kind of…”.'],
   3: ['I can read a text fast and choose the best title.', 'I can find the line in a text that proves an answer.', 'I can give my opinion about a text, with a reason from it.'],
   4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
-  5: ['I can agree on a plan with a friend: “How about…?”, “I’d rather…”.', 'I can say what I used to do as a child, and what I enjoy doing now.', 'I can talk about a hobby for 1 minute.'],
+  5: ['I can say what I used to do, and what I enjoy doing now.', 'I can plan a short text with 5 notes before I write.', 'I can write 6 to 8 sentences about a hobby, with a reason.'],
   6: ['I can scan a text for an answer and copy the words exactly.', 'I can write a paragraph with a point, an explanation, an example and a link.', 'I can answer a Part 3 question with my opinion, a reason and an example.'],
   7: ['I can say which technology I couldn’t live without, and why.', 'I can tell a short story in the past: “I was doing… when… happened.”', 'I can use 3 new Technology words.'],
   8: ['I can underline the keywords before I listen, and spot the wrong options (distractors).', 'I can make Part 2 notes in 1 minute.', 'I can talk for 1.5 to 2 minutes from my notes.']
@@ -552,7 +565,8 @@ const SUCCESS = {
   'l3-write': ['I wrote 5 or 6 sentences.', 'I used 2 facts from the text.', 'I used “but” or “Not everyone agrees”.', 'I checked: a capital I, capitals for names, a full stop after each sentence.'],
   'l4-write': ['I wrote 2 or 3 sentences for each question.', 'Each answer has a reason: “because…”.', 'One answer has an example: “For example,…”.', 'I checked: a capital I, capitals for names, a full stop after each sentence.'],
   'l4-speak': ['I answer in 2–3 sentences: an answer, a reason, an example.', 'I don’t look at my writing.', 'As the examiner, I ask “Why?” or “For example?”.'],
-  'l5-again': ['I use “used to” for my childhood.', 'I use “enjoy + -ing” for now.', 'I use 3 Free time words.', 'The third time, I talk for the whole minute.'],
+  'l5-write': ['I wrote 6 to 8 sentences.', 'I used “used to” and “enjoy + -ing”.', 'I gave a reason with “because”.', 'I checked: a capital I, capitals for names, a full stop after each sentence.'],
+  'l5-say': ['I talk for 1 minute without reading.', 'I say what I used to do, and what I enjoy now.', 'As the interviewer, I ask “Why?” or “For example?”.'],
   'l6-para': ['My first sentence answers the question (one clear idea).', 'I explain why or how.', 'I give a specific example.', 'I use at least two linking words.', 'Every sentence has a subject and a verb, and ends with a full stop.'],
   'l6-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'Part 3: I give my opinion, a reason and an example.', 'I use 2 linking words: because, so, however, for example.'],
   'l7-again': ['I use the past simple: “I went”, “I bought”.', 'I use the past continuous once: “I was… when…”.', 'I use 3 Technology words.', 'The third time, I tell the whole story in 1 minute.'],
@@ -833,58 +847,78 @@ ${GREEN_FORM.map(s => `<li>${s.replace('___', '…')}<br><span class="myguess"><
 <div class="learned" data-learned="4"></div>
 `},
 { n:5, week:3, title:'English: free time and hobbies', html:`
-<h4>Today’s goal</h4>
-<p class="goal">I talk about free time and hobbies. I use “used to” and “enjoy + -ing”.</p>
-<p class="inst">Wednesday is our English lesson. On Sunday we use the same topic for the exam.</p>
+<h4>Guess my hobby <span class="where">Out loud</span></h4>
+<p class="inst">First, tap the goal that matters most to you.</p>
 <div class="cando" data-cando="5"></div>
-<h4>Warm-up: last week’s words <span class="where">Out loud</span></h4>
-<p class="inst">Your teacher says 6 words in French. Say the English word, then use it in a sentence about you.</p>
-<h4>Task: a weekend plan <span class="where">Out loud</span></h4>
-<div class="card"><p>You and a friend have <b>200 dirhams</b> and one free Saturday. Choose 3 things to do together. Your teacher is your friend: agree on a plan.</p>
-<p>Cinema: 60 DH each &middot; Bowling: 80 DH each &middot; Caf&eacute;: 40 DH each &middot; Pizza: 70 DH each &middot; Escape room: 150 DH for two &middot; Museum: free &middot; Beach: free &middot; Football pitch: 100 DH an hour</p></div>
-<div class="card"><p><b>Useful phrases</b></p><p>How about &hellip;? &middot; Why don’t we &hellip;? &middot; I’d rather &hellip; because &hellip; &middot; That’s a good idea, but &hellip; &middot; OK, let’s &hellip;</p></div>
-<h4>Read: the rise of “slow” hobbies</h4>
-<p class="inst">Read quickly first (3 minutes): what is the text about, in one sentence? Then read again and answer.</p>
-${SLOW}
-<ol>
-<li>Which paragraph talks about meeting other people?</li>
-<li>Which paragraph says that not everyone agrees?</li>
-<li>Why do young people choose these hobbies, in your own words?</li>
-<li>What do you think? Would you try one of these hobbies? Which one?</li>
+<p class="inst">Your teacher thinks of a hobby. Ask him questions. He can only say yes or no. Then it’s your turn: you think of a hobby and he asks.</p>
+<div class="card"><p><b>Ask with “do” or “is”:</b> Do you do it outside? &middot; Do you need a ball? &middot; Do you do it alone? &middot; Is it expensive? &middot; Is it a sport?</p></div>
+<div class="card rule"><p><b>The rule:</b> 6 questions, then guess. Right = 1 point.</p></div>
+<p>Points: Me <span class="blank"></span> &nbsp; My teacher <span class="blank"></span></p>
+<h4>4 key words <span class="where here">Type here</span></h4>
+<p class="inst">Match each word with its meaning. Type 1c, 2…</p>
+<div class="card">
+<p><b>1</b> take up &middot; <b>2</b> give up &middot; <b>3</b> a recipe &middot; <b>4</b> relaxing</p>
+<p><b>a)</b> the steps to cook something<br><b>b)</b> stop doing something<br><b>c)</b> start a new hobby<br><b>d)</b> it makes you calm</p>
+</div>
+<p>My matches: <span class="blank"></span></p>
+<h4>Predict and bet <span class="where here">Type here</span></h4>
+<p class="inst">Lina is 16. She wrote about her hobby: baking cakes. You haven’t read her text yet. Guess True or False, and bet 1, 2 or 3 points on each.</p>
+<div class="card rule"><p><b>The rule:</b> Sure? Bet 3. Not sure? Bet 1. Right = you win your bet. Wrong = you lose your bet.</p></div>
+<ol class="bets" data-bets="l5">
+${HOBBY_TF.map(s => `<li>${s}<br>T/F <span class="bguess"><span class="blank"></span></span> Bet <span class="bbet"><span class="blank"></span></span></li>`).join('\n')}
 </ol>
-<h4>Vocabulary: Free time</h4>
-<p class="inst">Read each example and guess the meaning. Then tap the card to check the French.</p>
-${vtable('free')}
-<h4>Same meaning, different words <span class="where">Out loud</span></h4>
-<p class="inst">Match each word or phrase (1&ndash;8) with the words in the text (a&ndash;h) that mean the same.</p>
-<div class="scroll"><table><thead><tr><th>Words</th><th>Text words</th></tr></thead><tbody>
-<tr><td>1. stop doing</td><td>a. phones and computers</td></tr>
-<tr><td>2. screens</td><td>b. optimistic</td></tr>
-<tr><td>3. a feeling of success</td><td>c. repair</td></tr>
-<tr><td>4. keen</td><td>d. give up</td></tr>
-<tr><td>5. hopeful</td><td>e. not everyone is convinced</td></tr>
-<tr><td>6. mend</td><td>f. once a week</td></tr>
-<tr><td>7. not everyone agrees</td><td>g. sense of achievement</td></tr>
-<tr><td>8. weekly</td><td>h. with enthusiasm</td></tr>
-</tbody></table></div>
-<h4>Grammar: used to, enjoy + -ing <span class="where here">Type here</span></h4>
-<div class="card"><p><b>used to + verb</b>: a habit in the past that has stopped. “I used to play football (but now I don’t).”</p><p><b>enjoy / like / love / hate / don’t mind + verb-ing</b>: “I enjoy reading.”</p></div>
-<ol>
-<li>When I was a child, I <span class="blank"></span> (used to / play) outside every day.</li>
-<li>I really enjoy <span class="blank"></span> (cook) with my mother.</li>
-<li>My brother <span class="blank"></span> (used to / be) very shy, but now he talks a lot.</li>
-<li>She hates <span class="blank"></span> (get up) early on Saturdays.</li>
-<li>Did you <span class="blank"></span> (use to / watch) cartoons?</li>
-<li>I don’t mind <span class="blank"></span> (wait) for the bus.</li>
+<h4>Fast read: pick the title <span class="where here">Type here</span></h4>
+<p class="inst">You have 1 minute. Read fast. Don’t stop at words you don’t know. Which is the best title?</p>
+<div class="card"><p><b>A</b> The best lemon cake recipe<br><b>B</b> A hobby that changed my weekends<br><b>C</b> Why phones are bad for teenagers</p></div>
+<p>My title: <span class="blank"></span></p>
+${HOBBY}
+<h4>Check your bets <span class="where here">Type here</span></h4>
+<p class="inst">Read the text again, slowly. For each sentence, copy the line that proves True or False. Then type what the text says. Your points add up by themselves.</p>
+<div class="card rule"><p><b>The rule:</b> Your guess is under each sentence. The text agrees = + your bet. The text doesn’t agree = − your bet.</p></div>
+${HOBBY_OPEN}
+<ol class="betcheck" data-bets="l5" data-mode="tf">
+${HOBBY_TF.map(s => `<li>${s}<br><span class="myguess"></span><br>Proof line: <span class="blank long"></span><br>The text says (T or F): <span class="bsays"><span class="blank"></span></span> Points: <span class="bpts"><span class="blank"></span></span></li>`).join('\n')}
 </ol>
-<h4>Task again: a hobby I would like to try <span class="where">Out loud</span></h4>
-<div class="card"><p>Talk about a hobby you would like to try: what it is, where you could do it, what you need, and why you want to try it. Say what you used to do as a child, and what you enjoy doing now.</p></div>
+<p class="bettotal" data-bets="l5"><b>Total:</b> <span class="blank"></span></p>
+<h4>Find the phrases <span class="where here">Type here</span></h4>
+<p class="inst">Lina uses 6 useful phrases. One word is missing in each. Find it in the text and type it.</p>
+${HOBBY_OPEN}
 <ol>
-<li>First time: 2 minutes.</li>
-<li>Second time: the same, in 1 minute 30.</li>
-<li>Third time: the same, in 1 minute.</li>
+<li>I <span class="blank"></span> up baking two years ago.</li>
+<li>I <span class="blank"></span> to spend all my free time on my phone.</li>
+<li>I enjoy <span class="blank"></span> new recipes.</li>
+<li>I don’t mind <span class="blank"></span> up.</li>
+<li>Baking is relaxing <span class="blank"></span> I forget about school.</li>
+<li>Next year, I’d <span class="blank"></span> to sell my cakes.</li>
 </ol>
-<div class="success" data-success="l5-again"></div>
+<p class="inst">Finish my sentence: your teacher says the start, you finish it about you.</p>
+<div class="card rule"><p><b>The rule:</b> Find the missing word. Then finish his sentence about you. Real or invented: you choose. 1 point each.</p></div>
+<p>My points: <span class="blank"></span></p>
+<h4>Catch the teacher <span class="where">Out loud</span></h4>
+<p class="inst">Your teacher reads sentences with your mistakes in them. One sentence at a time. Careful: one sentence is OK.</p>
+<div class="card rule"><p><b>The rule:</b> Listen and read it in the chat. Say “OK” or “Mistake!”. Then fix it. 1 point each.</p></div>
+<p>My points: <span class="blank"></span></p>
+<h4>Plan it: 5 notes <span class="where here">Type here</span></h4>
+<p class="inst">You are going to write about your hobby, or a hobby you’d like to try. First, plan. Write notes, not sentences.</p>
+<div class="card rule"><p><b>The rule:</b> 2 or 3 words on each line. 3 minutes. Real or invented: you choose.</p></div>
+<ol>
+<li>My hobby, and when I started:<br><span class="blank long"></span></li>
+<li>Before, I used to:<br><span class="blank long"></span></li>
+<li>Now (how often, what I enjoy):<br><span class="blank long"></span></li>
+<li>Why I like it:<br><span class="blank long"></span></li>
+<li>A problem, and what I’d like to do next:<br><span class="blank long"></span></li>
+</ol>
+<h4>Write it: my hobby <span class="where here">Type here</span></h4>
+<p class="inst">Write about your hobby: 6 to 8 sentences. Follow your 5 notes, in order. 9 minutes. No dictionary.</p>
+<div class="card"><p><b>Useful starts</b></p><p>I took up… &middot; I used to…, but… &middot; Now I… &middot; I enjoy …ing &middot; It is… because… &middot; Next year, I’d like to…</p></div>
+${HOBBY_OPEN}
+<p><span class="blank big"></span></p>
+<div class="success" data-success="l5-write"></div>
+<h4>Say it: the hobby interview <span class="where">Out loud</span></h4>
+<p class="inst">Round 1: tell your teacher about your hobby for 1 minute. Don’t read your text. He asks you 2 questions. Round 2: you are the interviewer. Ask him about his hobby. When he says only one sentence, ask “Why?” or “For example?”.</p>
+<div class="card rule"><p><b>The rule:</b> Round 1: 1 minute, no reading. Round 2: you ask, he answers.</p></div>
+<div class="card"><p><b>Questions</b></p><p>What’s your hobby? &middot; When did you take it up? &middot; What did you use to do before? &middot; Why do you enjoy it? &middot; What would you like to try next?</p></div>
+<div class="success" data-success="l5-say"></div>
 <h4>What I learned today <span class="where">Out loud</span></h4>
 <div class="learned" data-learned="5"></div>
 `},
@@ -1224,13 +1258,13 @@ const HW = {
   3: [
     { id: 'w3-qc5', after: 5, type: 'quiz', quiz: 'q-l5', label: 'Quick check: Lesson 5 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w3-qc6', after: 6, type: 'quiz', quiz: 'q-l6', label: 'Quick check: Lesson 6 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
-    { id: 'w3-vfree', after: 5, type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
+    { id: 'w3-vfree', after: 5, off: true, type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
     { id: 'w3-slow', after: 6, off: true, type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
-    { id: 'w3-para', after: 5, type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
+    { id: 'w3-para', after: 5, off: true, type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
     { id: 'w3-cam-r1', after: 6, type: 'score', max: 5, mins: 10, url: FREE.reading, go: 'Open the free Reading page', label: 'Free practice task: Reading, complete the sentences (5 questions, 10 minutes)', help: 'Open the free British Council Reading page. Find “Academic Reading Sample task Sentence Completion” and open it. Start the timer. Scan the text for each answer and copy the words exactly. Stop when the time is up. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
     { id: 'w3-cbt', after: 6, off: true, type: 'tick', url: FREE.familiar, go: 'Open the real test screen', label: 'The computer test: try the real test screen (15 minutes)', help: 'Your IELTS is on a computer, so practise the screen. Open the free familiarisation test and choose Reading. Select a word, then right-click it and choose Highlight. Right-click again and add a note. Move between questions with the numbers at the bottom. No score today: you are learning the screen.' },
     { id: 'w3-journal', after: 6, off: true, type: 'tick', link: true, writing: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' },
-    { id: 'w3-fun', after: 5, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy. Write 5 new words.', help: 'A series with English subtitles, a YouTube channel, a song with the lyrics. Type the 5 words here, separated by commas.' }
+    { id: 'w3-fun', after: 5, type: 'words', label: 'English for fun: 20 minutes of English you enjoy. Write 5 new words. (20 minutes, before Sunday)', help: 'Choose something you like: a series with English subtitles, a YouTube channel about a hobby, a song with the lyrics. Easy is fine. Type the 5 words here, separated by commas.' }
   ],
   4: [
     { id: 'w4-qc7', after: 7, type: 'quiz', quiz: 'q-l7', label: 'Quick check: Lesson 7 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
@@ -1550,9 +1584,9 @@ const shortWhen = n => { if (!LESSON_AT[n]) return ''; const d = new Date(atUTC(
 
 const renderTabs = () => {
   const on = view === 'earlier' || view === 'listen' || (view || '').startsWith('listen:') ? 'earlier' : view === 'm' ? 'm' : (lessonOf(view) && current() && lessonOf(view) !== current().n) ? 'earlier' : 'today';
-  const t = [['today', 'Today'], ...(earlierList().length ? [['earlier', 'Earlier lessons']] : []), ['mistakes', 'My mistakes' + (MISTAKES.length ? ' (' + MISTAKES.length + ')' : '')]];
+  const t = [['today', 'Today'], ...(earlierList().length ? [['earlier', 'Earlier<span class="lw">&nbsp;lessons</span>']] : []), ['mistakes', 'My mistakes' + (MISTAKES.length ? ' (' + MISTAKES.length + ')' : '')]];
   tabs.innerHTML = t.map(([k, lab]) => `<a href="#${k}"${(k === on || (k === 'mistakes' && on === 'm')) ? ' aria-current="page"' : ''}>${lab}</a>`).join('')
-    + `<a id="journal" href="${JOURNAL}" target="_blank" rel="noopener">Writing journal &#8599;</a>`;
+    + `<a id="journal" href="${JOURNAL}" target="_blank" rel="noopener"><span class="lw">Writing&nbsp;</span><span class="lj">journal</span> &#8599;</a>`;
 };
 const previewNote = () => PREVIEW ? `<p class="preview">Teacher preview: you see every lesson. Without <b>?preview</b> in the address, she sees only the lessons up to today.</p>`
   : ASOF !== null ? (d => `<p class="preview">Teacher view: this is what she sees on ${DAYN[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}, ${d.getUTCHours()}:${two(d.getUTCMinutes())} (Morocco time). The ticks and answers are the ones saved in this browser, not hers.</p>`)(new Date(ASOF)) : '';
@@ -1687,8 +1721,9 @@ const renderMistakes = () => {
 /* ---------- my progress and the 60-second word sprint ----------
    Quick check scores by lesson and practice scores, from her own browser. Nothing leaves the device.
    The sprint shows a French meaning; she types the English word (spelling counts). Words come from the lessons already open. */
-const SPRINT_SETS = [[1, 'exam'], [3, 'edu'], [5, 'free'], [7, 'tech']];
-const sprintWords = () => SPRINT_SETS.filter(x => canSee(x[0])).flatMap(x => VOCAB[x[1]]);
+// Only words a lesson has taught her (18 Dec 2026: the Education and Free time lists are no longer in any lesson), and only once that lesson has ended.
+const SPRINT_SETS = [[1, 'exam'], [3, 'l3'], [4, 'l4'], [5, 'l5'], [7, 'tech']];
+const sprintWords = () => SPRINT_SETS.filter(x => PREVIEW || lessonEnded(x[0])).flatMap(x => VOCAB[x[1]]);
 const barRow = (label, s, t) => `<li><span>${esc(label)}</span><span class="meter"><i style="width:${Math.round(s / t * 100)}%"></i></span><b>${s}/${t}</b></li>`;
 const renderProgress = () => {
   const open = LESSONS.filter(l => canSee(l.n));

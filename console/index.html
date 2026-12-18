@@ -606,13 +606,13 @@ const RHYTHM = [
 /* ---------- my teaching week ----------
    Times are Morocco time (GMT all year). China is always +8 hours.
    kind: core = works from China too · extra = Morocco only · catchup = only for moved lessons.
-   who: set it when a slot is booked (e.g. 'Israa · IELTS'); leave it out when the slot is free. */
+   who: set it when a slot is booked (e.g. 'Student 1 · IELTS'); leave it out when the slot is free. */
 const SLOTS = [
-  { day: 3, start: '13:30', end: '15:00', kind: 'core', who: 'Israa · IELTS', ielts: true },
+  { day: 3, start: '13:30', end: '15:00', kind: 'core', who: 'Student 1 · IELTS', ielts: true },
   { day: 3, start: '15:15', end: '16:45', kind: 'core' },
   { day: 6, start: '09:00', end: '10:30', kind: 'core' },
   { day: 6, start: '10:45', end: '12:15', kind: 'core' },
-  { day: 0, start: '09:00', end: '10:30', kind: 'core', who: 'Israa · IELTS', ielts: true },
+  { day: 0, start: '09:00', end: '10:30', kind: 'core', who: 'Student 1 · IELTS', ielts: true },
   { day: 0, start: '10:45', end: '12:15', kind: 'core' },
   { day: 0, start: '12:30', end: '14:00', kind: 'catchup' },
   { day: 1, start: '18:00', end: '19:30', kind: 'extra' },
@@ -925,7 +925,7 @@ const S = [
           ['Every night I watch videos in my phone.','on my phone','“In or on?”'],
           ['For me, exams are a lot stressful.','very stressful','“A lot … or very?”'],
           ['Did English was your favourite subject?','Was English your favourite subject?','“Do you need ‘did’ with ‘was’?”'],
-          ['Last year I had two stitches on my foot.','OK: no mistake','“Are you sure? Read it again.”']]},
+          ['Last year I had two stitches in my foot.','OK: no mistake','“Are you sure? Read it again.”']]},
         ['Last','“Yesterday, last week, last summer: now or finished?” (finished → the past: didn’t want, had)']]},
     {m:10, name:'Write it: 3 answers', do:'She writes 2–3 sentences for each of 3 Speaking Part 1 questions (A-R-E), 8 minutes, you silent. She checks capitals and full stops herself. Then she reads her best one; one good thing, one mistake by its code only, she fixes it.', ask:['Read me your best one.'], l:4, show:'Write it: 3 answers', zs:{ share:'none', you:'Camera on, microphone off while she writes.', her:'Her workbook at “Write it: 3 answers”.', sees:'Your face. Nothing shared.', tips:['8 minutes of silence, cameras on.'] },
       sheet:[['Say','“Speaking Part 1 questions about school. Write 2 or 3 sentences for each: an answer, a reason, an example. 8 minutes. I’ll be quiet.” Microphone off, camera on.'],
@@ -1005,7 +1005,7 @@ const S = [
 <p><b>Greenfield College (answers):</b> 1 Whitmore · 2 24 · 3 07945 330 216 · 4 Wednesday · 5 15 / 15th · 6 12 · 7 180 · 8 memory card · 9 9 · 10 website</p>
 <p><b>Traps:</b> Q2: 42 is corrected to 24 (“No, sorry”) · Q4: Monday is rejected (“Monday’s difficult for me”) · Q7: 140 is the student price; he pays the full price, 180.</p>
 <p><b>Word limit</b> (NO MORE THAN TWO WORDS AND/OR A NUMBER): “memory card” yes · “a new memory card” no (three words; “a” is printed) · “15 January” yes (a word and a number) · “on Wednesday evening” no (three words).</p>
-<p><b>Catch the teacher (answers and hints):</b> Yesterday I don’t want → didn’t want (“Yesterday: now or finished?”) · an argument to → with (“Which small word?”) · for be → to be (“Why do we need sleep? To…”) · did an accident → had (“We don’t ‘do’ an accident.”) · in my phone → on (“In or on?”) · a lot stressful → very stressful · Did English was…? → Was English your favourite subject? · “I had two stitches on my foot” is OK. Rule: a finished time (yesterday, last week, last summer) = the past.</p>
+<p><b>Catch the teacher (answers and hints):</b> Yesterday I don’t want → didn’t want (“Yesterday: now or finished?”) · an argument to → with (“Which small word?”) · for be → to be (“Why do we need sleep? To…”) · did an accident → had (“We don’t ‘do’ an accident.”) · in my phone → on (“In or on?”) · a lot stressful → very stressful · Did English was…? → Was English your favourite subject? · “I had two stitches in my foot” is OK. Rule: a finished time (yesterday, last week, last summer) = the past.</p>
 <p><b>Part 1 questions:</b> Do you work or are you a student? · Which subject do you enjoy most at school? Why? · Is there a subject you find difficult? · What would you like to study in the future? · Do you prefer studying alone or with friends? · Is homework useful?</p>
 <p><b>Part 1 (her answers, what to listen for):</b> an answer, a reason (because…), an example (For example,…), and Wednesday’s words (progress, national exams, stressful). Models: see “Model answers for the swap” below.</p>
 <p><b>The booking (spare):</b> Sara Collins (C-O-double L-I-N-S) · 0612 455 908 · Sunday mornings (“Saturday. No, sorry, Sunday”).</p>
@@ -1013,25 +1013,105 @@ const S = [
 <p><b>Homework</b> (2 tasks): the Quick check · the free British Council Listening task “Note Completion” (a Part 1 phone call, 7 questions; she checks it with the Answer Key on that page and types her score out of 7).</p>`,
   log:['Race points (of 16)','Bet points','Greenfield College (out of 10)','Traps found (of 3)','Interview game: sentences per answer (about)','Your talk time % (transcript)'] },
 { n:5, week:3, title:'English: free time and hobbies', theme:'Free time', kind:'English',
-  goal:'An English lesson, no exam questions: she agrees on a weekend plan with you, reads about “slow” hobbies for meaning, learns the words, “used to” and “enjoy + -ing”, and talks about a hobby three times.',
+  goal:'By the end, she plans a short text with 5 notes and writes 6–8 sentences about a hobby, with “used to”, “enjoy + -ing” and a reason. Other aims: she reads a short model text fast and for detail, finds its useful phrases, and talks about her hobby for a minute without reading. General English (a writing lesson), no exam questions.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up: you say 6 Week 2 words in French; she says the English word and a sentence about her. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['How do you say “date limite” in English? Make a sentence.','Which “I can” line matters most to you? Why?'], l:5, show:'Today’s goal · Warm-up: last week’s words'},
-    {m:12, name:'Real task: a weekend plan', do:'You are her friend. With 200 dirhams, you agree on 3 things to do on Saturday. Disagree with her at least twice, so she has to explain. Note the words and phrases she is missing.', ask:['How about the escape room?','Why do you prefer that?','So what’s our plan?'], errs:true, l:5, show:'Task: a weekend plan'},
-    {m:15, name:'Read: the rise of “slow” hobbies', do:'Lead-in: she guesses what a “slow” hobby is. She reads once fast (3 minutes) and says in one sentence what the text is about. Then the 4 questions, and what she thinks.', ask:['What do you think a “slow” hobby is?','What is the text about, in one sentence?','Would you try one of these hobbies? Which one?'], zs:{ share:'none', you:'The console with the answer key.', her:'Her workbook at “Read: the rise of “slow” hobbies”.', sees:'Your face. Nothing shared.', tips:['She reads on her own screen. Stay quiet while she reads.', 'For the last question, let her talk. Reformulate once at the end.'] }, l:5, show:'Read: the rise of “slow” hobbies'},
-    {m:15, name:'Language: words, paraphrases and used to', do:'Five Free time words from the example sentences; the rest are homework. The matching exercise aloud: same meaning, different words. Then ask the two questions; she finds the rules for used to and enjoy + -ing, and does the 6 sentences.', ask:['What did you use to do when you were ten that you don’t do now?','What do you enjoy doing at weekends?','Why “enjoy going”, and not “enjoy to go”?'], l:5, show:'Vocabulary: Free time · Same meaning, different words · Grammar: used to, enjoy + -ing'},
+    {m:8, name:'Guess my hobby', do:'Hello and the link. She taps her “I can” line. One question about the homework, no screen share. Then the game: you think of a hobby, she asks up to 6 yes/no questions and guesses; then her turn. A 30-second sound drill.', ask:['Which “I can” line matters most to you?','Do you do it outside? Do you need…?'], errs:true, l:5, show:'Guess my hobby', zs:{ share:'none', you:'The console.', her:'Her workbook at “Guess my hobby”.', sees:'Your face. Nothing shared.', tips:['Nothing to paste: the question starters are on her screen.'] },
+      sheet:[['Do first','Press “Copy link for her” and paste it in the chat. “Tap the ‘I can’ line that matters most to you.” Wait until she has tapped it.'],
+        ['Homework','1 minute, no screen share. Before the lesson you read what she typed (Student page → Her workbook). Say one good thing, then ask: “Which part was hard?”'],
+        ['Say','“A game. I think of a hobby. Ask me questions. I can only say yes or no. 6 questions, then guess.”'],
+        ['Demo','“For example: ‘Do you do it outside?’ Yes. ‘Do you need a ball?’ No. Now you ask.”'],
+        ['Your hobby','Your real hobby, or fishing: outside · alone or with a friend · you need a rod · not a sport · cheap · quiet. If she is stuck after 3 questions: “Ask about the place, the people, the things you need.”'],
+        ['Her turn','“Now you think of a hobby. I ask.” Ask: “Do you do it at home?” · “Do you need a phone or a computer?” · “Do you do it with friends?” · “Is it a sport?” Then guess.'],
+        ['Sound drill','30 seconds. She says each pair after you, twice: three / tree · think / sink · eighteen / eighty. “For th, your tongue goes between your teeth.”'],
+        ['Score','Hobby game points on the scoreboard: 1 for each right guess.']]},
+    {m:4, name:'4 key words', do:'She matches 4 words from the text with their meanings in her workbook. One check question, then she says each word.', ask:['You take up a hobby: do you start or stop?'], l:5, show:'4 key words', zs:{ share:'none', you:'The console.', her:'Her workbook at “4 key words”.', sees:'Your face. Nothing shared.', tips:['The words are on her screen: nothing to paste.'] },
+      sheet:[['Say','“4 words for the text. Match each word with its meaning. Type 1c, 2…”'],
+        ['Answers','1c · 2b · 3a · 4d. Then: “You take up a hobby: do you start or stop?” (start) “And give up?” (stop) She says each word.']]},
+    {m:5, name:'Predict and bet', do:'She guesses True or False for 6 sentences about Lina and her hobby, and bets 1–3 points on each, before reading. Ask “Why do you think so?” about 2. Don’t give answers.', ask:['Why do you think so?'], l:5, show:'Predict and bet', zs:{ share:'none', you:'The console.', her:'Her workbook at “Predict and bet”.', sees:'Your face. Nothing shared.', tips:['No answers yet: the text gives them.'] },
+      sheet:[['Say','“Lina is 16. She wrote about her hobby, baking cakes. You haven’t read it yet. Guess: true or false? Then bet 1, 2 or 3 points. Sure? Bet 3. Not sure? Bet 1.”'],
+        ['Demo','“I’ll do one. ‘Lina bakes with her mother.’ I think true. I’m not sure, so I bet 1.”'],
+        ['Check','“You bet 3 and you’re wrong. What happens?” (I lose 3)'],
+        ['Then','Ask “Why do you think so?” about 2 of them. Give no answers yet.']]},
+    {m:4, name:'Fast read: pick the title', do:'1 minute of fast silent reading for the main idea. She picks the best title, A, B or C, and says why the other two are wrong.', ask:['Which title? Why not the other two?'], l:5, show:'Fast read: pick the title', zs:{ share:'none', you:'The console with the timer.', her:'Her workbook at “Fast read: pick the title”.', sees:'Your face. Nothing shared.', tips:['Cameras on, you silent for the minute.'] },
+      sheet:[['Say','“1 minute. Read fast. Don’t stop at new words. Then choose the best title: A, B or C.” Start the timer and stay silent.'],
+        ['Answer','B. Ask: “Why not A and C?” (A is one detail, the lemon cake. C: the phone is only one line.)'],
+        ['Then','Go on to her bets.']]},
+    {m:8, name:'Check your bets', do:'She reads again slowly and types the line that proves each sentence true or false, then T or F. Her workbook adds up her bet points. She reads each proof line aloud.', ask:['Which line proves it?','Which answer surprised you most?'], l:5, show:'Check your bets', zs:{ share:'none', you:'The console.', her:'Her workbook at “Check your bets” (the text is folded in the step).', sees:'Your face. Nothing shared.', tips:['Silent while she finds the lines.'] },
+      sheet:[['Say','“Now read slowly. For each sentence, copy the line that proves it, then type what the text says, T or F. Your guess is on your screen. Your points add up by themselves.”'],
+        ['Demo','With her: “Number 1. Where does it say two years? … ‘I took up baking two years ago.’ The text says T. Did you guess F and bet 2? Then it’s minus 2. Your workbook does it.”'],
+        ['Check','She reads each proof line aloud before you go on. No proof line, no T or F.'],
+        ['Answers','1 T (I took up baking two years ago) · 2 F (I used to spend all my free time on my phone) · 3 T (my aunt showed me) · 4 F (every weekend) · 5 F (It is cheap) · 6 F (I didn’t give up)'],
+        ['Scoreboard','Read her total aloud: bet points.']]},
+    {m:10, name:'Find the phrases', do:'She finds the missing word in 6 phrases from the text. Two check questions. Then “Finish my sentence”: you say the start, she finishes it about herself, 1 point each.', ask:['Does Lina spend all her time on her phone now?','After “enjoy”: “try” or “trying”?'], errs:true, l:5, show:'Find the phrases', zs:{ share:'none', you:'The console with Error notes.', her:'Her workbook at “Find the phrases”.', sees:'Your face. Nothing shared.', tips:['Silent while she finds the words.'] },
+      sheet:[['Say','“Lina uses 6 useful phrases. One word is missing in each. Find it in the text and type it.” Stay silent for 3 minutes.'],
+        ['Answers','1 took · 2 used · 3 trying · 4 washing · 5 because · 6 like'],
+        ['Check','“‘I used to spend all my time on my phone.’ Does she do that now?” (No: it’s finished.) · “After ‘enjoy’ and ‘don’t mind’: ‘try’ or ‘trying’?” (trying: -ing)'],
+        ['Say','“Now finish my sentence, about you. Real or invented. 1 point each.”'],
+        {head:['You say','A good answer'], rows:[
+          ['“When I was ten, I used to…”','“…play outside every day.” (used to + verb, no -ed, no -ing)'],
+          ['“I used to…, but now…”','“I used to watch cartoons, but now I watch series.”'],
+          ['“At the weekend I enjoy…”','“…going out with my friends.” (-ing)'],
+          ['“I don’t mind…”','“…helping my mother in the kitchen.” (-ing)'],
+          ['“I’d like to take up…”','“…the guitar, because I love music.”'],
+          ['“… is relaxing because…”','“Drawing is relaxing because I forget my homework.”']]},
+        ['Score','Phrases out of 6 on the scoreboard. Wrong forms (“I enjoy to go”) go into Error notes, not into her ear.']]},
     BREAK,
-    {m:15, name:'Task again: a hobby I would like to try', do:'She talks about a hobby she would like to try, with what she used to do and what she enjoys now: 2 minutes, then 1.5, then 1. Before each round, give back one or two better phrases. Type her mistakes in Error notes.', errs:true, l:5, show:'Task again: a hobby I would like to try'},
-    Object.assign(CLINIC(5, 'Use her sentences from today’s two tasks.'), { m:12 }),
-    Object.assign(CHECK(5, 'Then the homework under today’s lesson: the Free time words quiz, the paraphrase quiz, and English for fun.'), { m:11 })
-  ],
-  notes:['English lesson: the reading is for meaning and opinion today. On Sunday she uses the same text for exam questions, so she can focus on the technique.','The weekend plan works best if you really disagree: she has to explain and persuade. That is where her missing language shows.','used to + verb = a finished past habit. enjoy, like, love, hate, don’t mind + -ing.','Typical errors: “I am used to play”, “I enjoy to go”, “Did you used to”.'],
+    {m:8, name:'Catch the teacher', do:'You read one sentence at a time with her own earlier mistakes in it, pasted in the chat. She says “OK” or “Mistake!” and fixes it. One sentence is correct. Last, she finds the rule for “a”.', ask:['OK or mistake?','A person, a skill: when do we need “a”?'], errs:true, l:5, show:'Catch the teacher',
+      sheet:[['Say','“You made some mistakes in our lessons. I put them in sentences. I read one and paste it in the chat. You say ‘OK’ or ‘Mistake!’ and fix it. 1 point each. Careful: one sentence is OK.”'],
+        ['Demo','“‘She play tennis every day.’ Mistake! ‘She plays’: he, she, it + s. Now you.”'],
+        ['Then','Press Copy, paste it in the Zoom chat, then read it aloud exactly as written: the mistake must be in it. Give the hint only if she misses the mistake.'],
+        {head:['Read out','She fixes it to','Hint'], copy:true, rows:[
+          ['My sister is strong person.','a strong person','“One person. Which small word is missing?”'],
+          ['Cooking is skills.','a skill','“One skill or many?”'],
+          ['Last weekend I was to a concert.','I went to a concert','“Was … or went?”'],
+          ['I want to go study at another country.','to study in another country','“At a country, or in a country?”'],
+          ['When I came home yesterday, I eat.','I ate','“Yesterday: now or finished?”'],
+          ['You can see my screen?','Can you see my screen?','“It’s a question. Which word comes first?”'],
+          ['I had an argument with my brother.','OK: no mistake','“Are you sure? Read it again.”']]},
+        ['Last','“A strong person, a skill: when do we need ‘a’?” (one thing or person that we can count)']]},
+    {m:5, name:'Plan it: 5 notes', do:'She plans her text about her hobby (real or one she’d like to try): 5 lines of notes, 2 or 3 words each, 3 minutes. You show one line of your own first. No sentences yet.', ask:['Notes or sentences?'], l:5, show:'Plan it: 5 notes', zs:{ share:'none', you:'The console.', her:'Her workbook at “Plan it: 5 notes”.', sees:'Your face. Nothing shared.', tips:['Silent while she plans.'] },
+      sheet:[['Say','“Now you write about your hobby, or a hobby you’d like to try. Real or invented. First, plan: 5 lines of notes. 2 or 3 words on each line. 3 minutes.”'],
+        ['Demo','“My line 1: ‘fishing, age 10, my uncle’. Three words, not a sentence.”'],
+        ['Check','“Notes or sentences?” (notes) “How many lines?” (5)'],
+        ['Then','Silent for 3 minutes. If a line is empty at the end: “Line 5: a problem? Too expensive? No time?”']]},
+    {m:12, name:'Write it: my hobby', do:'She writes 6–8 sentences from her 5 notes, 9 minutes, you silent. She checks capitals and full stops herself. Then she reads it; one good thing, one mistake by its code only, she fixes it.', ask:['Read me your text.'], l:5, show:'Write it: my hobby', zs:{ share:'none', you:'Camera on, microphone off while she writes.', her:'Her workbook at “Write it: my hobby”.', sees:'Your face. Nothing shared.', tips:['9 minutes of silence, cameras on.'] },
+      sheet:[['Say','“Now write: 6 to 8 sentences. Follow your 5 notes, in order. 9 minutes. No dictionary. I’ll be quiet.” Microphone off, camera on.'],
+        ['Before she stops','At 8 minutes: “One more minute. Check your list: ‘used to’, ‘enjoy + -ing’, ‘because’, capitals and full stops.” She ticks her success list herself.'],
+        ['Feedback','“Read me your text.” Say one good thing about what she says, not the grammar. Then one mistake by its code only: “T, in your second sentence.” She finds it and fixes it. Don’t fix it for her, and don’t correct the rest.'],
+        ['Model','Only if she’s stuck after 2 minutes, the first two sentences: “I took up drawing last year. I used to watch videos all evening, but I was bored.”'],
+        ['Scoreboard','Sentences written.']]},
+    {m:8, name:'Say it: the hobby interview', do:'Round 1: she tells you about her hobby for 1 minute without reading, then you ask 2 questions. Round 2: she interviews you with the 5 questions and pushes you with “Why?” and “For example?”. Mistakes go into Error notes; no corrections while she talks.', ask:['Why do you enjoy it?','What would you like to try next?'], errs:true, l:5, show:'Say it: the hobby interview',
+      sheet:[['Say','“Now tell me about your hobby. 1 minute. Don’t read your text: look at me.” Start the timer.'],
+        ['Round 1','3 min. She talks for 1 minute. Then 2 questions she hasn’t written: “Who taught you?” · “What is difficult about it?” Count to 5 before you help. Her mistakes go into Error notes. No corrections now.'],
+        ['Round 2','4 min. “Now you’re the interviewer. The questions are on your screen. When I say one short sentence, ask ‘Why?’ or ‘For example?’” Answer the first question in one sentence on purpose, so she pushes you.'],
+        ['You','Short, true answers at her level: “I took up fishing when I was ten.” One sentence, then wait for her next question.'],
+        ['Last','1 min. She ticks her success list. “Which was easier: writing it or saying it?” Seconds she talked without reading go on the scoreboard.']]},
+    {m:5, name:'Spare: sell me your hobby', do:'Only if you have time; otherwise go straight to the last step, which starts by 1:22. She has 30 seconds to make you want to try her hobby; you say yes or no and why. Then swap.', ask:['Why should I try it?'],
+      sheet:[['When','Only if you’re on time. Start the last step at 1:22 at the latest.'],
+        ['Say','“You have 30 seconds. Make me want to try your hobby. Give me 2 reasons.”'],
+        ['Then','Say yes or no in one sentence, with a reason: “Yes: it’s cheap, and I can do it at home.” Then swap: you sell yours in 30 seconds, she says yes or no and why.'],
+        ['If she is stuck','“It’s relaxing because… · It’s cheap: you only need… · You can do it with…”']]},
+    {m:8, name:'What I learned today', do:'She rates her “I can” lines (Yes, Nearly, Not yet) and says, then types, “Today I learned to… For example, I can say…”. Ask “For example?” every time. Read her the scoreboard, then the homework and the day she’ll do it.', ask:['For example?','Which day will you do your homework?'], zoom:Z.end, l:5, show:'What I learned today',
+      sheet:[['She rates','2 min. “Look at your 3 ‘I can’ lines. Tap Yes, Nearly or Not yet.” Ask about one: “Why nearly?”'],
+        ['She says','2 min. “Finish this out loud, then type it: ‘Today I learned to… For example, I can say…’” Then always ask: “For example?” If her line is small but honest, keep it and ask for the example. A good answer: “Today I learned to plan before I write. For example, I can say: ‘I used to watch cartoons, but now I enjoy drawing.’”'],
+        ['Scoreboard','1 min. Read it to her aloud: hobby game, bets, phrases, catch points, sentences written.'],
+        ['Close','3 min. “Your homework is in the workbook, after the lesson: the Quick check and 20 minutes of English you enjoy, with 5 new words. Which day will you do each?” Then: “Great work. See you on Sunday at 9.”']]}
+  ], score:['Hobby game points','Bet points','Phrases /6','Catch points','Sentences written','Seconds without reading'],
+  cold:{ late:'Cut in this order: the spare step → Round 2 of the interview → Catch the teacher after 5 sentences → the sound drill. Never cut the last step.' },
+  notes:['A writing lesson in general English, on free time: she reads a short model text, takes its phrases, plans with 5 notes, writes, then says it.','Same frame as Lessons 3 and 4: opening game 8 · break at about 0:40 · Catch the teacher 8 · write it 12 · spare · the last step starts by 1:22.','The model text is at her level on purpose (about 100 words): today the work is the writing, not the reading.','“used to” and “enjoy + -ing” come from the model text, as phrases to copy, not as a grammar lesson. Typical errors: “I am used to play”, “I enjoy to go”.','Planning is the new habit: notes first, sentences after. Her answers can be real or invented.','Catch the teacher uses her mistakes from Lessons 1 and 3 that have not come back yet. After Lesson 4, replace them with her Sunday mistakes (send the transcript).','Homework is 2 tasks: the Quick check and English for fun. They appear in her workbook when the lesson has ended.'],
   audio:[],
-  key:`<p><b>Warm-up (French → English):</b> date limite → deadline · frais de scolarité → tuition fees · devoir → assignment · s’inscrire → enrol · cours magistral → lecture · diplôme → qualification</p>
-<p><b>Read:</b> 1 D · 2 E · 3 they are tired of screens and want to make something with their hands (any reasonable answer)</p>
-<p><b>Same meaning:</b> 1d · 2a · 3g · 4h · 5b · 6c · 7e · 8f</p>
-<p><b>Grammar:</b> 1 used to play · 2 cooking · 3 used to be · 4 getting up · 5 use to watch · 6 waiting</p>
-<p><b>Quick check:</b> 1 used to · 2 going out · 3 stop doing · 4 a feeling of success · 5 How about going to the beach?</p>`,
-  log:['Grammar: used to and -ing (out of 6)','Task again: first and last time (seconds)','Quick check (out of 5)'] },
+  key:`<p><b>Guess my hobby (yours):</b> your real hobby, or fishing: outside · alone or with a friend · you need a rod · not a sport · cheap · quiet. Her questions should start with “Do you…?” or “Is it…?”.</p>
+<p><b>4 key words (answers):</b> 1c 2b 3a 4d. Check question: “You take up a hobby: do you start or stop?” (Start. Give up = stop.)</p>
+<p><b>Predict and bet (answers and proof):</b> 1 T (“I took up baking two years ago.”) · 2 F (“I used to spend all my free time on my phone”) · 3 T (“my aunt showed me how to make a lemon cake”) · 4 F (“Now I bake every weekend.”) · 5 F (“It is cheap too”) · 6 F (“But I didn’t give up.”)</p>
+<p><b>Titles:</b> B, “A hobby that changed my weekends”. A is one detail (the lemon cake). C: the phone is only one line.</p>
+<p><b>Find the phrases (answers):</b> 1 took · 2 used · 3 trying · 4 washing · 5 because · 6 like. Check: “used to” = finished, not now. After enjoy and don’t mind: -ing.</p>
+<p><b>Finish my sentence (models):</b> “When I was ten, I used to play outside every day.” · “I used to watch cartoons, but now I watch series.” · “At the weekend I enjoy going out with my friends.” · “I don’t mind helping my mother in the kitchen.” · “I’d like to take up the guitar, because I love music.” · “Drawing is relaxing because I forget my homework.”</p>
+<p><b>Catch the teacher (answers and hints):</b> strong person → a strong person (“Which small word is missing?”) · is skills → is a skill (“One skill or many?”) · I was to a concert → I went to (“Was … or went?”) · at another country → in another country · yesterday, I eat → I ate (“Yesterday: now or finished?”) · You can see my screen? → Can you see my screen? (“Which word comes first?”) · “I had an argument with my brother.” is OK. Rule: a / an before one thing or person we can count.</p>
+<p><b>Write it (model):</b> “I took up drawing last year. I used to watch videos all evening, but I was bored. Now I draw three times a week. I enjoy drawing faces, and I don’t mind starting again. Drawing is relaxing because I forget my homework. It is hard to draw hands. Next year, I’d like to take an art class.” Look for: her 5 notes in order, “used to”, “enjoy + -ing”, a reason with “because”.</p>
+<p><b>Interview questions:</b> What’s your hobby? · When did you take it up? · What did you use to do before? · Why do you enjoy it? · What would you like to try next? Your extra questions in Round 1: Who taught you? · What is difficult about it?</p>
+<p><b>Quick check:</b> 1 used to · 2 going out · 3 stop doing · 4 start it · 5 make short notes</p>
+<p><b>Homework</b> (2 tasks): the Quick check · English for fun: 20 minutes of English she enjoys, and 5 new words.</p>`,
+  log:['Hobby game points','Bet points','Phrases (out of 6)','Sentences written','Seconds she talked without reading','Your talk time % (transcript)'] },
 
 { n:6, week:3, title:'Exam practice: Reading and a paragraph', theme:'Free time', kind:'Exam',
   goal:'The exam lesson on Wednesday’s topic: she scans for sentence-completion answers and copies them exactly, writes one P-E-E-L paragraph, and answers Part 1 and Part 3 questions.',
@@ -1059,7 +1139,7 @@ const S = [
 { n:7, week:4, title:'English: technology in my life', theme:'Technology', kind:'English',
   goal:'An English lesson, no exam questions: she ranks and defends the technology she couldn’t live without, listens to a short talk for meaning, learns the words and the past tenses, and tells a story three times.',
   stages:[
-    {m:5, name:'Goal', do:'Hello and sound check. Warm-up: you say 6 Week 3 words in French; she says the English word and a sentence about her. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['How do you say “abandonner” in English? Make a sentence.','Which “I can” line matters most to you? Why?'], l:7, show:'Today’s goal · Warm-up: last week’s words'},
+    {m:5, name:'Goal', do:'Hello and sound check. Warm-up: you say 5 Lesson 5 words in French; she says the English word and a sentence about her. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['How do you say “abandonner” in English? Make a sentence.','Which “I can” line matters most to you? Why?'], l:7, show:'Today’s goal · Warm-up: last week’s words'},
     {m:12, name:'Real task: things I couldn’t live without', do:'She chooses her top 3 from the list and explains the order. Then give your own top 3, different from hers, and discuss one difference. Note the words she is missing.', ask:['Why is that number one?','Could you live a week without it?','I chose the fridge. Do you agree?'], errs:true, l:7, show:'Task: things I couldn’t live without'},
     {m:15, name:'Listen: my laptop', do:'Lead-in: she guesses what someone might say about their laptop. Play the talk once: what is it about? Play it again for the 4 questions and the past verbs. Check together; then ask what she thinks.', play:['a8'], zoom:Z.audio, ask:['What is the talk about, in one sentence?','Which past verbs did you hear?','Is your phone as important to you as this laptop is to the speaker?'], l:7, show:'Listen: my laptop'},
     {m:15, name:'Language: words and past tenses', do:'Five Technology words from the example sentences; the rest are homework. Ask the two questions and type her answers in the Zoom chat; she finds the rule. Then the grammar exercise aloud, and the irregular verbs fast.', ask:['What did you do last weekend?','What were you doing at 9 o’clock last night?','Why “I was watching” there, and not “I watched”?'], l:7, show:'Vocabulary: Technology · Grammar: past simple or past continuous? · Irregular verbs'},
@@ -1074,7 +1154,7 @@ const S = [
     ['Model','I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France.'],
     ['Model','The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it.']
   ]}],
-  key:`<p><b>Warm-up (French → English):</b> abandonner → give up · commencer une activité → take up · réparer → repair · temps d’écran → screen time · réussite → achievement · optimiste → optimistic</p>
+  key:`<p><b>Warm-up (French → English):</b> abandonner → give up · commencer une activité → take up · une recette → a recipe · relaxant → relaxing · qui s’ennuie → bored</p>
 <p><b>Listen:</b> main idea: why their laptop is important to them · 1 about two years ago · 2 their parents · 3 two of: school work / assignments, online lessons, films, video calls · 4 they had to wait for their brother to finish using the family computer · past verbs: got, started, was, had, …</p>
 <p><b>Grammar:</b> 1 visited · 2 bought · 3 was doing / rang · 4 didn’t have · 5 learned (learnt) · 6 arrived / were waiting · 7 Did / watch · 8 took</p>
 <p><b>Irregular verbs:</b> went · bought · took · made · thought · taught · found · felt · spent · wrote · chose · began</p>
@@ -1311,42 +1391,19 @@ Object.assign(GUIDE, {
   card(8, '“Let’s go back to your goals. Tap Yes, Nearly or Not yet.”', '2 min ratings · 2 min her “Today I learned…” sentence with “For example?” · 1 min scoreboard · 3 min homework, “Which day?”, bye.', 'Never cut this step.', 'For example: “Today I learned to say what kind of answer goes in a gap. For example: before ‘January’ there is a number.”')
 ],
 5: [
-  { t:[[0,1,'Say hello and check the sound.'],
-    [1,3,'Warm-up: say 6 Week 2 words in French (date limite, frais de scolarité, devoir, s’inscrire, cours magistral, diplôme). She says the English word and a short sentence about her. If she can’t remember, give the first sound only.'],
-    [3,5,'Say: “English lesson today: free time. Sunday is the exam lesson on the same topic.” The goal: “You talk about hobbies, with ‘used to’ and ‘enjoy + -ing’.” Press “Copy link for her” and paste it in the Zoom chat. She opens Today’s goal and reads the “I can” lines aloud. Ask: “Which one matters most to you? Why?” She taps it, or types her own. Say: “At the end, you tell me if you can do it.”']],
-    early:'Ask: “What did you watch or listen to in English this week?” (her English for fun homework).',
-    late:'Warm-up: 3 words, not 6.' },
-  { t:[[0,1,'Say: “I’m your friend. We have 200 dirhams and one Saturday. Let’s choose 3 things to do. You start.” Point to the useful phrases.'],
-    [1,7,'Negotiate. Disagree at least twice (“I’d rather go bowling, because…”). Make her explain and compare prices. Note the words and phrases she is missing in Error notes.'],
-    [7,9,'Ask: “So what’s our plan? Tell me the whole day.” She sums it up in 4–5 sentences.'],
-    [9,12,'One good thing. Give back 2 phrases she needed (“How about…?”, “I’d rather… because…”). She uses each one in a new sentence.']],
-    early:'Change the budget: “Now we only have 100 dirhams. What do we change?”',
-    late:'Skip the summary; keep the feedback.' },
-  { t:[[0,2,'Ask: “What do you think a ‘slow’ hobby is? Can you give an example?” Don’t confirm.'],
-    [2,5,'Say: “Read quickly, 3 minutes. Then tell me in one sentence what the text is about.” Stay quiet.'],
-    [5,10,'Questions 1–3: she answers aloud and shows you the paragraph. For question 3, accept any sensible answer in her own words.'],
-    [10,15,'Ask: “Would you try one of these hobbies? Which one? Why?” Let her talk. Ask about her grandparents’ hobbies, or a hobby she used to have. Reformulate one sentence; she says it again.']],
-    early:'Ask: “Which hobby in the text would you never try? Why?”',
-    late:'Skip question 3; keep her opinion at the end.' },
-  { t:[[0,4,'Five Free time words: leisure time, take up, give up, screen time, achievement. She reads each example aloud, guesses, then taps for the French. The rest are homework.'],
-    [4,7,'Same meaning, different words: she matches 1–8 aloud. Say: “Words with the same meaning help you understand, and in the exam the question always uses different words.”'],
-    [7,10,'Ask: “What did you use to do when you were ten that you don’t do now?” and “What do you enjoy doing at weekends?” Type both answers in the chat. She finds the rules: used to + verb; enjoy + -ing.'],
-    [10,15,'The 6 sentences aloud: she gives each answer and says why.']],
-    early:'She makes 2 true sentences: one with used to, one with enjoy + -ing.',
-    late:'Matching: 4 of the 8. The paraphrase quiz at home covers the rest.' },
+  Object.assign(card(8, '“Hi! Can you hear me well? Tap the ‘I can’ line that matters most to you.” Then: “A game. I think of a hobby. Ask me yes/no questions.”', '1 min link and her “I can” tap · 1 min homework, no screen share · 2.5 min she asks and guesses · 2.5 min you ask and guess · 30 s sound drill · 30 s score.', 'Everything to say is on the step.', 'Her “I can” pick, for example: “Plan a short text, because I never know how to start.” Any line is fine; the reason matters.'), { early:'A second round each, with a new hobby.', late:'Skip your turn to guess: go to the 4 key words.' }),
+  Object.assign(card(4, '“4 words for the text. Match each word with its meaning. Type 1c, 2…”', '2 min she matches · 1 min the check question · 1 min she says each word.', 'The words are on her screen: nothing to paste.', ['#4 key words (answers)']), { early:'She makes one sentence about her with “take up”.', late:'Check only “take up” and “give up”.' }),
+  Object.assign(card(5, '“You haven’t read the text yet. Guess: true or false? Then bet 1, 2 or 3 points.”', '30 s your demo · 3.5 min her 6 guesses and bets · 1 min “Why do you think so?” about 2.', 'Give no answers yet.', 'Any guess is fine. For example: “I think she bakes every day, because it’s her hobby. I bet 2.”'), { early:'She reads you one guess with “I think… because…”.', late:'4 sentences only.' }),
+  Object.assign(card(4, '“1 minute. Read fast. Don’t stop at new words. Then choose the best title.”', '1 min silent reading · 3 min her title and why not the other two.', 'Stop her at 1 minute, even if she hasn’t finished.', ['#Titles']), { early:'“Which word did you skip? Guess its meaning.”', late:'Title only, no reasons.' }),
+  Object.assign(card(8, '“Now read slowly. Copy the line that proves it, then type T or F. Your points add up by themselves.”', '1 min demo with number 1 · 5 min she finds the lines, you silent · 2 min she reads the lines aloud and her total.', 'No proof line, no T or F.', ['#Predict and bet (answers and proof)']), { early:'“Which answer surprised you most? Why?”', late:'She reads aloud only the lines for her wrong guesses.' }),
+  Object.assign(card(10, '“One word is missing in each phrase. Find it in the text.” Then: “Finish my sentence, about you.”', '3 min she finds the 6 words · 1 min the two check questions · 5 min Finish my sentence, 6 starts · 1 min score.', 'Wrong forms go into Error notes, not into her ear.', ['#Find the phrases (answers)', '#Finish my sentence (models)']), { early:'She gives you a start to finish.', late:'4 starts only.' }),
   null,
-  { t:[[0,1,'Say: “Now tell me about a hobby you would like to try. Say what you used to do as a child, and what you enjoy now. 2 minutes, then again, faster.” Mute while you type.'],
-    [1,4,'Round 1, 2 minutes. Don’t interrupt. Type her mistakes word for word, and the words she is missing.'],
-    [4,6,'Give back 2 better phrases and 1 missing word. She says each one.'],
-    [6,8,'Round 2: “The same, in 1 minute 30. Use the new phrases.”'],
-    [8,9,'One more phrase, if she needs it.'],
-    [9,11,'Round 3: “The same, in 1 minute.”'],
-    [11,13,'She ticks her success list in her workbook herself. Ask: “Which one didn’t you tick? Why?” Step in only if she is far off. Then: “Which round was easiest? Why?” Say one specific thing that improved.'],
-    [13,15,'Choose 4–6 clear mistakes in Error notes and give each one a code.']],
-    early:'Swap: she asks you about a hobby you used to have; answer in 3 sentences.',
-    late:'Two rounds, not three.' },
-  gClinic(12, 'Start with used to and -ing mistakes.'),
-  gCheck(11, 'Go through it: the Free time words quiz, the paraphrase quiz, and English for fun. Ask: “What will you watch or listen to this week?”', 'Sunday at 9', 'For example: “Today I learned to talk about my childhood with ‘used to’. For example, I can say: ‘I used to play football, but now I enjoy drawing.’”')
+  Object.assign(card(8, '“I read one sentence. You say ‘OK’ or ‘Mistake!’ and fix it. 1 point each. One sentence is OK.”', '30 s demo · 6 min one sentence at a time, pasted in the chat, hint only if she misses it · 1 min the rule for “a”.', 'Read each sentence exactly as written.', ['#Catch the teacher (answers and hints)']), { early:'She makes one wrong sentence for you to catch.', late:'5 sentences, and keep the correct one.' }),
+  Object.assign(card(5, '“First, plan: 5 lines of notes. 2 or 3 words on each line. 3 minutes.”', '1 min your demo line and the check question · 3 min she plans, you silent · 1 min she reads her notes.', 'Notes, not sentences.', 'For example: “drawing, last year, a YouTube video” · “watched videos” · “3 times a week, faces” · “relaxing, forget homework” · “hands are hard, art class”.'), { early:'She adds one more word to each line.', late:'3 lines: the hobby, why, what next.' }),
+  Object.assign(card(12, '“Now write: 6 to 8 sentences. Follow your notes, in order. 9 minutes. I’ll be quiet.”', '9 min writing, you silent · 3 min she reads it, one good thing, one mistake by its code, she fixes it.', 'Copy 2 of her sentences into Error notes for Sunday.', ['#Write it (model)']), { early:'She adds one sentence with “I don’t mind…”.', late:'7 minutes of writing; feedback is the good thing only.' }),
+  Object.assign(card(8, '“Tell me about your hobby. 1 minute. Don’t read your text.” Then: “Now you’re the interviewer.”', '3 min Round 1 (1 minute, then your 2 questions) · 4 min Round 2 (she asks, you give one short answer first) · 1 min success list.', 'No corrections while she talks.', ['#Interview questions', '#Write it (model)']), { early:'Round 3: she tells it again in 45 seconds.', late:'Round 1 only.' }),
+  card(5, '“You have 30 seconds. Make me want to try your hobby. Give me 2 reasons.”', 'Only if there’s time; stop at 1:22.', 'Your answer is one sentence with a reason.', 'For example: “You should try drawing. It’s cheap: you only need a pencil. And it’s relaxing because you forget your phone.”'),
+  card(8, '“Let’s go back to your goals. Tap Yes, Nearly or Not yet.”', '2 min ratings · 2 min her “Today I learned…” sentence with “For example?” · 1 min scoreboard · 3 min homework, “Which day?”, bye.', 'Never cut this step.', 'For example: “Today I learned to plan before I write. For example, I can say: ‘I used to watch cartoons, but now I enjoy drawing.’”')
 ],
 6: [
   gGoal('Ask: “Which homework was the hardest?” Ask her paraphrase quiz score. Then recycle: “Make a sentence with ‘take up’… now ‘give up’… now ‘achievement’.”', 'Today is the exam lesson: Reading sentence completion and a paragraph, on Wednesday’s topic, free time.'),
@@ -1493,7 +1550,7 @@ const STEPANS = {
     3: ['#Model answers for the swap'], 5: ['#Opinion game'], 6: ['#Part 1 models'], 7: ['#Her Lesson 1 sentences'], 8: ['#Quick check'] },
   3: { 0: ['#Homework video', '#Two truths and a lie (yours)'], 1: ['#4 key words (answers)'], 2: ['#Predict and bet (answers and proof)'], 3: ['#Titles'], 4: ['#Predict and bet (answers and proof)', '#Extra statements'], 5: ['#Strict parent'], 7: ['#Catch the teacher (answers and hints)', '#Catch the teacher (correct story, read it at the end)'], 8: ['#Phrases in the text', '#Finish my sentence'], 9: ['#Write it (model'], 10: ['#Would you rather'], 11: ['#Her questions she might ask', '#Homework'] },
   4: { 0: ['#Race (your list)'], 1: ['#4 key words (answers)'], 2: ['#Kinds of answer'], 3: ['#Greenfield College (answers)'], 4: ['#Kinds of answer', '#Word limit'], 5: ['#Traps'], 7: ['#Catch the teacher (answers and hints)'], 8: ['#Model answers for the swap'], 9: ['#Part 1 questions', '#Model answers for the swap'], 10: ['#The booking (spare)'], 11: ['#Homework', '#Quick check'] },
-  5: { 0: ['#Warm-up'], 2: ['#Read'], 3: ['#Same meaning', '#Grammar'], 7: ['#Quick check'] },
+  5: { 0: ['#Guess my hobby (yours)'], 1: ['#4 key words (answers)'], 2: ['#Predict and bet (answers and proof)'], 3: ['#Titles'], 4: ['#Predict and bet (answers and proof)'], 5: ['#Find the phrases (answers)', '#Finish my sentence (models)'], 7: ['#Catch the teacher (answers and hints)'], 9: ['#Write it (model)'], 10: ['#Interview questions'], 12: ['#Homework', '#Quick check'] },
   6: { 1: ['#Questions 1–6'], 2: ['#Questions 1–6'], 3: ['#Linking words'], 4: ['#Best first sentence', '#Paragraph (model)'], 6: ['#Model answers for the swap'], 8: ['#Quick check', '#Questions 7–10'] },
   7: { 0: ['#Warm-up'], 2: ['#Listen'], 3: ['#Grammar', '#Irregular verbs'], 7: ['#Quick check'] },
   8: { 1: ['#Change signals'], 2: ['#Exercise 1'], 3: ['#Exercise 2', '#Extra, map'], 5: ['Card 1 model: the laptop talk from Lesson 7 (its script is under “Audio and scripts” in Lesson 7). Models for Cards 2 and 3 and Part 3 are in the “Her answer” lines of the teaching guide.'], 8: ['#Quick check'] }
@@ -1535,22 +1592,7 @@ const HER = {
   },
   3: {},
   4: {},
-  5: {
-    0: { 1: ['#Warm-up', 'For example: “I always finish my assignment before the deadline.”'], 3: 'For example: “Used to and enjoy + -ing. Because I say ‘I enjoy to read’.” Any line is fine; the reason matters.' },
-    1: { 1: ['Phrases she needs: “How about the museum? It’s free.” · “I’d rather go bowling, because it’s more fun.” · “That’s a good idea, but it’s too expensive.”', 'A plan that fits 200 DH for two: museum (free) + escape room (150 DH for two) + beach (free) = 150 DH. Cinema for two = 120, bowling for two = 160.'],
-      7: 'For example: “First we go to the museum, because it’s free. Then we do the escape room; it costs 150 dirhams for two. After that we go to the beach, and we have 50 dirhams left for ice cream.”',
-      9: '“How about going to the cinema on Sunday?” · “I’d rather stay at home, because I’m tired.”' },
-    2: { 0: 'An old, calm activity you do with your hands, like knitting, baking bread or growing vegetables.',
-      2: '“Many young people now enjoy old hobbies like knitting and baking, because they want a break from screens.”',
-      5: ['#Read'],
-      10: 'For example: “Yes, I’d like to try baking bread. It’s relaxing, and at the end you can eat the result. My grandmother used to bake bread, so she can teach me.”' },
-    3: { 0: 'leisure time: free time · take up: start an activity · give up: stop doing · screen time: time on phones and computers · achievement: a success (réussite)',
-      4: ['#Same meaning'],
-      7: ['For example: “When I was ten, I used to play outside every afternoon.” · “At weekends I enjoy going out with my friends.”', 'Rules: used to + verb (a past habit that stopped). enjoy + -ing, never enjoy to.'],
-      10: ['#Grammar'] },
-    5: { 0: 'Model: “I would like to try rock climbing. I could do it at a sports centre, and I need special shoes. When I was a child, I used to climb trees in my grandparents’ garden. Now I enjoy watching climbing videos, so I want to try it for real.”',
-      11: 'For example: “The last round, because I knew what to say.”' }
-  },
+  5: {},
   6: {
     0: { 1: ['For example: “The paraphrase quiz was the hardest.”', 'take up: “I took up swimming last year.” · give up: “She gave up the piano after two months.” · achievement: “Passing my exam was a big achievement.”'],
       3: 'For example: “Write a paragraph. Because writing is the most difficult for me.” Any line is fine; the reason matters.' },
@@ -1609,7 +1651,7 @@ const CANDO = {
   2: ['I can answer a question in 3 sentences: an answer, a reason and an example.', 'I can give my opinion with “I agree”, “I partly agree” or “I disagree”, and say why.', 'I can keep going in English when I don’t know a word: “It’s a kind of…”.'],
   3: ['I can read a text fast and choose the best title.', 'I can find the line in a text that proves an answer.', 'I can give my opinion about a text, with a reason from it.'],
   4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
-  5: ['I can agree on a plan with a friend: “How about…?”, “I’d rather…”.', 'I can say what I used to do as a child, and what I enjoy doing now.', 'I can talk about a hobby for 1 minute.'],
+  5: ['I can say what I used to do, and what I enjoy doing now.', 'I can plan a short text with 5 notes before I write.', 'I can write 6 to 8 sentences about a hobby, with a reason.'],
   6: ['I can scan a text for an answer and copy the words exactly.', 'I can write a paragraph with a point, an explanation, an example and a link.', 'I can answer a Part 3 question with my opinion, a reason and an example.'],
   7: ['I can say which technology I couldn’t live without, and why.', 'I can tell a short story in the past: “I was doing… when… happened.”', 'I can use 3 new Technology words.'],
   8: ['I can underline the keywords before I listen, and spot the wrong options (distractors).', 'I can make Part 2 notes in 1 minute.', 'I can talk for 1.5 to 2 minutes from my notes.']
@@ -1619,7 +1661,7 @@ const WBSTEPS = {
   2: ['Today’s goal', 'Listen and read: two students', 'Useful language', 'Spot the mistake', 'Build an answer', 'Opinion game: agree or disagree?', 'Speaking chat: Part 1', 'What I learned today'],
   3: ['Two truths and a lie: school', '4 key words', 'Predict and bet', 'Fast read: pick the title', 'Check your bets', 'Steal or skip', 'Catch the teacher', 'Find the phrases', 'Write it', 'Ask me, then say what you learned'],
   4: ['Race: numbers and words', '4 key words', 'Predict and bet', 'Listen once: Greenfield College', 'Check your bets', 'Catch the trap', 'Catch the teacher', 'Write it: 3 answers', 'Say it: the interview game', 'What I learned today'],
-  5: ['Today’s goal', 'Warm-up: last week’s words', 'Task: a weekend plan', 'Read: the rise of “slow” hobbies', 'Vocabulary: Free time', 'Same meaning, different words', 'Grammar: used to, enjoy + -ing', 'Task again: a hobby I would like to try', 'What I learned today'],
+  5: ['Guess my hobby', '4 key words', 'Predict and bet', 'Fast read: pick the title', 'Check your bets', 'Find the phrases', 'Catch the teacher', 'Plan it: 5 notes', 'Write it: my hobby', 'Say it: the hobby interview', 'What I learned today'],
   6: ['Today’s goal', 'Skim and scan', 'Exercise 1: Questions 1–6', 'Exercise 2: Linking words', 'A good paragraph: P-E-E-L', 'Exercise 3: Write a paragraph', 'Speaking: Free time', 'What I learned today'],
   7: ['Today’s goal', 'Warm-up: last week’s words', 'Task: things I couldn’t live without', 'Listen: my laptop', 'Vocabulary: Technology', 'Grammar: past simple or past continuous?', 'Irregular verbs', 'Task again: a day technology helped me', 'What I learned today'],
   8: ['Today’s goal', 'Change signals', 'Exercise 1: Spot the distractor', 'Exercise 2: Riverside Digital Library', 'Extra: label the map', 'Part 2: your note grid', 'Cue cards 2 and 3', 'Card 4 (homework)', 'What I learned today'],
@@ -1660,11 +1702,12 @@ const PLANS = {
     probs: [['She writes too many words.', 'After each answer in Check your bets: “How many words?”'], ['She panics when she misses an answer.', '“If you miss one, go to the next.” The second play is for the traps.'], ['She reads her written answers in the interview game.', '“Don’t look at your writing.” Ask a follow-up she hasn’t written: “Why?”'], ['One-sentence Part 1 answers.', 'One finger up: “Why?”, then “For example?”. In Round 2 she does it to you.'], ['You talk too much in the interview game.', 'Your opinion in one sentence, then a question back to her.']],
     hw: 'Two tasks: the Quick check and one free British Council Listening task (Note Completion, a Part 1 phone call, 7 questions).',
     st: [['To warm up with a game she can win: numbers, sounds and her new words from Wednesday; agree her goal.', 'T–S'], ['To pre-teach the 4 words she needs for the recording.', 'S, then T–S'], ['To teach prediction: the kind of answer in each gap, with a bet.', 'T models, then S'], ['To practise Listening Part 1 in test conditions.', 'S, then S→T'], ['To check her predictions and the word limit; her bet points add up.', 'T–S'], ['To hear the 3 traps on a second play and the words that signal them.', 'S–T'], 'B', ['To fix her own Lesson 3 mistakes when you say them, and notice the rule for the past.', 'S–T'], ['To prepare Part 1 answers in writing with A-R-E; she checks her own capitals and full stops.', 'S, then S→T'], ['To answer Part 1 without notes, then play the examiner and push you for reasons.', 'S→T, then S–T'], ['A spare game if there is time: she takes a booking with a trap.', 'T–S'], 'Q'] },
-  5: { aim: 'To help her talk about free time and hobbies, past and present, with “used to” and “enjoy + -ing”, and agree on a plan with a friend.',
-    sub: ['Functional language: suggesting and agreeing (How about…? I’d rather… because…).', 'Vocabulary: Free time words and paraphrases (give up = stop doing).', 'Grammar: used to + verb for past habits; enjoy, like, hate + -ing.', 'Reading for gist and opinion (slow hobbies).'],
-    assume: ['She says “I enjoy to…” and “I use to…”.', 'Negotiating in English is new: she may agree quickly to avoid talking.', 'Paraphrase matters for Sunday’s reading lesson.'],
-    probs: [['She agrees at once in the weekend plan.', 'Disagree with her at least twice, so she has to explain.'], ['“Used to” for things she still does.', 'Check: “Do you do it now?” (No.)'], ['The text is hard.', 'Gist first, in one sentence. Only 3 questions in class.'], ['The last task is short.', 'Point to the questions on the card. Give back two phrases before each round.']],
-    st: ['G', ['To set a real speaking task (agree on a weekend plan) and notice the phrases she is missing.', 'T–S (role play)'], ['To read for gist and specific information, and react to the text with her own opinion.', 'S, then S–T'], ['To clarify the Free time words, paraphrases, used to and enjoy + -ing: she finds the rules from her own sentences.', 'T–S'], 'B', ['To talk about a hobby with the new language, three times and faster.', 'S→T'], 'C', 'Q'] },
+  5: { aim: 'To help her plan and write a short text about a hobby (6–8 sentences) from a model: she reads the model, takes its phrases, plans with 5 notes, writes, then says it without reading.',
+    sub: ['Vocabulary before reading: take up, give up, a recipe, relaxing.', 'Reading a model text for gist (choose the title) and for detail (the line that proves it), after a prediction game.', 'Language from the model: used to + verb, enjoy / don’t mind + -ing, because, I’d like to.', 'Writing process: plan with notes, write from the plan, check with her success list.', 'Accuracy: her own earlier mistakes (catch the teacher): a / an, the past for finished time, question word order.', 'Speaking: 1 minute about her hobby without reading; she interviews you.'],
+    assume: ['She likes reading and writing more than speaking: she writes first, then says it.', 'She says “I enjoy to…” and may say “I am used to play”.', 'She starts writing at once and stops after two sentences: the 5 notes give her the next sentence.', 'Bets and points keep her playing (Lessons 3 and 4).'],
+    probs: [['She writes full sentences in her plan.', '“Notes or sentences?” Show your line: three words.'], ['She freezes when writing.', 'Point to her note for the next line. After 2 minutes stuck, give the model’s first two sentences only.'], ['“Used to” for things she still does.', '“Do you do it now?” (No.) Then: “So: I used to…, but now…”'], ['She reads her text in the interview.', '“Look at me, not at your text.” Ask a question she hasn’t written.'], ['You correct every line of her text.', 'One good thing, one mistake by its code. The rest goes into Error notes for Sunday.']],
+    hw: 'Two tasks: the Quick check and English for fun (20 minutes of English she enjoys, 5 new words).',
+    st: [['To warm up with a game she can win, practise yes/no questions about hobbies, and agree her goal.', 'T–S, then S–T'], ['To pre-teach the 4 words she needs for the model text.', 'S, then T–S'], ['To make her want to read: predict and bet before reading.', 'S, then T–S'], ['To read the model fast for the main idea (gist).', 'S, then S→T'], ['To read for detail: the line that proves each answer.', 'S, then S→T'], ['To notice the phrases she will need in her own text, and use them about herself.', 'S, then T–S'], 'B', ['To fix her own earlier mistakes when you say them, and notice the rule for “a”.', 'S–T'], ['To plan her text with 5 notes before writing.', 'T models, then S'], ['To write 6–8 sentences from her plan and check them with her success list.', 'S, then S→T'], ['To say her text without reading, then lead: she interviews you.', 'S→T, then S–T'], ['A spare game if there is time: persuade in 30 seconds.', 'S–T, then T–S'], 'Q'] },
   6: { aim: 'To prepare her for Reading sentence completion (scan, find the paraphrase, copy exactly) and to write one clear P-E-E-L paragraph, on the free time topic.',
     sub: ['Reading skills: skimming and scanning; finding paraphrases; copying words exactly.', 'Vocabulary: linking words (because, so, however, for example, also, as a result).', 'Writing: paragraph structure (Point, Explain, Example, Link).', 'Speaking Part 1 and Part 3 on free time.'],
     assume: ['She reads every word slowly.', 'She knows the text from Wednesday, so she can focus on the skill.', 'Writing is her weakest skill: 10 minutes, any length.'],
@@ -1898,6 +1941,7 @@ const renderHome = () => {
       </div>
       ${asofHTML(nx)}
       ${(b => b ? `<p class="small" style="margin-top:18px;padding:10px 14px;border-radius:10px;background:var(--soft)"><b>${esc(b.label)}: ${esc(dayShort(b.date))}.</b> ${esc(b.how)} <a href="#student">Student page</a></p>` : '')(bandDue())}
+      ${(l => l && lessonStart(l) - Date.now() < 21 * 864e5 ? `<p class="small" style="margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--soft)"><b>Lesson ${l.n} (${esc(shortOf(l))}) is the last lesson with a plan.</b> Ask Claude Code for the next lessons at least a week before.</p>` : '')(LESSONS.filter(x => lessonStart(x) !== null).pop())}
       <div id="homelink"></div>
       <div id="homeprev" style="margin-top:18px"></div>
       <div class="links small" style="margin-top:18px">
@@ -1968,7 +2012,7 @@ const renderStudent = () => {
   </section>
   <section class="sec">
     <h2>Her starting level</h2>
-    <p class="muted small">Fill in Listening, Reading and Speaking after Lesson 2 and the Reading practice. Leave Writing empty until Band check 1 (10 Jan). The overall band appears when all four are in.</p>
+    <p class="muted small">Fill in Listening and Speaking from Lessons 1–2 and Lesson 4 (Greenfield College, out of 10). Reading: a rough band from the first call’s reading test until Band check 1. Leave Writing empty until Band check 1 (10 Jan). The overall band appears when all four are in.</p>
     <form class="logform" id="diagform">
       <div class="grid">
         ${['Listening', 'Reading', 'Writing', 'Speaking'].map(k => `<div class="field"><label for="d-${k}">${k}</label><select id="d-${k}" data-d="${k}"><option value="">–</option>${[3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7].map(v => `<option value="${v}">${v.toFixed(1)}</option>`).join('')}</select></div>`).join('')}
@@ -2024,7 +2068,7 @@ const SKILLS = ['Listening', 'Reading', 'Writing', 'Speaking'];
    ielts_student_link makes her private link; ielts_student_list returns her saved progress; mistakes and writing
    feedback are published with ielts_put into the collections 'mistakes' (one doc per lesson: sN) and 'feedback'. */
 const STUDENT = 'Student 1';
-const WRITING_TASKS = ['Education answers, Week 2', 'Two paragraphs about studying online, Week 3', 'Five sentences about last weekend, Week 4'];
+const WRITING_TASKS = ['Finland opinion, Lesson 3', 'Part 1 answers, Lesson 4', 'My hobby, Lesson 5', 'A P-E-E-L paragraph, Lesson 6'];
 const FB_FOCUS = ['Check every verb: the right tense.', 'He / she / it + s: she works, it costs.', 'One idea in each paragraph.', 'Give a reason and an example for each idea.', 'Say your opinion in the introduction and keep it to the end.', 'Use linking words: However, For example, As a result.', 'a / an / the before nouns.', 'Full stops: end each sentence, then start a new one.'];
 const HWNAME = { 'r-roof': 'Reading practice: Rooftop farming', 'w2-cam-l1': 'Free Listening task: Part 1 notes (out of 7)', 'w3-cam-r1': 'Free Reading task: sentence completion (out of 5)', 'w4-cam-l2': 'Free Listening task: map labelling (out of 3)', 'v-edu': 'Education words', 'v-free': 'Free time words', 'v-tech': 'Technology words', 'g-present': 'Present simple or continuous', 'r-para': 'Paraphrases', 'sp-double': 'Spelling', 'g-irregular': 'Irregular verbs', 'w-chart1': 'Task 1 chart', 'v-review': 'Vocabulary review', 'r-slow': 'Slow hobbies 7–10', 'v-karim': 'Mr Karim video: questions 1–5', 'w1-karim-c': 'Mr Karim video, 6: two phrases for an opinion or “but”', 'w1-karim-d': 'Mr Karim video, 7: her favourite teacher', 'w2-series': 'Series: her 3 phrases', 'v-l3words': 'New words from Lesson 3', 'w1-video': 'Video: her 5 words', 'w3-fun': 'English for fun: her 5 words', 'w2-fun': 'English for fun: her 5 words' };
 const hwName = id => /^q-l(\d+)$/.test(id) ? 'Quick check, Lesson ' + id.slice(3) : HWNAME[id] || id;
@@ -2087,8 +2131,8 @@ const FREE_TESTS = {
   familiar: 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/ielts-familiarisation-test'
 };
 const BANDPLAN = [
-  { label: 'Starting level', date: '2026-12-13', how: 'From Lessons 1–2 and the Reading practice: fill in Listening, Reading and Speaking in “Her starting level” above. Writing waits for Band check 1.' },
-  { label: 'Band check 1', date: '2027-01-10', how: 'Put the four parts in the Week 5 homework and lesson. Her first Writing band (one Task 2 essay, 40 minutes); add it to her starting level too.' },
+  { label: 'Starting level', date: '2026-12-13', how: 'Still to save. Fill in Listening and Speaking from Lessons 1–2 and Lesson 4, and a rough Reading band from the first call, in “Her starting level”. Writing waits for Band check 1.' },
+  { label: 'Band check 1', date: '2027-01-10', how: 'Week 5 (Lessons 9 and 10, from 6 January) is not written yet: ask Claude Code for it after Lesson 6, with the four parts of this check in its homework and lesson. Her first Writing band (one Task 2 essay, 40 minutes); add it to her starting level too.' },
   { label: 'Band check 2', date: '2027-02-07', how: 'The same four parts.' },
   { label: 'Mock test', date: '2027-03-07', how: 'A full mock test, end of the 3-month package. Then decide with her mother: one more lesson a week, or a later exam date.' }
 ];
