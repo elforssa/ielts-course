@@ -907,7 +907,6 @@ ${SLOW}
 <li>In many cities, people meet in <span class="blank"></span> to knit together.</li>
 <li>Some experts say people often <span class="blank"></span> a new hobby after a few months.</li>
 </ol>
-<p class="inst">Questions 7&ndash;10 are in your homework.</p>
 <h4>Exercise 2: Linking words <span class="where here">Type here</span></h4>
 <p class="inst">Use: because &middot; so &middot; for example &middot; also &middot; however &middot; as a result</p>
 <ol>
@@ -1215,7 +1214,7 @@ const HW = {
     { id: 'w2-words', after: 4, off: true, type: 'quiz', quiz: 'v-l3words', label: 'New words: 6 words you needed on Wednesday (5 minutes)', help: 'You wanted these words in Lesson 3. Type the English word. Then say each one in a sentence about you, out loud.' },
     { id: 'w2-vedu', after: 3, off: true, type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
     { id: 'w2-spell', after: 4, off: true, type: 'quiz', quiz: 'sp-double', label: 'Spelling: 10 words people often get wrong in Listening (5 minutes)', help: 'Type each word correctly. Look for letters that are double, like the m in swimming. Spelling counts in the test; capital letters don’t.' },
-    { id: 'w2-cam-l1', after: 4, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 1 (questions 1–10)', help: 'Open the free British Council Listening test and do Part 1 only. Read the questions first and guess the kind of answer. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
+    { id: 'w2-cam-l1', after: 4, type: 'score', max: 7, url: FREE.listening, go: 'Open the free Listening page', label: 'Free practice task: a Listening Part 1 phone call (7 questions, about 15 minutes)', help: 'Open the free British Council Listening page. Find “Listening Sample task Note Completion” and open it. Read the notes first and guess the kind of answer for each gap. Listen once only. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
     { id: 'w2-journal', after: 4, off: true, type: 'tick', link: true, writing: true, label: 'Writing journal: answer the 5 Education questions from Lesson 4 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
     { id: 'w2-before', after: 4, off: true, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Card: describe a place in your city where you like to spend time. Say where it is, when you go there, what you do there, and why you like it. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
     { id: 'w2-record', after: 3, off: true, type: 'tick', label: 'Voice note: talk about your school week for 1 minute and send it on WhatsApp', help: 'Do the “Task again” from Lesson 3 one more time. Listen back first and add 2 mistakes to My mistakes.' },
@@ -1226,25 +1225,25 @@ const HW = {
     { id: 'w3-qc5', after: 5, type: 'quiz', quiz: 'q-l5', label: 'Quick check: Lesson 5 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w3-qc6', after: 6, type: 'quiz', quiz: 'q-l6', label: 'Quick check: Lesson 6 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w3-vfree', after: 5, type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
-    { id: 'w3-slow', after: 6, type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
+    { id: 'w3-slow', after: 6, off: true, type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
     { id: 'w3-para', after: 5, type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
-    { id: 'w3-cam-r1', after: 6, type: 'score', max: 13, mins: 20, url: FREE.reading, go: 'Open the free Reading test', label: 'Free practice test: Reading Passage 1 (20 minutes)', help: 'Open the free British Council Reading test and do Passage 1 only. Start the timer. Stop when the time is up, even if you haven’t finished. Check your answers and type your score here. Add each mistake to My mistakes, with the question type.' },
-    { id: 'w3-cbt', after: 6, type: 'tick', url: FREE.familiar, go: 'Open the real test screen', label: 'The computer test: try the real test screen (15 minutes)', help: 'Your IELTS is on a computer, so practise the screen. Open the free familiarisation test and choose Reading. Select a word, then right-click it and choose Highlight. Right-click again and add a note. Move between questions with the numbers at the bottom. No score today: you are learning the screen.' },
-    { id: 'w3-journal', after: 6, type: 'tick', link: true, writing: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' },
+    { id: 'w3-cam-r1', after: 6, type: 'score', max: 5, mins: 10, url: FREE.reading, go: 'Open the free Reading page', label: 'Free practice task: Reading, complete the sentences (5 questions, 10 minutes)', help: 'Open the free British Council Reading page. Find “Academic Reading Sample task Sentence Completion” and open it. Start the timer. Scan the text for each answer and copy the words exactly. Stop when the time is up. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
+    { id: 'w3-cbt', after: 6, off: true, type: 'tick', url: FREE.familiar, go: 'Open the real test screen', label: 'The computer test: try the real test screen (15 minutes)', help: 'Your IELTS is on a computer, so practise the screen. Open the free familiarisation test and choose Reading. Select a word, then right-click it and choose Highlight. Right-click again and add a note. Move between questions with the numbers at the bottom. No score today: you are learning the screen.' },
+    { id: 'w3-journal', after: 6, off: true, type: 'tick', link: true, writing: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' },
     { id: 'w3-fun', after: 5, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy. Write 5 new words.', help: 'A series with English subtitles, a YouTube channel, a song with the lyrics. Type the 5 words here, separated by commas.' }
   ],
   4: [
     { id: 'w4-qc7', after: 7, type: 'quiz', quiz: 'q-l7', label: 'Quick check: Lesson 7 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w4-qc8', after: 8, type: 'quiz', quiz: 'q-l8', label: 'Quick check: Lesson 8 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
     { id: 'w4-vtech', after: 7, type: 'quiz', quiz: 'v-tech', label: 'Learn the Technology words, then do the quiz' },
-    { id: 'w4-cam-l2', after: 8, type: 'score', max: 10, url: FREE.listening, go: 'Open the free Listening test', label: 'Free practice test: Listening Part 2 (questions 11–20)', help: 'Open the free British Council Listening test and do Part 2 only. Underline the keywords in the questions first. Listen once only. Check your answers and type your score here. Add each mistake to My mistakes.' },
-    { id: 'w4-irreg', after: 7, type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
+    { id: 'w4-cam-l2', after: 8, off: true, type: 'score', max: 3, url: FREE.listening, go: 'Open the free Listening page', label: 'Free practice task: Listening Part 2, label a map (3 questions, about 10 minutes)', help: 'Open the free British Council Listening page. Find “Listening Sample task Plan/Map/Diagram Labelling” and open it. Look at the map first: where is the start? Listen once only. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
+    { id: 'w4-irreg', after: 7, off: true, type: 'quiz', quiz: 'g-irregular', label: 'Irregular verbs quiz' },
     { id: 'w4-card4', after: 8, type: 'tick', label: 'Cue card 4: 1 minute of notes, then tell it 3 times and record the first and the last. Send them on WhatsApp.', help: 'Card 4 is at the end of Lesson 8. Tell the story for up to 2 minutes and record it. Then tell the same story in 1 minute 30, with the same notes. Then once more in 1 minute, and record it. Listen to both: which one sounds smoother?' },
-    { id: 'w4-journal', after: 7, type: 'tick', link: true, writing: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
-    { id: 'w4-review', after: 8, type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' },
-    { id: 'w4-task1', after: 8, type: 'quiz', quiz: 'w-chart1', text: CHART1, label: 'Writing Task 1, first look: read a bar chart', help: 'Look at the chart for 1 minute first: which bar is the biggest, and which is the smallest? Then answer the questions.' },
-    { id: 'w4-after', after: 8, type: 'tick', label: 'Record the same card again: your “after” recording', help: 'The same card as in Week 2: a place in your city where you like to spend time. 1 minute of notes, up to 2 minutes. Listen to your “before” recording, then to this one. Send it on WhatsApp with one thing that is better now.' },
-    { id: 'w4-fun', after: 7, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy. Write 5 new words.', help: 'Try something new this week: a podcast, a short video about technology, or an easy English book. Type the 5 words here, separated by commas.' }
+    { id: 'w4-journal', after: 7, off: true, type: 'tick', link: true, writing: true, label: 'Writing journal: 5 sentences about last weekend, in the past simple' },
+    { id: 'w4-review', after: 8, off: true, type: 'quiz', quiz: 'v-review', label: 'Vocabulary review: weeks 2 to 4' },
+    { id: 'w4-task1', after: 8, off: true, type: 'quiz', quiz: 'w-chart1', text: CHART1, label: 'Writing Task 1, first look: read a bar chart', help: 'Look at the chart for 1 minute first: which bar is the biggest, and which is the smallest? Then answer the questions.' },
+    { id: 'w4-after', after: 8, off: true, type: 'tick', label: 'Record the same card again: your “after” recording', help: 'The same card as in Week 2: a place in your city where you like to spend time. 1 minute of notes, up to 2 minutes. Listen to your “before” recording, then to this one. Send it on WhatsApp with one thing that is better now.' },
+    { id: 'w4-fun', after: 7, off: true, type: 'words', label: 'English for fun: 3 times this week, 20 minutes of English you enjoy. Write 5 new words.', help: 'Try something new this week: a podcast, a short video about technology, or an easy English book. Type the 5 words here, separated by commas.' }
   ]
 };
 
@@ -1356,9 +1355,15 @@ const isToday = n => new Date(NOW()).toISOString().slice(0, 10) === LESSON_AT[n]
 const current = () => { const o = LESSONS.filter(l => isOpen(l.n)); return o.length ? o[o.length - 1] : null; };
 const nextLesson = () => LESSONS.find(l => LESSON_AT[l.n] && !isOpen(l.n));
 // off: true hides a task from her (13 Dec 2026: he told her no homework until after Lesson 3); ?preview still shows it.
-// 17 Dec 2026 (Maroine): she sees only the homework of the latest lesson that has opened (2 tasks); earlier lessons' homework goes.
-const hwSee = it => it.off ? PREVIEW : PREVIEW || (isOpen(it.after) && (current() || {}).n === it.after);
-const visHW = w => (HW[w] || []).filter(hwSee);
+// 17 Dec 2026 (Maroine): she sees only the homework of the latest lesson (2 tasks); earlier lessons' homework goes.
+// 18 Dec 2026: the homework changes when a lesson has ended, not at midnight on its day, so the tasks of the lesson before
+// stay until the next lesson is over, and a Quick check never shows before its lesson.
+const lastEnded = () => { const e = LESSONS.filter(l => lessonEnded(l.n)); return e.length ? e[e.length - 1].n : 0; };
+const hwSee = it => PREVIEW || (!it.off && lastEnded() === it.after);
+// visHW(week) is that week's visible homework; visHW('now') is all the homework she has now, whatever its week.
+const visHW = w => (w === 'now' ? ALLHW : HW[w] || []).filter(hwSee);
+const hwKey = n => { const c = current(); return !PREVIEW && c && c.n === n ? 'now' : LESSONS.find(l => l.n === n).week; };
+const wkOf = v => v === 'now' ? 'now' : +v;
 
 /* ---------- homework ---------- */
 const isDone = it => it.type === 'tick' ? !!S.ticks[it.id] : it.type === 'score' ? S.scores[it.id] !== undefined && S.scores[it.id] !== '' : it.type === 'quiz' ? !!S.quiz[it.quiz] : !!(S.words[it.id] || '').trim();
@@ -1405,7 +1410,7 @@ const taskBody = it => {
 const summary = w => {
   const items = visHW(w), done = items.filter(isDone), todo = items.filter(it => !isDone(it));
   const line = it => { let s = '- ' + it.label; if (it.type === 'quiz' || it.type === 'score') s += ': ' + status(it); if (it.type === 'words') s += ': ' + S.words[it.id].trim(); if (it.video) VIDEOS[it.video].notes.forEach(x => { const a = (S.words[x.id] || '').trim(); if (a) s += '\n  ' + x.q + ' ' + a; }); return s; };
-  const lines = [`IELTS homework, Week ${w}`];
+  const lines = [w === 'now' ? 'IELTS homework' : `IELTS homework, Week ${w}`];
   const dl = done.map(line);
   if (dl.length) lines.push('', 'Done:', ...dl);
   if (todo.length) lines.push('', 'Still to do:', ...todo.map(it => '- ' + it.label));
@@ -1535,7 +1540,7 @@ const earlierList = () => { const cur = current(); return PREVIEW ? LESSONS.slic
 const weekOf = it => +Object.keys(HW).find(w => HW[w].includes(it));
 const lessonOf = v => {
   if (v.startsWith('lesson:') || v.startsWith('step:')) return +v.split(':')[1];
-  if (v.startsWith('task:')) { const w = weekOf(ALLHW.find(x => x.id === v.slice(5))); const ls = LESSONS.filter(l => l.week === w && canSee(l.n)); return ls.length ? ls[ls.length - 1].n : null; }
+  if (v.startsWith('task:')) { if (!PREVIEW && current()) return current().n; const w = weekOf(ALLHW.find(x => x.id === v.slice(5))); const ls = LESSONS.filter(l => l.week === w && canSee(l.n)); return ls.length ? ls[ls.length - 1].n : null; }
   const c = current(); return c ? c.n : null;
 };
 const homeOf = n => { const c = current(); return c && c.n === n ? '#today' : '#lesson' + n; };
@@ -1555,7 +1560,7 @@ const previewNote = () => PREVIEW ? `<p class="preview">Teacher preview: you see
 /* The list: this lesson's steps, then the homework of its week. */
 const renderNav = n => {
   if (!n) { nav.innerHTML = ''; return; }
-  const l = LESSONS.find(x => x.n === n), cur = current(), isCur = cur && cur.n === n, w = l.week, items = visHW(w), nl = nextLesson();
+  const l = LESSONS.find(x => x.n === n), cur = current(), isCur = cur && cur.n === n, w = hwKey(n), items = visHW(w), nl = nextLesson();
   const steps = stepsOf(l), k = nextStep(n);
   nav.innerHTML = `${isCur ? '' : '<a class="nback" href="#today">&lsaquo; Back to today</a>'}
     <a class="nhead" href="${homeOf(n)}"><span class="kick">${isCur ? (isToday(n) ? 'Today &middot; ' + timeOf(n) : 'Latest lesson &middot; ' + esc(shortWhen(n))) : 'Lesson ' + n + ' &middot; ' + esc(shortWhen(n))}</span><span class="ntitle">Lesson ${n}: ${esc(l.title)}</span></a>
@@ -1571,7 +1576,7 @@ const renderNav = n => {
 };
 
 const renderHome = n => {
-  const l = LESSONS.find(x => x.n === n), cur = current(), isCur = cur && cur.n === n, items = visHW(l.week), k = nextStep(n);
+  const l = LESSONS.find(x => x.n === n), cur = current(), isCur = cur && cur.n === n, items = visHW(hwKey(n)), k = nextStep(n);
   const steps = stepsOf(l), hwNext = items.find(it => !isDone(it));
   const go = k >= 0 ? `<a class="btn" href="${stepHref(n, steps[k])}" data-open="${n}">Start the lesson</a>`
     : hwNext ? `<a class="btn" href="#task/${hwNext.id}">Do my homework</a>` : `<a class="btn ghost" href="${stepHref(n, steps[0])}">Look at the lesson again</a>`;
@@ -1579,7 +1584,7 @@ const renderHome = n => {
     <p class="kick">${isCur && isToday(n) ? 'Today’s lesson &middot; ' + timeOf(n) : 'Lesson ' + n + ' &middot; ' + esc(when(n))}</p>
     <h2>Lesson ${n}: ${esc(l.title)}</h2>
     <p class="sub">Week ${l.week} &middot; ${esc(WEEKS[l.week].theme)}</p>
-    <div class="stats"><div><b data-scount="${n}"></b><span>lesson steps done</span></div>${items.length ? `<div><b data-hcount="${l.week}"></b><span>homework done</span></div>` : ''}</div>
+    <div class="stats"><div><b data-scount="${n}"></b><span>lesson steps done</span></div>${items.length ? `<div><b data-hcount="${hwKey(n)}"></b><span>homework done</span></div>` : ''}</div>
     ${go}
     <p><a class="plink" href="#progress">My progress and the 60-second word sprint &rsaquo;</a></p>
     ${PUB.feedback.length > (S.fbseen || 0) ? '<p><a class="plink" href="#writing">New feedback on your writing &rsaquo;</a></p>' : ''}
@@ -1626,7 +1631,7 @@ const renderStep = (n, i) => {
 };
 
 const renderTask = id => {
-  const it = ALLHW.find(x => x.id === id), w = weekOf(it), items = visHW(w), i = items.indexOf(it), n = lessonOf('task:' + id);
+  const it = ALLHW.find(x => x.id === id), w = PREVIEW ? weekOf(it) : 'now', items = visHW(w), i = items.indexOf(it), n = lessonOf('task:' + id);
   const [t, meta] = splitLabel(it), prev = items[i - 1], next = items[i + 1];
   pane.classList.toggle('wide', !!(it.text && it.type === 'quiz'));
   pane.innerHTML = `${previewNote()}<a class="pback" href="${homeOf(n)}">&lsaquo; Lesson ${n} and homework</a>
@@ -1805,7 +1810,7 @@ const routineHTML = n => {
   const l = LESSONS.find(x => x.n === n), day = dayKey(), done = S.daily[day] || {};
   const lessonDay = Object.values(LESSON_AT).some(v => v.slice(0, 10) === day);
   const tr = openTracks(), t = tr.find(x => !S.heard[x.id]) || tr[(new Date(NOW()).getUTCDate()) % (tr.length || 1)];
-  const hw = visHW(l.week).find(it => !isDone(it));
+  const hw = visHW(hwKey(n)).find(it => !isDone(it));
   const rows = lessonDay ? [['m', 5, 'My mistakes: say your sentences correctly, out loud', '#mistakes']] : [
     ['l', 10, t ? `Listen: “${t.title}”, then say it line by line` : 'Listen: 10 minutes of English you enjoy (a video, a song, a series)', t ? '#listen/' + t.id : ''],
     ['w', 10, 'Words: the 60-second word sprint, twice. Beat your score.', '#sprint'],
@@ -1874,12 +1879,12 @@ const refresh = () => {
   root.querySelectorAll('[data-item]').forEach(li => { const it = ALLHW.find(x => x.id === li.dataset.item); if (it) li.classList.toggle('done', isDone(it)); });
   root.querySelectorAll('[data-row]').forEach(a => { const it = ALLHW.find(x => x.id === a.dataset.row); if (it) a.classList.toggle('done', isDone(it)); });
   root.querySelectorAll('[data-step]').forEach(a => { const [n, i] = a.dataset.step.split(':').map(Number); a.classList.toggle('done', doneSteps(n).includes(i)); });
-  root.querySelectorAll('[data-mlabel]').forEach(lab => { const items = visHW(+lab.dataset.mlabel), d = items.filter(isDone).length; lab.textContent = `${d} of ${items.length}`; });
-  root.querySelectorAll('[data-hcount]').forEach(b => { const items = visHW(+b.dataset.hcount); b.textContent = `${items.filter(isDone).length}/${items.length}`; });
+  root.querySelectorAll('[data-mlabel]').forEach(lab => { const items = visHW(wkOf(lab.dataset.mlabel)), d = items.filter(isDone).length; lab.textContent = `${d} of ${items.length}`; });
+  root.querySelectorAll('[data-hcount]').forEach(b => { const items = visHW(wkOf(b.dataset.hcount)); b.textContent = `${items.filter(isDone).length}/${items.length}`; });
   root.querySelectorAll('[data-scount]').forEach(b => { const n = +b.dataset.scount, t = stepCount(LESSONS.find(l => l.n === n)), d = doneSteps(n).filter(i => i < t).length; b.textContent = b.tagName === 'B' ? `${d}/${t}` : `${d} of ${t}`; });
   root.querySelectorAll('[data-lbadge]').forEach(b => { const n = +b.dataset.lbadge, t = stepCount(LESSONS.find(l => l.n === n)), d = doneSteps(n).length; b.textContent = d >= t ? 'Done' : d ? `${d} of ${t} steps` : ''; });
   root.querySelectorAll('[data-open]').forEach(a => { const n = +a.dataset.open, d = doneSteps(n).length, k = nextStep(n); a.textContent = !d ? 'Start the lesson' : k < 0 ? 'Look at the lesson again' : `Carry on: step ${k + 1}`; });
-  root.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/?text=' + encodeURIComponent(summary(+a.dataset.wa)); });
+  root.querySelectorAll('[data-wa]').forEach(a => { a.href = 'https://wa.me/?text=' + encodeURIComponent(summary(wkOf(a.dataset.wa))); });
 };
 
 /* ---------- quizzes ---------- */
@@ -1953,7 +1958,7 @@ root.addEventListener('click', e => {
     const [n, i] = nx.dataset.next.split(':').map(Number), l = LESSONS.find(x => x.n === n), steps = stepsOf(l);
     S.steps['l' + n] = [...new Set([...doneSteps(n), i])].sort((a, b) => a - b); save();
     if (i + 1 < steps.length) location.hash = stepHref(n, steps[i + 1]).slice(1);
-    else { const hw = visHW(l.week).find(it => !isDone(it)); location.hash = hw && current() && current().n === n ? 'task/' + hw.id : homeOf(n).slice(1); }
+    else { const hw = visHW(hwKey(n)).find(it => !isDone(it)); location.hash = hw && current() && current().n === n ? 'task/' + hw.id : homeOf(n).slice(1); }
   }
 });
 

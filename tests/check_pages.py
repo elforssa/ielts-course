@@ -118,6 +118,23 @@ with sync_playwright() as p:
         problems.append('workbook: a homework task from a future week opened')
     pg.close()
 
+    # 18 Dec 2026: homework changes when a lesson has ended, not at midnight on its day
+    for when, want, label in [('2026-12-20T07:00', ['w2-series', 'w2-steal'], 'Sunday before Lesson 4'),
+                              ('2026-12-20T11:00', ['w2-cam-l1', 'w2-qc4'], 'Sunday after Lesson 4'),
+                              ('2026-12-23T08:00', ['w2-cam-l1', 'w2-qc4'], 'Wednesday before Lesson 5 (a new week)')]:
+        pg = b.new_page(viewport={'width': 390, 'height': 800})
+        js_errors(pg, errs, 'workbook homework timing')
+        at(pg, when)
+        pg.goto(WB); pg.wait_for_timeout(300)
+        rows = pg.evaluate("[...document.querySelectorAll('#nav [data-row]')].map(a => a.dataset.row)")
+        if sorted(rows) != want:
+            problems.append(f'workbook {label}: homework should be {want}, not {rows}')
+        if rows:
+            pg.goto(WB + '#task/' + rows[0]); pg.wait_for_timeout(200)
+            if 'Homework 1 of 2' not in (pg.text_content('#main .kick') or ''):
+                problems.append(f'workbook {label}: the homework page does not open as 1 of 2')
+        pg.close()
+
     # Her view on a date (?date=): today is really 8 Dec, the link shows 17 Dec
     pg = b.new_page(viewport={'width': 1280, 'height': 900})
     js_errors(pg, errs, 'workbook date view')
@@ -625,7 +642,7 @@ with sync_playwright() as p:
         problems.append('workbook: the word sprint does not move on after an answer')
     if w.evaluate("document.body.scrollWidth > 392"):
         problems.append('workbook: My progress is wider than a 390 px phone')
-    w.goto(WB + '#task/w4-task1'); w.wait_for_timeout(300)
+    w.goto(WB + '?preview#task/w4-task1'); w.wait_for_timeout(300)  # switched off for her (2 tasks per lesson); the teacher preview still shows it
     if w.locator('.chart svg rect.bar').count() != 5:
         problems.append('workbook: the Task 1 bar chart does not show five bars')
     w.goto(WB + '#lesson8/extra-label-the-map'); w.wait_for_timeout(300)
