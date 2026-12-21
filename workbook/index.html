@@ -1812,16 +1812,17 @@ const LISTEN = [{"id":"a1","lesson":1,"step":"Listening: Riverside Sports Centre
 const openTracks = () => LISTEN.filter(t => PREVIEW || lessonEnded(t.lesson));
 const AP = { id: null, k: 0, el: null, line: false, rate: 1 };
 const apUrl = (id, k) => 'audio/' + id + '-' + two(k) + '.mp3';
-const apStop = () => { if (AP.el) { AP.el.onended = null; AP.el.pause(); } AP.el = null; AP.id = null; paintPlayer(); };
+const apStop = () => { clearTimeout(AP.wait); AP.waiting = false; if (AP.el) { AP.el.onended = null; AP.el.pause(); } AP.el = null; AP.id = null; paintPlayer(); };
 const apPlay = (id, k, line) => {
   const t = LISTEN.find(x => x.id === id); if (!t) return;
-  if (AP.el) { AP.el.onended = null; AP.el.pause(); }
+  clearTimeout(AP.wait); AP.waiting = false; if (AP.el) { AP.el.onended = null; AP.el.pause(); }
   AP.id = id; AP.k = k; AP.line = !!line;
   const seg = t.segs[k], el = new Audio(apUrl(id, seg[0]));
   el.playbackRate = AP.rate; AP.el = el;
   el.onended = () => {
     if (k + 1 >= t.segs.length) { S.heard[id] = true; save(); AP.el = null; AP.id = null; paintPlayer(); const sb = document.getElementById('scriptbox'); if (sb && view === 'listen:' + id) render(view); return; }
     if (AP.line) { AP.k = k + 1; AP.el = null; paintPlayer('Say it after the speaker. Then press Next line.'); return; }
+    if (t.task && t.segs[k + 1][0] > seg[0] + 1) { let n = 30; AP.waiting = true; const tick = () => { if (AP.id !== id || AP.k !== k + 1 || !AP.waiting) return; if (n <= 0) { apPlay(id, k + 1, false); return; } paintPlayer(`Read the questions: ${n} seconds`); n--; AP.wait = setTimeout(tick, 1000); }; AP.k = k + 1; AP.el = null; tick(); return; }
     apPlay(id, k + 1, false);
   };
   el.onerror = () => { paintPlayer('This recording didn’t load. Check your internet and try again.'); };
@@ -1831,7 +1832,7 @@ const apPlay = (id, k, line) => {
 const paintPlayer = msg => {
   const box = document.getElementById('player'); if (!box) return;
   const id = box.dataset.track, t = LISTEN.find(x => x.id === id), playing = AP.id === id && AP.el && !AP.el.paused;
-  box.querySelector('[data-ap="play"]').textContent = playing ? 'Pause' : AP.id === id && AP.el ? 'Resume' : 'Play from the start';
+  box.querySelector('[data-ap="play"]').textContent = playing ? 'Pause' : AP.id === id && AP.waiting ? 'Skip the wait' : AP.id === id && AP.el ? 'Resume' : 'Play from the start';
   box.querySelector('[data-ap="line"]').textContent = AP.id === id && AP.line && !AP.el ? 'Next line' : 'Line by line';
   box.querySelector('.apos').textContent = AP.id === id ? `Line ${Math.min(AP.k + 1, t.segs.length)} of ${t.segs.length}` : `${t.segs.length} lines`;
   box.querySelector('.amsg').textContent = msg || '';
@@ -2008,7 +2009,7 @@ root.addEventListener('click', e => {
   if (ap) {
     const id = document.getElementById('player').dataset.track, mine = AP.id === id;
     if (ap.dataset.ap === 'stop') apStop();
-    else if (ap.dataset.ap === 'play') { if (mine && AP.el) { if (AP.el.paused) AP.el.play(); else AP.el.pause(); AP.line = false; paintPlayer(); } else apPlay(id, 0, false); }
+    else if (ap.dataset.ap === 'play') { if (mine && AP.waiting) apPlay(id, AP.k, false); else if (mine && AP.el) { if (AP.el.paused) AP.el.play(); else AP.el.pause(); AP.line = false; paintPlayer(); } else apPlay(id, 0, false); }
     else apPlay(id, mine ? AP.k : 0, true);
     return;
   }
