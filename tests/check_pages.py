@@ -120,8 +120,8 @@ with sync_playwright() as p:
 
     # 18 Dec 2026: homework changes when a lesson has ended, not at midnight on its day
     for when, want, label in [('2026-12-20T07:00', ['w2-series', 'w2-steal'], 'Sunday before Lesson 4'),
-                              ('2026-12-20T11:00', ['w2-cam-l1', 'w2-qc4'], 'Sunday after Lesson 4'),
-                              ('2026-12-23T08:00', ['w2-cam-l1', 'w2-qc4'], 'Wednesday before Lesson 5 (a new week)')]:
+                              ('2026-12-20T11:00', ['w2-listen', 'w2-qc4'], 'Sunday after Lesson 4'),
+                              ('2026-12-23T08:00', ['w2-listen', 'w2-qc4'], 'Wednesday before Lesson 5 (a new week)')]:
         pg = b.new_page(viewport={'width': 390, 'height': 800})
         js_errors(pg, errs, 'workbook homework timing')
         at(pg, when)

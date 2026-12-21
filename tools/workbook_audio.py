@@ -16,11 +16,13 @@ SRC = os.path.join(ROOT, 'console', 'audio')
 DST = os.path.join(ROOT, 'workbook', 'audio')
 PAGE = os.path.join(ROOT, 'workbook', 'index.html')
 
-# id: (lesson, the workbook step it belongs to (its <h4> text), title she sees)
+# id: (lesson, the workbook step it belongs to (its <h4> text), title she sees[, homework id])
+# A track with a homework id is played inside that homework task, and Listen again links back to it.
 HOME = {
     'a1': (1, 'Listening: Riverside Sports Centre', 'Riverside Sports Centre (a phone call)'),
     'a3d': (4, 'Race: numbers and words', 'Dictation: names, numbers and times'),
     'a3': (4, 'Listen once: Greenfield College', 'Greenfield College (a phone call)'),
+    'h4': (4, '', 'Parkview Community Centre (homework)', 'w2-listen'),
     'a8': (7, 'Listen: my laptop', 'My laptop (a short talk)'),
     'a7d': (8, 'Exercise 1: Spot the distractor', 'Spot the distractor (4 short dialogues)'),
     'a7': (8, 'Exercise 2: Riverside Digital Library', 'Riverside Digital Library (a guide)'),
@@ -32,7 +34,7 @@ def main():
     tracks = {t['id']: t for t in json.load(open(os.path.join(HERE, 'audio_tracks.json'), encoding='utf-8'))}
     os.makedirs(DST, exist_ok=True)
     out = []
-    for tid, (lesson, step, title) in HOME.items():
+    for tid, (lesson, step, title, *task) in HOME.items():
         t = tracks[tid]
         if 'lines' in t:
             segs = [[k, l[0] if l[0] not in ('Model', 'Guide') else '', l[1]] for k, l in enumerate(t['lines']) if l[0] != 'Pause']
@@ -44,7 +46,7 @@ def main():
             continue
         for f in files:
             shutil.copy2(f, DST)
-        out.append({'id': tid, 'lesson': lesson, 'step': step, 'title': title, 'segs': segs})
+        out.append(dict({'id': tid, 'lesson': lesson, 'step': step, 'title': title, 'segs': segs}, **({'task': task[0]} if task else {})))
         print(f'{tid}: {len(files)} files')
     block = '/* LISTEN:BEGIN (made by tools/workbook_audio.py; do not edit by hand) */\nconst LISTEN = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n/* LISTEN:END */'
     page = open(PAGE, encoding='utf-8').read()
