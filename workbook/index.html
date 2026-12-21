@@ -1165,6 +1165,14 @@ const QUIZ = {
     { q: 's’améliorer: I want to make ___ in English.', a: ['progress'] },
     { q: 'montrer son style: Some students want to ___ their style.', a: ['express', 'show'] }
   ]},
+  'v-l4words': { title: 'New words from Lesson 4', kind: 'typed', items: [
+    { q: 'se concentrer: With my friends, I can’t ___.', a: ['concentrate', 'focus'] },
+    { q: 'se concentrer sur: I need to ___ on my homework.', a: ['focus', 'concentrate'] },
+    { q: 'fournir: The school ___ us with books.', a: ['provides', 'gives'] },
+    { q: 'y aller doucement: It’s a long test, so ___ yourself.', a: ['pace'] },
+    { q: 'des rollers: I learned on roller ___.', a: ['skates'] },
+    { q: 'en Première: I’m in Year ___.', a: ['12', 'twelve'] }
+  ]},
   'sp-double': { title: 'Spelling: fix each word', kind: 'typed', items: [
     { q: 'swiming', a: ['swimming'] }, { q: 'adress', a: ['address'] }, { q: 'begining', a: ['beginning'] }, { q: 'tommorow', a: ['tomorrow'] }, { q: 'improvrs', a: ['improvers'] },
     { q: 'apointment', a: ['appointment'] }, { q: 'accomodation', a: ['accommodation'] }, { q: 'necesary', a: ['necessary'] }, { q: 'diner (the evening meal)', a: ['dinner'] }, { q: 'diferent', a: ['different'] }
@@ -1264,7 +1272,8 @@ const HW = {
     { id: 'w3-cam-r1', after: 6, type: 'score', max: 5, mins: 10, url: FREE.reading, go: 'Open the free Reading page', label: 'Free practice task: Reading, complete the sentences (5 questions, 10 minutes)', help: 'Open the free British Council Reading page. Find “Academic Reading Sample task Sentence Completion” and open it. Start the timer. Scan the text for each answer and copy the words exactly. Stop when the time is up. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
     { id: 'w3-cbt', after: 6, off: true, type: 'tick', url: FREE.familiar, go: 'Open the real test screen', label: 'The computer test: try the real test screen (15 minutes)', help: 'Your IELTS is on a computer, so practise the screen. Open the free familiarisation test and choose Reading. Select a word, then right-click it and choose Highlight. Right-click again and add a note. Move between questions with the numbers at the bottom. No score today: you are learning the screen.' },
     { id: 'w3-journal', after: 6, off: true, type: 'tick', link: true, writing: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' },
-    { id: 'w3-fun', after: 5, type: 'words', label: 'English for fun: 20 minutes of English you enjoy. Write 5 new words. (20 minutes, before Sunday)', help: 'Choose something you like: a series with English subtitles, a YouTube channel about a hobby, a song with the lyrics. Easy is fine. Type the 5 words here, separated by commas.' }
+    { id: 'w3-words', after: 5, type: 'quiz', quiz: 'v-l4words', label: 'New words: 6 words you needed on Sunday (5 minutes, before Sunday)', help: 'You wanted these words in Lesson 4. Type the English word. Then say each one in a sentence about you, out loud.' },
+    { id: 'w3-fun', after: 5, off: true, type: 'words', label: 'English for fun: 20 minutes of English you enjoy. Write 5 new words. (20 minutes, before Sunday)', help: 'Choose something you like: a series with English subtitles, a YouTube channel about a hobby, a song with the lyrics. Easy is fine. Type the 5 words here, separated by commas.' }
   ],
   4: [
     { id: 'w4-qc7', after: 7, type: 'quiz', quiz: 'q-l7', label: 'Quick check: Lesson 7 (5 minutes, today or tomorrow)', help: 'Five short questions about today’s lesson. Do them while you remember.' },
