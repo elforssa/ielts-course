@@ -1173,6 +1173,18 @@ const QUIZ = {
     { q: 'des rollers: I learned on roller ___.', a: ['skates'] },
     { q: 'en Première: I’m in Year ___.', a: ['12', 'twelve'] }
   ]},
+  'l-h4': { title: 'Parkview Community Centre: cooking class booking. Write ONE WORD AND/OR A NUMBER for each answer.', kind: 'typed', items: [
+    { q: '1. Name: Emma ___', a: ['Bennett'] },
+    { q: '2. Age: ___', a: ['16', 'sixteen'] },
+    { q: '3. Phone number: ___', a: ['07852913460'] },
+    { q: '4. Day of the class: ___', a: ['Saturday', 'Saturdays', 'Saturday morning', 'Saturday mornings'] },
+    { q: '5. The class starts at: ___', a: ['10.30', '10:30', '10.30 am', '10:30 am', 'half past ten'] },
+    { q: '6. Length of the course: ___ weeks', a: ['8', 'eight'] },
+    { q: '7. Price for under-18s: £___', a: ['45', 'forty-five', 'forty five'] },
+    { q: '8. Bring an ___', a: ['apron'] },
+    { q: '9. Room: ___', a: ['13', 'thirteen'] },
+    { q: '10. She heard about the class from a ___ at the library', a: ['poster'] }
+  ]},
   'sp-double': { title: 'Spelling: fix each word', kind: 'typed', items: [
     { q: 'swiming', a: ['swimming'] }, { q: 'adress', a: ['address'] }, { q: 'begining', a: ['beginning'] }, { q: 'tommorow', a: ['tomorrow'] }, { q: 'improvrs', a: ['improvers'] },
     { q: 'apointment', a: ['appointment'] }, { q: 'accomodation', a: ['accommodation'] }, { q: 'necesary', a: ['necessary'] }, { q: 'diner (the evening meal)', a: ['dinner'] }, { q: 'diferent', a: ['different'] }
@@ -1256,7 +1268,8 @@ const HW = {
     { id: 'w2-words', after: 4, off: true, type: 'quiz', quiz: 'v-l3words', label: 'New words: 6 words you needed on Wednesday (5 minutes)', help: 'You wanted these words in Lesson 3. Type the English word. Then say each one in a sentence about you, out loud.' },
     { id: 'w2-vedu', after: 3, off: true, type: 'quiz', quiz: 'v-edu', label: 'Learn the Education words, then do the quiz' },
     { id: 'w2-spell', after: 4, off: true, type: 'quiz', quiz: 'sp-double', label: 'Spelling: 10 words people often get wrong in Listening (5 minutes)', help: 'Type each word correctly. Look for letters that are double, like the m in swimming. Spelling counts in the test; capital letters don’t.' },
-    { id: 'w2-cam-l1', after: 4, type: 'score', max: 7, url: FREE.listening, go: 'Open the free Listening page', label: 'Free practice task: a Listening Part 1 phone call (7 questions, about 15 minutes)', help: 'Open the free British Council Listening page. Find “Listening Sample task Note Completion” and open it. Read the notes first and guess the kind of answer for each gap. Listen once only. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
+    { id: 'w2-listen', after: 4, type: 'quiz', quiz: 'l-h4', listen: 'h4', label: 'Listening Part 1: a phone call to a cooking class (10 questions, about 15 minutes)', help: 'Read the 10 questions first. For each one, guess the kind of answer: a name, a number, a day or a thing. Press Play and listen once only, like the test. Write your answers while you listen. Careful: the speakers sometimes change an answer. Then press Check my answers. After that, open Listen again and listen with the script to find what you missed.' },
+    { id: 'w2-cam-l1', after: 4, off: true, type: 'score', max: 7, url: FREE.listening, go: 'Open the free Listening page', label: 'Free practice task: a Listening Part 1 phone call (7 questions, about 15 minutes)', help: 'Open the free British Council Listening page. Find “Listening Sample task Note Completion” and open it. Read the notes first and guess the kind of answer for each gap. Listen once only. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
     { id: 'w2-journal', after: 4, off: true, type: 'tick', link: true, writing: true, label: 'Writing journal: answer the 5 Education questions from Lesson 4 (2–3 sentences each)', help: 'Use A-R-E: Answer, Reason, Example.' },
     { id: 'w2-before', after: 4, off: true, type: 'tick', label: 'Record yourself: your “before” Part 2 recording', help: 'Card: describe a place in your city where you like to spend time. Say where it is, when you go there, what you do there, and why you like it. 1 minute of notes, then talk for up to 2 minutes. Send it on WhatsApp and keep it: in Week 4 you record the same card again and hear the difference.' },
     { id: 'w2-record', after: 3, off: true, type: 'tick', label: 'Voice note: talk about your school week for 1 minute and send it on WhatsApp', help: 'Do the “Task again” from Lesson 3 one more time. Listen back first and add 2 mistakes to My mistakes.' },
@@ -1434,6 +1447,7 @@ const taskBody = it => {
   let body = '';
   if (it.help) body += howTo(it.help);
   if (it.video) body += videoHTML(it.video);
+  if (it.listen) body += hwPlayerHTML(it.listen);
   if (it.url) body += `<p class="ihelp"><a class="btn ghost" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.go || 'Open it')} &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
   if (it.page) body += `<p class="ihelp"><a href="#${it.page}">Open My mistakes &rsaquo;</a></p>`;
   if (it.link) body += `<p class="ihelp"><a href="${JOURNAL}" target="_blank" rel="noopener">Open my Writing journal &#8599;</a> <span>(it opens in a new tab, so your timer keeps going)</span></p>`;
@@ -1823,6 +1837,11 @@ const paintPlayer = msg => {
   box.querySelector('.amsg').textContent = msg || '';
   document.querySelectorAll('#scriptbox [data-seg]').forEach(b => b.classList.toggle('on', AP.id === id && +b.dataset.seg === AP.k));
 };
+/* A homework recording (a LISTEN track with task): the same player, inside the task, with no script. */
+const hwPlayerHTML = id => LISTEN.some(x => x.id === id) ? `<div class="player" id="player" data-track="${id}">
+      <div class="row"><button type="button" class="btn" data-ap="play">Play from the start</button><button type="button" class="btn ghost" data-ap="line">Line by line</button><button type="button" class="btn ghost" data-ap="stop">Stop</button></div>
+      <div class="row"><label class="slow"><input type="checkbox" data-ap="slow"${AP.rate < 1 ? ' checked' : ''}> Slower</label><span class="apos"></span><span class="amsg" role="status"></span></div>
+    </div>` : '<p class="empty">The recording is not ready yet. Ask your teacher.</p>';
 const renderListen = id => {
   const tracks = openTracks();
   if (!id) {
@@ -1843,7 +1862,7 @@ const renderListen = id => {
     <section class="part" id="scriptbox"><h3>The script</h3>
     ${heard || PREVIEW ? `<p class="ihelp">Tap a line to play from there.</p><div class="script">${t.segs.map((g, k) => `<button type="button" class="sline" data-seg="${k}">${g[1] ? `<b>${esc(g[1])}:</b> ` : ''}${esc(g[2])}</button>`).join('')}</div>`
       : '<p class="empty">Listen to the whole recording once first. Then the script appears here.</p>'}</section>
-    <p><a class="plink" href="#lesson${t.lesson}/${slug(t.step)}">Back to the exercise in Lesson ${t.lesson} &rsaquo;</a></p>`;
+    <p><a class="plink" href="${t.task ? '#task/' + t.task : `#lesson${t.lesson}/${slug(t.step)}`}">${t.task ? 'Back to the homework' : `Back to the exercise in Lesson ${t.lesson}`} &rsaquo;</a></p>`;
   paintPlayer();
 };
 
@@ -1853,7 +1872,7 @@ const dayKey = () => new Date(NOW()).toISOString().slice(0, 10);
 const routineHTML = n => {
   const l = LESSONS.find(x => x.n === n), day = dayKey(), done = S.daily[day] || {};
   const lessonDay = Object.values(LESSON_AT).some(v => v.slice(0, 10) === day);
-  const tr = openTracks(), t = tr.find(x => !S.heard[x.id]) || tr[(new Date(NOW()).getUTCDate()) % (tr.length || 1)];
+  const tr = openTracks().filter(x => !x.task || S.heard[x.id]), t = tr.find(x => !S.heard[x.id]) || tr[(new Date(NOW()).getUTCDate()) % (tr.length || 1)];
   const hw = visHW(hwKey(n)).find(it => !isDone(it));
   const rows = lessonDay ? [['m', 5, 'My mistakes: say your sentences correctly, out loud', '#mistakes']] : [
     ['l', 10, t ? `Listen: “${t.title}”, then say it line by line` : 'Listen: 10 minutes of English you enjoy (a video, a song, a series)', t ? '#listen/' + t.id : ''],
@@ -1932,7 +1951,7 @@ const refresh = () => {
 };
 
 /* ---------- quizzes ---------- */
-const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/[.!,;:"“”]+$/g, '').trim().replace(/\s+/g, ' ');
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’']/g, "'").replace(/[.!,;:"“”]+$/g, '').trim().replace(/\s+/g, ' ').replace(/^[\d ]+$/, m => m.replace(/ /g, ''));
 const PENDING = {};
 const answered = (it, v) => Array.isArray(it.opts) ? Number.isInteger(v) : !!String(v || '').trim();
 
