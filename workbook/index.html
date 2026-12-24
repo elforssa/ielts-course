@@ -463,6 +463,16 @@ const ROOF = `<h4 class="ttl">Rooftop farming in growing cities</h4>
 <p class="para"><b>D.</b> The obstacles are considerable. Many older roofs were not designed to carry the weight of wet soil, and strengthening them can be expensive. Water must be pumped upwards, and strong winds at height can damage young plants. For these reasons, most new rooftop farms use lightweight growing materials rather than ordinary soil, and some grow plants in water alone, a method known as hydroponics.</p>
 <p class="para"><b>E.</b> City governments have started to encourage the trend. Some offer tax reductions to building owners who install planted roofs, while others require them on certain new buildings above a given size. Critics argue that such rules raise construction costs, which may then be passed on to tenants. Whether rooftop farming becomes a normal part of urban life may depend less on enthusiasm than on whether it can pay for itself.</p>`;
 
+const SLOW_OPEN = `<details class="reveal"><summary>Open the text</summary><div class="card">${SLOW}</div></details>`;
+const SLOW_GAPS = ['Wool shops say that their customers are ___.', 'Many teenagers are tired of messages and ___.', 'Activities with the hands need attention, but they don’t cause ___.', 'When people make something real, they feel a sense of ___.', 'People meet every week in ___ to knit together.', 'Many people start happily, but they ___ after a few months.'];
+/* Homework after Lesson 6 (24 Dec 2026): Reading, sentence completion, inside the workbook. */
+const THINGS = `<h4 class="ttl">A library with no books</h4>
+<p class="para"><b>A.</b> When people hear the word “library”, they think of books. But some cities have a different kind of library. You can borrow a tent, a guitar or a sewing machine, and take it home. People call it a “library of things”.</p>
+<p class="para"><b>B.</b> The idea is simple. Most families have objects that they use only once or twice a year. These objects are expensive to buy, and they fill the cupboards. In a library of things, members pay a small fee every month and borrow what they need.</p>
+<p class="para"><b>C.</b> Young people like these libraries because they can try a new hobby before they spend a lot of money. For example, a teenager can borrow a guitar for a month. If she enjoys it, she can buy one. If she gives up, she has lost nothing.</p>
+<p class="para"><b>D.</b> The libraries also bring neighbours together. Most of the people who work there are volunteers. On Saturdays, some of them teach visitors how to repair broken objects, so people throw away fewer things.</p>
+<p class="para"><b>E.</b> There are problems too. Some objects come back late, and others come back dirty. Cleaning them takes time. But members say the idea works: they save money, and they meet new people.</p>`;
+
 const TFNG = ['TRUE', 'FALSE', 'NOT GIVEN'];
 const LQUIZ = {
   'r-roof': { title: 'Questions 1–5: TRUE, FALSE or NOT GIVEN. Questions 6–8: NO MORE THAN TWO WORDS from the text. Questions 9–10: choose A, B, C or D.', items: [
@@ -482,6 +492,14 @@ const LQUIZ = {
     { q: '8. Where do club members feel less relaxed when they meet?', a: ['a café', 'in a café', 'café', 'cafés', 'in cafés'] },
     { q: '9. Where do slow hobbies look good, according to some experts?', a: ['photos', 'in photos', 'photos on social media'] },
     { q: '10. Which customers often come back to the wool shop?', a: ['youngest customers', 'her youngest customers', 'the youngest customers', 'the youngest'] }
+  ]},
+  'r-things': { title: 'Complete the sentences. Write NO MORE THAN TWO WORDS from the text.', items: [
+    { q: '1. In this library, you can borrow a tent, a guitar or a ___ machine.', a: ['sewing'] },
+    { q: '2. Every month, members pay a small ___.', a: ['fee'] },
+    { q: '3. Young people can try a ___ without spending a lot.', a: ['new hobby', 'hobby'] },
+    { q: '4. Most people who work in these libraries are ___.', a: ['volunteers'] },
+    { q: '5. On Saturdays, visitors learn to fix ___.', a: ['broken objects', 'objects'] },
+    { q: '6. Some people bring objects back ___ or dirty.', a: ['late'] }
   ]},
   'q-l1': { title: 'Quick check: Lesson 1', items: [
     { q: 'How many parts are in IELTS?', opts: ['three', 'four', 'five'], a: 1 },
@@ -519,11 +537,11 @@ const LQUIZ = {
     { q: 'Before you write, it helps to…', opts: ['make short notes', 'write very fast', 'look up every word'], a: 0 }
   ]},
   'q-l6': { title: 'Quick check: Lesson 6', items: [
-    { q: 'To find a name or a number quickly, you…', opts: ['skim', 'scan'], a: 1 },
-    { q: 'Sentence-completion answers must be copied…', opts: ['in your own words', 'exactly from the text'], a: 1 },
-    { q: 'She was late ___ the bus didn’t come.', opts: ['because', 'so'], a: 0 },
-    { q: 'Which sentence is correct?', opts: ['Is important to sleep.', 'It is important to sleep.'], a: 1 },
-    { q: 'In P-E-E-L, the second E means…', opts: ['Explain', 'Example', 'End'], a: 1 }
+    { q: 'To find a name or a number quickly, you…', opts: ['read every word', 'scan'], a: 1 },
+    { q: 'In “complete the sentences”, you copy the words…', opts: ['in your own words', 'exactly from the text'], a: 1 },
+    { q: 'Which question is correct?', opts: ['You need a ball?', 'Do you need a ball?', 'Are you need a ball?'], a: 1 },
+    { q: '“require” is a twin of…', opts: ['need', 'repair', 'say'], a: 0 },
+    { q: 'Which sentence is correct?', opts: ['Two years ago, I take up tennis.', 'Two years ago, I took up tennis.'], a: 1 }
   ]},
   'q-l7': { title: 'Quick check: Lesson 7', items: [
     { q: 'Type the past simple of “buy”.', a: ['bought'] },
@@ -554,7 +572,7 @@ const CANDO = {
   3: ['I can read a text fast and choose the best title.', 'I can find the line in a text that proves an answer.', 'I can give my opinion about a text, with a reason from it.'],
   4: ['I can say what kind of answer goes in a gap (a name, a number, a date) before I listen.', 'I can write names and numbers correctly, inside the word limit.', 'I can answer Speaking Part 1 questions in 2–3 sentences with A-R-E.'],
   5: ['I can say what I used to do, and what I enjoy doing now.', 'I can plan a short text with 5 notes before I write.', 'I can write 6 to 8 sentences about a hobby, with a reason.'],
-  6: ['I can scan a text for an answer and copy the words exactly.', 'I can write a paragraph with a point, an explanation, an example and a link.', 'I can answer a Part 3 question with my opinion, a reason and an example.'],
+  6: ['I can ask correct questions with “Do”, “Did”, “Is” and “Was”.', 'I can scan a text for an answer and copy the words exactly.', 'I can write a short paragraph: my idea, why, an example, and “So…”.'],
   7: ['I can say which technology I couldn’t live without, and why.', 'I can tell a short story in the past: “I was doing… when… happened.”', 'I can use 3 new Technology words.'],
   8: ['I can underline the keywords before I listen, and spot the wrong options (distractors).', 'I can make Part 2 notes in 1 minute.', 'I can talk for 1.5 to 2 minutes from my notes.']
 };
@@ -567,8 +585,8 @@ const SUCCESS = {
   'l4-speak': ['I answer in 2–3 sentences: an answer, a reason, an example.', 'I don’t look at my writing.', 'As the examiner, I ask “Why?” or “For example?”.'],
   'l5-write': ['I wrote 6 to 8 sentences.', 'I used “used to” and “enjoy + -ing”.', 'I gave a reason with “because”.', 'I checked: a capital I, capitals for names, a full stop after each sentence.'],
   'l5-say': ['I talk for 1 minute without reading.', 'I say what I used to do, and what I enjoy now.', 'As the interviewer, I ask “Why?” or “For example?”.'],
-  'l6-para': ['My first sentence answers the question (one clear idea).', 'I explain why or how.', 'I give a specific example.', 'I use at least two linking words.', 'Every sentence has a subject and a verb, and ends with a full stop.'],
-  'l6-speak': ['Part 1: I answer with A-R-E, in 2–3 sentences.', 'Part 3: I give my opinion, a reason and an example.', 'I use 2 linking words: because, so, however, for example.'],
+  'l6-para': ['My first sentence answers the question.', 'I say why, with “because”.', 'I give an example: “For example,…”.', 'I checked: a capital I, capitals for names, a full stop after each sentence.'],
+  'l6-speak': ['I say my idea, a reason and an example.', 'My questions start with Do, Did, Is or Was.', 'As the examiner, I ask “Why?” or “For example?”.'],
   'l7-again': ['I use the past simple: “I went”, “I bought”.', 'I use the past continuous once: “I was… when…”.', 'I use 3 Technology words.', 'The third time, I tell the whole story in 1 minute.'],
   'l8-cards': ['I make notes in 1 minute, keywords only.', 'I follow the bullets in order.', 'The first time, I talk for 1.5 minutes or more.', 'Each time, I tell the same story faster, not shorter.']
 };
@@ -923,59 +941,82 @@ ${HOBBY_OPEN}
 <div class="learned" data-learned="5"></div>
 `},
 { n:6, week:3, title:'Exam practice: Reading and a paragraph', html:`
-<h4>Today’s goal</h4>
-<p class="goal">I scan for answers and copy them exactly. I write one clear paragraph: a point, an explanation, an example and a link.</p>
-<p class="inst">Same topic as Wednesday: free time. Today we use it for the exam.</p>
+<h4>Question race <span class="where">Out loud</span></h4>
+<p class="inst">First, tap the goal that matters most to you.</p>
 <div class="cando" data-cando="6"></div>
-<h4>Skim and scan</h4>
-<p><b>Skim</b>: read fast for the main idea (first sentences only). <b>Scan</b>: look for one word, name or number, like looking for a phone number in a long message.</p>
-<p class="inst">In the exam, the question uses different words from the text. Look for the same meaning, not the same words.</p>
-<h4>Exercise 1: Questions 1&ndash;6 <span class="where here">Type here</span></h4>
-<p class="inst">You know this text from Wednesday. Now find each answer fast. Use NO MORE THAN TWO WORDS from the text. Underline the words that give you each answer.</p>
-${SLOW}
-<ol>
-<li>Shops selling wool and gardening tools say their customers are <span class="blank"></span>.</li>
-<li>Many teenagers feel tired of messages and <span class="blank"></span>.</li>
-<li>Activities that use the hands need attention but not <span class="blank"></span>.</li>
-<li>Finishing a scarf gives people a sense of <span class="blank"></span>.</li>
-<li>In many cities, people meet in <span class="blank"></span> to knit together.</li>
-<li>Some experts say people often <span class="blank"></span> a new hobby after a few months.</li>
+<p class="inst">Same topic as last lesson: free time. Today we use it for the exam: Reading.</p>
+<p class="inst">Round 1: these are not good questions yet. Say each one correctly.</p>
+<div class="card"><p>It’s a sport? &middot; You need a ball? &middot; You play alone? &middot; You went out yesterday? &middot; It was fun?</p></div>
+<div class="card rule"><p><b>The rule:</b> With “be”, start with Is, Are, Was or Were. With other verbs, start with Do, Does or Did.</p></div>
+<p class="inst">Round 2: guess my Saturday. Your teacher thinks of something he did last Saturday. Ask 6 questions. He can only say yes or no. Then it’s your turn: you think of your Saturday and he asks.</p>
+<div class="card"><p><b>Start with:</b> Did you…? &middot; Was it…? &middot; Were you…?</p></div>
+<p>My points: <span class="blank"></span></p>
+<h4>4 key words <span class="where here">Type here</span></h4>
+<p class="inst">You will read about old hobbies. Match each word with its meaning. Type 1c, 2…</p>
+<div class="card">
+<p><b>1</b> knit &middot; <b>2</b> a trend &middot; <b>3</b> escape from &middot; <b>4</b> a habit</p>
+<p><b>a)</b> something that is popular now<br><b>b)</b> get away from something<br><b>c)</b> make a scarf or a jumper with wool<br><b>d)</b> something you do often</p>
+</div>
+<p>My matches: <span class="blank"></span></p>
+<h4>Predict and bet <span class="where here">Type here</span></h4>
+<p class="inst">These sentences are about a text. You haven’t read it yet. What kind of word goes in each gap? Write one: place, thing, feeling, action or description. Then bet 1, 2 or 3 points.</p>
+<div class="card rule"><p><b>The rule:</b> Look at the words around the gap. Sure? Bet 3. Not sure? Bet 1. Right = you win your bet. Wrong = you lose your bet.</p></div>
+<ol class="bets" data-bets="l6">
+${SLOW_GAPS.map(s => `<li>${s.replace(/___\.?/, '…')}<br>Kind of word <span class="bguess"><span class="blank"></span></span> Bet <span class="bbet"><span class="blank"></span></span></li>`).join('\n')}
 </ol>
-<h4>Exercise 2: Linking words <span class="where here">Type here</span></h4>
-<p class="inst">Use: because &middot; so &middot; for example &middot; also &middot; however &middot; as a result</p>
+<h4>Fast read: pick the title <span class="where here">Type here</span></h4>
+<p class="inst">You have 1 minute. Read only the first sentence of each paragraph. Which is the best title?</p>
+<div class="card"><p><b>A</b> How to knit your first scarf<br><b>B</b> Why phones are good for teenagers<br><b>C</b> Old hobbies are popular again</p></div>
+<p>My title: <span class="blank"></span></p>
+<div class="card">${SLOW}</div>
+<h4>Scan race: find the words <span class="where here">Type here</span></h4>
+<p class="inst">Now find the missing words. Don’t read everything. Look for one important word from the sentence, then read around it. You have 7 minutes.</p>
+<div class="card rule"><p><b>The rule:</b> Write NO MORE THAN TWO WORDS. Copy them exactly from the text. The answers come in the same order as the text.</p></div>
+${SLOW_OPEN}
 <ol>
-<li>I was tired, <span class="blank"></span> I went to bed early.</li>
-<li>She stayed at home <span class="blank"></span> she was ill.</li>
-<li>Many sports are expensive. <span class="blank"></span>, running is free.</li>
-<li>Exercise improves health. It <span class="blank"></span> helps people sleep better.</li>
-<li>Some school subjects are difficult, <span class="blank"></span> physics and chemistry.</li>
-<li>He didn’t study. <span class="blank"></span>, he failed the exam.</li>
-<li>Cities are crowded and noisy. <span class="blank"></span>, many people enjoy living there.</li>
-<li>Reading improves your vocabulary <span class="blank"></span> you see new words in context.</li>
+${SLOW_GAPS.map(s => `<li>${s.replace('___', '<span class="blank"></span>')}</li>`).join('\n')}
 </ol>
-<h4>A good paragraph: P-E-E-L</h4>
-<p><b>P</b>oint (the main idea) &rarr; <b>E</b>xplain (why or how) &rarr; <b>E</b>xample (a specific case) &rarr; <b>L</b>ink (back to the question). One paragraph = one idea.</p>
-<div class="card"><p><i>Question: Is it important for teenagers to have a hobby?</i></p>
-<p><b>(P)</b> Having a hobby is important for teenagers because it reduces stress. <b>(E)</b> School can be very demanding, and students often spend their evenings doing homework or worrying about exams. A hobby gives them time to relax and think about something different. <b>(E)</b> For instance, a student who plays football twice a week can forget about school problems for a few hours and return to studying with more energy. <b>(L)</b> Therefore, hobbies help young people stay balanced.</p></div>
-<p class="inst">Which is the best first sentence (Point) for this paragraph? “&hellip; Many people in big cities spend more than an hour every day in traffic. This time could be used for work, family or rest.”</p>
-<p class="opts-inline">a) Cities are big. &nbsp; b) Traffic in big cities causes serious problems. &nbsp; c) I don’t like cars.</p>
-<h4>Exercise 3: Write a paragraph <span class="where">In your journal</span></h4>
-<div class="card"><p><i>Many young people spend several hours a day on their phones.</i></p><p>Write one paragraph (80&ndash;100 words) in your Writing journal explaining <b>one</b> problem this causes. Use P-E-E-L. You have 10 minutes.</p></div>
+<h4>Check your bets <span class="where here">Type here</span></h4>
+<p class="inst">Your teacher says each answer and its kind. Was your kind of word right? Type yes or no. Your points add up by themselves.</p>
+<div class="card rule"><p><b>The rule:</b> Right kind = + your bet. Wrong kind = − your bet.</p></div>
+<ol class="betcheck" data-bets="l6" data-mode="yn">
+${SLOW_GAPS.map(s => `<li>${s.replace(/___\.?/, '…')}<br><span class="myguess"></span><br>My kind was right (yes / no): <span class="bsays"><span class="blank"></span></span> Points: <span class="bpts"><span class="blank"></span></span></li>`).join('\n')}
+</ol>
+<p class="bettotal" data-bets="l6"><b>My bet points:</b> <span class="blank"></span></p>
+<p>My answers right in “Scan race”: <span class="blank"></span> of 6</p>
+<h4>Find the twins <span class="where here">Type here</span></h4>
+<p class="inst">In the exam, the question and the text use different words for the same idea. They are twins. Find the twin of each word in the text.</p>
+<div class="card rule"><p><b>The rule:</b> The letter tells you the paragraph. 1 point for each twin.</p></div>
+${SLOW_OPEN}
+<ol>
+<li>say (A) = <span class="blank"></span></li>
+<li>need (B) = <span class="blank"></span></li>
+<li>every week (D) = <span class="blank"></span></li>
+<li>fix (D) = <span class="blank"></span></li>
+<li>happily (E) = <span class="blank"></span></li>
+</ol>
+<h4>Catch the teacher <span class="where">Out loud</span></h4>
+<p class="inst">Your teacher reads sentences with your mistakes in them. One sentence at a time. Careful: one sentence is OK.</p>
+<div class="card rule"><p><b>The rule:</b> Listen and read it in the chat. Say “OK” or “Mistake!”. Then fix it. 1 point each.</p></div>
+<p>My points: <span class="blank"></span></p>
+<h4>Write it: one paragraph <span class="where here">Type here</span></h4>
+<p class="inst">Look at this paragraph. It has four parts.</p>
+<div class="card"><p><i>Is it a good idea to read before bed?</i></p>
+<p><b>My idea:</b> Reading before bed is a good idea.<br><b>Why:</b> It helps you sleep, because your eyes rest from the screen.<br><b>Example:</b> For example, my friend reads ten pages every night, and she sleeps very well.<br><b>So:</b> So I think everyone should try it.</p></div>
+<p class="inst">Now your question: <b>Is it a good idea for teenagers to have a hobby?</b> First, write 2 or 3 words for each part.</p>
+<ol>
+<li>My idea:<br><span class="blank long"></span></li>
+<li>Why:<br><span class="blank long"></span></li>
+<li>Example:<br><span class="blank long"></span></li>
+<li>So:<br><span class="blank long"></span></li>
+</ol>
+<p class="inst">Then write your paragraph: 5 or 6 sentences. 6 minutes. No dictionary.</p>
+<p><span class="blank big"></span></p>
 <div class="success" data-success="l6-para"></div>
-<h4>Speaking: Free time <span class="where">Out loud</span></h4>
-<p><b>Part 1</b></p>
-<ol>
-<li>What do you do in your free time?</li>
-<li>Did you have more free time as a child?</li>
-<li>Do you prefer spending free time alone or with friends?</li>
-<li>Is there a hobby you gave up? Why?</li>
-</ol>
-<p><b>Part 3</b> <span class="inst">Answer like a spoken paragraph: your opinion, a reason, an example.</span></p>
-<ol>
-<li>Do young people spend too much time on their phones? Why?</li>
-<li>Is it better to have one hobby or many?</li>
-<li>Should schools teach hobbies like cooking or music?</li>
-</ol>
+<h4>Say it: the opinion game <span class="where">Out loud</span></h4>
+<p class="inst">Round 1: your teacher asks for your opinion. Say your idea, why, and an example. Round 2: you are the examiner. Make the questions from these words, then ask him. When he says only one sentence, ask “Why?” or “For example?”.</p>
+<div class="card"><p><b>Make the questions</b></p><p>you / have more free time / when you were a child? &middot; sport / better than video games? &middot; you / like cooking? &middot; you / go out / last weekend?</p></div>
+<div class="card rule"><p><b>The rule:</b> An idea, a reason and an example = 1 point. You give your teacher his points.</p></div>
 <div class="success" data-success="l6-speak"></div>
 <h4>What I learned today <span class="where">Out loud</span></h4>
 <div class="learned" data-learned="6"></div>
@@ -1282,9 +1323,10 @@ const HW = {
     { id: 'w3-vfree', after: 5, off: true, type: 'quiz', quiz: 'v-free', label: 'Learn the Free time words, then do the quiz' },
     { id: 'w3-slow', after: 6, off: true, type: 'quiz', quiz: 'r-slow', text: SLOW, label: '“Slow hobbies”: Questions 7–10', help: 'Scan the text for each answer and copy the words exactly.' },
     { id: 'w3-para', after: 5, off: true, type: 'quiz', quiz: 'r-para', label: 'Paraphrase quiz' },
-    { id: 'w3-cam-r1', after: 6, type: 'score', max: 5, mins: 10, url: FREE.reading, go: 'Open the free Reading page', label: 'Free practice task: Reading, complete the sentences (5 questions, 10 minutes)', help: 'Open the free British Council Reading page. Find “Academic Reading Sample task Sentence Completion” and open it. Start the timer. Scan the text for each answer and copy the words exactly. Stop when the time is up. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
+    { id: 'w3-read', after: 6, type: 'quiz', quiz: 'r-things', mins: 12, text: THINGS, label: 'Reading: “A library with no books” (6 questions, 12 minutes, before Wednesday)', help: 'Read the 6 sentences first. For each gap, guess the kind of word: a thing, a place, an action or a description. Start the timer. Scan the text for each answer and copy the words exactly. Then press Check my answers.' },
+    { id: 'w3-cam-r1', after: 6, off: true, type: 'score', max: 5, mins: 10, url: FREE.reading, go: 'Open the free Reading page', label: 'Free practice task: Reading, complete the sentences (5 questions, 10 minutes)', help: 'Open the free British Council Reading page. Find “Academic Reading Sample task Sentence Completion” and open it. Start the timer. Scan the text for each answer and copy the words exactly. Stop when the time is up. Then open its Answer Key on the same page and check your answers. Type your score here. Add each mistake to My mistakes.' },
     { id: 'w3-cbt', after: 6, off: true, type: 'tick', url: FREE.familiar, go: 'Open the real test screen', label: 'The computer test: try the real test screen (15 minutes)', help: 'Your IELTS is on a computer, so practise the screen. Open the free familiarisation test and choose Reading. Select a word, then right-click it and choose Highlight. Right-click again and add a note. Move between questions with the numbers at the bottom. No score today: you are learning the screen.' },
-    { id: 'w3-journal', after: 6, off: true, type: 'tick', link: true, writing: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the P-E-E-L checklist from Lesson 6.' },
+    { id: 'w3-journal', after: 6, off: true, type: 'tick', link: true, writing: true, mins: 25, label: 'Writing journal: two paragraphs about studying online (80–100 words each, 25 minutes)', help: 'One advantage, one disadvantage. Use the four parts from Lesson 6: my idea, why, example, so.' },
     { id: 'w3-words', after: 5, type: 'quiz', quiz: 'v-l4words', label: 'New words: 6 words you needed on Sunday (5 minutes, before Sunday)', help: 'You wanted these words in Lesson 4. Type the English word. Then say each one in a sentence about you, out loud.' },
     { id: 'w3-fun', after: 5, off: true, type: 'words', label: 'English for fun: 20 minutes of English you enjoy. Write 5 new words. (20 minutes, before Sunday)', help: 'Choose something you like: a series with English subtitles, a YouTube channel about a hobby, a song with the lyrics. Easy is fine. Type the 5 words here, separated by commas.' }
   ],
