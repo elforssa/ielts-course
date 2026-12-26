@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game (share this window)</title>
+<!-- Her screen for the Games bank: the console (the window that opened this one) sends what to show. Never an answer here. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#fff;color:#14110f;font-family:Inter,system-ui,sans-serif}</style>
+<style id="css"></style>
+</head>
+<body>
+<div id="b"><p style="padding:18px">Ready?</p></div>
+<script>
+addEventListener('message', e => {
+  if (!opener || e.source !== opener || !e.data || typeof e.data.html !== 'string') return;
+  document.getElementById('css').textContent = e.data.css;
+  document.getElementById('b').innerHTML = e.data.html;
+});
+if (opener) opener.postMessage('game-ready', location.origin === 'null' || location.protocol === 'file:' ? '*' : location.origin);
+</script>
+</body>
+</html>

@@ -522,6 +522,47 @@ with sync_playwright() as p:
     if c.locator('a[href^="http"]:not([target="_blank"])').count():
         problems.append('console: some outside links open in the same tab')
     c.screenshot(path=str(SHOTS / 'console_lesson.png'), full_page=False)
+    # Games bank: every game is complete, opens inside a lesson beside Error notes, and what was played is saved
+    bad = c.evaluate("""() => { const out = [], ids = new Set(); for (const g of window.GAMES) {
+      for (const f of ['id', 'name', 'hook', 'say', 'demo', 'prac', 'swap']) if (!g[f]) out.push(g.id + ': no ' + f);
+      if (ids.has(g.id)) out.push(g.id + ': id used twice'); ids.add(g.id);
+      if (g.how.length < 3 || g.quiet.length < 4 || g.frames.length < 3 || g.rounds.length < 4) out.push(g.id + ': too few steps, quiet lines, phrases or examples');
+      if ((g.kind === 'voice') !== g.rounds.every(r => !r.her)) out.push(g.id + ': kind does not match its examples');
+      g.rounds.forEach((r, i) => { const n = (r.ask || []).length + (r.ans || []).length + (r.read || []).length; if (!r.t || n < 5) out.push(g.id + ' example ' + (i + 1) + ': not enough to say'); }); }
+      return out; }""")
+    problems += ['games bank: ' + x for x in bad]
+    games_js = (ROOT / 'console' / 'games.js').read_text(encoding='utf-8')
+    pics = set(re.findall(r"(?:photo|zoom|hide): '([a-z]+)'", games_js)) | {x for m in re.findall(r"pair: \[\['([a-z]+)',.*?\], \['([a-z]+)'", games_js) for x in m}
+    credits = (ROOT / 'console' / 'games' / 'CREDITS.md').read_text(encoding='utf-8')
+    files = {f.stem for f in (ROOT / 'console' / 'games').glob('*.jpg')}
+    if pics != files or any(f'`{x}.jpg`' not in credits for x in files):
+        problems.append(f'games bank: photos used, photos in games/ and CREDITS.md differ ({sorted(pics ^ files)})')
+    c.click('#backstep'); c.click('#gopen'); c.wait_for_timeout(100)
+    if c.locator('#gamesin [data-game]').count() != c.evaluate('window.GAMES.length') or not c.is_visible('#errbox'):
+        problems.append('games bank: the list does not open inside the lesson beside Error notes')
+    c.click('[data-game="case"]')
+    with c.expect_popup() as pop: c.click('[data-g="open"]')
+    her = pop.value; her.wait_for_selector('.gb'); c.click('[data-g="step"]'); c.wait_for_timeout(100)
+    seen = her.text_content('body') or ''
+    if 'The door isn’t broken' not in seen or 'Mr Blake lost his keys' in seen or 'It was Nora' in seen:
+        problems.append('games bank: her screen should show the first clue only, and never the answer')
+    c.click('[data-g="back"]'); c.click('[data-game="closeup"]'); c.wait_for_timeout(300)
+    if not her.evaluate("document.images.length === 1 && document.images[0].naturalWidth > 0"):
+        problems.append('games bank: a photo does not load on her screen')
+    c.click('[data-g="back"]'); c.click('[data-game="case"]')
+    her.close(); c.click('[data-g="next"]'); c.wait_for_timeout(200)
+    if (DBS.get('games') or {}).get('p', {}).get('case', {}).get('r') != [0] or 'Example 2 of' not in c.text_content('#gamesin'):
+        problems.append('games bank: a played example is not saved, or the next one does not open')
+    c.click('[data-g="back"]'); c.click('[data-g="voice"]')
+    if c.locator('[data-game="case"]').count() or not c.locator('[data-game="alibi"]').count():
+        problems.append('games bank: the No screen filter does not work')
+    c.set_viewport_size({'width': 390, 'height': 844}); c.evaluate("location.hash='games'"); c.wait_for_timeout(150)
+    for gid in ('phone', 'case', 'takes'):
+        if c.get_attribute('[data-g="voice"]', 'aria-pressed') == 'true': c.click('[data-g="voice"]')
+        c.click(f'[data-game="{gid}"]')
+        if c.evaluate('document.documentElement.scrollWidth') > 392: problems.append(f'games bank: {gid} is wider than a 390 px phone')
+        c.click('[data-g="back"]')
+    c.set_viewport_size({'width': 1366, 'height': 768})
     # Student page: her workbook online, private link, writing feedback, band plan, message to her mother
     c.evaluate("location.hash='student'"); c.wait_for_timeout(400)
     if 'Last saved' not in (c.text_content('#hwork') or '') or 'Quick check, Lesson 2' not in (c.text_content('#hwork') or ''):
