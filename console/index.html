@@ -481,7 +481,43 @@ body:not(.clockoff) .tbar{display:none}
 .scoreb input{width:4.2em;min-height:30px;padding:2px 6px;font:inherit;color:var(--ink,inherit);border:1px solid var(--line);border-radius:8px}
 @media(max-width:700px){.sheet .sl{grid-template-columns:1fr;gap:2px}}
 .bplan li{grid-template-columns:6.5em minmax(0,1fr) auto!important}
+/* Games bank */
+.gwrap{max-width:820px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#gamesin{container-type:inline-size}
+#gamesin ul{list-style:none;margin:0;padding:0}#gamesin .gask li{margin:0}
+.gwrap .gtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gfil{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer;font-size:15px}
+.gfil[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.glist{list-style:none;margin:0;padding:0}
+.glist>li{border-top:1px solid var(--line)}
+.glist button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;padding:14px 8px;border-radius:10px}
+.glist button:hover{background:var(--soft)}
+.glist button:focus-visible{outline:3px solid var(--acc)}
+.glist .gn{font-family:Spectral,Georgia,serif;font-size:20px}
+.glist .gd{grid-column:1;color:var(--muted);font-size:15px}
+.glist .gt2{font-size:14px;color:var(--muted);text-align:right;white-space:nowrap}
+.gwrap h2{font-size:30px}
+.gwrap h3{font:600 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin:0 0 4px}
+.ghow{border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.ghow>summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}
+.ghow .sheet{padding-bottom:14px}
+.ghow ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.gex{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gex button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-variant-numeric:tabular-nums}
+.gex button.used{color:var(--ok);border-color:var(--ok)}
+.gex button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc);font-weight:700}
+.gask{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:18px}
+.gask button{all:unset;cursor:pointer;display:block;padding:7px 8px;border-radius:8px;line-height:1.4}
+.gask button:hover{background:var(--soft)}
+.gask button:focus-visible{outline:3px solid var(--acc)}
+.gask button[aria-pressed=true]{color:var(--muted);text-decoration:line-through}
+.gans{margin:0;display:grid;gap:6px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.gans p{margin:0}
+.gprev{border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:380px}
+.gprev .gb{zoom:.55}
+@container (max-width:599px){.glist button{grid-template-columns:1fr}.glist .gt2{text-align:left}.gwrap .sheet .sl{grid-template-columns:1fr;gap:2px}.gwrap .btn{white-space:normal}}
 </style>
+<script src="games.js"></script>
 <script>
 {
 const WB = 'https://ielts.english-hills.com/';
@@ -1946,7 +1982,7 @@ let T = { i: 0, rem: 0, el: 0, run: false, t0: 0, rem0: 0, el0: 0, ch: -1 };
 let RATE = lget('ielts-console-rate') || 0.9;
 let dirty = false;
 const main = $('#main');
-const refreshPage = () => { if (cur) { fillLog(); renderPrev(); } else fillHome(); };
+const refreshPage = () => { if (cur) { fillLog(); renderPrev(); } else fillHome(); if ($('#gamesin') && !GB.id) paintGames(); };
 
 /* ---------- nav ---------- */
 const LESSONS = S.filter(s => s.n > 0);
@@ -1955,7 +1991,7 @@ const renderChips = () => {
   const nx = nextSession();
   $('#chips').innerHTML = `<a class="tl${on('home')}" href="#home">Home</a>`
     + `<details class="lmenu"><summary class="tl${cur ? ' on' : ''}">${cur ? (cur.n ? 'Lesson ' + cur.n : 'First call') : 'Lessons'} &#9662;</summary><div class="lpop">${S.map(s => `<a href="#s${s.n}" class="${cur && cur.n === s.n ? 'on' : ''}"><span class="dot${LOGS['s' + s.n] ? ' done' : ''}">${LOGS['s' + s.n] ? '✓' : s.n}</span><span>${s.n ? 'Lesson ' + s.n : 'First call'}${s === nx ? ' <b class="nextb">next</b>' : ''}<br><span class="muted small">${shortOf(s) || '–'} · ${esc(s.title)}</span></span></a>`).join('')}</div></details>`
-    + `<a class="tl${on('week')}" href="#week">Calendar</a><a class="tl${on('student')}" href="#student">Student</a><a class="tl${on('guide')}" href="#guide">Guide</a>`;
+    + `<a class="tl${on('week')}" href="#week">Calendar</a><a class="tl${on('student')}" href="#student">Student</a><a class="tl${on('games')}" href="#games">Games</a><a class="tl${on('guide')}" href="#guide">Guide</a>`;
 };
 
 /* ---------- home ---------- */
@@ -2578,6 +2614,7 @@ const renderSession = () => {
       <ol class="sched side" id="sched">${s.stages.map((x, i) => `<li data-i="${i}"><button type="button" data-go="${i}" aria-label="Go to stage ${i + 1}: ${esc(x.name)}"><span class="dot" title="Her workbook step">${herLabel(herSteps(x)).split('–')[0] || (x.name === 'Break' ? '☕' : '·')}</span><span class="n">${esc(x.name)}${herSteps(x).length > 1 ? ` <span class="m">(her ${herLabel(herSteps(x))})</span>` : ''}</span><span class="m">${hm(st[i])}</span></button></li>`).join('')}</ol>
       <p class="lab"><span>After and reference</span></p>
       <ul class="sched side">
+        ${s.n ? '<li><button type="button" data-open="gamesbox"><span class="dot">G</span><span class="n">Games bank</span></button></li>' : ''}
         <li><button type="button" data-open="logbox"><span class="dot">✓</span><span class="n">Finish lesson</span></button></li>
         <li><button type="button" data-open="notesbox"><span class="dot">i</span><span class="n">Teacher notes</span></button></li>
         ${s.n ? '<li><button type="button" data-open="teachbox"><span class="dot">T</span><span class="n">How to teach her</span></button></li>' : ''}
@@ -2614,8 +2651,10 @@ const renderSession = () => {
       <div class="zs" id="szs"></div>
       <div id="sans"></div>
       <div id="sfinish"></div>
+      ${s.n ? '<button type="button" class="linkbtn" id="gopen" style="justify-self:start">Running early? Pick a game</button>' : ''}
       <div class="navrow"><button type="button" class="btn ghost" id="prevbtn">&lsaquo; Back</button><button type="button" class="btn" id="nextbtn">Next step &rsaquo;</button></div>
     </div>
+  ${s.n ? '<details class="box" id="gamesbox"><summary>Games bank</summary><div class="in" id="gamesin"></div></details>' : ''}
   <details class="box" id="logbox"><summary>Finish lesson</summary><div class="in">
     <form class="logform" id="logform">
       <div class="grid">
@@ -2657,6 +2696,8 @@ const renderSession = () => {
   $('#sched').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { goStage(+b.dataset.go); if (innerWidth < 1280) { $('#planfold').open = false; $('.stage').scrollIntoView({ block: 'start' }); } } });
   main.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => { setView(b.dataset.open); if (innerWidth < 1280) $('#planfold').open = false; }));
   main.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { if (b.dataset.view === 'stage' && VIEW === 'beforebox') goStage(0); setView('stage'); }));
+  if ($('#gopen')) $('#gopen').addEventListener('click', () => setView('gamesbox'));
+  if ($('#gamesin')) { GB.id = null; paintGames(); }
   $('#backstep').addEventListener('click', () => setView('stage'));
   $('#prevtop').addEventListener('click', () => $('#prevbtn').click());
   $('#nexttop').addEventListener('click', () => $('#nextbtn').click());
@@ -3070,6 +3111,155 @@ const saveLog = async copy => {
   b.disabled = false;
 };
 
+/* ---------- games bank (the games themselves are in games.js) ----------
+   Shown as a page (#games) and inside every lesson (box gamesbox), so the lesson clock and Error notes stay where they are.
+   Her screen is a separate small window ("hergame") that he shares on Zoom: only the picture or the text, never an answer.
+   What was played is saved in the log document "games": { p: { id: { d: [dates], r: [examples used] } }, saved }. */
+const GAMES = window.GAMES || [];
+const GKEY = 'ielts-console-games';
+const GB = { id: null, r: 0, k: 0, m: 0, v: false };
+const gPlayed = () => { const a = LOGS.games || {}, b = lget(GKEY) || {}; return (String(b.saved || '') > String(a.saved || '') ? b.p : a.p) || {}; };
+const gLast = g => { const x = gPlayed()[g.id]; return x && x.d && x.d.length ? x.d[x.d.length - 1] : ''; };
+const gUsed = g => { const x = gPlayed()[g.id]; return (x && x.r) || []; };
+const gFresh = g => { const u = gUsed(g), i = g.rounds.findIndex((x, k) => !u.includes(k)); return i < 0 ? 0 : i; };
+const gMark = () => {
+  const p = JSON.parse(JSON.stringify(gPlayed())), x = p[GB.id] || (p[GB.id] = { d: [], r: [] }), t = today();
+  if (!x.d.includes(t)) x.d.push(t);
+  if (!x.r.includes(GB.r)) x.r.push(GB.r);
+  const doc = { p, saved: new Date().toISOString() };
+  lset(GKEY, doc);
+  if (canSave()) saveDoc('games', doc).catch(() => {});
+};
+/* New games first, then the ones played longest ago. */
+const gPool = () => GAMES.filter(g => (!GB.m || (g.min[0] <= GB.m && (GB.m < 8 || g.min[1] >= 8))) && (!GB.v || g.kind === 'voice'))
+  .map((g, i) => [gLast(g), i, g]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]);
+/* During a lesson: how long until the last step has to start. */
+const gClock = () => {
+  const now = Date.now(), s = LESSONS.find(x => lessonStart(x) !== null && now >= lessonStart(x) && now < lessonEnd(x));
+  if (!s) return '';
+  const last = s.stages[s.stages.length - 1], at = lessonEnd(s) - last.m * 60000, left = Math.floor((at - now) / 60000);
+  return left > 0 ? `The last step starts at ${clockOf(at)}. You have ${left} minute${left === 1 ? '' : 's'}.` : `Stop here: “${last.name}” starts now.`;
+};
+setInterval(() => { const c = $('#gclock'); if (c) c.textContent = gClock(); }, 5000);
+
+/* Her screen */
+const GBCSS = `.gb{background:#fff;color:#14110f;font:18px/1.45 Inter,system-ui,sans-serif;padding:18px;display:grid;gap:14px;color-scheme:light}
+.gb *{box-sizing:border-box}.gb p{margin:0}.gb h1,.gb h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.15;margin:0;color:#14110f}
+.gb .ph{width:100%;aspect-ratio:3/2;background:#0d0e18;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#fff}
+.gb .ph img{width:100%;height:100%;object-fit:contain;display:block;min-height:0}
+.gb .ph.z img{object-fit:cover}
+.gb .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gb .pair .ph{aspect-ratio:4/3}.gb .pair .ph img{object-fit:cover}
+.gb .pair p{margin-top:6px;font-weight:600;text-align:center}
+.gb .fr{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #e2e4ec;padding-top:12px}
+.gb .fr span{background:#f4f5fb;color:#1d2bd8;border-radius:8px;padding:6px 12px;font-weight:500}
+.gb .lock{justify-self:center;width:min(100%,430px);border-radius:34px;padding:26px 14px 20px;background:linear-gradient(170deg,#23264d,#0d0e18 70%);color:#fff;display:grid;gap:8px;border:6px solid #14110f}
+.gb .lock .tm{font-size:60px;line-height:1;font-weight:600;text-align:center;letter-spacing:-.02em}.gb .lock .dt{text-align:center;margin-bottom:10px;opacity:.85;font-size:16px}
+.gb .nt{background:rgba(255,255,255,.14);border-radius:16px;padding:9px 13px;font-size:15.5px;line-height:1.35}
+.gb .nt .a{display:flex;justify-content:space-between;font-size:13px;opacity:.8}
+.gb svg{width:100%;height:auto;display:block}
+.gb .who{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gb .who div{border:1px solid #e2e4ec;border-radius:10px;padding:10px 12px;font-size:16px}.gb .who b{display:block}
+.gb .cl{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:c}.gb .cl li{counter-increment:c;display:flex;gap:12px;padding:8px 12px;border-radius:10px;background:#f4f5fb}
+.gb .cl li::before{content:counter(c);font-weight:700;color:#1d2bd8}
+.gb .rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gb .rk li{border:1px solid #cfd3e2;border-radius:10px;padding:12px 16px;font-size:21px}
+@media(max-width:520px){.gb{padding:12px;font-size:16px}.gb .who{grid-template-columns:1fr}.gb .fr span{font-size:15px;padding:4px 9px}}`;
+{ const st = document.createElement('style'); st.textContent = GBCSS; document.head.appendChild(st); }
+const gImg = n => new URL('games/' + n + '.jpg', location.href.split('#')[0]).href;
+const gGraph = d => {
+  const W = 800, H = 360, L = 30, B = 40, n = d.p.length, X = i => L + 20 + i * (W - L - 50) / (n - 1), Y = v => 16 + (100 - v) / 100 * (H - B - 26);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="A line graph with no title">${[0, 25, 50, 75, 100].map(v => `<path d="M${L} ${Y(v)}H${W - 10}" stroke="#e2e4ec"/>`).join('')}
+    <path d="M${L} 10V${Y(0)}H${W - 10}" fill="none" stroke="#5b6070" stroke-width="1.5"/>
+    <path d="M${d.p.map((v, i) => X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('L')}" fill="none" stroke="#1d2bd8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    ${d.p.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="5" fill="#1d2bd8"/><text x="${X(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="16" fill="#5b6070" font-family="Inter,system-ui,sans-serif">${esc(d.x[i])}</text>`).join('')}</svg>`;
+};
+const gBoard = (g, r, k) => {
+  const h = r.her || {}; let b = '';
+  if (h.photo) b = `<div class="ph"><img src="${gImg(h.photo)}" alt="A photo to talk about"></div>`;
+  else if (h.zoom) b = `<div class="ph${k < 2 ? ' z' : ''}"><img src="${gImg(h.zoom)}" alt="A photo, very close" style="transform-origin:${h.at[0]}% ${h.at[1]}%;transform:scale(${[4, 2, 1][k]})"></div>`;
+  else if (h.hide) b = `<div class="ph">${k === 1 ? '<h2 style="color:#fff">What do you remember?</h2>' : `<img src="${gImg(h.hide)}" alt="A photo to remember">`}</div>`;
+  else if (h.pair) b = `<div class="pair">${h.pair.map(x => `<div><div class="ph"><img src="${gImg(x[0])}" alt="${esc(x[1])}"></div><p>${esc(x[1])}</p></div>`).join('')}</div>`;
+  else if (h.phone) b = `<div class="lock"><p class="tm">${esc(h.phone.time)}</p><p class="dt">${esc(h.phone.date)}</p>${h.phone.notes.map(x => `<div class="nt"><div class="a"><span>${esc(x[0])}</span><span>${esc(x[3])}</span></div><b>${esc(x[1])}</b><br>${esc(x[2])}</div>`).join('')}</div>`;
+  else if (h.graph) b = gGraph(h.graph);
+  else if (h.file) b = `<h1>${esc(h.file.head)}</h1><p>${esc(h.file.intro)}</p><div class="who">${h.file.who.map(x => `<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>${k ? `<ol class="cl">${h.file.clues.slice(0, k).map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol>` : ''}`;
+  else if (h.list) b = `<h1>${esc(r.t)}</h1><ul class="rk">${h.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  else b = `<h1>${esc(g.name)}</h1>`;
+  return `<div class="gb">${b}<div class="fr">${g.frames.map(f => `<span>${esc(f)}</span>`).join('')}</div></div>`;
+};
+let HW = null;
+const paintHer = () => {
+  if (!HW || HW.closed) return;
+  const g = GAMES.find(x => x.id === GB.id);
+  HW.postMessage({ css: GBCSS, html: g ? gBoard(g, g.rounds[GB.r], GB.k) : '<div class="gb"><h1>Ready?</h1></div>' }, location.protocol === 'file:' ? '*' : location.origin);
+};
+window.addEventListener('message', e => { if (HW && e.source === HW && e.data === 'game-ready') paintHer(); });
+const openHer = () => {
+  if (HW && !HW.closed) { paintHer(); HW.focus(); return true; }
+  HW = window.open('game.html', 'hergame', 'popup=yes,width=900,height=760');
+  return !!HW;
+};
+
+const gKind = { photo: 'Photo on her screen', screen: 'On her screen', voice: 'No screen' };
+const paintGames = () => {
+  const box = $('#gamesin'); if (!box) return;
+  const g = GAMES.find(x => x.id === GB.id);
+  paintHer();
+  const clock = `<p id="gclock" class="small" style="margin:0;font-weight:600" role="status">${esc(gClock())}</p>`;
+  if (!g) {
+    const pool = gPool();
+    box.innerHTML = `<div class="gwrap">${clock}
+      <div class="gtop"><button type="button" class="btn" data-g="pick"${pool.length ? '' : ' disabled'}>Pick one for me</button>
+      ${[[0, 'Any time'], [3, '3 min'], [5, '5 min'], [8, '8 min or more']].map(f => `<button type="button" class="gfil" data-gm="${f[0]}" aria-pressed="${GB.m === f[0]}">${f[1]}</button>`).join('')}
+      <button type="button" class="gfil" data-g="voice" aria-pressed="${GB.v}">No screen</button></div>
+      <ul class="glist">${pool.map(x => { const l = gLast(x), left = x.rounds.length - gUsed(x).length; return `<li><button type="button" data-game="${x.id}"><span class="gn">${esc(x.name)}</span><span class="gt2">${x.min[0]}–${x.min[1]} min · ${gKind[x.kind]}</span><span class="gd">${esc(x.hook)}</span><span class="gt2">${l ? 'Played ' + esc(shortDate(l)) + ' · ' + (left ? left + ' new example' + (left === 1 ? '' : 's') : 'all examples used') : 'New · ' + x.rounds.length + ' examples'}</span></button></li>`; }).join('')}</ul></div>`;
+    return;
+  }
+  const r = g.rounds[GB.r], used = gUsed(g), st = r.her ? g.step : null;
+  const rows = (label, list) => `<div><h3>${label}</h3><ul class="gask">${list.map(q => `<li><button type="button" aria-pressed="false" data-gq>${esc(q)}</button></li>`).join('')}</ul></div>`;
+  box.innerHTML = `<div class="gwrap">
+    <button type="button" class="linkbtn" data-g="back" style="justify-self:start">&lsaquo; All games</button>
+    <div><h2>${esc(g.name)}</h2><p class="muted" style="margin:4px 0 0">${g.min[0]}–${g.min[1]} min · ${gKind[g.kind]} · Practises: ${esc(g.prac)}</p></div>
+    ${clock}
+    <details class="ghow"${gLast(g) ? '' : ' open'}><summary>How to play</summary><div class="sheet">
+      <p class="sl"><b>Say</b><span>${esc(g.say)}</span></p>
+      <p class="sl"><b>Demo</b><span>${esc(g.demo)}</span></p>
+      <div class="sl"><b>Then</b><ol>${g.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <p class="sl"><b>Swap roles</b><span>${esc(g.swap)}</span></p></div></details>
+    <div><h3>Example ${GB.r + 1} of ${g.rounds.length}: ${esc(r.t)}</h3>
+      <div class="gex">${g.rounds.map((x, i) => `<button type="button" data-gr="${i}" class="${used.includes(i) ? 'used' : ''}" aria-pressed="${i === GB.r}" aria-label="Example ${i + 1}: ${esc(x.t)}${used.includes(i) ? ' (used)' : ''}">${used.includes(i) ? '✓' : i + 1}</button>`).join('')}</div></div>
+    <div class="gtop">${r.her ? '<button type="button" class="btn" data-g="open">Open her screen</button>' : '<button type="button" class="btn ghost" data-g="copy">Copy the phrases for the Zoom chat</button>'}
+      ${st && GB.k < st.length ? `<button type="button" class="btn ghost" data-g="step">${esc(st[GB.k])}</button>` : ''}${st && GB.k ? '<button type="button" class="linkbtn" data-g="restart">Start this one again</button>' : ''}
+      <span class="small muted" id="gmsg" role="status">${r.her ? 'In Zoom, share the small window called “Game”. She sees only this:' : 'Nothing to share. Cameras on.'}</span></div>
+    ${r.her ? `<div class="gprev">${gBoard(g, r, GB.k)}</div>` : ''}
+    ${r.read ? rows('You say', r.read) : ''}
+    ${r.ans ? `<div class="gans"><h3>Only you see this</h3>${r.ans.map(a => `<p><b>${esc(a[0])}</b>${/[?.!]$/.test(a[0]) ? '' : ':'} ${esc(a[1])}</p>`).join('')}</div>` : ''}
+    ${r.ask ? rows('Ask her (tap when done)', r.ask) : ''}
+    ${rows('She goes quiet? Count to 5, then', g.quiet)}
+    <div class="gtop"><button type="button" class="btn" data-g="next">Played it: next example</button><button type="button" class="btn ghost" data-g="done">Played it: stop here</button></div></div>`;
+};
+const renderGames = () => {
+  GB.id = null;
+  main.innerHTML = `<section class="sec"><h2>Games bank</h2><p class="muted" style="margin:-6px 0 16px;max-width:60ch">For when you run early, or to replace a game she already knows. Everything is ready: open one and read it out. In a lesson, open the bank from the step list so Error notes stay beside it.</p><div id="gamesin"></div></section>`;
+  paintGames();
+};
+main.addEventListener('click', async e => {
+  const t = e.target.closest('#gamesin button'); if (!t) return;
+  const d = t.dataset, g = GAMES.find(x => x.id === GB.id);
+  const top = () => { paintGames(); const b = $('#gamesin'); window.scrollTo(0, Math.max(0, b.getBoundingClientRect().top + scrollY - 130)); };
+  const open = x => { GB.id = x.id; GB.r = gFresh(x); GB.k = 0; top(); };
+  if ('gq' in d) { t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true'); return; }
+  if (d.game) return open(GAMES.find(x => x.id === d.game));
+  if (d.gm) { GB.m = +d.gm; return paintGames(); }
+  if (d.gr) { GB.r = +d.gr; GB.k = 0; return paintGames(); }
+  if (d.g === 'voice') { GB.v = !GB.v; return paintGames(); }
+  if (d.g === 'pick') { const p = gPool(), first = p.filter(x => gLast(x) === gLast(p[0])); return open(first[Math.floor(Math.random() * first.length)]); }
+  if (d.g === 'back') { GB.id = null; return top(); }
+  if (d.g === 'step') { GB.k++; return paintGames(); }
+  if (d.g === 'restart') { GB.k = 0; return paintGames(); }
+  if (d.g === 'open') { if (!openHer()) $('#gmsg').textContent = 'Your browser stopped the window. Allow pop-ups for this site, then try again.'; return; }
+  if (d.g === 'copy') { const ok = await copyText(g.frames.join('\n')); $('#gmsg').textContent = ok ? 'Copied: paste it in the Zoom chat.' : 'Copy didn’t work.'; return; }
+  if (d.g === 'next') { gMark(); GB.r = gFresh(g); GB.k = 0; return top(); }
+  if (d.g === 'done') { gMark(); GB.id = null; return top(); }
+});
+
 /* ---------- routing ---------- */
 const route = () => {
   if (gated) return;
@@ -3081,8 +3271,8 @@ const route = () => {
   if (m) { cur = S.find(x => x.n === +m[1]); page = 'lesson'; loadTimer(); renderSession(); $('#tbar').hidden = false; }
   else {
     cur = null; $('#tbar').hidden = true; document.title = TITLE;
-    page = ['week', 'student', 'guide'].includes(h) ? h : 'home';
-    if (page === 'week') renderWeekPage(); else if (page === 'student') renderStudent(); else if (page === 'guide') renderGuide(); else renderHome();
+    page = ['week', 'student', 'guide', 'games'].includes(h) ? h : 'home';
+    if (page === 'week') renderWeekPage(); else if (page === 'student') renderStudent(); else if (page === 'guide') renderGuide(); else if (page === 'games') renderGames(); else renderHome();
   }
   renderChips();
   window.scrollTo(0, 0);
