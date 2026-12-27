@@ -33,6 +33,7 @@ Deploys (team `english-hills-projects`, every push to `main`, no build step):
 - Workbook text is plain English for a Band 4 student. Short sentences.
 - In JS strings use single quotes, and typographic apostrophes and quotes inside the text (’ “ ”) so they never break the string.
 - She may use a phone: everything must work at 390 px wide.
+- **No French translations for new words in lessons** (decided 27 Dec 2026): explain them with a picture (photo or diagram, no cartoons) or a short situation, as in `STORY_LINE` and `FEELINGS`. The older `VOCAB` cards and the word sprint still show French.
 - Run `python tests/check_pages.py` before every commit. It must print `All checks passed.`
 
 ## The usual request: after a lesson
