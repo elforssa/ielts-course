@@ -1,5 +1,7 @@
 # Speaking lesson: story cards (saved for Lesson 7)
 
+**Used:** Lesson 7 (30 December 2026) has a new version of the story cards, about things that went wrong. This file keeps the older school version.
+
 This was Lesson 3 (“English: school life”) from PR 25, merged 13 Dec 2026. On 14 Dec 2026 Lesson 3 became a reading lesson, and this speaking version moves to Lesson 7 (speaking is Lesson 7's main skill in the rotation, see `docs/context.md`). The topic is school; change it to Lesson 7's topic (technology) when you build it, or keep school if he prefers.
 
 Everything below is copied exactly from the code at commit 72d4232, so it can be pasted back.
