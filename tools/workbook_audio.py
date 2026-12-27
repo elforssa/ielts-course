@@ -23,7 +23,7 @@ HOME = {
     'a3d': (4, 'Race: numbers and words', 'Dictation: names, numbers and times'),
     'a3': (4, 'Listen once: Greenfield College', 'Greenfield College (a phone call)'),
     'h4': (4, '', 'Parkview Community Centre (homework)', 'w2-listen'),
-    'a8': (7, 'Listen: my laptop', 'My laptop (a short talk)'),
+    'a8': (8, 'Part 2: your note grid', 'My laptop (a short talk)'),
     'a7d': (8, 'Exercise 1: Spot the distractor', 'Spot the distractor (4 short dialogues)'),
     'a7': (8, 'Exercise 2: Riverside Digital Library', 'Riverside Digital Library (a guide)'),
     'a7m': (8, 'Extra: label the map', 'The library map (a guide)'),

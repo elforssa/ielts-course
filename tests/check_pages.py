@@ -122,7 +122,8 @@ with sync_playwright() as p:
     for when, want, label in [('2026-12-20T07:00', ['w2-series', 'w2-steal'], 'Sunday before Lesson 4'),
                               ('2026-12-20T11:00', ['w2-listen', 'w2-qc4'], 'Sunday after Lesson 4'),
                               ('2026-12-23T08:00', ['w2-listen', 'w2-qc4'], 'Wednesday before Lesson 5 (a new week)'),
-                              ('2026-12-27T11:00', ['w3-qc6', 'w3-read'], 'Sunday after Lesson 6')]:
+                              ('2026-12-27T11:00', [], 'Sunday after Lesson 6 (holiday: no homework)'),
+                              ('2026-12-30T10:05', [], 'Wednesday after Lesson 7, taught at 8:30 (holiday)')]:
         pg = b.new_page(viewport={'width': 390, 'height': 800})
         js_errors(pg, errs, 'workbook homework timing')
         at(pg, when)
