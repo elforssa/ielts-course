@@ -462,6 +462,18 @@ const TAXI = [
   'It was the driver. Luckily, he was still near the house. He came back ten minutes later with my phone. I wanted to give him some money, but he said no. In the end, I gave him a big piece of cake. Now, every time I take a taxi, I check my pocket twice.'
 ];
 const TAXI_OPEN = `<details class="reveal"><summary>Open the story</summary><div class="card">${TAXI.map(x => `<p>${x}</p>`).join('')}</div></details>`;
+// The story line: the 4 story phrases as a picture (a line that is fine, falls, climbs back and ends well)
+const STORY_LINE = `<figure class="chart"><svg viewBox="0 0 340 190" role="img" aria-label="A line that shows how a story goes. At first: the line is high and flat, everything is fine. Suddenly: the line falls fast, there is a problem. Luckily: the line goes up again, good news. In the end: the line is high again, the story finishes.">
+<line class="grid" x1="10" y1="166" x2="330" y2="166"/>
+<path d="M14 62 H84 L112 138 H214 L250 62 H326" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="big" x="14" y="30">At first</text><text x="14" y="47">all is fine</text>
+<text class="big" x="116" y="88">Suddenly</text><text x="116" y="105">a problem, fast</text>
+<text class="big" x="246" y="112">Luckily</text><text x="246" y="129">good news</text>
+<text class="big" x="246" y="30">In the end</text><text x="246" y="47">how it finishes</text>
+<text class="axis" x="14" y="183">start</text><text class="axis" x="326" y="183" text-anchor="end">finish</text>
+</svg></figure>`;
+// Feeling words, explained with a situation (no French: his choice, 27 Dec 2026)
+const FEELINGS = [['scared', 'You are alone at night. You hear a noise.'], ['embarrassed', 'You fall in front of the whole class. Your face is red.'], ['disappointed', 'You wanted to see a concert. There are no more tickets.'], ['relieved', 'You lost your keys. Then you find them. You can breathe again.'], ['proud', 'You worked hard for weeks, and you won.']];
 const HOBBY_TF = ['Lina started baking two years ago.', 'Before baking, she used to read a lot.', 'Someone in her family taught her.', 'She bakes every day.', 'Baking costs her a lot of money.', 'She stopped baking after a bad cake.'];
 const GREEN_FORM = ['Surname: Daniel ___', 'Address: ___ Station Road, Hillford', 'Phone: ___', 'Day of class: ___', 'Start date: ___ January', 'Length of course: ___ weeks', 'Fee: &pound;___', 'Student must bring: a ___', 'Room: Arts Building, room ___', 'Found the course through: the college ___'];
 const FINLAND_TF = ['Children start school at 7.', 'The school day finishes at about 4 pm.', 'In winter, students stay inside at break.', 'Students pay for lunch.', 'Students have about 30 minutes of homework a day.', 'Students take national exams every year.'];
@@ -1036,6 +1048,7 @@ ${SLOW_OPEN}
 <p class="inst">First, tap the goal that matters most to you.</p>
 <div class="cando" data-cando="7"></div>
 <p class="inst">Your teacher is the police. Somebody did something terrible yesterday at 8 in the evening, and he thinks it was you! You have 1 minute to invent where you were. Then answer his questions. Next, you are the police.</p>
+<div class="card"><p><b>Example:</b> “At 8 o’clock I was at my aunt’s house. We were eating couscous when my cousin arrived. I went home at ten.”</p></div>
 <div class="card"><p><b>Say:</b> I was at… &middot; I was …ing when… &middot; I went there with… &middot; I didn’t see…</p>
 <p><b>Ask, when you are the police:</b> Where were you? &middot; Who was with you? &middot; What were you doing? &middot; What did you eat? &middot; What time did you leave?</p></div>
 <div class="card rule"><p><b>The rule:</b> Listen for a change in the story. If he changes it, say “Aha!” and win 1 point.</p></div>
@@ -1065,8 +1078,16 @@ ${TAXI_OPEN}
 <li>give: <span class="blank"></span></li>
 <li>don’t know: <span class="blank"></span></li>
 </ol>
+<p class="inst">Now close the story and tell it to your teacher. Use these 6 words, one sentence for each. Start with: Last winter, he…</p>
+<div class="card"><p>cake &rarr; taxi &rarr; pocket &rarr; phone &rarr; cousin &rarr; driver</p></div>
+<details class="reveal"><summary>Open the story line to help you</summary>${STORY_LINE}</details>
 <h4>Story cards: round 1 <span class="where here">Type here</span></h4>
-<p class="inst">Pick a card. Real or invented: you choose. Make notes for 1 minute, then tell your story. Talk as long as you can. Your teacher times you.</p>
+<p class="inst">First, read your teacher’s example with him.</p>
+<div class="card"><p>Last summer we went to the beach. <b>At first</b>, it was sunny. <b>Suddenly</b>, it rained, and our sandwiches were full of water. We were so <b>disappointed</b>! <b>In the end</b>, we ate pizza in the car, and it was a great day.</p></div>
+${STORY_LINE}
+<p><b>How did you feel?</b> Say: I was so… or I felt…</p>
+<ul>${FEELINGS.map(f => `<li><b>${f[0]}</b>: ${f[1]}</li>`).join('')}</ul>
+<p class="inst">Now pick a card. Real or invented: you choose. Make notes for 1 minute, then tell your story. Talk as long as you can. Your teacher times you.</p>
 <div class="card"><p><b>Card A:</b> your phone died, or the internet stopped, at a bad moment</p><p><b>Card B:</b> you lost something, or you broke something</p><p><b>Card C:</b> you sent a message to the wrong person</p><p><b>Card D:</b> a trip or a day out went wrong</p></div>
 <p>My card: <span class="blank"></span></p>
 <p>My notes (just words): when &middot; where &middot; who &middot; what happened &middot; how I felt <span class="blank long"></span></p>
@@ -1079,15 +1100,16 @@ ${TAXI_OPEN}
 <h4>Story cards: round 2, beat your time <span class="where here">Type here</span></h4>
 <p class="inst">Pick a new card. This time, talk longer than in round 1, and use 3 story words. At the end, your teacher guesses: true or invented? You win 1 point if he is wrong.</p>
 <div class="card"><p><b>Card A:</b> your phone died, or the internet stopped, at a bad moment</p><p><b>Card B:</b> you lost something, or you broke something</p><p><b>Card C:</b> you sent a message to the wrong person</p><p><b>Card D:</b> a trip or a day out went wrong</p></div>
-<div class="card"><p><b>Story words:</b> One day… &middot; At first… &middot; Suddenly… &middot; Luckily… &middot; In the end…</p></div>
+<div class="card"><p><b>Story words:</b> One day… &middot; At first… &middot; Suddenly… &middot; Luckily… &middot; In the end…</p><p><b>Feelings:</b> ${FEELINGS.map(f => f[0]).join(' &middot; ')}</p></div>
 <p>My card: <span class="blank"></span></p>
 <p>My notes (just words): when &middot; where &middot; who &middot; what happened &middot; how I felt <span class="blank long"></span></p>
 <p>My time: <span class="blank"></span></p>
 <div class="success" data-success="l7-story"></div>
 <h4>One sentence, six questions <span class="where">Out loud</span></h4>
 <p class="inst">Your teacher tells you a story in only one sentence. Ask questions to find the whole story. Then tell it back to him in 3 sentences.</p>
-<div class="card"><p><b>Make the questions</b></p><p>where / you? &middot; why / you / there? &middot; who / with you? &middot; what / you / do first? &middot; how / you / feel? &middot; how / it / end?</p></div>
-<div class="card rule"><p><b>The rule:</b> Use “was” or “were”, or “did” + a normal verb: Did you go? (not “Did you went?”). 1 point for each correct question.</p></div>
+<div class="card"><p><b>Was or did? Look for a verb.</b></p><p><b>No verb:</b> use <b>was</b> or <b>were</b>. you / late? &rarr; <b>Were</b> you late?</p><p><b>A verb:</b> use <b>did</b>. what / you / eat? &rarr; What <b>did</b> you <b>eat</b>?</p></div>
+<div class="card"><p><b>Make the questions</b> (the first one with your teacher)</p><p>where / you? &middot; why / you / there? &middot; who / with you? &middot; what / you / do first? &middot; how / you / feel? &middot; how / it / end?</p></div>
+<div class="card rule"><p><b>The rule:</b> After “did”, the verb is normal: Did you go? (not “Did you went?”). 1 point for each correct question.</p></div>
 <p>My points: <span class="blank"></span></p>
 <h4>Write it: my best story <span class="where here">Type here</span></h4>
 <p class="inst">Choose your best story from today. Write it in 5 sentences. 5 minutes. No dictionary.</p>
