@@ -470,6 +470,7 @@ body:not(.clockoff) .tbar{display:none}
 .sheet{display:grid;gap:10px;font-size:17px;line-height:1.5}
 .sheet .sl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px}
 .sheet .sl>b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);padding-top:3px}
+.sheet .stopl{border:2px solid var(--acc);border-radius:12px;padding:10px 12px;font-weight:600}
 .sheet table{font-size:15px}
 .sheet td,.sheet th{vertical-align:top}
 .sheet .cp{min-height:32px;padding:0 10px;font-size:13px}
@@ -1370,33 +1371,120 @@ const S = [
 <p><b>Quick check:</b> 1 call · 2 ran · 3 good news · 4 check · 5 of <span class="muted">(hidden from her until you give homework again)</span></p>`,
   log:['Alibi points','Story cards: rounds 1 and 2 (seconds)','Catch points (of 7)','Question points (of 6)','Sentences written','Your talk time % (transcript)'] },
 
-{ n:8, week:4, title:'Exam practice: Listening Part 2 and Speaking Part 2', theme:'Technology', kind:'Exam',
-  goal:'The exam lesson after her Wednesday stories, on technology: she underlines keywords, avoids distractors in Listening Part 2, and makes 1-minute notes to talk for 1.5–2 minutes in Speaking Part 2.',
+{ n:8, week:4, title:'Exam game: Listening Part 2 and Speaking Part 2', theme:'Technology', kind:'Exam',
+  goal:'By the end, she chooses a key word before she listens, says why a wrong option is wrong, and turns one of her Wednesday stories into a Speaking Part 2 talk: 1 minute of notes, tell it, answer 4 questions, tell it again for longer.',
   stages:[
-    {m:5, name:'Goal', do:'Ask about her holiday. Recycle: three story words from Wednesday (at first, suddenly, luckily) in sentences, in the past. Then say today’s goal; she picks the “I can” line that matters most to her and says why.', ask:['What did you do this week?','Make a sentence in the past with “luckily”.','Which “I can” line matters most to you? Why?'], l:8, show:'Today’s goal'},
-    {m:7, name:'Language: change signals', do:'She reads each sentence and says what is true now. Ask which words changed the meaning.', ask:['Which words tell you the first idea is wrong?'], l:8, show:'Change signals'},
-    {m:10, name:'The task: spot the distractor', do:'Think aloud on Question 1 of Exercise 2: underline the keywords. Then the mini-dialogues one at a time: she chooses A, B or C and says why the other two are wrong.', play:['a7d'], ask:['Option A was mentioned too. Why is it wrong?'], l:8, show:'Exercise 1: Spot the distractor · Exercise 2: Riverside Digital Library'},
-    {m:13, name:'Short practice', do:'Play “Riverside Digital Library” once. She answers. Then she reads her answers and you mark them. Play it again; she says “stop” at each distractor.', zoom:Z.audio, play:['a7', 'a7m'], l:8, show:'Exercise 2: Riverside Digital Library · Extra: label the map'},
+    {m:9, name:'Whose phone is this?', do:'Hello and the link. She taps her “I can” line. She reads 5 messages on a lost phone and tells you who the owner is and what happened. Then she invents 3 messages on her own phone and you guess her day.', ask:['Which “I can” line matters most to you?','Who is the owner? How do you know?','What happened first?'], errs:true, l:8, show:'Whose phone is this?', zs:{ share:'none', you:'The console.', her:'Her workbook at “Whose phone is this?”.', sees:'Your face. Nothing shared.', tips:['The 5 messages are in her workbook: don’t open the Game window.'] },
+      sheet:[['Do first','Press “Copy link for her” and paste it in the chat. “Tap the ‘I can’ line that matters most to you.” Wait until she has tapped it. No homework to check.'],
+        ['Say','“You found this phone in a taxi. Read the 5 messages. Who is the owner? What happened today? You have one minute.” Then be quiet for one minute.'],
+        ['Demo','“I’ll do one. ‘Did you eat something?’ So I think the owner left home early and was in a hurry. Now you.”'],
+        ['She tells you','After each idea: “How do you know?” Then ask: “Why is the bride angry?” · “Why did the owner go to a shop?” · “What should the owner say to the bride?” · “Were you ever very late? What happened?” Count to 5 after each one.'],
+        ['The answer','A wedding photographer. The camera battery died, so they went to the shop, and now they are in traffic. Then: “Tell me the day in 3 sentences, in the past. First…”'],
+        ['Swap','“Now your phone, at midnight. Write 3 messages, real or invented.” One minute. She reads them out and you guess her day: “You missed the bus!”'],
+        ['Score','1 point for each message she explains (out of 5).']]},
+    {m:4, name:'4 key words', do:'She matches 4 words from the recording with a situation in her workbook. One check question, then she says each word.', ask:['You walk in from the street. Which floor is it?'], l:8, show:'4 key words', zs:{ share:'none', you:'The console.', her:'Her workbook at “4 key words”.', sees:'Your face. Nothing shared.', tips:['The words are on her screen: nothing to paste.'] },
+      sheet:[['Say','“4 words for the recording. Match each word with its situation. Type 1c, 2…”'],
+        ['Answers','1c · 2a · 3b · 4d'],
+        ['Check','“I give you my book for one week. Who borrows it, you or me?” (She does.) Then she says each word once.'],
+        ['Not clear?','Give another situation, not French. Overnight: “I left my phone at school overnight. I got it back in the morning.”']]},
+    {m:6, name:'What is true now?', do:'She reads the example, then hears 4 short dialogues, one at a time. She chooses A, B or C and says why the other two are wrong.', ask:['They said the other one too. Why is it wrong?'], zoom:Z.audio, play:['a7d'], l:8, show:'What is true now?',
+      sheet:[['Say','“Read the example. Are they open on Sundays now?” (No.) “In the exam, the first idea is often wrong. Listen to 4 people. What is true now?”'],
+        ['Play','Share Screen → Advanced → Computer audio. Play one dialogue, then pause. She types A, B or C. Ask: “Why not the other two?” Then the next one.'],
+        {head:['','Answer','Why not the others'], rows:[
+          ['1','B, 6:30','6:00 was the first plan. 7:00 is when the film starts.'],
+          ['2','C, a desktop computer','The tablet and the laptop were only ideas. “In the end” gives the answer.'],
+          ['3','B, room 20','Room 12 is the usual room, “but this week” it’s different. Nobody says room 2.'],
+          ['4','A, by bus','Some cycle and only a few walk. “Most” is the word.']]},
+        ['Wrong answer?','Play it again, then ask: “Which word changed it?” Don’t say the answer.'],
+        ['Score','Out of 8: 1 for each answer, 1 for each good “why”.']]},
+    {m:10, name:'Listen once: the digital library', do:'She types one key word for questions 1 to 4. You play the recording once, like the test. Then she reads her answers and you say only “Yes” or “Not quite”.', ask:['Which word will you listen for?','Read me your answers, 1 to 8.'], zoom:Z.audio, play:['a7'], l:8, show:'Listen once: the digital library',
+      sheet:[['Key words','2 minutes. “Read questions 1 to 4. Choose one word to listen for in each. I’ll do the first: ‘before’. It was something else before. Now you do 2, 3 and 4.”'],
+        ['Say','“Now you hear it once, like the real test. If you miss one, go to the next.”'],
+        ['Play','Computer audio, then Play recording (The digital library): about 4 minutes with the pauses. Look away from the camera. Stop Share at the end.'],
+        ['Then','“Read me your answers, 1 to 8.” Say only “Yes” or “Not quite”. She types her score.'],
+        ['Answers','1 B · 2 A · 3 C · 4 B · 5 Thursday · 6 older · 7 address · 8 10'],
+        ['Accept','“ten” for 8. Spelling counts; capital letters don’t.']]},
+    {m:7, name:'Fix the false sentence', do:'Play the recording again. She has 5 false sentences. She says “Stop!” when she hears the true information, then she types the true sentence.', ask:['What is the true sentence?','Did they say Tuesday? For what?'], zoom:Z.audio, play:['a7'], l:8, show:'Fix the false sentence',
+      sheet:[['Say','“5 sentences, all false. I play it again. Say ‘Stop!’ when you hear the true information. Then tell me the true sentence and type it.”'],
+        ['Play','Computer audio again. In the script under this step, click the line that starts “Good morning, everyone”. At the two silent pauses, click the next line.'],
+        {head:['False','True','The words she hears'], rows:[
+          ['It was always a library.','It was a bus station before.','“it used to be a bus station”'],
+          ['It opens on Sunday afternoons.','It’s closed on Sundays.','“We used to open… so now we’re closed”'],
+          ['Laptops: first floor.','Laptops: second floor.','“the computer room is on the second floor”'],
+          ['You can take a laptop home.','It must stay in the building.','“I’m afraid that isn’t possible”'],
+          ['Coding class: Tuesday.','Coding class: Thursday.','Tuesday is the online safety class.']]},
+        ['She missed one?','Click the script line just before it and play it again.'],
+        ['Last','“Which wrong answer almost caught you? Why?”']]},
     BREAK,
-    {m:10, name:'The task: Part 2 notes', do:'Ask how long she prepares and talks. Make notes for Card 1 yourself in 1 minute, thinking aloud, in the note grid. Play the laptop talk once: it is a model for Card 1. Then she talks on Card 1 from your notes for 1 minute, borrowing its phrases.', play:['a8'], zoom:Z.audio, ask:['How long do you prepare? How long do you talk?','Which bullet comes first?'], l:8, show:'Part 2: your note grid'},
-    {m:20, name:'Speaking: Part 2 and Part 3', do:'Card 2: 1 minute of notes, then she talks for up to 2 minutes; time her. Then the same story twice more, faster: in 1.5 minutes, then in 1 minute, with no new notes (the 4/3/2 technique, shortened for her level). Card 3 once, up to 2 minutes. Then the Part 3 questions. Type her mistakes word for word in Error notes.', errs:true, l:8, show:'Cue cards 2 and 3'},
-    Object.assign(CLINIC(8), { m:10 }),
-    CHECK(8, 'Then the homework, 2 tasks: the Quick check and Card 4 told 3 times (2 minutes, 1.5, 1), with the first and the last recorded.')
-  ],
-  notes:['Her Wednesday stories are her material for Part 2: remind her she can already tell a story in the past. The laptop talk is the model for Card 1.','Part 2 multiple choice: the wrong options are usually mentioned, then rejected or changed.','Part 2 speaking: a card, 1 minute of notes, 1–2 minutes of talk. Notes = keywords, 2–3 per bullet, in the order of the bullets.','Band 4 speakers stop after 30–40 seconds. If she stops, point to the next bullet; don’t ask a question. Time each talk.','After the lesson she sends her “after” recording of the Week 1 card. Listen to “before” and “after” one after the other, time both, and reply with two specific things that got better.'],
+    {m:7, name:'Catch the teacher', do:'You read one sentence at a time with her Lesson 7 mistakes in it, pasted in the chat. She says “OK” or “Mistake!” and fixes it. Every mistake has 2 hints, so you never give the answer. One sentence is correct.', ask:['OK or mistake?','A finished story: which tense?'], errs:true, l:8, show:'Catch the teacher',
+      sheet:[['Say','“You told great stories on Wednesday. I put some mistakes in sentences. I read one and paste it in the chat. You say ‘OK’ or ‘Mistake!’ and fix it. 1 point each. Careful: one sentence is OK.”'],
+        ['Then','Press Copy, paste it in the Zoom chat, then read it aloud exactly as written: the mistake must be in it. Missed it? Hint 1, count to 5. Then hint 2, count to 5. Still no? “We come back to it at the end.” Don’t say the answer.'],
+        {head:['Read out','She fixes it to','Hint 1','Hint 2'], copy:true, rows:[
+          ['Yesterday the driver came back and bring me my phone.','came back and brought me my phone','“There are two verbs. Are they both in the past?”','“The past of ‘bring’ sounds like ‘thought’.”'],
+          ['He looked in his bag, but he didn’t found his keys.','he didn’t find his keys','“How many past words after ‘but’?”','“‘Didn’t’ is already the past. So: find or found?”'],
+          ['Last night I have to call my mother.','I had to call my mother','“Last night: now or finished?”','“What is the past of ‘have’?”'],
+          ['I was so embarrassed, but in the end everyone was kind.','OK: no mistake','“Are you sure? Look at the verbs.”','“‘Was’ and ‘was’: are they in the past?”'],
+          ['Last summer we lost our bags, and I feel very sad.','I felt very sad','“Did you feel sad last summer, or now?”','“The past of ‘feel’ has 4 letters and ends with T.”'],
+          ['I fell in the street, and two boys were laughing about me.','laughing at me','“One small word is wrong.”','“It has 2 letters. You look … the board.”'],
+          ['Do sport every day is a good habit.','Doing sport every day is a good habit','“Look at the first word.”','“Add 3 letters to ‘do’.”']]},
+        ['Last','Go back to the ones she missed. Then: “You start a story in the past. And the next verb?” (Also in the past, until the end.)']]},
+    {m:5, name:'From notes to a story', do:'She reads a Part 2 card, one student’s 12 words of notes and his talk. She finds how he starts, 4 past verbs, the feeling and how he finishes. This is her model for the next step.', ask:['How many words are in his notes?','How does he start? How does he finish?'], l:8, show:'From notes to a story', zs:{ share:'none', you:'The console.', her:'Her workbook at “From notes to a story”.', sees:'Your face. Nothing shared.', tips:['She reads the talk aloud: this is her listening model too.'] },
+      sheet:[['Say','“This is Speaking Part 2. You get a card, you have one minute for notes, then you talk. Read the card, his notes and his talk aloud.”'],
+        ['Then','“Now answer the questions under it. 2 minutes.”'],
+        ['Answers','First words: “I’d like to talk about a time when…” · went, heard, sang, felt · embarrassed because they heard his songs · he finishes with now: “Now I always take the stairs.”'],
+        ['Check','“Does he write sentences in his notes?” (No: only 12 words.)'],
+        ['Word check','A lift: “It takes you up to the fifth floor when you don’t want the stairs.”']]},
+    {m:10, name:'Part 2, round 1', do:'She picks the card that fits her best story from Wednesday, makes notes for 1 minute and tells it. You time her and stay quiet. Then you ask 4 questions and she types 3 new things.', ask:['And then?','Why?','What did the other people say?'], errs:true, l:8, show:'Your Part 2 card: round 1', zs:{ share:'none', you:'The console.', her:'Her workbook at “Your Part 2 card: round 1”.', sees:'Your face. Nothing shared.', tips:['Cameras on. A silence is thinking time: count to 5.'] },
+      sheet:[['Say','“Your stories on Wednesday were great. Now use one for the exam. Which card fits it?” A: the phone call to the wrong person. B: the lost keys. C: the ball in the toy shop. A new story is fine too.'],
+        ['Notes','“One minute. 12 words or fewer, not sentences.” Start the timer. Be quiet.'],
+        ['She talks','“Start with: I’d like to talk about a time when…” Time her. Stop after 5 seconds of silence. Say nothing while she talks. Mistakes go into Error notes.'],
+        ['Stop','Don’t move on until she has answered 4 questions. In Lesson 7, round 1 ended after 18 seconds.'],
+        ['Questions','“What were you doing just before?” · “What did you think at that moment?” · “What did the other people say or do?” · “What did you do next?” · “How did it end?” · “What did you learn?” After each answer: “Why?” or “Tell me more.” Then count to 5.'],
+        ['New things','“Type 3 new things you told me. In round 2, put them in your story.”'],
+        ['One fix','One mistake only, by its code: “T: ‘I call her.’ Fix it.” The rest stays in Error notes.'],
+        ['Score','Write her time: this is the time to beat.']]},
+    {m:7, name:'Part 2, round 2: longer', do:'She tells the same story again with her 3 new things in it, and beats her time. Then 2 more questions. Only after that, she opens her success list and ticks what she did.', ask:['Which new things did you use?','Which one didn’t you tick? Why?'], errs:true, l:8, show:'Your Part 2 card: round 2', zs:{ share:'none', you:'The console.', her:'Her workbook at “Your Part 2 card: round 2”.', sees:'Your face. Nothing shared.', tips:['Hold up a finger each time she uses a new thing.'] },
+      sheet:[['Say','“The same story, with your 3 new things. Your time was … seconds. Beat it! 30 seconds to look at your notes. Ready?”'],
+        ['She talks','Time her. Say nothing. Count the new things on your fingers.'],
+        ['She stops early?','Point to your notes: “And how did you feel?” Then “Now you always…?”'],
+        ['Stop','Don’t move on until she has answered 2 questions: “Would you do the same thing again?” · “Do your friends know this story? What did they say?”'],
+        ['Success list','Now, not before: “Open your success list. Tick only what you did.” Then: “Which one didn’t you tick? Why?”'],
+        ['Score','Say both times aloud: “Round 1: … Round 2: …” Longer = 1 point, each new thing = 1 point (out of 4).']]},
+    {m:8, name:'Write it: a phone before 12?', do:'She reads two parents and says who is right. Then she shares her screen and writes 4 sentences in 5 minutes, cameras on. One good thing, one mistake by its code only, she fixes it.', ask:['Who is right? Why?'], l:8, show:'Write it: a phone before 12?', zs:{ share:'her', what:'her workbook window', you:'Camera on, microphone off while she writes. You read as she types.', her:'Her workbook at “Write it: a phone before 12?”, shared. Camera on.', sees:'Her own workbook, and your face.', tips:[ZT.herShare, 'Cameras stay on. Look at her screen, and don’t comment while she writes.'] },
+      sheet:[['Say first','“Read the two parents. Who is right? Tell me why.” She talks for 1 minute. Your only question: “For example?”'],
+        ['Share','“Now share your screen, please. Cameras on.” If she asks why: “I want to see how you write. Mistakes are useful.”'],
+        ['Say','“Write 4 sentences: I think, because, for example, so. 5 minutes, no dictionary and no translator. If you don’t know a word, use an easy one.”'],
+        ['At 4 minutes','“One more minute. Open your success list and check.” Stop at 5 minutes, even with 3 sentences.'],
+        ['Feedback','“Read it to me.” One good thing. Then one mistake by its code only: “Ag, in sentence 2.” She finds it and fixes it. The rest goes into Error notes.'],
+        ['Stuck?','After 1 minute with nothing: “Say it to me first. Now type what you said.”'],
+        ['Can’t share?','Don’t lose time on it: cameras on, and she reads each sentence aloud when it is finished.']]},
+    {m:4, name:'Spare: label the map', do:'Only if you have time; otherwise go straight to the last step, which starts by 1:22. She looks at the map for 30 seconds, then you play the guide once and she writes the letters.', ask:['Where is the entrance?','What is opposite the café?'], zoom:Z.audio, play:['a7m'], l:8, show:'Extra: label the map',
+      sheet:[['When','Only if you’re on time. Start the last step at 1:22 at the latest.'],
+        ['Say','“Look at the map. Where is the entrance? Point with words: on the left, on the right, at the back.” 30 seconds.'],
+        ['Play','Computer audio, then Play recording (Extra: Library map): under 1 minute. Once only.'],
+        ['Answers','1 Café F · 2 Laptop desk D · 3 Children’s corner A · 4 Quiet study room C · 5 Toilets B'],
+        ['The trap','“The children’s corner used to be next to the café.” Ask: “And now?”']]},
+    {m:8, name:'What I learned today', do:'She rates her “I can” lines (Yes, Nearly, Not yet) and says, then types, “Today I learned to… For example, I can say…”. Ask “For example?” every time. Read her the scoreboard, then the 2 homework tasks.', ask:['For example?','Which day will you do your homework?'], zoom:Z.end, l:8, show:'What I learned today',
+      sheet:[['She rates','2 min. “Look at your 3 ‘I can’ lines. Tap Yes, Nearly or Not yet.” Ask about one: “Why nearly?”'],
+        ['She says','3 min. “Finish this out loud, then type it: ‘Today I learned to… For example, I can say…’” No example? “Say the first sentence of your story.” A good answer: “Today I learned to tell a story for the exam. For example, I can say: ‘I’d like to talk about a time when I lost my keys.’”'],
+        ['Scoreboard','1 min. Read it to her aloud. Start with her two times: “You talked for … seconds, then … seconds.”'],
+        ['Close','2 min. “School starts again tomorrow, so homework is back: two small tasks, the Quick check and a story to record. Which day will you do each?” Then: “See you on Wednesday at 1:30.”']]}
+  ], score:['Phone clues /5','True now /8','Library answers /8','False sentences /5','Catch points','Round 1 (seconds)','Round 2 (seconds)'],
+  cold:{ late:'Cut in this order: the spare map → dialogues 3 and 4 in “What is true now?” → false sentences 4 and 5 → the swap in “Whose phone is this?”. Never cut round 2 of the Part 2 card or the last step.' },
+  notes:['An exam lesson that plays like a game: Listening Part 2 before the break, Speaking Part 2 after it.','The break is at about 0:36 and the last step starts by 1:22. Your breaks usually last 9 or 10 minutes, so the spare map is your safety margin.','Her Part 2 talk is one of her own Wednesday stories. She already has the words, so she can work on length and the past.','The blue “Stop” line in rounds 1 and 2 is for you: 4 questions, then 2 more, before you move on. Her answers become the new things in round 2.','Her success list is closed until she opens it. She opens it after she has spoken, or in the last minute of the writing.','Writing is on her shared screen with cameras on. In Lesson 7 the cameras were off and the text was far above her usual level, so this one shows you her own writing.','No bets today. The opening game is from your Games bank (“Whose phone is this?”, the wedding photographer): after the lesson, open it there and mark it as used.','New words are explained with a situation, never in French.','Catch the teacher uses her Lesson 7 mistakes: brought, didn’t find, had to, felt, laugh at, and “Doing sport” again.','Homework is back after the holiday: the Quick check and Card 4, both in her workbook after the lesson. The older tasks she still owes stay hidden for now.'],
   audio:[
-    {id:'a8', title:'Card 1 model: my laptop (a short talk)', solo:true, lines:[
+    {id:'a8', title:'Extra: my laptop (a model talk, for home)', solo:true, lines:[
       ['Model','I’d like to talk about my laptop, which I use every single day. I got it about two years ago, when I started secondary school. It was a present from my parents, and although it’s not very new now, it still works well.'],
       ['Model','I use it for lots of different things. First of all, I use it for school: I write my assignments on it, and I watch online lessons when I don’t understand something in class. I also use it in my free time, for example to watch films or to video-call my cousins who live in France.'],
       ['Model','The main reason it’s so important to me is that it saves me a lot of time. Before I had it, I had to wait for my brother to finish using the family computer, which was really annoying. Now I can study whenever I want. To be honest, I don’t think I could prepare for an exam like IELTS without it.']
     ]},
-    {id:'a7d', title:'Exercise 1: Mini-dialogues (one at a time)', once:true, items:[
+    {id:'a7d', title:'What is true now? 4 short dialogues (one at a time)', once:true, items:[
       ['1. When will they meet?','We were going to meet at six, but the film starts at seven, so let’s say half past six.'],
       ['2. What did the speaker buy?','I thought about buying a tablet, and my brother suggested a laptop, but in the end I chose a desktop computer.'],
       ['3. Where is the meeting this week?','The meeting is usually in room twelve, but this week it’s in room twenty, because room twelve is being painted.'],
       ['4. How do most students travel?','Most students come by bus. Some cycle. Only a few walk, although the school is very close.']
     ]},
-    {id:'a7', title:'Exercise 2: Riverside Digital Library (play once)', solo:true, lines:[
+    {id:'a7', title:'The digital library (play once)', solo:true, lines:[
       ['Narrator','Part 2. You will hear a guide talking to a group of new members at a library. First, you have some time to look at questions 1 to 4.'],
       ['Pause','30','Look at questions 1 to 4'],
       ['Narrator','Now listen carefully and answer questions 1 to 4.'],
@@ -1423,13 +1511,21 @@ const S = [
       ['Guide','And finally, the toilets are at the back too, in the middle, just behind the stairs.']
     ]}
   ],
-  key:`<p><b>Change signals:</b> 1 No · 2 a laptop · 3 Tuesday · 4 No, it’s 100 years old</p>
-<p><b>Exercise 1:</b> 1 B · 2 C · 3 B · 4 A</p>
-<p><b>Exercise 2:</b> 1 B · 2 A · 3 C · 4 B · 5 Thursday · 6 older · 7 address · 8 10</p>
-<p class="muted">Distractors: Q1 “many people think it was built as a library” · Q2 “used to open on Sunday afternoons” · Q4 taking laptops home is not possible · Q5 Tuesday is the online safety class.</p>
+  key:`<p><b>Whose phone (answer):</b> a wedding photographer. The camera battery died, they went to the shop for a new one, and now they are 55 minutes away in traffic. In the past: “First, the battery died. Then the photographer went to a shop. Suddenly there was a lot of traffic, and the bride was angry.”</p>
+<p><b>4 key words (answers):</b> 1c · 2a · 3b · 4d</p>
+<p><b>What is true now (answers):</b> 1 B · 2 C · 3 B · 4 A. Words that change the idea: “so let’s say” · “in the end” · “but this week” · “most” (nothing changes; the others are only “some” and “a few”).</p>
+<p><b>Key words (ideas):</b> 1 before · 2 Sundays (or closed) · 3 borrow laptops (or floor) · 4 laptops can be (or home, hours). Any word she can explain is fine.</p>
+<p><b>Library (answers):</b> 1 B · 2 A · 3 C · 4 B · 5 Thursday · 6 older · 7 address · 8 10</p>
+<p><b>False sentences (answers):</b> 1 It was a bus station before. · 2 It’s closed on Sundays now. · 3 You borrow laptops on the second floor. · 4 You can’t take a laptop home; it must stay in the building. · 5 The coding class is on Thursday; Tuesday is the online safety class.</p>
+<p><b>Catch the teacher (answers and hints):</b> came back and bring → brought · didn’t found → didn’t find · Last night I have to → had to · “I was so embarrassed, but in the end everyone was kind.” is OK · I feel very sad → I felt · laughing about me → laughing at me · Do sport every day → Doing sport every day. Rule: a story starts in the past and every verb stays in the past; after “didn’t”, the verb is normal.</p>
+<p><b>Notes to story (answers):</b> “I’d like to talk about a time when a lift stopped working.” · went, heard, sang, felt · because they heard his songs · now (“Now I always take the stairs.”)</p>
+<p><b>Part 2 (model for her cards):</b> use one only if she freezes. A: “I’d like to talk about a time when a message went wrong. It was last winter, and I was at home. At first, I wanted to write to my friend. Suddenly, I saw my mistake: the message went to my teacher! I felt so embarrassed. Luckily, she laughed. Now I always check the name.” · B: “I’d like to talk about a time when I lost my school bag. It was on a bus, and I was with my cousin. At first, I didn’t notice. Suddenly, I had no bag. Luckily, the driver found it. In the end, I was so relieved.” · C: “I’d like to talk about an embarrassing moment in a café. I was with my family. Suddenly, I dropped my juice on a man’s shoes. I said sorry ten times. Luckily, he was kind, and in the end everyone laughed.”</p>
+<p><b>Part 2 (what to listen for):</b> “I’d like to talk about…”, every verb in the past (went, had to, called, felt), a feeling with “because”, and an ending. Her times in Lesson 7: about 18 seconds, then 57, then 80 with help. In the exam she needs 1 to 2 minutes.</p>
+<p><b>Write it (model):</b> “I think children under 12 should have a simple phone, because they can call their parents. For example, my cousin walks to school alone, and she calls her mother when she arrives. So a small phone without internet is a good idea.” Look for: “because” (missing in Lesson 6), “children are” or “children have”, and a clear “So…”.</p>
 <p><b>Extra, map:</b> 1 Café F · 2 Laptop desk D · 3 Children’s corner A · 4 Quiet study room C · 5 Toilets B <span class="muted">(E is not used. Trap: the children’s corner “used to be next to the café”.)</span></p>
 <p><b>Quick check:</b> 1 No · 2 mentioned, then rejected or changed · 3 underline the keywords in the questions · 4 1 minute · 5 up to 2 minutes</p>`,
-  log:['Exercise 1 (out of 4)','Exercise 2 (out of 8)','Card 2: talk length, first and second time (seconds)','Quick check (out of 5)'] }
+  log:['True now (out of 8)','Library answers (out of 8)','False sentences (out of 5)','Catch points (of 7)','Part 2: rounds 1 and 2 (seconds)','Sentences written','Your talk time % (transcript)'] }
+
 ];
 
 
@@ -1648,36 +1744,19 @@ Object.assign(GUIDE, {
   card(8, '“Let’s go back to your goals. Tap Yes, Nearly or Not yet.”', '2 min ratings · 3 min her “Today I learned…” sentence with an example from her story · 1 min her two times · 2 min no homework, bye.', 'Never cut this step.', 'For example: “Today I learned to tell a story. For example, I can say: ‘Luckily, my sister had a key.’”')
 ],
 8: [
-  gGoal('Ask: “What did you do this week?” Then recycle: “Make a sentence in the past with ‘suddenly’… now ‘luckily’.”', 'Today is the exam lesson: Listening Part 2 and Speaking Part 2. The topic is technology.'),
-  { t:[[0,1,'Say: “In Listening, some words mean the first idea is wrong. Let’s find them.”'],
-    [1,6,'The 4 sentences: she reads each one and says what is true now. Ask: “Which words changed it?” (used to… but now, in the end, no sorry, actually.)'],
-    [6,7,'Say: “In the exam, the wrong options are often said first, then changed.”']],
-    early:'She makes her own sentence with “used to… but now”.',
-    late:'Do 2 of the 4.' },
-  { t:[[0,3,'Share your workbook window at Exercise 2. Think aloud on Question 1: underline “before” with Annotate → Draw, then read A, B and C. Say: “They may talk about all three. Only one was before.” Stop Share.'],
-    [3,9,'Exercise 1: share Computer audio and play mini-dialogue 1 once. She chooses A, B or C and says why the other two are wrong. Then 2, 3 and 4.'],
-    [9,10,'Stop Share. Ask: “Option A was mentioned too. Why was it wrong?”']],
-    early:'She underlines keywords in Questions 2–4 of Exercise 2 as well.',
-    late:'Exercise 1: play 3 of the 4 mini-dialogues.' },
-  Object.assign(gListen(13, 'Riverside Digital Library', 8, 'Stop at each distractor.'), { early:'Map labelling (5 min): she opens “Extra: label the map” and looks at it for 30 seconds. Share Computer audio and play “Extra: Library map” once. She reads her letters; mark them with the key.' }),
+  Object.assign(card(9, '“You found this phone in a taxi. Who is the owner? What happened today?”', '1 min link and her “I can” tap · 1 min she reads · 4 min she explains, your questions, the day in 3 sentences · 2 min her 3 messages, you guess · 1 min score.', 'Ask “How do you know?”, then count to 5.', ['#Whose phone (answer)']), { early:'“Your phone at midnight”, again: this time you read 3 messages and she guesses your day.', late:'Skip her 3 messages.' }),
+  Object.assign(card(4, '“Match each word with its situation. Type 1c, 2…”', '2 min she matches · 1 min the check question · 1 min she says each word.', 'Explain with a situation, never French.', ['#4 key words (answers)']), { early:'She makes a sentence with “borrow”.', late:'Only the matching.' }),
+  Object.assign(card(6, '“In the exam, the first idea is often wrong. What is true now?”', '1 min the example · 4 min 4 dialogues, one at a time, with “Why not the others?” · 1 min score.', 'Wrong answer? Play it again. Don’t say it.', ['#What is true now (answers)']), { early:'She makes her own sentence: “I used to… but now…”.', late:'Dialogues 1 and 2 only.' }),
+  Object.assign(card(10, '“Choose one word to listen for. Then you hear it once, like the real test.”', '2 min key words for 1 to 4 · 30 s Share and get ready · 4 min the recording · 3 min she reads her answers · 30 s score.', 'Say only “Yes” or “Not quite”.', ['#Library (answers)', '#Key words (ideas)']), { early:'“Which question was the hardest? Why?”', late:'She chooses a key word for 2 questions only.' }),
+  Object.assign(card(7, '“5 false sentences. Say ‘Stop!’ when you hear the true information.”', '30 s she reads the 5 sentences · 5 min second play, pausing at each “Stop!” · 1 min “Which wrong answer almost caught you?” · 30 s score.', 'She says “Stop!”, not you.', ['#False sentences (answers)']), { early:'She makes a false sentence about the library and you fix it.', late:'The first 3 sentences.' }),
   null,
-  { t:[[0,2,'Ask: “In Part 2, how long do you prepare? How long do you talk?” (1 minute; 1 to 2 minutes.)'],
-    [2,4,'Share your workbook window at the note grid. Think aloud for Card 1 for 1 minute, writing keywords with Annotate → Text. Stop Share.'],
-    [4,7,'Share Computer audio and play “Card 1 model: my laptop” once. Stop Share. Then she talks on Card 1 from your notes, 1 minute. Say: “You can borrow phrases from the talk.” Time her.'],
-    [7,10,'Ask: “Which bullet did you answer first? Which one last?” Say: “Notes in the order of the bullets, so you never get lost.”']],
-    early:'She makes her own notes for Card 1 in 1 minute and talks again.',
-    late:'Skip her talk on Card 1.' },
-  { t:[[0,1,'Say: “Card 2 now. 1 minute of notes. I’ll time you.” Mute while you type.'],
-    [1,5,'Round 1. Card 2: 1 minute of notes, then she talks (up to 2 minutes). Time her. Say one good thing, nothing else.'],
-    [5,7,'Round 2. Give back one better phrase from round 1. Say: “The same story again, the same notes, but now in 1 minute 30. Say it faster, not shorter.” Time her.'],
-    [7,9,'Round 3. Say: “Once more, in 1 minute.” Time her. Then: “Which time was the easiest?” The third time is usually the smoothest: tell her so.'],
-    [9,13,'Card 3: 1 minute of notes, then she talks once, up to 2 minutes. Time her and compare with her first Card 2 time.'],
-    [13,18,'Part 3: the 3 questions. After each answer, “Why?” once.'],
-    [18,20,'She ticks her success list in her workbook herself. Ask: “Which one didn’t you tick? Why?” Step in only if she is far off. Choose 4–6 clear mistakes (past tense first) and give each one a code.']],
-    early:'Swap: she asks you one Part 1 question about technology; answer in 3 sentences (model answers in the key).',
-    late:'Skip round 2 (1.5 minutes); keep round 3. Never cut Card 3.' },
-  gClinic(10, 'Start with the past tense mistakes.'),
-  gCheck(10, 'Two tasks: the Quick check and Card 4 told 3 times (2 minutes, 1.5, 1), with the first and the last sent on WhatsApp.', 'Wednesday at 13:30', 'For example: “Today I learned to make notes in 1 minute and talk for 2 minutes. For example, I can say: ‘I’d like to talk about my phone. I got it two years ago, as a present.’”')
+  Object.assign(card(7, '“I read one sentence. You say ‘OK’ or ‘Mistake!’ and fix it. 1 point each. One sentence is OK.”', '5 min one sentence at a time, pasted in the chat, 2 hints if she misses it · 2 min back to the ones she missed, then the rule.', 'Read each sentence exactly as written. Never say the answer.', ['#Catch the teacher (answers and hints)']), { early:'She makes one wrong sentence for you to catch.', late:'The first 5 sentences.' }),
+  Object.assign(card(5, '“Read the card, his notes and his talk. How does he start? How does he finish?”', '2 min she reads aloud · 2 min she answers · 1 min check: only 12 words of notes.', 'This is her model: don’t skip it.', ['#Notes to story (answers)']), { early:'She tells his story from his notes, without the text.', late:'You read the talk aloud; she finds the first words and the feelings.' }),
+  Object.assign(card(10, '“Which card fits your best story? One minute of notes. Then talk. I’ll time you.”', '1 min she picks a card · 1 min notes · 2 min she talks · 4 min your 4 questions · 1 min she types 3 new things · 1 min one fix by its code, and her time.', 'Don’t move on before 4 questions.', ['#Part 2 (model for her cards)', '#Part 2 (what to listen for)']), { early:'2 more questions from the list.', late:'Skip the one fix. Keep the 4 questions.' }),
+  Object.assign(card(7, '“The same story, with your 3 new things. Beat your time!”', '30 s she looks at her notes · 2 min she talks · 2 min 2 more questions · 1.5 min success list, after she has spoken · 1 min both times aloud.', 'Say nothing while she talks.', ['#Part 2 (what to listen for)']), { early:'A second card, with no notes.', late:'1 question. Keep the success list.' }),
+  Object.assign(card(8, '“Who is right? Tell me. Then share your screen and write 4 sentences. 5 minutes.”', '1 min she reads and says her opinion · 30 s she shares her screen · 5 min writing, you silent · 1.5 min she reads it, one good thing, one mistake by its code, she fixes it.', 'Cameras on, her screen shared. Stop at 5 minutes.', ['#Write it (model)']), { early:'She adds “Some people think…, but…”.', late:'3 sentences; feedback is the good thing only.' }),
+  card(4, '“Look at the map. Where is the entrance? Listen once and write the letters.”', 'Only if there’s time; stop at 1:22.', 'The children’s corner is the trap.', ['#Extra, map']),
+  card(8, '“Let’s go back to your goals. Tap Yes, Nearly or Not yet.”', '2 min ratings · 3 min her “Today I learned…” sentence with an example from her story · 1 min her two times · 2 min the 2 homework tasks, and which day.', 'Never cut this step.', 'For example: “Today I learned to tell a story for the exam. For example, I can say: ‘I’d like to talk about a time when I lost my keys.’”')
 ]
 
 });
@@ -1693,10 +1772,7 @@ const MODELS = {
   6: [['Did you have more free time when you were a child?','Yes, much more. I didn’t have a job or homework every day. For example, I played outside every afternoon.'],
     ['Is sport better than video games?','I think it is, because you move and you meet people. For example, I made two good friends at my sports club.'],
     ['Do you like cooking?','Yes, I do, because it helps me relax. For example, I cook fish on Sundays and I turn off my phone.'],
-    ['Did you go out last weekend?','Yes, I did. I needed some fresh air, because I worked all week. For example, on Saturday I walked by the sea.']],
-  8: [['How often do you use a computer?','Almost every day. I need it for homework and online classes. For example, today I used it for two hours.'],
-    ['Which apps do you use most?','WhatsApp and YouTube. WhatsApp is how I talk to family, and YouTube helps me learn. For example, I watch English videos with subtitles.'],
-    ['Did you have a phone when you were a child?','No, I got my first phone at thirteen. My parents thought I was too young before that. Before then, I used my mother’s phone to call friends.']]
+    ['Did you go out last weekend?','Yes, I did. I needed some fresh air, because I worked all week. For example, on Saturday I walked by the sea.']]
 };
 S.forEach(s => { if (MODELS[s.n]) s.key += '<p><b>Model answers for the swap</b> (she asks, you answer in 3 sentences: Answer · Reason · Example)</p><ul>' + MODELS[s.n].map(m => '<li><b>' + m[0] + '</b> ' + m[1] + '</li>').join('') + '</ul>'; });
 Object.keys(MINS).forEach(n => { const s = S.find(x => x.n === +n); MINS[n].forEach((m, i) => { s.stages[i] = Object.assign({}, s.stages[i], { m }); }); });
@@ -1719,7 +1795,7 @@ const STEPANS = {
   5: { 0: ['#Guess my hobby (yours)'], 1: ['#4 key words (answers)'], 2: ['#Predict and bet (answers and proof)'], 3: ['#Titles'], 4: ['#Predict and bet (answers and proof)'], 5: ['#Find the phrases (answers)', '#Finish my sentence (models)'], 7: ['#Catch the teacher (answers and hints)'], 9: ['#Write it (model)'], 10: ['#Interview questions'], 12: ['#Homework', '#Quick check'] },
   6: { 0: ['#Question race (answers)', '#Your Saturday', '#Words from Lesson 5'], 1: ['#4 key words (answers)'], 2: ['#Kinds of word'], 3: ['#Titles'], 4: ['#Scan race (answers)'], 5: ['#Kinds of word'], 6: ['#Twins (answers)'], 8: ['#Catch the teacher (answers and hints)'], 9: ['#Paragraph (model)'], 10: ['#Opinion game', '#Her questions in Round 2', '#Model answers for the swap'], 11: ['#Paragraph detective (spare)'], 12: ['#Homework', '#Quick check'] },
   7: { 0: ['#Alibi (what to listen for)', '#Words from Lesson 6 (if early)'], 1: ['#Story parts'], 2: ['#Story words (answers)', '#Retell (model)'], 3: ['#Story cards (models)', '#Story cards (what to listen for)'], 5: ['#Catch the teacher (answers and hints)'], 6: ['#Story cards (models)', '#Story cards (what to listen for)'], 7: ['#Six questions (answers)'], 8: ['#Write it (model)'], 10: ['#Quick check'] },
-  8: { 1: ['#Change signals'], 2: ['#Exercise 1'], 3: ['#Exercise 2', '#Extra, map'], 5: ['Card 1 model: the laptop talk (its script is under “Audio and scripts”). Models for Cards 2 and 3 and Part 3 are in the “Her answer” lines of the teaching guide.'], 8: ['#Quick check'] }
+  8: { 0: ['#Whose phone (answer)'], 1: ['#4 key words (answers)'], 2: ['#What is true now (answers)'], 3: ['#Library (answers)', '#Key words (ideas)'], 4: ['#False sentences (answers)'], 6: ['#Catch the teacher (answers and hints)'], 7: ['#Notes to story (answers)'], 8: ['#Part 2 (model for her cards)', '#Part 2 (what to listen for)'], 9: ['#Part 2 (what to listen for)'], 10: ['#Write it (model)'], 11: ['#Extra, map'], 12: ['#Quick check'] }
 };
 const HER = {
   1: {
@@ -1761,22 +1837,7 @@ const HER = {
   5: {},
   6: {},
   7: {},
-  8: {
-    0: { 1: ['For example: “I visited my grandparents and I slept a lot.”', 'suddenly: “Suddenly, the lights went out.” · luckily: “Luckily, I had my keys.”'],
-      3: 'For example: “Talk for 2 minutes. Because my Part 2 is always short.” Any line is fine; the reason matters.' },
-    1: { 1: ['#Change signals', 'The words: 1 used to… but now · 2 in the end · 3 no, sorry · 4 actually'] },
-    2: { 3: ['#Exercise 1', 'Why: 1 six was the old plan, seven is the film · 2 the tablet and laptop were ideas; “in the end” a desktop · 3 room 12 is the usual room, not this week · 4 most come by bus; some cycle, a few walk'],
-      9: 'It was mentioned, but then rejected or changed.' },
-    3: { 4: ['#Exercise 2'], 7: 'Q1 “many people think it was built as a library” → a bus station · Q2 “used to open on Sunday afternoons” → closed because it cost too much · Q4 taking laptops home: not possible → up to four hours · Q5 Tuesday is the online safety class → coding is Thursday' },
-    5: { 0: '1 minute to prepare; 1 to 2 minutes to talk.',
-      4: 'Model (Card 1): “I’d like to talk about my phone. I got it two years ago, as a present from my parents. I use it for school, for music and to talk to my family. It’s important to me because I can study and stay in contact anywhere.”',
-      7: 'First: what it is. Last: why it is important. The same order as the bullets on the card.' },
-    6: { 1: 'Model (Card 2): “I’d like to talk about a time a translator app helped me. It happened last summer, on holiday with my family. We were in a restaurant and couldn’t read the menu, so I used the app with my phone camera. I felt really happy, because I could order for everyone.”',
-      9: 'Model (Card 3): “I’d like to talk about the time I learned to make a cake online. I found a video on YouTube. It took me about an hour to watch it and make the cake. I wanted to learn because it was my mother’s birthday, and I wanted to surprise her.”',
-      13: ['Better lives: “Yes, mostly. We can talk to family far away for free. For example, many people video-call their relatives every week.”',
-        'Under 12: “No, I don’t think so. Young children need to play outside and sleep well. A simple phone for calls is enough.”',
-        'In 20 years: “I think we will use artificial intelligence everywhere. It will help doctors and teachers. For example, maybe cars will drive alone.”'] }
-  }
+  8: {}
 };
 /* ---------- lesson plans (CELTA style, decided 12 Dec 2026) ----------
    One plan per lesson, so any teacher can teach it without planning: aims, what she can do by the end, assumptions,
@@ -1792,7 +1853,7 @@ const CANDO = {
   5: ['I can say what I used to do, and what I enjoy doing now.', 'I can plan a short text with 5 notes before I write.', 'I can write 6 to 8 sentences about a hobby, with a reason.'],
   6: ['I can ask correct questions with “Do”, “Did”, “Is” and “Was”.', 'I can scan a text for an answer and copy the words exactly.', 'I can write a short paragraph: my idea, why, an example, and “So…”.'],
   7: ['I can tell a story in the past: what happened, and how it ended.', 'I can talk longer the second time, with “at first”, “suddenly”, “luckily” and “in the end”.', 'I can ask questions with “did” and “was” to get the whole story.'],
-  8: ['I can underline the keywords before I listen, and spot the wrong options (distractors).', 'I can make Part 2 notes in 1 minute.', 'I can talk for 1.5 to 2 minutes from my notes.']
+  8: ['I can choose the key word in a question before I listen.', 'I can say why a wrong answer is wrong.', 'I can tell a story in the past from 1 minute of notes, and make it longer the second time.']
 };// Her workbook's steps for each lesson, in order (the <h4> headings without their label). The checks compare them with the workbook: change both.
 const WBSTEPS = {
   1: ['Today’s goal', 'How our lessons work', 'IELTS at a glance', 'Exam words', 'Listening: Riverside Sports Centre', 'Speaking: about you', 'Your error log', 'What I learned today'],
@@ -1802,7 +1863,7 @@ const WBSTEPS = {
   5: ['Guess my hobby', '4 key words', 'Predict and bet', 'Fast read: pick the title', 'Check your bets', 'Find the phrases', 'Catch the teacher', 'Plan it: 5 notes', 'Write it: my hobby', 'Say it: the hobby interview', 'What I learned today'],
   6: ['Question race', '4 key words', 'Predict and bet', 'Fast read: pick the title', 'Scan race: find the words', 'Check your bets', 'Find the twins', 'Catch the teacher', 'Write it: one paragraph', 'Say it: the opinion game', 'What I learned today'],
   7: ['The alibi', 'Read and guess: the phone in the taxi', 'Story words', 'Story cards: round 1', 'Catch the teacher', 'Story cards: round 2, beat your time', 'One sentence, six questions', 'Write it: my best story', 'What I learned today'],
-  8: ['Today’s goal', 'Change signals', 'Exercise 1: Spot the distractor', 'Exercise 2: Riverside Digital Library', 'Extra: label the map', 'Part 2: your note grid', 'Cue cards 2 and 3', 'Card 4 (homework)', 'What I learned today'],
+  8: ['Whose phone is this?', '4 key words', 'What is true now?', 'Listen once: the digital library', 'Fix the false sentence', 'Catch the teacher', 'From notes to a story', 'Your Part 2 card: round 1', 'Your Part 2 card: round 2', 'Write it: a phone before 12?', 'Extra: label the map', 'What I learned today'],
 };
 
 // Her step numbers for a console stage: where its `show` sections sit in her workbook (WBSTEPS). [] for the Break and the clinic.
@@ -1858,11 +1919,12 @@ const PLANS = {
     probs: [['She says “I don’t know” about a card.', '“Invent it.” Give her the first sentence: “One day, I was on my way to school…”'], ['She stops after 20 seconds.', 'Count to 5, then only “And then?”. Her questions come after the story.'], ['The story becomes your questions and her short answers.', 'She tells first, you ask after. Follow each answer with “Why?” or “For example?”.'], ['“Did you went…?”', 'Hand to your ear. “How many past words?” She says the whole question again.'], ['Writing runs long, as in Lesson 6 (19 minutes for 12).', 'Stop at 5 minutes, even with 3 sentences.']],
     hw: 'None: she has no homework until after the holiday. The Quick check and an irregular verbs quiz are ready but hidden.',
     st: [['To warm up with a game she can win, practise was, were and did, and agree her goal.', 'T–S, then S–T'], ['To give her a model story and make her want to read on: she predicts each part.', 'S, then S→T'], ['To notice the phrases that carry a story and its past verbs, then use them to retell it.', 'S, then S→T'], ['To tell a first story from notes, then improve it with 2 phrases.', 'S→T, then T–S'], 'B', ['To fix her own mistakes with hints, and notice the rule: after “did”, no past form.', 'S–T'], ['To tell a second story, longer, with the story phrases.', 'S→T, then T–S'], ['To choose “was” or “did”, then lead: she builds past questions to get a story from you and retells it.', 'S–T, then S→T'], ['To write her best story in 5 sentences and check it with her success list.', 'S, then S→T'], ['A spare game if there is time: a story together.', 'S–T'], 'Q'] },
-  8: { aim: 'To prepare her for Listening Part 2 (keywords, distractors, change signals) and Speaking Part 2 (1 minute of notes, then 1.5–2 minutes of talk), on the technology topic.',
-    sub: ['Listening: change signals (used to… but now, actually, in the end); distractors in multiple choice; map labelling (extra).', 'Exam skill: underlining keywords before she listens.', 'Speaking Part 2: notes in the order of the bullets; the same story faster (2, 1.5, 1 minutes).', 'Speaking Part 3 on technology.'],
-    assume: ['She chooses the first option she hears.', 'Her Part 2 so far lasts about 1 minute.', 'The laptop talk is a model for Card 1.'],
-    probs: [['She falls for distractors.', 'Ask: “It was mentioned. Why is it wrong?” On the second play she says “stop”.'], ['Her notes are full sentences.', 'Show your 1-minute note grid: keywords only, 2–3 words a bullet.'], ['She stops after 1 minute.', 'Point to the next bullet. The three rounds build length.'], ['You are running late.', 'Skip round 2 (1.5 minutes). Never cut Card 3 or the clinic.']],
-    st: ['G', ['To notice change signals that make the first idea wrong.', 'S–T'], ['To show how distractors work: underline keywords, then say why two options are wrong.', 'T models, then S–T'], ['To practise Listening Part 2 in test conditions, then find the distractors on a second play.', 'S, then S–T'], 'B', ['To model 1-minute Part 2 notes in the order of the bullets; she talks from your notes.', 'T models, then S→T'], ['To build Part 2 fluency (the same story in 2, 1.5 and 1 minutes), then Card 3 and Part 3.', 'S→T'], 'C', 'Q'] }
+  8: { aim: 'To help her turn one of her own stories into a Speaking Part 2 talk of more than 1 minute, and to avoid the wrong options in Listening Part 2.',
+    sub: ['Listening Part 2: choosing a key word before she listens; words that change the idea (used to… but now, in the end, but this week).', 'Listening for detail on a second play: she corrects 5 false sentences.', 'Speaking Part 2: a model, 1 minute of notes, two tellings with new details in the second one.', 'Accuracy: her own Lesson 7 mistakes (catch the teacher, 2 hints each): the past to the end of a story.', 'Writing: an opinion in 4 sentences with “because”, on her shared screen.'],
+    assume: ['She has at least three stories from Lesson 7 and can tell one for about a minute.', 'She starts a story in the past, then slips into the present (I feel, I call).', 'She finds the right place in a text or recording, then takes the first word that fits (Lesson 6).', 'She says more in a second telling when your questions give her new details.'],
+    probs: [['She stops after 20 seconds.', 'Count to 5. Then the 4 questions: her answers become the new things for round 2.'], ['She takes the first option she hears.', '“They said it. Is it true now?” Play that line again.'], ['Her notes are full sentences.', '“12 words or fewer.” Point to the student’s notes in the step before.'], ['She doesn’t want to share her screen.', '“I want to see how you write. Mistakes are useful.” If sharing fails: cameras on, and she reads each sentence aloud.'], ['The break runs to 10 minutes, as in Lessons 6 and 7.', 'Skip the spare map. The last step still starts by 1:22.']],
+    hw: 'Two tasks: the Quick check, and Card 4 (a day without her phone) told twice, with the second time recorded.',
+    st: [['To warm up with a game she can win, practise guessing and the past, and agree her goal.', 'T–S, then S–T'], ['To pre-teach the 4 words she needs for the recording.', 'S, then T–S'], ['To notice the words that change the first idea, and say why an option is wrong.', 'S, then S→T'], ['To practise Listening Part 2 in test conditions with a key word for each question.', 'S, then S→T'], ['To listen for detail and correct false information.', 'S–T'], 'B', ['To fix her own Lesson 7 mistakes with hints, and keep a story in the past to its end.', 'S–T'], ['To give her a model: how 12 words of notes become a talk.', 'S, then S→T'], ['To tell her own story from notes, then find new details through your questions.', 'S→T, then T–S'], ['To tell it again for longer with the new details, then judge it with her success list.', 'S→T'], ['To write her opinion in 4 sentences, on her shared screen, and fix one mistake herself.', 'S→T, then S'], ['A spare listening task if there is time: label a map.', 'S'], 'Q'] }
 };
 const planHTML = s => {
   const P = PLANS[s.n]; if (!P) return '';
@@ -3084,7 +3146,7 @@ const sheetHTML = (x, i) => {
   const sc = cur.score ? lget('ielts-console-score-' + cur.n) || {} : {};
   const score = cur.score ? `<div class="scoreb"><b>Scoreboard</b>${cur.score.map(f => `<label>${esc(f)} <input data-sc="${esc(f)}" value="${esc(sc[f] || '')}" autocomplete="off"></label>`).join('')}</div>` : '';
   const cold = i === 0 && cur.cold ? `<div class="cold"><p><b>Running late?</b> ${esc(cur.cold.late)}</p></div>` : '';
-  const body = x.sheet.map(it => Array.isArray(it) ? `<p class="sl"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p>`
+  const body = x.sheet.map(it => Array.isArray(it) ? `<p class="sl${it[0] === 'Stop' ? ' stopl' : ''}"><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p>`
     : `<div class="scroll"><table class="stack"><thead><tr>${it.head.map(h => `<th>${esc(h)}</th>`).join('')}${it.copy ? '<th></th>' : ''}</tr></thead><tbody>${it.rows.map(r => `<tr>${r.map((c, j) => `<td data-l="${esc(it.head[j])}">${esc(c)}</td>`).join('')}${it.copy ? `<td><button type="button" class="btn quiet cp" data-cp="${esc(r[0])}">Copy</button></td>` : ''}</tr>`).join('')}</tbody></table></div>`).join('');
   const her = x.sheet && x.g ? x.g.t.filter(r => r[3]).map(r => `<details class="gher"><summary>Her answer</summary><div>${ansParts(cur, r[3])}</div></details>`).join('') : '';
   const fit = x.g ? (x.g.early ? `<p class="sl"><b>If early</b><span>${esc(x.g.early)}</span></p>` : '') + (x.g.late ? `<p class="sl"><b>If late</b><span>${esc(x.g.late)}</span></p>` : '') : '';

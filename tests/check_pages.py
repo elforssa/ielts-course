@@ -123,7 +123,8 @@ with sync_playwright() as p:
                               ('2026-12-20T11:00', ['w2-listen', 'w2-qc4'], 'Sunday after Lesson 4'),
                               ('2026-12-23T08:00', ['w2-listen', 'w2-qc4'], 'Wednesday before Lesson 5 (a new week)'),
                               ('2026-12-27T11:00', [], 'Sunday after Lesson 6 (holiday: no homework)'),
-                              ('2026-12-30T10:05', [], 'Wednesday after Lesson 7, taught at 8:30 (holiday)')]:
+                              ('2026-12-30T10:05', [], 'Wednesday after Lesson 7, taught at 8:30 (holiday)'),
+                              ('2027-01-03T11:00', ['w4-card4', 'w4-qc8'], 'Sunday after Lesson 8')]:
         pg = b.new_page(viewport={'width': 390, 'height': 800})
         js_errors(pg, errs, 'workbook homework timing')
         at(pg, when)
@@ -645,6 +646,9 @@ with sync_playwright() as p:
         problems.append('workbook: the Lesson 3 writing step has no big box to write in')
     else:
         g.fill('#main textarea.gap.big', 'I would like a school day like Finland’s.')
+    if g.locator('.okfold[open]').count():
+        problems.append('workbook: the success list should stay closed until she has finished')
+    g.click('.okfold > summary')
     g.check('[data-ok="l3-write:0"]')
     g.goto(WB + '#lesson3/ask-me-then-say-what-you-learned'); g.wait_for_timeout(200)
     if g.locator('.rate li').count() != 4 or 'my choice' not in g.text_content('.rate'):
@@ -690,7 +694,7 @@ with sync_playwright() as p:
         problems.append('workbook: the Task 1 bar chart does not show five bars')
     w.goto(WB + '#lesson8/extra-label-the-map'); w.wait_for_timeout(300)
     if w.locator('.chart svg circle.spot').count() != 7:
-        problems.append('workbook: the Lesson 7 map does not show places A–G')
+        problems.append('workbook: the Lesson 8 map does not show places A–G')
     w.close()
 
     b.close()
